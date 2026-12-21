@@ -1847,6 +1847,11 @@ details.nd-more .nd-body p{margin:0 0 8px;font-size:12.5px;line-height:1.65;colo
 (function(){
   var el = document.getElementById('wwSplash');
   if (!el) return;
+  var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  if (isStandalone) {
+    if (el.parentNode) el.parentNode.removeChild(el);
+    return;
+  }
   var t0 = Date.now();
   function hide() {
     var wait = Math.max(0, 1200 - (Date.now() - t0));
