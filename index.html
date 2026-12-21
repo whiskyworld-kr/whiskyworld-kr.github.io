@@ -5163,6 +5163,7 @@ function renderNewsDetail(id) {
       + '<div class="news-card-top"><span class="news-badge nb-' + newsCatKey(n.cat) + '">' + esc(n.cat) + '</span><span class="nd-date">' + esc(newsShortDate(n.date)) + '</span></div>'
       + '<h3>' + esc(n.title) + '</h3>'
       + '<p class="nd-lead">' + esc(n.summary || '') + '</p>'
+      + (n.img ? '<div style="margin:12px 0 14px;border-radius:14px;overflow:hidden;border:1px solid var(--line)"><img src="' + esc(n.img) + '" alt="' + esc(n.title) + '" style="width:100%;display:block;max-height:420px;object-fit:cover"></div>' : '')
       + stats
       + ndPriceCards(n)
       + link
