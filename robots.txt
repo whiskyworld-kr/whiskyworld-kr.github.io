@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://whiskyworld-kr.github.io/sitemap.xml
