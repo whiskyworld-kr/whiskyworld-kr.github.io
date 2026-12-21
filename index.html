@@ -5009,11 +5009,9 @@ function renderStorePage() {
     + '<div class="store-hero">'
     + '<span class="sj-rbadge">' + esc(st.sb || st.a || st.r || '') + '</span>'
     + '<h2>' + esc(st.n) + '</h2>'
-    + '<p class="st-line">' + esc(st.ad || "주소 미확인") + (st.pks ? ' · 주차 ' + esc(st.pks) : '') + '</p>'
-    + '<p class="st-sub">' + esc(st.t || '') + (evs.length ? ' · 행사 ' + evs.length + '건 · 확인 품목 ' + (all.length || st.tc || st.dc || 0) + '건' + (periods.length ? ' · ' + periods.join(' / ') : '') : ' · 확인된 행사 없음') + '</p>'
-    + sjPayInfoHtml(st)
+    + '<p class="st-line">' + esc(st.ad || "주소 미확인") + '</p>'
+    + '<p class="st-sub">' + esc(st.t || '') + (evs.length ? ' · 행사 ' + evs.length + '건 · 확인 품목 ' + (all.length || st.tc || st.dc || 0) + '건' : ' · 확인된 행사 없음') + '</p>'
     + '<a class="store-map-btn" href="' + esc(sjMapUrl(st)) + '" target="_blank" rel="noopener noreferrer">' + (/m\.map\.naver\.com/.test(sjMapUrl(st)) ? '네이버 지도 열기 ↗' : '공식 페이지 열기 ↗') + '</a>'
-    + (st.pk ? '<p class="store-foot-note">주차 안내: ' + esc(st.pk) + '</p>' : '<p class="store-foot-note">주차 정보는 미확인입니다.</p>')
     + '</div>';
   if (!all.length) {
     el.innerHTML = hero + '<div class="empty"><strong>확인된 품목이 없어요</strong>이 매장의 행사·가격은 아직 공개 기록에서 확인되지 않았습니다.</div>';
@@ -5037,7 +5035,7 @@ function renderStorePage() {
     + '<option value="priceDesc"' + (storeSort === 'priceDesc' ? ' selected' : '') + '>높은 가격순</option>'
     + '</select></div></div>';
   let body = '<h3 class="st-sec-h">이 매장 확인 품목 · 금액</h3>'
-    + '<p class="st-sec-sub">확인된 모든 품목을 잘라내지 않고 표시 · 총 ' + all.length + '건</p>' + filters;
+    + filters;
   if (list.length) body += '<div class="sj-list" id="storeList">' + list.map((x) => sjRowHtml(x.it, x.ev)).join("") + '</div>';
   else body += '<div class="empty"><strong>조건에 맞는 품목이 없어요</strong>다른 주종·가격대·취향을 선택해 보세요.</div>';
   el.innerHTML = hero + body;
