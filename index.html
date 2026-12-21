@@ -1838,6 +1838,32 @@ details.nd-more .nd-body p{margin:0 0 8px;font-size:12.5px;line-height:1.65;colo
 </style>
 </head>
 <body>
+<div id="wwSplash" aria-hidden="true" style="position:fixed;inset:0;z-index:999999;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .28s ease;">
+  <img src="/apple-touch-icon.png" alt="WW" width="88" height="88" style="width:88px;height:88px;border-radius:22px;box-shadow:0 10px 28px rgba(0,0,0,.14);display:block;" />
+  <div style="font-size:17px;font-weight:800;letter-spacing:-.02em;color:#111827;">위스키 월드</div>
+</div>
+<script>
+(function(){
+  var el = document.getElementById('wwSplash');
+  if (!el) return;
+  var t0 = Date.now();
+  function hide() {
+    var wait = Math.max(0, 1200 - (Date.now() - t0));
+    setTimeout(function(){
+      el.style.opacity = '0';
+      el.style.pointerEvents = 'none';
+      setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 320);
+    }, wait);
+  }
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    hide();
+  } else {
+    document.addEventListener('DOMContentLoaded', hide, { once: true });
+    setTimeout(hide, 1200);
+  }
+})();
+</script>
+
 <div class="topbar">
   <div class="topbar-in">
     <div class="brand-row">
