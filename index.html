@@ -4720,7 +4720,7 @@ function sjMapUrl(st) {
    - 오른쪽 빨간 금액: 기존 10% 체감가 유지 + 캡션 '행사가 + 온누리 특별할인 체감가'
    - 지역화폐·N페이·카드 등도 같은 구조(배지 · 보조 금액 · 최종 체감가 + 캡션) */
 function sjBadgeText(b) {
-  if (b.c === "onnuri") return "온누리 7%";
+  if (b.c === "onnuri") return "온누리";
   return b.t;
 }
 function sjDisplayFin(it) {
@@ -4774,8 +4774,9 @@ function sjRowHtml(it, ev) {
   const hasP = it.w != null;
   const fin = pi.fin != null && it.w != null && pi.fin < it.w;
   let price;
+  const hasOnnuri = (it.bf || []).some((b) => b.c === "onnuri" || /온누리/.test(b.t || ""));
   if (!hasP) price = '<span class="tbd">가격 미확인</span>';
-  else if (fin) price = '<s>' + won(it.w) + '원</s><b class="fin">' + won(pi.fin) + '원</b>';
+  else if (fin) price = '<s>' + won(it.w) + '원</s><b class="fin">' + won(pi.fin) + '원</b>' + (hasOnnuri ? '<span class="sj-fin-sub" style="display:block;font-size:10.5px;color:#D97706;font-weight:700;margin-top:2px;white-space:nowrap">온누리 7%적용 체감가</span>' : '');
   else price = '<b>' + won(it.w) + '원</b>';
   const lineTxt = pi.line || (it.n && (!hasP || it.soldout) ? it.n : "");
   const evTxt = ev ? ((ev.g || "") + (ev.p ? " · " + ev.p : "")) : "";
