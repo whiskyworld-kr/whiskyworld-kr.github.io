@@ -2294,6 +2294,7 @@ details.nd-more .nd-body p{margin:0 0 8px;font-size:12.5px;line-height:1.65;colo
     <button class="tab" data-btab="category" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>카테고리</span></button>
     <button class="tab" data-btab="search" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>검색</span></button>
     <button class="tab" data-btab="wish" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3l-1.2-1.1C6.4 15.2 3.5 12.5 3.5 9.2 3.5 6.5 5.6 4.5 8.2 4.5c1.5 0 2.9.7 3.8 1.8.9-1.1 2.3-1.8 3.8-1.8 2.6 0 4.7 2 4.7 4.7 0 3.3-2.9 6-7.3 10l-1.2 1.1z"/></svg><span>찜</span><i class="dot"></i></button>
+    <button class="tab" data-btab="share" id="shareSiteBtn" type="button" aria-label="위스키 월드 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5.5" r="2.7"/><circle cx="6" cy="12" r="2.7"/><circle cx="18" cy="18.5" r="2.7"/><path d="M8.4 10.7l7.2-3.9"/><path d="M8.4 13.3l7.2 3.9"/></svg><span>공유</span></button>
   </div>
 </nav>
 
@@ -5500,6 +5501,64 @@ initSubviews();
   } else {
     setup();
   }
+})();
+</script>
+
+<script>
+(function(){
+  var btn = document.getElementById('shareSiteBtn');
+  if (!btn) return;
+  function showShareToast(msg) {
+    var t = document.getElementById('wwShareToast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'wwShareToast';
+      t.style.cssText = 'position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#111827;color:#fff;font-size:13px;font-weight:700;padding:10px 18px;border-radius:999px;z-index:99999;box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:0;transition:opacity .2s ease;pointer-events:none;white-space:nowrap;';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.opacity = '1';
+    clearTimeout(t._tm);
+    t._tm = setTimeout(function(){ t.style.opacity = '0'; }, 1800);
+  }
+  function copyFallback(url) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){
+        showShareToast('위스키 월드 링크가 복사됐어요');
+      }).catch(function(){
+        legacyCopy(url);
+      });
+    } else {
+      legacyCopy(url);
+    }
+  }
+  function legacyCopy(url) {
+    var ta = document.createElement('textarea');
+    ta.value = url;
+    ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showShareToast('위스키 월드 링크가 복사됐어요'); }
+    catch(e) { showShareToast('링크 복사에 실패했어요'); }
+    document.body.removeChild(ta);
+  }
+  btn.addEventListener('click', function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    var shareData = {
+      title: '위스키 월드',
+      text: '위스키 최저가·성지 가격 비교 한눈에 보기',
+      url: 'https://whiskyworld-kr.github.io/'
+    };
+    if (navigator.share) {
+      navigator.share(shareData).catch(function(err){
+        if (err && err.name === 'AbortError') return;
+        copyFallback(shareData.url);
+      });
+    } else {
+      copyFallback(shareData.url);
+    }
+  }, true);
 })();
 </script>
 </body>
