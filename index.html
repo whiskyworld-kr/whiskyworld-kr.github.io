@@ -1721,6 +1721,71 @@ details.nd-more .nd-body p{margin:0 0 8px;font-size:12.5px;line-height:1.65;colo
 .nd-src{margin:0;padding:0 13px 12px;font-size:11px;color:#9CA3AF;font-weight:600}
 /* #4 연말 선물 추천 안내 */
 #giftSection .sec-head .sh-l::after{content:"5만~30만 원대 · 대형마트·편의점·데일리샷 잔세트·기프트";display:block;margin-top:3px;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:-.01em}
+
+.searchbox { position: relative; }
+.search-ac {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, .14);
+  max-height: 320px;
+  overflow-y: auto;
+  z-index: 9999;
+  padding: 6px;
+}
+.search-ac[hidden] { display: none; }
+.search-ac-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.search-ac-item:hover, .search-ac-item.active { background: #f3f4f6; }
+.search-ac-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #f8fafc;
+  object-fit: contain;
+  flex-shrink: 0;
+  padding: 2px;
+}
+.search-ac-main { flex: 1; min-width: 0; }
+.search-ac-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.search-ac-name mark {
+  background: transparent;
+  color: #b45309;
+  font-weight: 800;
+}
+.search-ac-sub {
+  font-size: 11.5px;
+  color: #6b7280;
+  margin-top: 1px;
+}
+.search-ac-price {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #111827;
+  flex-shrink: 0;
+}
 </style>
 </head>
 <body>
@@ -1733,6 +1798,7 @@ details.nd-more .nd-body p{margin:0 0 8px;font-size:12.5px;line-height:1.65;colo
     <div class="searchbox">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
       <input class="search-input" id="searchInput" type="search" autocomplete="off" placeholder="제품 · 판매처 · 지점으로 검색" aria-label="위스키 검색" />
+      <div class="search-ac" id="searchAc" hidden role="listbox" aria-label="위스키 자동완성"></div>
     </div>
     <nav class="top-tabs" id="topTabs" aria-label="바로가기">
       <button class="top-tab active" data-tab="home" type="button">홈</button>
@@ -5201,6 +5267,192 @@ renderSeongjiHome();
 renderArchive();
 initSubviews();
 (function () { try { const h = (location.hash || "").toLowerCase(); if (h === "#guide") showGuide(); else if (h === "#best") showBest(); else if (h === "#about") showAbout(); else if (h === "#news") showNews(""); else if (h.indexOf("#news=") === 0) showNews(decodeURIComponent(location.hash.slice(6))); else { const k = v4KeyFromHash(h); if (k) showV4(k); } } catch (e) {} })();
+
+/* ══ 실시간 위스키 검색 자동완성 (전 품목 + 별칭/오타 + 초성 지원) ══ */
+(function initWhiskyAutocomplete() {
+  const CHOSEONG = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+  function toChoseong(str) {
+    let out = "";
+    for (let i = 0; i < str.length; i++) {
+      const c = str.charCodeAt(i);
+      if (c >= 0xAC00 && c <= 0xD7A3) {
+        out += CHOSEONG[Math.floor((c - 0xAC00) / 588)];
+      } else {
+        out += str[i];
+      }
+    }
+    return out;
+  }
+  const ALIASES = [
+    ["아드벡", "아드백 ardbeg ㅇㄷㅂ"],
+    ["글렌알라키", "알라키 glenallachie ㄱㄹㅇㄹㅋ"],
+    ["발베니", "발베 balvenie ㅂㅂㄴ"],
+    ["맥캘란", "맥칼란 macallan ㅁㅋㄹ"],
+    ["글렌피딕", "피딕 glenfiddich ㄱㄹㅍㄷ"],
+    ["라가불린", "라가 lagavulin ㄹㄱㅂㄹ"],
+    ["라프로익", "라프 laphroaig ㄹㅍㄹㅇ"],
+    ["스프링뱅크", "스뱅 springbank ㅅㅍㄹㅂㅋ"],
+    ["부나하벤", "부나 bunnahabhain ㅂㄴㅎㅂ"],
+    ["와일드터키", "터키 wild turkey ㅇㅇㄷㅌㅋ"],
+    ["러셀", "러셀리저브 russell ㄹㅅ"],
+    ["야마자키", "야마 yamazaki ㅇㅁㅈㅋ"],
+    ["히비키", "hibiki ㅎㅂㅋ"],
+    ["하쿠슈", "hakushu ㅎㅋㅅ"],
+    ["조니워커", "조니 johnnie walker ㅈㄴㅇㅋ"],
+    ["카발란", "kavalan ㅋㅂㄹ"],
+    ["탈리스커", "talisker ㅌㄹㅅㅋ"],
+    ["글렌모렌지", "모렌지 glenmorangie ㄱㄹㅁㄹㅈ"],
+    ["메이커스마크", "메막 makers mark ㅁㅇㅋㅅㅁㅋ"],
+    ["달모어", "dalmore ㄷㅁㅇ"],
+    ["오반", "oban ㅇㅂ"],
+    ["블랑톤", "blanton ㅂㄹㅌ"],
+    ["이글레어", "eagle rare ㅇㄱㄹㅇ"],
+    ["부커스", "bookers ㅂㅋㅅ"],
+    ["옥토모어", "octomore ㅇㅌㅁㅇ"],
+    ["킬커란", "kilkerran ㅋㅋㄹ"],
+    ["벤로막", "benromach ㅂㄹㅁ"],
+    ["클라이넬리시", "clynelish ㅋㄹㅇㄴㄹㅅ"],
+    ["조지티스택", "gts george t stagg"]
+  ];
+
+  function buildIndex() {
+    if (typeof ITEMS === "undefined" || !Array.isArray(ITEMS)) return [];
+    const map = new Map();
+    for (const it of ITEMS) {
+      const pid = it.pid || it.id || it.name;
+      if (!pid || !it.name) continue;
+      const cur = map.get(pid);
+      const price = Number(it.price || 0);
+      if (!cur) {
+        map.set(pid, {
+          pid,
+          itemId: it.id,
+          name: it.name,
+          cat: it.cat || "",
+          minPrice: price > 0 ? price : 0,
+          count: 1
+        });
+      } else {
+        cur.count += 1;
+        if (price > 0 && (cur.minPrice === 0 || price < cur.minPrice)) cur.minPrice = price;
+      }
+    }
+    const list = [];
+    for (const row of map.values()) {
+      const norm = row.name.toLowerCase().replace(/\s+/g, "");
+      let aliasStr = "";
+      for (const [k, v] of ALIASES) {
+        if (norm.includes(k)) aliasStr += " " + v;
+      }
+      row.searchKey = (row.name + " " + norm + " " + toChoseong(norm) + aliasStr).toLowerCase();
+      list.push(row);
+    }
+    list.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "ko"));
+    return list;
+  }
+
+  let AC_INDEX = null;
+  function getIndex() {
+    if (!AC_INDEX) AC_INDEX = buildIndex();
+    return AC_INDEX;
+  }
+
+  function escHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  function highlightName(name, q) {
+    if (!q) return escHtml(name);
+    const idx = name.toLowerCase().indexOf(q.toLowerCase());
+    if (idx === -1) return escHtml(name);
+    return escHtml(name.slice(0, idx)) + "<mark>" + escHtml(name.slice(idx, idx + q.length)) + "</mark>" + escHtml(name.slice(idx + q.length));
+  }
+
+  function setup() {
+    const input = document.getElementById("searchInput");
+    const box = document.getElementById("searchAc");
+    if (!input || !box) return;
+
+    function closeAc() {
+      box.hidden = true;
+      box.innerHTML = "";
+    }
+
+    function renderAc(raw) {
+      const q = (raw || "").trim();
+      if (!q) { closeAc(); return; }
+      const qNorm = q.toLowerCase().replace(/\s+/g, "");
+      const qCho = toChoseong(qNorm);
+      const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+      const list = getIndex();
+      const matched = [];
+      for (const row of list) {
+        let ok = true;
+        for (const t of tokens) {
+          const tNorm = t.replace(/\s+/g, "");
+          if (!row.searchKey.includes(tNorm) && !row.searchKey.includes(toChoseong(tNorm))) {
+            ok = false;
+            break;
+          }
+        }
+        if (ok) {
+          const starts = row.name.toLowerCase().startsWith(q.toLowerCase()) ? 0 : 1;
+          matched.push({ row, starts });
+        }
+      }
+      matched.sort((a, b) => a.starts - b.starts || a.row.name.localeCompare(b.row.name, "ko"));
+      const top = matched.slice(0, 20);
+      if (!top.length) { closeAc(); return; }
+
+      box.innerHTML = top.map(({ row }) => {
+        const imgSrc = (typeof BOTTLES !== "undefined" && BOTTLES[row.pid]) ? BOTTLES[row.pid] : "";
+        const thumbHtml = imgSrc
+          ? `<img class="search-ac-thumb" src="${imgSrc}" alt="" />`
+          : `<div class="search-ac-thumb" style="display:flex;align-items:center;justify-content:center;font-size:16px;">🥃</div>`;
+        const priceTxt = row.minPrice > 0 ? row.minPrice.toLocaleString("ko-KR") + "원~" : "";
+        return `<button type="button" class="search-ac-item" data-pid="${escHtml(row.pid)}" data-iid="${escHtml(row.itemId)}" data-name="${escHtml(row.name)}">
+          ${thumbHtml}
+          <div class="search-ac-main">
+            <div class="search-ac-name">${highlightName(row.name, q)}</div>
+            <div class="search-ac-sub">${escHtml(row.cat)} · 판매처 ${row.count}건</div>
+          </div>
+          ${priceTxt ? `<div class="search-ac-price">${priceTxt}</div>` : ""}
+        </button>`;
+      }).join("");
+      box.hidden = false;
+    }
+
+    input.addEventListener("input", (e) => renderAc(e.target.value));
+    input.addEventListener("focus", (e) => { if (e.target.value.trim()) renderAc(e.target.value); });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAc();
+    });
+
+    box.addEventListener("click", (e) => {
+      const btn = e.target.closest(".search-ac-item");
+      if (!btn) return;
+      const name = btn.getAttribute("data-name") || "";
+      const iid = btn.getAttribute("data-iid") || "";
+      input.value = name;
+      if (typeof searchTerm !== "undefined") searchTerm = name;
+      closeAc();
+      if (iid && typeof openDetail === "function") {
+        openDetail(iid);
+      } else if (typeof renderArchive === "function") {
+        renderArchive();
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest || !e.target.closest(".searchbox")) closeAc();
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setup);
+  } else {
+    setup();
+  }
+})();
 </script>
 </body>
 </html>
