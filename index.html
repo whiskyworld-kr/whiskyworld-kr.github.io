@@ -2633,7 +2633,7 @@ function giftList() {
 /* ── horizontal sections ────────────────────── */
 function renderSections() {
   const best = ITEMS.filter((i) => i.best > 0).sort((a, b) => a.best - b.best);
-  $("bestRow").innerHTML = best.slice(0, 10).map((it, i) => pCard(it, i + 1)).join("") + '<button type="button" class="pcard sj-more-card" data-more="best" aria-label="인기 위스키 더 보기">''<span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>인기 위스키 전체</span></button>';
+  $("bestRow").innerHTML = best.slice(0, 10).map((it, i) => pCard(it, i + 1)).join("") + '<button type="button" class="pcard sj-more-card" data-more="best" aria-label="인기 위스키 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>인기 위스키 전체</span></button>';
 
   const chance = ITEMS.filter((i) => i.chance).sort((a, b) => {
     const ua = per100(a), ub = per100(b);
@@ -2642,20 +2642,20 @@ function renderSections() {
     if (ub == null) return -1;
     return ua !== ub ? ua - ub : b.date.localeCompare(a.date);
   });
-  $("chanceRow").innerHTML = chance.slice(0, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="chance" aria-label="지금 잡아야 할 초특가 더 보기">''<span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>초특가 전체</span></button>';
+  $("chanceRow").innerHTML = chance.slice(0, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="chance" aria-label="지금 잡아야 할 초특가 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>초특가 전체</span></button>';
 
   const sets = ITEMS.filter((i) => i.isSet).sort((a, b) => {
     const pa = a.price == null ? Infinity : a.price, pb = b.price == null ? Infinity : b.price;
     if (pa !== pb) return pa - pb;
     return b.date.localeCompare(a.date);
   });
-  $("setRow").innerHTML = sets.slice(0, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="set" aria-label="전용잔 기획세트 더 보기">''<span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>전용잔 세트 전체</span></button>';
+  $("setRow").innerHTML = sets.slice(0, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="set" aria-label="전용잔 기획세트 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>전용잔 세트 전체</span></button>';
 
   const gift = giftList();
-  $("giftRow").innerHTML = gift.slice(0, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="gift" aria-label="연말 선물 추천 더 보기">''<span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>연말 선물 전체</span></button>';
+  $("giftRow").innerHTML = gift.slice(0, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="gift" aria-label="연말 선물 추천 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>연말 선물 전체</span></button>';
 
   const daily = ITEMS.filter((i) => i.daily).sort((a, b) => (a.price || 0) - (b.price || 0));
-  $("dailyRow").innerHTML = daily.slice(0, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="daily" aria-label="10만 원 이하 데일리 더 보기">''<span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>10만 이하 전체</span></button>';
+  $("dailyRow").innerHTML = daily.slice(0, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="daily" aria-label="10만 원 이하 데일리 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>10만 이하 전체</span></button>';
 }
 
 /* ── archive ────────────────────────────────── */
@@ -5611,7 +5611,7 @@ function giftList() {
 /* ── horizontal sections ────────────────────── */
 function renderSections() {
   const best = ITEMS.filter((i) => i.best > 0).sort((a, b) => a.best - b.best);
-  $("bestRow").innerHTML = best.slice(0, 10).map((it, i) => pCard(it, i + 1)).join("") + '<button type="button" class="pcard sj-more-card" data-more="best" aria-label="인기 위스키 더 보기">''<span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>인기 위스키 전체</span></button>';
+  $("bestRow").innerHTML = best.slice(0, 10).map((it, i) => pCard(it, i + 1)).join("") + '<button type="button" class="pcard sj-more-card" data-more="best" aria-label="인기 위스키 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>인기 위스키 전체</span></button>';
 
   const chance = ITEMS.filter((i) => i.chance).sort((a, b) => {
     const ua = per100(a), ub = per100(b);
@@ -5620,20 +5620,20 @@ function renderSections() {
     if (ub == null) return -1;
     return ua !== ub ? ua - ub : b.date.localeCompare(a.date);
   });
-  $("chanceRow").innerHTML = chance.slice(0, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="chance" aria-label="지금 잡아야 할 초특가 더 보기">''<span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>초특가 전체</span></button>';
+  $("chanceRow").innerHTML = chance.slice(0, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="chance" aria-label="지금 잡아야 할 초특가 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>초특가 전체</span></button>';
 
   const sets = ITEMS.filter((i) => i.isSet).sort((a, b) => {
     const pa = a.price == null ? Infinity : a.price, pb = b.price == null ? Infinity : b.price;
     if (pa !== pb) return pa - pb;
     return b.date.localeCompare(a.date);
   });
-  $("setRow").innerHTML = sets.slice(0, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="set" aria-label="전용잔 기획세트 더 보기">''<span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>전용잔 세트 전체</span></button>';
+  $("setRow").innerHTML = sets.slice(0, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="set" aria-label="전용잔 기획세트 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>전용잔 세트 전체</span></button>';
 
   const gift = giftList();
-  $("giftRow").innerHTML = gift.slice(0, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="gift" aria-label="연말 선물 추천 더 보기">''<span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>연말 선물 전체</span></button>';
+  $("giftRow").innerHTML = gift.slice(0, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="gift" aria-label="연말 선물 추천 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>연말 선물 전체</span></button>';
 
   const daily = ITEMS.filter((i) => i.daily).sort((a, b) => (a.price || 0) - (b.price || 0));
-  $("dailyRow").innerHTML = daily.slice(0, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="daily" aria-label="10만 원 이하 데일리 더 보기">''<span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>10만 이하 전체</span></button>';
+  $("dailyRow").innerHTML = daily.slice(0, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="daily" aria-label="10만 원 이하 데일리 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>10만 이하 전체</span></button>';
 }
 
 /* ── archive ────────────────────────────────── */
