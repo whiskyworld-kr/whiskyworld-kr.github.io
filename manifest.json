@@ -1,0 +1,24 @@
+{
+  "name": "위스키 월드 · 오늘의 위스키 최저가",
+  "short_name": "위스키 월드",
+  "description": "오늘 뜬 마트·편의점·바틀샵·성지 위스키 최저가를 한눈에 보는 위스키 월드",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
