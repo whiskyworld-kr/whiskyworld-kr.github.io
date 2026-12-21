@@ -1770,9 +1770,52 @@ details.nd-more .nd-body p{margin:0 0 8px;font-size:12.5px;line-height:1.65;colo
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.search-ac-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6b7280;
+  padding: 6px 10px 4px;
+}
+.search-ac-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 9px 12px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+.search-ac-brand:hover { background: #f1f5f9; }
+.search-ac-brand-badge {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #4b5563;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  padding: 1px 6px;
+  margin-right: 6px;
+}
+.search-ac-brand-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #111827;
+}
+.search-ac-brand-sub {
+  font-size: 11.5px;
+  color: #6b7280;
+  margin-top: 2px;
+}
 .search-ac-name mark {
   background: transparent;
-  color: #b45309;
+  color: #ea580c;
   font-weight: 800;
 }
 .search-ac-sub {
@@ -5377,11 +5420,27 @@ initSubviews();
       box.innerHTML = "";
     }
 
+    const BRAND_LIST = [
+      ["아드벡", "피트 몬스터 · 아일라 싱글몰트"],
+      ["조니워커", "가장 많이 팔린 스카치 위스키"],
+      ["글렌알라키", "셰리 캐스크의 강자"],
+      ["발베니", "수제 스페이사이드 싱글몰트"],
+      ["맥캘란", "스페이사이드 대표 셰리 위스키"],
+      ["글렌피딕", "세계 판매 1위 싱글몰트"],
+      ["야마자키", "일본 위스키의 시작"],
+      ["카발란", "대만 대표 싱글몰트"],
+      ["와일드터키", "정통 켄터키 버번"],
+      ["라가불린", "묵직한 아일라 피트"],
+      ["라프로익", "강렬한 피트와 바다향"],
+      ["부나하벤", "논피트·셰리의 아일라 명가"],
+      ["스프링뱅크", "캠벨타운 수제 위스키"],
+      ["달모어", "하이랜드 셰리 싱글몰트"],
+      ["발렌타인", "부드러운 프리미엄 블렌디드"]
+    ];
+
     function renderAc(raw) {
       const q = (raw || "").trim();
       if (!q) { closeAc(); return; }
-      const qNorm = q.toLowerCase().replace(/\s+/g, "");
-      const qCho = toChoseong(qNorm);
       const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
       const list = getIndex();
       const matched = [];
@@ -5389,9 +5448,15 @@ initSubviews();
         let ok = true;
         for (const t of tokens) {
           const tNorm = t.replace(/\s+/g, "");
-          if (!row.searchKey.includes(tNorm) && !row.searchKey.includes(toChoseong(tNorm))) {
-            ok = false;
-            break;
+          const isPureCho = /^[ㄱ-ㅎ]+$/.test(tNorm);
+          if (isPureCho) {
+            if (!toChoseong(row.name.toLowerCase().replace(/\s+/g, "")).includes(tNorm) && !row.searchKey.includes(tNorm)) {
+              ok = false; break;
+            }
+          } else {
+            if (!row.searchKey.includes(tNorm)) {
+              ok = false; break;
+            }
           }
         }
         if (ok) {
@@ -5403,21 +5468,36 @@ initSubviews();
       const top = matched.slice(0, 20);
       if (!top.length) { closeAc(); return; }
 
-      box.innerHTML = top.map(({ row }) => {
+      const qNorm = q.replace(/\s+/g, "");
+      const brandHit = BRAND_LIST.find(([b]) => b.includes(qNorm) || qNorm.includes(b));
+      const brandHtml = brandHit
+        ? `<button type="button" class="search-ac-brand" data-brand="${escHtml(brandHit[0])}">
+            <div>
+              <div><span class="search-ac-brand-badge">브랜드</span><span class="search-ac-brand-title">${escHtml(brandHit[0])}</span></div>
+              <div class="search-ac-brand-sub">${escHtml(brandHit[1])} · 전체 제품 보기</div>
+            </div>
+            <span style="color:#6b7280;font-size:16px;">›</span>
+          </button>`
+        : "";
+
+      const itemsHtml = top.map(({ row }) => {
         const imgSrc = (typeof BOTTLES !== "undefined" && BOTTLES[row.pid]) ? BOTTLES[row.pid] : "";
         const thumbHtml = imgSrc
           ? `<img class="search-ac-thumb" src="${imgSrc}" alt="" />`
           : `<div class="search-ac-thumb" style="display:flex;align-items:center;justify-content:center;font-size:16px;">🥃</div>`;
         const priceTxt = row.minPrice > 0 ? row.minPrice.toLocaleString("ko-KR") + "원~" : "";
+        const catLabel = row.cat ? `위스키 > ${escHtml(row.cat)}` : "위스키";
         return `<button type="button" class="search-ac-item" data-pid="${escHtml(row.pid)}" data-iid="${escHtml(row.itemId)}" data-name="${escHtml(row.name)}">
           ${thumbHtml}
           <div class="search-ac-main">
             <div class="search-ac-name">${highlightName(row.name, q)}</div>
-            <div class="search-ac-sub">${escHtml(row.cat)} · 판매처 ${row.count}건</div>
+            <div class="search-ac-sub">${catLabel} · 판매처 ${row.count}건</div>
           </div>
           ${priceTxt ? `<div class="search-ac-price">${priceTxt}</div>` : ""}
         </button>`;
       }).join("");
+
+      box.innerHTML = brandHtml + `<div class="search-ac-label">상품명</div>` + itemsHtml;
       box.hidden = false;
     }
 
@@ -5428,6 +5508,16 @@ initSubviews();
     });
 
     box.addEventListener("click", (e) => {
+      const brandBtn = e.target.closest(".search-ac-brand");
+      if (brandBtn) {
+        const b = brandBtn.getAttribute("data-brand") || "";
+        input.value = b;
+        if (typeof searchTerm !== "undefined") searchTerm = b;
+        closeAc();
+        if (typeof showAll === "function") showAll();
+        if (typeof renderArchive === "function") renderArchive();
+        return;
+      }
       const btn = e.target.closest(".search-ac-item");
       if (!btn) return;
       const name = btn.getAttribute("data-name") || "";
