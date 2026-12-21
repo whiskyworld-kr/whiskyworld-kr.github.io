@@ -5524,7 +5524,7 @@ initSubviews();
   function copyFallback(url) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(function(){
-        showShareToast('위스키 월드 링크가 복사됐어요');
+        showShareToast('현재 화면 링크가 복사됐어요');
       }).catch(function(){
         legacyCopy(url);
       });
@@ -5538,17 +5538,34 @@ initSubviews();
     ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;';
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand('copy'); showShareToast('위스키 월드 링크가 복사됐어요'); }
+    try { document.execCommand('copy'); showShareToast('현재 화면 링크가 복사됐어요'); }
     catch(e) { showShareToast('링크 복사에 실패했어요'); }
     document.body.removeChild(ta);
   }
   btn.addEventListener('click', function(e){
     e.preventDefault();
     e.stopPropagation();
+    var pageUrl = window.location.href;
+    var pageTitle = '위스키 월드';
+    var pageText = '위스키 최저가·성지 가격 비교 한눈에 보기';
+    try {
+      var stTitle = document.querySelector('#storePage .lp-title');
+      var dtTitle = document.querySelector('.lp-title');
+      var openStore = document.getElementById('storePage');
+      if (openStore && openStore.classList.contains('open') && stTitle && stTitle.textContent.trim()) {
+        pageTitle = stTitle.textContent.trim() + ' · 위스키 월드';
+        pageText = stTitle.textContent.trim() + ' 위스키 최저가·행사 정보';
+      } else if (dtTitle && dtTitle.offsetParent !== null && dtTitle.textContent.trim()) {
+        pageTitle = dtTitle.textContent.trim() + ' · 위스키 월드';
+        pageText = dtTitle.textContent.trim() + ' 최저가 비교';
+      } else if (document.title && document.title.trim()) {
+        pageTitle = document.title.trim();
+      }
+    } catch(err) {}
     var shareData = {
-      title: '위스키 월드',
-      text: '위스키 최저가·성지 가격 비교 한눈에 보기',
-      url: 'https://whiskyworld-kr.github.io/'
+      title: pageTitle,
+      text: pageText,
+      url: pageUrl
     };
     if (navigator.share) {
       navigator.share(shareData).catch(function(err){
