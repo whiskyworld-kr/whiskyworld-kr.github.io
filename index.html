@@ -1863,6 +1863,9 @@ body.subview-open #shareSiteBtn{display:none !important}
   #shareSiteBtn{right:calc(50% - 280px + 14px) !important;bottom:calc(138px + env(safe-area-inset-bottom)) !important}
   #wwInstallToast,#wwShareToast{max-width:520px !important}
 }
+
+/* ══ 기획세트 C안 · 다크 아웃라인 ══ */
+.tag:not(.hot):not(.deal):not(.sale),.ptag:not(.hot):not(.deal):not(.sale),.p-tag:not(.hot):not(.deal):not(.sale),.p-tags .tag:not(.hot),.badge-set{background:#FFFFFF !important;color:#374151 !important;border:1.5px solid #4B5563 !important;font-weight:700 !important;border-radius:7px !important;padding:2px 8px !important}
 </style>
 </head>
 <body>
@@ -2498,8 +2501,9 @@ function filtered(skip) {
 }
 
 /* ── card bits ─────────────────────────────── */
+function hasRealGlass(it){return /잔|글라스|텀블러|코피타|하이볼|글렌캐런|락글라스|온더락|머그|컵|glass|tumbler/i.test(String((it&&it.name)||"")+" "+String((it&&it.spec)||""));}
 function cardBadge(it) {
-  if (it.isSet) return { t: "잔세트", stale: false };
+  if (it.isSet && hasRealGlass(it)) return { t: "잔세트", stale: false };
   if (isStale(it)) return { t: "7일+", stale: true };
   return null;
 }
@@ -2532,7 +2536,7 @@ function periodBadgeHtml(it) {
 }
 function cardBadgeForCard(it) {
   /* 2026-12-20 효원님 지시: 카드·목록의 '7일+' 뱃지 제거 · 흐림 처리 없음(모든 카드 동일 선명도). 잔세트 라벨만 유지 */
-  if (it.isSet) return { t: "잔세트", stale: false, set: true };
+  if (it.isSet && hasRealGlass(it)) return { t: "잔세트", stale: false, set: true };
   return null;
 }
 function cardTags(it) {
