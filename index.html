@@ -4814,8 +4814,31 @@ const GS25_WINE_PLAN_URL = "https://m.gsshop.com/shop/main/wine/plan?mseq=424240
 const POCKET_CU_URL = "https://www.pocketcu.co.kr/";
 const SEVEN11_URL = "https://www.7-eleven.co.kr/";
 function sjMapUrl(st) {
-  var q = encodeURIComponent(sjStoreShort(st));
-  var isMob = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "") || window.innerWidth <= 560;
+  const name = String(st.n || "");
+  if (st.r === "전국" || /앱 픽업|와인25플러스|PAYCO 픽업/.test(name)) {
+    if (/CU/.test(name)) return typeof POCKET_CU_URL !== "undefined" ? POCKET_CU_URL : "https://cu.bgfretail.com/";
+    if (/GS25|와인25/.test(name)) return typeof GS25_WINE_PLAN_URL !== "undefined" ? GS25_WINE_PLAN_URL : "https://gs25.gsretail.com/";
+    if (/세븐일레븐/.test(name)) return typeof SEVEN11_URL !== "undefined" ? SEVEN11_URL : "https://www.7-eleven.co.kr/";
+  }
+  const short = sjStoreShort(st);
+  const OVERRIDE = {
+    "우성식자재마트": "우성식자재마트 계양",
+    "지오마트": "지오마트 관악구",
+    "동부마트": "동부마트 중랑구",
+    "행복상회": "행복상회 부산 중구",
+    "홈마트": "홈마트 이태원",
+    "소비자마트": "소비자마트 홍은동",
+    "안산마트": "세계주류 안산마트",
+    "진로마트": "진로마트 영종도",
+    "태전마트": "태전마트 대전",
+    "골컴스피리츠": "골컴스피리츠 부산",
+    "아롬상회": "아롬상회 대구",
+    "GS25 역삼2": "GS25 역삼2점",
+    "GS25 광진타운": "GS25 광진타운점",
+    "모닝마트 일산점": "모닝마트 일산"
+  };
+  const q = encodeURIComponent(OVERRIDE[short] || short);
+  const isMob = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "") || window.innerWidth <= 560;
   return isMob
     ? "https://m.map.naver.com/search2/search.naver?query=" + q
     : "https://map.naver.com/p/search/" + q;
