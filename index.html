@@ -1907,6 +1907,16 @@ body.subview-open #shareSiteBtn{display:none !important}
   .pcard .p-media,.pcard .p-img,.pcard .p-thumb,.pcard .thumb,.pcard .img-wrap,.pcard .pimg,.pcard .photo,.pcard .sj-img{height:178px !important;min-height:178px !important;max-height:178px !important}
   .pcard .p-media img,.pcard .p-img img,.pcard .p-thumb img,.pcard .thumb img,.pcard .img-wrap img,.pcard .pimg img,.pcard .photo img,.pcard .sj-img img{height:156px !important;max-height:156px !important;width:auto !important;max-width:100% !important;object-fit:contain !important}
 }
+
+/* ══ .p-card (실제 카드 클래스) 전 섹션 폭·병 높이 100% 통일 ══ */
+.p-card .p-media,.p-card .p-img,.p-card .p-thumb,.p-card .p-art,.p-card .p-photo,.p-card .thumb,.p-card figure{height:152px !important;min-height:152px !important;max-height:152px !important;display:flex !important;align-items:flex-end !important;justify-content:center !important;overflow:hidden !important;background:#FFFFFF !important;padding:10px 8px 6px !important;box-sizing:border-box !important}
+.p-card .p-media img,.p-card .p-img img,.p-card .p-thumb img,.p-card .p-art img,.p-card .p-photo img,.p-card .thumb img,.p-card figure img{height:132px !important;max-height:132px !important;width:auto !important;max-width:100% !important;object-fit:contain !important;display:block !important;margin:0 auto !important}
+@media (min-width:561px){
+  .hscroll .p-card,.hscroll .pcard{flex:0 0 218px !important;width:218px !important;min-width:218px !important;max-width:218px !important}
+  .p-card .p-media,.p-card .p-img,.p-card .p-thumb,.p-card .p-art,.p-card .p-photo,.p-card .thumb,.p-card figure{height:180px !important;min-height:180px !important;max-height:180px !important}
+  .p-card .p-media img,.p-card .p-img img,.p-card .p-thumb img,.p-card .p-art img,.p-card .p-photo img,.p-card .thumb img,.p-card figure img{height:156px !important;max-height:156px !important;width:auto !important;max-width:100% !important;object-fit:contain !important}
+  .grid .p-card,.pgrid .p-card,#archiveGrid .p-card,#listGrid .p-card,#favGrid .p-card{width:100% !important;min-width:0 !important}
+}
 </style>
 </head>
 <body>
