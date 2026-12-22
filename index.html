@@ -4962,9 +4962,9 @@ function sjRowHtml(it, ev) {
       subLabel = "온누리 7%적용 체감가";
     } else if (hasOnnuri && fin) {
       subLabel = "온누리 7%적용 체감가";
-    } else if (hasLocal && hasNpay) {
-      effFin = Math.round(baseForLocal * 0.92);
-      subLabel = "지역화폐·네이버페이 체감가";
+    } else if (hasNpay) {
+      effFin = fin ? pi.fin : null;
+      subLabel = "네이버페이 QR 할인가 (지역화폐 중복 불가)";
     } else if (hasLocal) {
       effFin = Math.round(baseForLocal * 0.92);
       subLabel = "지역화폐 체감가";
