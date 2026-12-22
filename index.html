@@ -2352,6 +2352,14 @@ body.sl-open{overflow:hidden !important;}
 
 /* ══ 위스키 성지 행 '게시/제보/출처' 및 hover 툴팁 완전 제거 ══ */
 .sj-row-ev, .sj-ev, .sj-ev-t, .sj-row-date, .sj-row-meta-top, .sj-src{display:none !important;}
+
+/* ══ 오늘의 지역별 위스키 성지 하단 여백 축소 → 인기 위스키 상단 바짝 올림 ══ */
+#seongjiHomeSection{margin-bottom:0 !important;padding-bottom:0 !important;}
+#seongjiHomeSection .sj-deals{padding-bottom:4px !important;margin-bottom:0 !important;}
+#seongjiHomeSection + .sec{margin-top:10px !important;padding-top:14px !important;}
+@media (min-width:561px){
+  #seongjiHomeSection + .sec{margin-top:12px !important;padding-top:16px !important;}
+}
 </style>
 </head>
 <body>
