@@ -3819,8 +3819,15 @@ function loadDetailFrame(id) {
   detailFrameId = id;
   recordRecentDetail(id);
   const _fr = $("detailFrame");
+  _fr.style.visibility = "hidden";
+  clearTimeout(window._wwLdfTimer);
+  window._wwLdfTimer = setTimeout(function(){ _fr.style.visibility = "visible"; }, 900);
+  _fr.onload = function(){
+    try { _fr.contentWindow.scrollTo(0, 0); } catch(e){}
+    _fr.style.visibility = "visible";
+    clearTimeout(window._wwLdfTimer);
+  };
   _fr.srcdoc = detailSrcdoc(id);
-  try { _fr.onload = function(){ try { _fr.contentWindow.scrollTo(0,0); } catch(e){} }; } catch(e){}
 }
 function renderView(stack) {
   viewStack = stack.slice();
