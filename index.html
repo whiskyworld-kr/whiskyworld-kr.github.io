@@ -2074,6 +2074,106 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none !important;width:0 
   color:#C2410C !important;
   border:1px solid #FB923C !important;
 }
+
+/* ══ 할인 버튼·날짜 배지·카드 높이 전수 통일 (정중앙 정렬 + 고대비 가독성) ══ */
+.p-card{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  height:100% !important;
+  box-sizing:border-box !important;
+}
+.p-card .p-store, .p-card .store-row, .p-card .meta{
+  display:flex !important;
+  align-items:center !important;
+  gap:5px !important;
+  min-height:22px !important;
+  height:22px !important;
+  line-height:1 !important;
+  overflow:hidden !important;
+  white-space:nowrap !important;
+}
+.p-card .p-name, .p-card .name{
+  min-height:38px !important;
+  line-height:19px !important;
+  margin-top:4px !important;
+  display:-webkit-box !important;
+  -webkit-line-clamp:2 !important;
+  -webkit-box-orient:vertical !important;
+  overflow:hidden !important;
+}
+.p-card .p-price, .p-card .price-row{
+  margin-top:auto !important;
+  padding-top:6px !important;
+}
+/* 모든 할인 버튼 / 날짜 / 용량 / 태그 알약: 고정 높이 22px + 정중앙 정렬 + 11px 선명한 글씨 */
+.p-tags .tag, .p-tags span, .bf-pill, .sj-badge, .bf-o, .tag, .pill, .badge-date, .p-card .chip, .p-card .badge{
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  height:22px !important;
+  min-height:22px !important;
+  padding:0 8px !important;
+  font-size:11px !important;
+  font-weight:700 !important;
+  line-height:1 !important;
+  vertical-align:middle !important;
+  border-radius:6px !important;
+  box-sizing:border-box !important;
+  white-space:nowrap !important;
+  letter-spacing:-0.01em !important;
+}
+/* 할인 버튼 가독성 강화 (연한 분홍/하늘 배경 위 진한 글씨) */
+.p-tags .tag.hot, .bf-pill.card, .bf-pill.hot, .p-tags .card{
+  background:#FEE2E2 !important;
+  color:#B91C1C !important;
+  border:1px solid #FCA5A5 !important;
+}
+.p-tags .tag.date, .bf-pill.date, .p-tags .until, .badge-date{
+  background:#DBEAFE !important;
+  color:#1E40AF !important;
+  border:1px solid #93C5FD !important;
+}
+.p-tags .tag.local, .bf-pill.local, .sj-badge.local{
+  background:#E0E7FF !important;
+  color:#3730A3 !important;
+  border:1px solid #A5B4FC !important;
+}
+.p-tags .tag.onnuri, .bf-pill.onnuri, .sj-badge.onnuri, .bf-o{
+  background:#FFEDD5 !important;
+  color:#C2410C !important;
+  border:1px solid #FB923C !important;
+}
+/* 카드 하단 버튼(할인 버튼) 줄 수평선 깔끔 정렬 */
+.p-tags{
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
+  gap:5px !important;
+  margin-top:6px !important;
+}
+/* 병 영역 높이 완전 고정 (위/아래 카드 높이 불일치 제거) */
+.p-card .thumb, .p-card .p-img, .p-card .img-wrap{
+  height:160px !important;
+  min-height:160px !important;
+  max-height:160px !important;
+  display:flex !important;
+  align-items:flex-end !important;
+  justify-content:center !important;
+  margin:0 auto !important;
+  padding:10px 0 8px !important;
+  box-sizing:border-box !important;
+}
+.p-card .thumb img, .p-card .p-img img, .p-card .img-wrap img{
+  max-height:142px !important;
+  height:142px !important;
+  width:auto !important;
+  max-width:92% !important;
+  object-fit:contain !important;
+  object-position:center bottom !important;
+  display:block !important;
+  margin:0 auto !important;
+}
 </style>
 </head>
 <body>
