@@ -2346,6 +2346,9 @@ body.subview-open .topbar{
 .sl-rprice{font-size:14px;font-weight:800;color:#EA580C;}
 .sl-rsub{font-size:11px;color:#6B7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 body.sl-open{overflow:hidden !important;}
+
+/* ══ 위스키 성지 행 좌측 보조 텍스트(게시/제보/일자) 완전 숨김 ══ */
+.sj-row-ev, .sj-ev, .sj-row-date, .sj-row-meta-top{ display:none !important; }
 </style>
 </head>
 <body>
@@ -5276,9 +5279,7 @@ function sjPayInfo(it) {
 }
 function sjBadgesHtml(it) {
   if (!it.bf || !it.bf.length) return "";
-  return '<div class="sj-row-badges">' + it.bf.map((b) => '<span class="sj-bdg c-' + esc(b.c) + '">' + esc(sjBadgeText(b)) + '</span>').join("") + '</div>';
-}
-function sjRowHtml(it, ev) {
+  return '<div class="sj-row-badfunction sjRowHtml(it, ev) {
   const pi = sjPayInfo(it);
   const hasP = it.w != null;
   const fin = pi.fin != null && it.w != null && pi.fin < it.w;
@@ -5310,10 +5311,15 @@ function sjRowHtml(it, ev) {
   else price = '<b style="color:#EA580C">' + won(it.w) + '원</b>';
   const lineTxt = pi.line || (it.n && (!hasP || it.soldout) ? it.n : "");
   const evTxt = ev ? ((ev.g || "") + (ev.p ? " · " + ev.p : "")) : "";
-  return '<div class="sj-row" data-p="' + esc(it.p) + '" data-cat="' + esc(it.k || "") + '" data-tags="' + esc((it.tg || []).join(",")) + '" data-w="' + (hasP ? it.w : "") + '" data-fin="' + (fin ? pi.fin : "") + '"' + (ev && ev.c ? ' title="' + esc(ev.c) + '"' : '') + '>'
+  return '<div class="sj-row" data-p="' + esc(it.p) + '" data-cat="' + esc(it.k || "") + '" data-tags="' + esc((it.tg || []).join(",")) + '" data-w="' + (hasP ? it.w : "") + '" data-fin="' + (fin ? pi.fin : "") + '"' + (ev && ev.c ? '' : '') + '>'
     + '<div class="sj-row-main">'
-    + (evTxt ? '<div class="sj-row-ev">' + esc(evTxt) + '</div>' : '')
+    + (evTxt ? '' : '')
     + '<div class="sj-row-name">' + esc(it.p) + ((it.v && String(it.p).toLowerCase().indexOf(sjVolText(it.v).toLowerCase()) < 0) ? ' <span style="font-size:11.5px;color:#9CA3AF;font-weight:600">' + sjVolText(it.v) + '</span>' : '') + '</div>'
+    + sjBadgesHtml(it)
+    + '</div>'
+    + '<div class="sj-row-price">' + price + '</div>'
+    + '</div>';
+} : '') + '</div>'
     + sjBadgesHtml(it)
     + '</div>'
     + '<div class="sj-row-price">' + price + '</div>'
