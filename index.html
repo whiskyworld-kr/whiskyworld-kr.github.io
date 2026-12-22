@@ -5282,7 +5282,9 @@ function sjPayInfo(it) {
 }
 function sjBadgesHtml(it) {
   if (!it.bf || !it.bf.length) return "";
-  return '<div class="sj-row-badfunction sjRowHtml(it, ev) {
+  return '<div class="sj-row-badges">' + it.bf.map((b) => '<span class="sj-bdg c-' + esc(b.c) + '">' + esc(sjBadgeText(b)) + '</span>').join("") + '</div>';
+}
+function sjRowHtml(it, ev) {
   const pi = sjPayInfo(it);
   const hasP = it.w != null;
   const fin = pi.fin != null && it.w != null && pi.fin < it.w;
@@ -5318,11 +5320,6 @@ function sjBadgesHtml(it) {
     + '<div class="sj-row-main">'
     + (evTxt ? '' : '')
     + '<div class="sj-row-name">' + esc(it.p) + ((it.v && String(it.p).toLowerCase().indexOf(sjVolText(it.v).toLowerCase()) < 0) ? ' <span style="font-size:11.5px;color:#9CA3AF;font-weight:600">' + sjVolText(it.v) + '</span>' : '') + '</div>'
-    + sjBadgesHtml(it)
-    + '</div>'
-    + '<div class="sj-row-price">' + price + '</div>'
-    + '</div>';
-} : '') + '</div>'
     + sjBadgesHtml(it)
     + '</div>'
     + '<div class="sj-row-price">' + price + '</div>'
