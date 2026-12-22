@@ -3628,11 +3628,20 @@ function bindStatic() {
   const s = $("searchInput");
   s.addEventListener("input", (e) => {
     if (viewStack.length) exitSubviews();
-    /* v15 수정 1: 상단 검색창에 입력하는 즉시 기존 필터 전부 '전체'로 초기화 후 전체 DB 기준 검색 결과 표시 */
     searchTerm = e.target.value;
-    resetFiltersForSearch();
-    if (viewMode !== "home") { applyView("all"); setTopTab("all"); setBottomTab("category"); }
-    renderArchive();
+    /* 성능 개선: 타이핑마다 964개 카드 전체를 즉시 재렌더링하던 병목 제거 → 홈에서는 자동완성만 즉시 반응(엔터 시 전용 랜딩 오픈), 가격 조회 탭에서만 220ms 디바운스 */
+    clearTimeout(window._wwSearchDeb);
+    if (!searchTerm.trim()) {
+      resetFiltersForSearch();
+      if (viewMode !== "home") renderArchive();
+      return;
+    }
+    if (viewMode === "all" || viewMode === "category") {
+      window._wwSearchDeb = setTimeout(function(){
+        resetFiltersForSearch();
+        renderArchive();
+      }, 220);
+    }
   });
   /* v15 수정 1: type=search 네이티브 지우기(×)·Enter 조회에서도 동일 초기화 */
   s.addEventListener("search", () => {
@@ -6076,7 +6085,7 @@ initSubviews();
       box.hidden = false;
     }
 
-    input.addEventListener("input", (e) => renderAc(e.target.value));
+    var _acDeb = null; input.addEventListener("input", (e) => { var v = e.target.value; clearTimeout(_acDeb); _acDeb = setTimeout(function(){ renderAc(v); }, 45); });
     input.addEventListener("focus", (e) => { if (e.target.value.trim()) renderAc(e.target.value); });
     input.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeAc();
