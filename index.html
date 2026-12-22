@@ -2229,6 +2229,123 @@ body.subview-open .topbar{
   text-decoration:none !important;
   border-bottom:none !important;
 }
+
+/* ══ 데일리샷 스타일 검색 결과 전용 랜딩 페이지 (#searchLanding) ══ */
+#searchLanding{
+  position:fixed;inset:0;z-index:105;background:#F4F5F7;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  display:none;
+}
+#searchLanding.open{display:block;}
+.sl-inner{
+  width:100%;max-width:560px;min-height:100%;margin:0 auto;
+  background:#FFFFFF;padding-bottom:96px;box-sizing:border-box;
+  box-shadow:0 0 28px rgba(15,23,42,.06);
+}
+@media (min-width:600px){
+  .sl-inner{max-width:960px;}
+}
+.sl-top{
+  position:sticky;top:0;z-index:10;background:#FFFFFF;
+  display:flex;align-items:center;gap:8px;padding:10px 14px;
+  border-bottom:1px solid #ECEEF2;
+}
+.sl-iconbtn{
+  width:38px;height:38px;flex-shrink:0;border:0;background:transparent;
+  border-radius:10px;display:inline-flex;align-items:center;justify-content:center;
+  color:#111827;cursor:pointer;padding:0;
+}
+.sl-iconbtn:active{background:#F3F4F6;}
+.sl-searchwrap{
+  flex:1;position:relative;display:flex;align-items:center;
+  background:#F3F4F6;border-radius:12px;padding:0 12px;height:40px;
+}
+.sl-searchwrap svg{width:17px;height:17px;color:#6B7280;flex-shrink:0;margin-right:8px;}
+.sl-input{
+  flex:1;border:0;background:transparent;outline:none;font-family:inherit;
+  font-size:14.5px;font-weight:600;color:#111827;min-width:0;
+}
+.sl-clear{
+  width:22px;height:22px;border:0;border-radius:999px;background:#D1D5DB;
+  color:#FFFFFF;font-size:13px;font-weight:800;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
+}
+.sl-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 16px;border-bottom:1px solid #F3F4F6;
+}
+.sl-count{font-size:13.5px;font-weight:700;color:#374151;}
+.sl-count b{color:#111827;font-weight:800;}
+.sl-sorts{display:flex;align-items:center;gap:6px;}
+.sl-sortbtn{
+  border:1px solid #E5E7EB;background:#FFFFFF;color:#4B5563;
+  font-family:inherit;font-size:12px;font-weight:700;
+  padding:5px 10px;border-radius:999px;cursor:pointer;
+}
+.sl-sortbtn.active{background:#111827;border-color:#111827;color:#FFFFFF;}
+.sl-list{padding:0 16px;}
+.sl-row{
+  display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #F1F2F6;
+  cursor:pointer;align-items:flex-start;transition:background .15s;
+}
+.sl-row:hover{background:#FAFAFC;}
+.sl-thumb{
+  width:104px;height:104px;flex-shrink:0;border-radius:14px;
+  background:#F8F9FB;border:1px solid #EEF0F4;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;padding:6px;box-sizing:border-box;
+}
+.sl-thumb img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;}
+.sl-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.sl-ch-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.sl-ch{font-size:12px;font-weight:800;color:#374151;}
+.sl-badge{
+  font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;
+  background:#F3F4F6;color:#4B5563;border:1px solid #E5E7EB;
+}
+.sl-badge.hot{background:#FFF7ED;color:#C2410C;border-color:#FDBA74;}
+.sl-title{
+  font-size:15px;font-weight:700;color:#111827;line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.sl-spec{font-size:11.5px;color:#6B7280;}
+.sl-price-row{display:flex;align-items:baseline;gap:6px;margin-top:2px;flex-wrap:wrap;}
+.sl-price{font-size:17px;font-weight:900;color:#111827;letter-spacing:-0.02em;}
+.sl-price.orange{color:#EA580C;}
+.sl-cnt{font-size:11.5px;font-weight:600;color:#6B7280;}
+.sl-btns{display:flex;gap:8px;margin-top:8px;}
+.sl-cta{
+  flex:1;max-width:170px;height:34px;border-radius:9px;
+  border:1px solid #D1D5DB;background:#FFFFFF;color:#111827;
+  font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+}
+.sl-cta.primary{background:#111827;border-color:#111827;color:#FFFFFF;}
+.sl-empty{padding:44px 20px;text-align:center;color:#6B7280;font-size:14px;line-height:1.7;}
+.sl-rec{padding:24px 16px 12px;border-top:8px solid #F4F5F7;}
+.sl-rec-head{margin-bottom:14px;}
+.sl-rec-head h3{margin:0;font-size:16px;font-weight:800;color:#111827;}
+.sl-rec-head p{margin:4px 0 0;font-size:12px;color:#6B7280;}
+.sl-rec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+@media (min-width:600px){
+  .sl-rec-grid{grid-template-columns:repeat(4,1fr);gap:14px;}
+}
+.sl-rcard{
+  border:1px solid #ECEEF2;border-radius:14px;background:#FFFFFF;
+  padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:6px;
+}
+.sl-rcard:hover{border-color:#9CA3AF;}
+.sl-rthumb{
+  width:100%;height:126px;background:#FFFFFF;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.sl-rthumb img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;}
+.sl-rname{
+  font-size:12.5px;font-weight:700;color:#111827;line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  min-height:34px;
+}
+.sl-rprice{font-size:14px;font-weight:800;color:#EA580C;}
+.sl-rsub{font-size:11px;color:#6B7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+body.sl-open{overflow:hidden !important;}
 </style>
 </head>
 <body>
@@ -5965,8 +6082,12 @@ initSubviews();
         input.value = b;
         if (typeof searchTerm !== "undefined") searchTerm = b;
         closeAc();
-        if (typeof showAll === "function") showAll();
-        if (typeof renderArchive === "function") renderArchive();
+        if (typeof window.openSearchLanding === "function") {
+          window.openSearchLanding(b);
+        } else {
+          if (typeof showAll === "function") showAll();
+          if (typeof renderArchive === "function") renderArchive();
+        }
         return;
       }
       const btn = e.target.closest(".search-ac-item");
@@ -6203,6 +6324,306 @@ document.addEventListener('keydown', function(e){
     var root = document.getElementById('homePage') || document.body;
     mo.observe(root, {childList:true, subtree:true});
   });
+})();
+</script>
+
+<div id="searchLanding" aria-label="검색 결과" aria-hidden="true">
+  <div class="sl-inner">
+    <div class="sl-top">
+      <button type="button" class="sl-iconbtn" id="slBackBtn" aria-label="뒤로가기">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="sl-searchwrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input type="search" class="sl-input" id="slInput" autocomplete="off" placeholder="제품 · 판매처 · 지점으로 검색" />
+        <button type="button" class="sl-clear" id="slClearBtn" aria-label="지우기">×</button>
+      </div>
+      <button type="button" class="sl-iconbtn" id="slHomeBtn" aria-label="홈으로">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4V14h-5v6.5h-4A1.5 1.5 0 0 1 4 19v-8.5z"/></svg>
+      </button>
+    </div>
+    <div class="sl-meta">
+      <div class="sl-count" id="slCount">총 <b>0</b>개</div>
+      <div class="sl-sorts">
+        <button type="button" class="sl-sortbtn active" data-sl-sort="rel">정확도순</button>
+        <button type="button" class="sl-sortbtn" data-sl-sort="price">최저가순</button>
+      </div>
+    </div>
+    <div class="sl-list" id="slList"></div>
+    <section class="sl-rec" id="slRecSec">
+      <div class="sl-rec-head">
+        <h3>이런 위스키는 어떠세요?</h3>
+        <p id="slRecSub">비슷한 주종 · 가격대의 인기 위스키를 함께 모아 봤어요</p>
+      </div>
+      <div class="sl-rec-grid" id="slRecGrid"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+  var slSort = 'rel';
+  var slQuery = '';
+
+  function slEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function slNorm(s){ return String(s||'').toLowerCase().replace(/\s+/g,'').trim(); }
+  function slImg(pid){
+    try {
+      if (typeof BOTTLES !== 'undefined' && BOTTLES[pid]) return BOTTLES[pid];
+      if (typeof GEM_SET_IMG !== 'undefined' && GEM_SET_IMG[pid]) return GEM_SET_IMG[pid];
+    } catch(e){}
+    return '';
+  }
+
+  function slOpenDetail(pid, iid){
+    try {
+      var targetId = (typeof DETAIL_IDS !== 'undefined' && DETAIL_IDS[pid]) ? DETAIL_IDS[pid] : pid;
+      if (targetId && typeof openDetailView === 'function') { openDetailView(targetId); return; }
+      if (iid && typeof openDetail === 'function') { openDetail(Number(iid)); return; }
+    } catch(e){}
+  }
+
+  function slGroupProducts(rawItems){
+    var map = {};
+    var out = [];
+    rawItems.forEach(function(it){
+      if (!it || !it.name) return;
+      var key = it.pid || ('n:' + slNorm(it.name));
+      var pr = (typeof it.price === 'number' && it.price > 0) ? it.price : null;
+      if (!map[key]) {
+        var obj = {
+          key: key,
+          pid: it.pid || '',
+          itemId: it.id,
+          name: it.name,
+          cat: it.cat || '',
+          spec: it.spec || '',
+          channel: it.channel || it.store || '',
+          price: pr,
+          date: it.date || '',
+          count: 1,
+          isSet: !!it.isSet,
+          tag: (it.tags && it.tags[0]) || ''
+        };
+        map[key] = obj;
+        out.push(obj);
+      } else {
+        var ex = map[key];
+        ex.count += 1;
+        if (pr !== null && (ex.price === null || pr < ex.price)) {
+          ex.price = pr;
+          ex.channel = it.channel || it.store || ex.channel;
+          ex.date = it.date || ex.date;
+          ex.itemId = it.id;
+        }
+      }
+    });
+    return out;
+  }
+
+  function slScore(p, qn, tokens){
+    var nn = slNorm(p.name);
+    if (nn === qn) return 1000;
+    if (nn.indexOf(qn) === 0) return 500;
+    if (nn.indexOf(qn) > 0) return 300;
+    var hit = 0;
+    tokens.forEach(function(t){ if (t && nn.indexOf(t) >= 0) hit++; });
+    return hit * 60 + (p.count || 0);
+  }
+
+  function renderSearchLanding(raw){
+    var wrap = document.getElementById('searchLanding');
+    var listEl = document.getElementById('slList');
+    var cntEl = document.getElementById('slCount');
+    var inp = document.getElementById('slInput');
+    var recSec = document.getElementById('slRecSec');
+    var recGrid = document.getElementById('slRecGrid');
+    var recSub = document.getElementById('slRecSub');
+    if (!wrap || !listEl || typeof ITEMS === 'undefined') return;
+
+    var q = String(raw || '').trim();
+    slQuery = q;
+    if (inp && inp.value !== q) inp.value = q;
+    var qn = slNorm(q);
+    var tokens = q.toLowerCase().split(/\s+/).filter(Boolean).map(slNorm);
+
+    var matchedRaw = ITEMS.filter(function(it){
+      if (!qn) return false;
+      var hay = slNorm([it.name, it.brand, it.cat, it.channel, it.store, it.spec].join(' '));
+      if (hay.indexOf(qn) >= 0) return true;
+      return tokens.length > 1 && tokens.every(function(t){ return hay.indexOf(t) >= 0; });
+    });
+
+    var products = slGroupProducts(matchedRaw);
+    if (slSort === 'price') {
+      products.sort(function(a,b){
+        var ap = a.price || 999999999, bp = b.price || 999999999;
+        return ap - bp;
+      });
+    } else {
+      products.sort(function(a,b){
+        var sd = slScore(b, qn, tokens) - slScore(a, qn, tokens);
+        if (sd !== 0) return sd;
+        return (a.price || 999999999) - (b.price || 999999999);
+      });
+    }
+
+    cntEl.innerHTML = '총 <b>' + products.length + '</b>개';
+
+    if (!products.length) {
+      listEl.innerHTML = '<div class="sl-empty"><b>“' + slEsc(q) + '”</b>에 맞는 상품을 아직 못 찾았어요.<br />아래 비슷한 인기 위스키를 둘러보시거나<br />조금 더 짧은 키워드(예: 러셀, 발베니, 아드벡)로 검색해 보세요.</div>';
+    } else {
+      listEl.innerHTML = products.map(function(p){
+        var img = slImg(p.pid);
+        var thumbHtml = img ? '<img src="' + img + '" alt="' + slEsc(p.name) + '" loading="lazy" />' : '';
+        var pTxt = p.price ? p.price.toLocaleString('ko-KR') + '원' : '가격 확인 필요';
+        var bTxt = p.count > 1 ? '판매처 ' + p.count + '곳 비교' : '가격 비교';
+        return '<div class="sl-row" data-sl-pid="' + slEsc(p.pid) + '" data-sl-iid="' + slEsc(p.itemId) + '">'
+          + '<div class="sl-thumb">' + thumbHtml + '</div>'
+          + '<div class="sl-info">'
+          + '<div class="sl-ch-row"><span class="sl-ch">' + slEsc(p.channel || '최저가 비교') + '</span>'
+          + (p.cat ? '<span class="sl-badge">' + slEsc(p.cat) + '</span>' : '')
+          + (p.count >= 3 ? '<span class="sl-badge hot">인기 비교</span>' : '')
+          + '</div>'
+          + '<div class="sl-title">' + slEsc(p.name) + '</div>'
+          + (p.spec ? '<div class="sl-spec">' + slEsc(p.spec) + '</div>' : '')
+          + '<div class="sl-price-row"><span class="sl-price' + (p.price ? ' orange' : '') + '">' + pTxt + '</span>'
+          + (p.count > 1 ? '<span class="sl-cnt">· 판매처 ' + p.count + '건</span>' : '')
+          + '</div>'
+          + '<div class="sl-btns">'
+          + '<button type="button" class="sl-cta primary" data-sl-open="1">' + bTxt + '</button>'
+          + '</div>'
+          + '</div></div>';
+      }).join('');
+    }
+
+    // 비슷한 제품 추천 (동일 주종 + 유사 가격대 ±45%, 검색결과 제외 최대 8~10개)
+    var existingKeys = {};
+    products.forEach(function(p){ existingKeys[p.key] = 1; });
+    var targetCat = products.length ? products[0].cat : '';
+    var targetPrice = (products.length && products[0].price) ? products[0].price : 0;
+
+    var allP = slGroupProducts(ITEMS.filter(function(it){ return it && it.pid && typeof it.price === 'number' && it.price > 0; }));
+    var cands = allP.filter(function(p){ return !existingKeys[p.key]; });
+    cands.forEach(function(p){
+      var sc = p.count * 2;
+      if (targetCat && p.cat === targetCat) sc += 100;
+      if (targetPrice > 0 && p.price > 0) {
+        var ratio = Math.abs(p.price - targetPrice) / targetPrice;
+        if (ratio <= 0.35) sc += 60;
+        else if (ratio <= 0.6) sc += 30;
+      }
+      p._recScore = sc;
+    });
+    cands.sort(function(a,b){ return b._recScore - a._recScore; });
+    var recs = cands.slice(0, 8);
+
+    if (recs.length) {
+      recSec.style.display = '';
+      recSub.textContent = targetCat
+        ? targetCat + (targetPrice ? ' · ' + Math.round(targetPrice/10000) + '만 원대 전후' : '') + ' 비슷한 위스키를 함께 모아 봤어요'
+        : '지금 많이 찾는 인기 위스키를 함께 모아 봤어요';
+      recGrid.innerHTML = recs.map(function(p){
+        var img = slImg(p.pid);
+        return '<div class="sl-rcard" data-sl-pid="' + slEsc(p.pid) + '" data-sl-iid="' + slEsc(p.itemId) + '">'
+          + '<div class="sl-rthumb">' + (img ? '<img src="' + img + '" alt="' + slEsc(p.name) + '" loading="lazy" />' : '') + '</div>'
+          + '<div class="sl-rname">' + slEsc(p.name) + '</div>'
+          + '<div class="sl-rprice">' + p.price.toLocaleString('ko-KR') + '원</div>'
+          + '<div class="sl-rsub">' + slEsc(p.channel || p.cat) + (p.count > 1 ? ' · ' + p.count + '곳' : '') + '</div>'
+          + '</div>';
+      }).join('');
+    } else {
+      recSec.style.display = 'none';
+    }
+  }
+
+  window.openSearchLanding = function(q){
+    var wrap = document.getElementById('searchLanding');
+    if (!wrap) return;
+    var qq = String(q || '').trim();
+    if (!qq) return;
+    var ac = document.getElementById('searchAc');
+    if (ac) { ac.hidden = true; ac.innerHTML = ''; }
+    var si = document.getElementById('searchInput');
+    if (si) { si.value = qq; try { si.blur(); } catch(e){} }
+    if (typeof searchTerm !== 'undefined') searchTerm = qq;
+    slSort = 'rel';
+    document.querySelectorAll('.sl-sortbtn').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-sl-sort') === 'rel'); });
+    wrap.classList.add('open');
+    wrap.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('sl-open');
+    wrap.scrollTop = 0;
+    renderSearchLanding(qq);
+  };
+
+  window.closeSearchLanding = function(){
+    var wrap = document.getElementById('searchLanding');
+    if (!wrap) return;
+    wrap.classList.remove('open');
+    wrap.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('sl-open');
+  };
+
+  function bindSL(){
+    var wrap = document.getElementById('searchLanding');
+    var si = document.getElementById('searchInput');
+    var slIn = document.getElementById('slInput');
+    var back = document.getElementById('slBackBtn');
+    var home = document.getElementById('slHomeBtn');
+    var clr = document.getElementById('slClearBtn');
+    if (!wrap) return;
+
+    if (back) back.addEventListener('click', function(){ window.closeSearchLanding(); });
+    if (home) home.addEventListener('click', function(){
+      window.closeSearchLanding();
+      if (typeof goBrandHome === 'function') goBrandHome();
+      else if (typeof showHome === 'function') showHome();
+    });
+    if (clr) clr.addEventListener('click', function(){
+      if (slIn) { slIn.value = ''; slIn.focus(); }
+      if (si) si.value = '';
+    });
+    if (slIn) {
+      slIn.addEventListener('keydown', function(e){
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          var v = slIn.value.trim();
+          if (v) { renderSearchLanding(v); try { slIn.blur(); } catch(err){} }
+        }
+      });
+    }
+    wrap.addEventListener('click', function(e){
+      var sbtn = e.target.closest('.sl-sortbtn');
+      if (sbtn) {
+        slSort = sbtn.getAttribute('data-sl-sort') || 'rel';
+        wrap.querySelectorAll('.sl-sortbtn').forEach(function(b){ b.classList.toggle('active', b === sbtn); });
+        renderSearchLanding(slQuery);
+        return;
+      }
+      var row = e.target.closest('[data-sl-pid]');
+      if (row) {
+        slOpenDetail(row.getAttribute('data-sl-pid') || '', row.getAttribute('data-sl-iid') || '');
+        return;
+      }
+    });
+
+    // 메인 상단 검색창에서 엔터/검색 버튼 누르면 전용 랜딩 페이지로 이동!
+    if (si) {
+      si.addEventListener('keydown', function(e){
+        if (e.key === 'Enter') {
+          var v = si.value.trim();
+          if (v) { e.preventDefault(); window.openSearchLanding(v); }
+        }
+      });
+      si.addEventListener('search', function(){
+        var v = si.value.trim();
+        if (v) window.openSearchLanding(v);
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindSL);
+  else bindSL();
 })();
 </script>
 </body>
