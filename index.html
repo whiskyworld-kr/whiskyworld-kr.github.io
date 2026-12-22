@@ -1955,6 +1955,48 @@ body.subview-open #shareSiteBtn{display:none !important}
     max-width:100% !important;
   }
 }
+
+/* ══ PC 960px 정렬 최종 정밀 고정: non-fixed는 transform:none / fixed만 translateX(-50%) ══ */
+@media (min-width:561px){
+  body{
+    max-width:960px !important;
+    width:100% !important;
+    margin:0 auto !important;
+    left:auto !important;
+    right:auto !important;
+    transform:none !important;
+    position:relative !important;
+    background:#FFFFFF !important;
+    overflow-x:hidden !important;
+  }
+  /* 일반 문서 흐름 요소 (body 안에 이미 중앙 정렬돼 있음 -> 절대 translateX 금지!) */
+  header,.hdr,.store-top,#storePage,#guidePage,#eventPage,main,.wrap{
+    left:auto !important;
+    right:auto !important;
+    transform:none !important;
+    margin-left:auto !important;
+    margin-right:auto !important;
+    max-width:100% !important;
+    width:100% !important;
+    box-sizing:border-box !important;
+  }
+  /* position:fixed 뷰포트 기준 오버레이만 left:50% + translateX(-50%) */
+  .subview,.tabbar,#detailView{
+    left:50% !important;
+    right:auto !important;
+    transform:translateX(-50%) !important;
+    max-width:960px !important;
+    width:100% !important;
+    box-sizing:border-box !important;
+  }
+  .subview iframe,#detailFrame{
+    left:0 !important;
+    right:0 !important;
+    transform:none !important;
+    width:100% !important;
+    max-width:960px !important;
+  }
+}
 </style>
 </head>
 <body>
