@@ -4908,11 +4908,30 @@ function sjRowHtml(it, ev) {
   const hasP = it.w != null;
   const fin = pi.fin != null && it.w != null && pi.fin < it.w;
   let price;
-  const hasOnnuri = (it.bf || []).some((b) => b.c === "onnuri" || /온누리/.test(b.t || "")) || (ev && /온누리/.test(String(ev.g || "")));
-  const effFin = fin ? pi.fin : (hasP && hasOnnuri ? Math.round(it.w * 0.93) : null);
+  const bfArr = it.bf || [];
+  const hasOnnuri = bfArr.some((b) => b.c === "onnuri" || /온누리/.test(b.t || "")) || (ev && /온누리/.test(String(ev.g || "")));
+  const hasLocal = bfArr.some((b) => b.c === "local" || /지역화폐|서울페이|동백전|대전사랑|청주페이|평택카드/.test(b.t || "")) || (ev && /지역화폐|평택카드/.test(String(ev.g || "")));
+  const hasNpay = bfArr.some((b) => b.c === "np" || /N페이|네이버페이/.test(b.t || "")) || (ev && /N페이|네이버페이/.test(String(ev.g || "")));
+  let baseForLocal = fin ? pi.fin : it.w;
+  let effFin = fin ? pi.fin : null;
+  let subLabel = "";
+  if (hasP) {
+    if (hasOnnuri && !fin) {
+      effFin = Math.round(it.w * 0.93);
+      subLabel = "온누리 7%적용 체감가";
+    } else if (hasOnnuri && fin) {
+      subLabel = "온누리 7%적용 체감가";
+    } else if (hasLocal && hasNpay) {
+      effFin = Math.round(baseForLocal * 0.92);
+      subLabel = "지역화폐·네이버페이 체감가";
+    } else if (hasLocal) {
+      effFin = Math.round(baseForLocal * 0.92);
+      subLabel = "지역화폐 체감가";
+    }
+  }
   const showDisc = hasP && effFin != null && effFin < it.w;
   if (!hasP) price = '<span class="tbd">가격 미확인</span>';
-  else if (showDisc) price = '<s>' + won(it.w) + '원</s><b class="fin" style="color:#EA580C">' + won(effFin) + '원</b>' + (hasOnnuri ? '<span class="sj-fin-sub" style="display:block;font-size:10.5px;color:#D97706;font-weight:700;margin-top:2px;white-space:nowrap">온누리 7%적용 체감가</span>' : '');
+  else if (showDisc) price = '<s>' + won(it.w) + '원</s><b class="fin" style="color:#EA580C">' + won(effFin) + '원</b>' + (subLabel ? '<span class="sj-fin-sub" style="display:block;font-size:10.5px;color:' + (hasOnnuri ? '#D97706' : '#3730A3') + ';font-weight:700;margin-top:2px;white-space:nowrap">' + subLabel + '</span>' : '');
   else price = '<b style="color:#EA580C">' + won(it.w) + '원</b>';
   const lineTxt = pi.line || (it.n && (!hasP || it.soldout) ? it.n : "");
   const evTxt = ev ? ((ev.g || "") + (ev.p ? " · " + ev.p : "")) : "";
