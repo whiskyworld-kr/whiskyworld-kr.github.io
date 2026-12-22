@@ -6104,5 +6104,37 @@ document.addEventListener('keydown', function(e){
   }
 });
 </script>
+<script>
+(function(){
+  function normKey(it){
+    var s = String((it && (it.name || it.p || "")) || "").toLowerCase();
+    s = s.replace(/\+.*$/g, "").replace(/\(.*?\)/g, "").replace(/(세트|기획|글라스|잔세트|헬리녹스|helinox|박스|700ml|750ml|500ml|1l|1000ml)/gi, "");
+    return s.replace(/[\s\-·,_]/g, "");
+  }
+  function dedupGrid(sel){
+    var boxes = document.querySelectorAll(sel);
+    boxes.forEach(function(box){
+      var seen = {};
+      var cards = Array.prototype.slice.call(box.querySelectorAll(':scope > .p-card, :scope > .card, :scope > article'));
+      cards.forEach(function(c){
+        var nmEl = c.querySelector('.p-name, .name, h3, h4');
+        var raw = nmEl ? nmEl.textContent : '';
+        var k = normKey({name: raw});
+        if (!k || k.length < 3) return;
+        if (seen[k]) { c.style.display = 'none'; }
+        else { seen[k] = true; }
+      });
+    });
+  }
+  function run(){ dedupGrid('#giftGrid, #giftRow, #recGift, .hscroll'); }
+  document.addEventListener('DOMContentLoaded', function(){ setTimeout(run, 200); setTimeout(run, 900); });
+  var mo = new MutationObserver(function(){ setTimeout(run, 80); });
+  window.addEventListener('load', function(){
+    run();
+    var root = document.getElementById('homePage') || document.body;
+    mo.observe(root, {childList:true, subtree:true});
+  });
+})();
+</script>
 </body>
 </html>
