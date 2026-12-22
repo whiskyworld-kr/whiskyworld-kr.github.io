@@ -40,6 +40,32 @@
   "publisher": { "@type": "Organization", "name": "위스키월드", "logo": { "@type": "ImageObject", "url": "https://whiskyworld-kr.github.io/apple-touch-icon.png" } }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://whiskyworld-kr.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "가이드",
+      "item": "https://whiskyworld-kr.github.io/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "테이스팅 노트 쓰기",
+      "item": "https://whiskyworld-kr.github.io/guide/whisky-tasting-notes-how-to.html"
+    }
+  ]
+}
+</script>
 <style>
 :root{--bg:#FFFFFF;--ink:#111827;--sub:#4B5563;--muted:#6B7280;--line:#E5E7EB;--soft:#F9FAFB;--accent:#EA580C;--accent-soft:#FFF7ED;--accent-line:#FED7AA}
 *{box-sizing:border-box}
@@ -54,7 +80,7 @@ a:hover{text-decoration:underline}
 .brand{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font-weight:800;font-size:17px;letter-spacing:-0.02em}
 .brand:hover{text-decoration:none}
 .logo{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--ink);color:#fff;font-size:12px;font-weight:900;letter-spacing:.02em}
-.top-nav{display:flex;align-items:center;gap:16px;font-size:14px;font-weight:600}
+.top-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 16px;font-size:14px;font-weight:600}
 .top-nav a{color:var(--sub);padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap}
 .top-nav a:hover{color:var(--ink);text-decoration:none}
 .top-nav a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
@@ -93,7 +119,7 @@ tr:last-child td{border-bottom:0}
 .foot-legal{margin:6px 0}
 .foot-warn{color:var(--muted);font-size:12.5px;margin:6px 0}
 .copy{color:#9CA3AF;font-size:12px;margin:8px 0 0}
-@media(max-width:560px){body{font-size:16px;line-height:1.75}.top-nav{gap:12px;font-size:13px}.wrap{padding:0 16px}}
+@media(max-width:560px){body{font-size:16px;line-height:1.75}.top-nav{gap:2px 12px;font-size:13px}.wrap{padding:0 16px}}
 </style>
 </head>
 <body>
@@ -104,6 +130,8 @@ tr:last-child td{border-bottom:0}
     <nav class="top-nav" aria-label="상단 메뉴">
       <a href="/">홈</a>
       <a href="/guide/" aria-current="page">가이드</a>
+      <a href="/about.html">서비스 소개</a>
+      <a href="/contact.html">문의</a>
       <a href="/privacy.html">개인정보처리방침</a>
       <a href="/terms.html">이용약관</a>
     </nav>
@@ -192,7 +220,7 @@ tr:last-child td{border-bottom:0}
 <footer class="site-foot">
   <div class="wrap">
     <nav class="foot-nav" aria-label="하단 메뉴">
-      <a href="/">홈</a><span>·</span><a href="/guide/">가이드</a><span>·</span><a href="/privacy.html">개인정보처리방침</a><span>·</span><a href="/terms.html">이용약관</a>
+      <a href="/">홈</a><span>·</span><a href="/guide/">가이드</a><span>·</span><a href="/about.html">서비스 소개</a><span>·</span><a href="/contact.html">문의</a><span>·</span><a href="/privacy.html">개인정보처리방침</a><span>·</span><a href="/terms.html">이용약관</a>
     </nav>
     <p class="foot-legal">위스키월드는 주류를 직접 판매·중개·배송하지 않는 위스키 가격·매장 정보 아카이브입니다.</p>
     <p class="foot-warn">지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. 임신 중 음주는 기형아 출생 위험을 높입니다.<br />만 19세 미만 청소년에게는 주류를 판매하지 않습니다.</p>
