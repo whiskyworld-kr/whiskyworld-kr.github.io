@@ -5858,5 +5858,28 @@ initSubviews();
   setTimeout(syncFabs, 100);
 })();
 </script>
+<script>
+(function(){
+  function clearSearchOnHome(){
+    var inp = document.querySelector('input[type="search"], input[placeholder*="검색"]');
+    if(inp && inp.value){
+      inp.value = '';
+      inp.dispatchEvent(new Event('input', {bubbles:true}));
+      inp.dispatchEvent(new Event('change', {bubbles:true}));
+      inp.blur();
+    }
+    var ac = document.querySelectorAll('.ac-list,.ac-drop,#acList,#dsAc');
+    ac.forEach(function(el){ el.style.display='none'; el.innerHTML=''; });
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+    var btn = t.closest('[data-tab="home"],[data-go="home"],.brand,.logo,a[href="#home"],a[href="#"]');
+    if(btn){ setTimeout(clearSearchOnHome, 0); return; }
+    var tab = t.closest('button,a');
+    if(tab && (tab.textContent||'').trim() === '홈'){ setTimeout(clearSearchOnHome, 0); }
+  }, true);
+})();
+</script>
 </body>
 </html>
