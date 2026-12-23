@@ -121,6 +121,16 @@ tr:last-child td{border-bottom:0}
 .copy{color:#9CA3AF;font-size:12px;margin:8px 0 0}
 @media(max-width:560px){body{font-size:16px;line-height:1.75}.top-nav{gap:2px 12px;font-size:13px}.wrap{padding:0 16px}}
 </style>
+<style id="ui007-nav-equal">
+/* 2026-12-23 UI-007: 상단 7탭(홈·인기·조회·마트·리쿼샵·성지·소식) 전 정적 페이지 균등 간격 — 메인(index.html)과 동일한 space-between */
+.site-head .head-in{flex-wrap:wrap}
+.site-head .top-nav{order:3;flex:1 1 100%;width:100%;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:0;overflow:visible;white-space:nowrap;font-size:13.5px;font-weight:700;letter-spacing:-.02em;padding:0 0 2px;scrollbar-width:none}
+.site-head .top-nav::-webkit-scrollbar{display:none}
+.site-head .top-nav a{flex:0 0 auto;padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.site-head .top-nav a[aria-current="page"]{border-bottom-color:var(--accent)}
+@media (max-width:430px){.site-head .top-nav{font-size:12.5px;letter-spacing:-.04em}}
+@media (max-width:360px){.site-head .top-nav{font-size:11.5px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
