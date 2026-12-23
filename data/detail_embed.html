@@ -797,7 +797,7 @@ body.v7img-blend .r5-thumb img{mix-blend-mode:multiply}
 #topList .srow .seller-sub{font-weight:700}
 .top-ctl{margin:2px 0 6px}
 /* UI-FAB-001: 우측 하단 플로팅 버튼(#deShareBtn·#fabTop)이 가격 우측 숫자를 가리지 않게 안전 여백 확보 */
-#topSec .srow, #rows .srow{padding-right:52px}
+#topSec .srow, #rows .srow{padding-right:52px !important}
 /* 최상단 이동 FAB — 하단 고정 CTA(#ctaBtn)와 겹치지 않게 위로 */
 .fab-top{position:fixed;z-index:65;right:max(14px, calc(50% - 215px + 14px));bottom:calc(86px + env(safe-area-inset-bottom));width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:#fff;color:#111;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(17,17,17,.16);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .18s ease, transform .18s ease, visibility .18s;cursor:pointer}
 .fab-top.show{opacity:1;visibility:visible;transform:translateY(0)}
