@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
-<title>위스키 월드 — 상품 상세</title>
+<title>위스키월드 — 상품 상세</title>
 <script>(function(){if(navigator.onLine!==false){var l=document.createElement("link");l.rel="stylesheet";l.href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css";document.head.appendChild(l);}})();</script>
 <style>
 :root{
@@ -1444,7 +1444,7 @@ footer, .legal, .ww-footer{
     <span style="color:#D1D5DB;">·</span>
     <button type="button" class="ww-contact-link" style="background:none;border:none;padding:0;margin:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;">문의·제휴</button>
   </div>
-  <div style="font-size:11.5px;color:#9CA3AF;line-height:1.4;">© 2026 위스키 월드 · Whisky World</div>
+  <div style="font-size:11.5px;color:#9CA3AF;line-height:1.4;">© 2026 위스키월드 · Whisky World</div>
 </footer>
   </main>
 
@@ -1485,7 +1485,7 @@ footer, .legal, .ww-footer{
   'use strict';
 
   /* ── 통합본(whisky-all-in-one.html) iframe 내부 실행 브리지 ── */
-  var APP_NAME = '위스키 월드'; /* 서비스 표시 이름 — 이름을 바꿀 때 이 한 줄만 교체 */
+  var APP_NAME = '위스키월드'; /* 서비스 표시 이름 — 이름을 바꿀 때 이 한 줄만 교체 */
   window.__WIWI_EMBED__ = true;
   window.__FORCE_ID__ = "%%WIWI_FORCE_ID%%";
   window.__WIWI_WISHED__ = %%WIWI_WISHED%%;
@@ -3869,7 +3869,7 @@ function rowsFor(w) {
   /* ============ 전체 렌더 ============ */
   function renderAll() {
     var w = cur();
-    document.title = w.name_ko + ' — 위스키 월드';
+    document.title = w.name_ko + ' — 위스키월드';
     $('#topTitle').textContent = w.name_ko;
     renderCrumbs(w);
     renderInfo(w);
@@ -3968,8 +3968,8 @@ function rowsFor(w) {
       deShare.addEventListener('click', function () {
         var shareUrl = (window.parent && window.parent.location) ? window.parent.location.href : window.location.href;
         var titleEl = document.querySelector('.lp-title') || document.querySelector('h1');
-        var name = (titleEl && titleEl.textContent.trim()) || '위스키 월드';
-        var data = { title: name + ' · 위스키 월드', text: name + ' 최저가 비교', url: shareUrl };
+        var name = (titleEl && titleEl.textContent.trim()) || '위스키월드';
+        var data = { title: name + ' · 위스키월드', text: name + ' 최저가 비교', url: shareUrl };
         if (navigator.share) {
           navigator.share(data).catch(function (err) {
             if (err && err.name === 'AbortError') return;
