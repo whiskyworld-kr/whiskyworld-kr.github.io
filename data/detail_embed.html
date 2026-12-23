@@ -2329,6 +2329,14 @@ footer, .legal, .ww-footer{
     branch = branch.replace(/^프로필 등록가\s*/, '').trim();
     if (/^\(.*\)$/.test(branch)) branch = branch.slice(1, -1).trim();
     if (branch === '최저가') branch = '';
+    /* LINK-004: '데일리샷 스토어 · 보틀즈 을지로' → 플랫폼명(데일리샷) + 입점 매장명(보틀즈 을지로) 분리 표시 */
+    if (brand === '데일리샷') {
+      branch = branch.replace(/^[·\-:|]\s*/, '').trim();
+      branch = branch.replace(/^데일리샷\s*(?:파트너\s?매장|스토어)\s*/, '').trim();
+      branch = branch.replace(/^(스토어|파트너|CU\s?픽업|스마트오더\s?픽업|스마트오더)\s*(?:[·\-:|]\s*)?/, '').trim();
+      branch = branch.replace(/^[·\-:|]\s*/, '').trim();
+      if (branch === brand || /^(데일리샷\s*)?(파트너\s?매장|스토어)$/.test(branch)) branch = '';
+    }
     if (!branch) {
       var m = String(r.note || '').match(/(트레이더스|이마트|코스트코|롯데마트|홈플러스|주류상회Be|우성그린마트|조양마트)\s?([가-힣A-Za-z0-9]+점)/);
       if (m && m[1] === brand) branch = m[2];
@@ -2344,7 +2352,7 @@ footer, .legal, .ww-footer{
       }
     }
     if (branch) branch = branch.replace(/\s*외$/, '').trim();
-    if (branch && (/(표시가|할인|조건부|결제|적용|한정|쿠폰|적립|증정|스타뱅킹|QR)/.test(branch) || (branch.length > 14 && !/점$/.test(branch)))) branch = '';
+    if (branch && (/(표시가|할인|조건부|결제|적용|한정|쿠폰|적립|증정|스타뱅킹|QR)/.test(branch) || (branch.length > 14 && !/점$/.test(branch) && brand !== '데일리샷'))) branch = '';
     return { brand: brand, branch: branch };
   }
   function sellerKey(r) {
@@ -2881,7 +2889,7 @@ function rowsFor(w) {
     if (!st) {
       var isChainBrand = ['이마트','코스트코','트레이더스','롯데마트','롯데슈퍼','홈플러스','CU','GS25','세븐일레븐'].indexOf(sp.brand) >= 0;
       var od = rowDest({ channel: cb.channel, note: cb.note, storeScope: cb.storeScope, source_url: cb.source_url });
-      var isOnlineDest = od.label === '구매 페이지 열기';
+      var isOnlineDest = od.label === '구매 페이지 열기' || od.label === '데일리샷에서 보기';
       body = '<div class="sa-inner">' +
         '<p class="sa-online">' + (isOnlineDest ? '온라인 · 앱 전용 상품 — 공식 구매 페이지에서 확인하세요' : (isChainBrand ? '전국 지점 공통 행사 — 아래 지도에서 가까운 매장을 찾아보세요' : '온라인 · 전국 지점 공통 안내 — 구매처 사이트에서 가까운 픽업 매장을 확인하세요')) + '</p>' +
         '<div class="sa-btns"><a class="sa-btn primary" href="' + esc(od.href) + '" target="_blank" rel="noopener noreferrer">' + esc(od.label) + ' ↗</a></div>' +
@@ -3335,6 +3343,8 @@ function rowsFor(w) {
           else if (rdest.mart) _ra += ' data-mart-page="' + esc(rdest.mart) + '"';
           else if (rdest.liquor) _ra += ' data-liquor-page="' + esc(rdest.liquor) + '"';
           rlink = '<a class="tier-link" ' + _ra + '>' + (rdest.storeId ? '지점 상세 보기' : '판매처 보기') + ' <span style="font-size:13px">›</span></a>';
+        } else {
+          rlink = '<a class="tier-link" href="' + esc(rdest.href) + '" target="_blank" rel="noopener noreferrer">' + esc(rdest.label || '구매 페이지 열기') + ' <span style="font-size:13px">↗</span></a>';
         }
       } else if (rdest && rdest.noLink) {
         rlink = '<span class="tier-miss">외부 상품 페이지 링크 없음 · 확인된 판매처만 표시</span>';
@@ -3651,12 +3661,22 @@ function rowsFor(w) {
     if (!r) return { type: 'none', href: '', label: '판매처 정보' };
     var focus = (state && state.id) ? String(state.id) : '';
     var fq = focus ? ('&focus=' + encodeURIComponent(focus)) : '';
+    /* LINK-004: 데일리샷(앱·공식 확인) 행은 미등록 오프라인 매장(#seongji-store=)으로 보내지 않고 데일리샷 공식 상품/매장 URL(새 탭)로 연결 */
+    if (/데일리샷/.test(String(r.channel || ''))) {
+      var _dst = wwSourceType(r);
+      if (_dst === 'app' || _dst === 'official') {
+        var _dsu = onlinePurchaseUrl(r, '데일리샷');
+        if (_dsu) return { type: 'external', href: _dsu, label: '데일리샷에서 보기', ext: true };
+      }
+      /* 제3자 출처(카페·블로그) 데일리샷 행도 오프라인 매장·리쿼샵으로 보내지 않는다 — 링크 없이 판매처만 표시 */
+      return { type: 'none', href: '', label: '판매처 정보', noLink: true };
+    }
     /* 1) SEONGJI 등록 지점 → 같은 탭 직행 (focus pid로 방금 본 상품 최상단 고정) */
     var sjId = findWwSeongjiId(r);
     if (sjId) return { type: 'store', storeId: sjId, href: '#seongji-store=' + encodeURIComponent(sjId) + fq, label: '지점 상세 보기' };
     /* 2) 대형마트 허브 */
     var mp = martPageOfRow(r);
-    if (mp) return { type: 'mart', mart: mp, href: '#mart=' + encodeURIComponent(mp), label: mp + ' 매장 상세 보기' };
+    if (mp) return { type: 'mart', mart: mp, href: '#mart=' + encodeURIComponent(mp) + fq, label: mp + ' 매장 상세 보기' };
     /* 3) 미등록 오프라인 지점 → 지점 정보 준비 중 + 지도에서 검색 */
     var branchName = wwOfflineBranchName(r);
     if (branchName) return { type: 'store-pending', key: branchName, storeId: branchName, href: '#seongji-store=' + encodeURIComponent(branchName) + fq, label: '지점 정보' };
@@ -4452,20 +4472,20 @@ function rowsFor(w) {
       if (dest.storeId) {
         btn.setAttribute('data-store-id', dest.storeId);
         btn.setAttribute('data-focus', (state && state.id) || '');
-        btn.removeAttribute('target');
+        btn.removeAttribute('target'); btn.removeAttribute('rel');
       } else if (dest.mart) {
         btn.removeAttribute('data-store-id');
         btn.setAttribute('data-mart-page', dest.mart);
-        btn.removeAttribute('target');
+        btn.removeAttribute('target'); btn.removeAttribute('rel');
       } else if (dest.liquor) {
         btn.removeAttribute('data-store-id');
         btn.setAttribute('data-liquor-page', dest.liquor);
-        btn.removeAttribute('target');
+        btn.removeAttribute('target'); btn.removeAttribute('rel');
       } else {
         btn.removeAttribute('data-store-id');
         /* 2026-12-23 NAV-002: 내부 해시(#...)에는 target="_blank" 금지 — 실제 외부 URL만 새 탭 */
-        if (String(dest.href || '').charAt(0) === '#') btn.removeAttribute('target');
-        else btn.setAttribute('target', '_blank');
+        if (String(dest.href || '').charAt(0) === '#') { btn.removeAttribute('target'); btn.removeAttribute('rel'); }
+        else { btn.setAttribute('target', '_blank'); btn.setAttribute('rel', 'noopener noreferrer'); }
       }
       btn.removeAttribute('aria-disabled');
       btn.title = ((sp.brand + (sp.branch ? ' ' + sp.branch : '')).trim() || dest.label) + ' — ' + dest.label;
@@ -4839,8 +4859,9 @@ function rowsFor(w) {
     var mp = el.getAttribute('data-mart-page');
     if (!mp) return;
     ev.preventDefault();
-    if (window.__WIWI_EMBED__) wiwiHostPost({ type: 'wiwi-open-mart', mart: mp });
-    else { try { window.location.href = (CONFIG.mainUrl || 'index.html') + '#mart=' + encodeURIComponent(mp); } catch (e) {} }
+    var _mpid = (state && state.id) ? String(state.id) : '';
+    if (window.__WIWI_EMBED__) wiwiHostPost({ type: 'wiwi-open-mart', mart: mp, pid: _mpid });
+    else { try { window.location.href = (CONFIG.mainUrl || 'index.html') + '#mart=' + encodeURIComponent(mp) + (_mpid ? '&focus=' + encodeURIComponent(_mpid) : ''); } catch (e) {} }
   });
   document.addEventListener('click', function (ev) {
     var el = ev.target && ev.target.closest ? ev.target.closest('[data-liquor-page]') : null;

@@ -70,6 +70,8 @@ a:hover{text-decoration:underline}
 .site-head .top-nav a[aria-current="page"]{border-bottom-color:var(--accent)}
 @media (max-width:430px){.site-head .top-nav{font-size:12.5px;letter-spacing:-.04em}}
 @media (max-width:360px){.site-head .top-nav{font-size:11.5px}}
+/* 2026-12-23 UX-002·6탭: 모바일(≤1023px) 상단 탭 '조회' 숨김 → 6탭(홈·인기·마트·리쿼샵·성지·소식) 균등 / PC 7탭 유지 */
+@media (max-width:1023px){.site-head .top-nav a[href="/#archive"]{display:none !important}.site-head .top-nav{justify-content:space-between}}
 </style>
 </head>
 <body>

@@ -3414,8 +3414,60 @@ html body .sj-card .p-thumb{padding:0 !important}
 }
 
 </style>
+
+<style id="ww-ux002-6tabs-kakao-martfocus">
+/* ══ 2026-12-23 UX-002·6탭: 모바일(≤1023px) 상단 탭 '조회' 숨김 → 6탭(홈·인기·마트·리쿼샵·성지·소식) 균등 / PC 7탭 유지 ══ */
+@media (max-width:1023px){
+  .top-tabs .top-tab[data-tab="all"]{display:none !important}
+  .top-tabs{justify-content:space-between}
+}
+/* ══ 2026-12-23 UX-002: 카카오톡 인앱 브라우저 탈출 안내 배너 (KAKAOTALK UA에서만 표시) ══ */
+.kakao-esc{display:none}
+body.kakao-inapp .kakao-esc{display:block;position:sticky;top:0;z-index:220;background:#FEE500;border-bottom:1px solid #E0CC00}
+.kakao-esc-in{max-width:var(--maxw);margin:0 auto;padding:8px 12px;display:flex;align-items:center;gap:8px}
+.kakao-esc-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.kakao-esc-txt strong{font-size:12.5px;font-weight:800;letter-spacing:-.03em;color:#1F1A00;line-height:1.3;word-break:keep-all}
+.kakao-esc-txt span{font-size:10.5px;font-weight:600;color:#5C4F00;letter-spacing:-.02em;line-height:1.3;word-break:keep-all}
+.kakao-esc-go{flex:none;display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 10px;border-radius:10px;background:#111;color:#fff !important;font-size:11.5px;font-weight:800;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.kakao-esc-x{flex:none;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:rgba(0,0,0,.08);color:#1F1A00;padding:0;border:0;cursor:pointer}
+.kakao-esc-x svg{width:14px;height:14px}
+body.kakao-inapp .topbar{top:var(--kakao-esc-h, 54px)}
+body.kakao-inapp .pwa-banner, body.kakao-inapp .pwa-hint{display:none !important}
+/* ══ 2026-12-23: 마트 상세(#mart=<마트>&focus=<pid>) — '방금 본 상품' 주황 강조 카드(LINK-003 지점 상세와 동일 토큰) ══ */
+.mart-page .lk-now-card{margin-top:12px;border:2px solid #EA580C;border-radius:20px;background:#FFFDFA;padding:12px 14px 13px;box-shadow:0 10px 24px -14px rgba(234,88,12,.45)}
+.mart-page .lk-now-head{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.mart-page .lk-now-badge{display:inline-flex;align-items:center;gap:3px;height:22px;padding:0 8px;border-radius:7px;background:#EA580C;color:#fff;font-size:11px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.mart-page .lk-now-body{display:flex;gap:12px;margin-top:10px}
+.mart-page .lk-thumb{flex:none;width:88px;height:88px;border-radius:14px;background:#F6F7F9;padding:5px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mart-page .lk-thumb img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.mart-page .lk-thumb svg{width:34px;height:34px;color:#C4C9D0}
+.mart-page .lk-now-main{flex:1;min-width:0}
+.mart-page .lk-iname{font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:#111}
+.mart-page .lk-ispec{margin-top:2px;font-size:11.5px;font-weight:500;letter-spacing:-.01em;line-height:1.4;color:#6B7280}
+.mart-page .lk-iprice{margin-top:5px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.mart-page .lk-iprice s{font-size:12px;font-weight:600;color:#9CA3AF;text-decoration-thickness:1.2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mart-page .lk-iprice b{font-size:21px;font-weight:800;letter-spacing:-.03em;color:#EA580C;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mart-page .lk-icond{margin-top:5px;font-size:11px;font-weight:600;color:#4B5563;line-height:1.42;letter-spacing:-.01em}
+.mart-page .lk-ifoot{margin-top:6px;display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#6B7280;letter-spacing:-.01em;flex-wrap:wrap}
+.mart-page .lk-now-lock{margin-top:10px;display:flex;align-items:center;gap:5px;padding:7px 9px;border-radius:9px;background:#F4F5F7;color:#6B7280;font-size:10.5px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.mart-page .lk-now-missing{margin-top:12px;padding:12px 14px;border:1px dashed #E5E7EB;border-radius:14px;background:#FAFBFC;font-size:12.5px;font-weight:600;color:#4B5563;line-height:1.5}
+.mart-page .lk-now-missing b{color:#111;font-weight:800}
+.mart-page .src-badge{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;flex:none}
+.mart-page .mrt-bdg{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+</style>
 </head>
 <body>
+<!-- UX-002: 카카오톡 인앱 브라우저 탈출 안내 배너 (KAKAOTALK UA에서만 표시 · 닫힘 sessionStorage) -->
+<div class="kakao-esc" id="kakaoEscBanner" role="region" aria-label="카카오톡 인앱 브라우저 안내">
+  <div class="kakao-esc-in">
+    <div class="kakao-esc-txt">
+      <strong>카카오톡에서는 '홈 화면 추가'가 안 돼요</strong>
+      <span>안 열리면 우측 메뉴(⋮) → '다른 브라우저로 열기'</span>
+    </div>
+    <a class="kakao-esc-go" id="kakaoEscOpen" href="kakaotalk://web/openExternal?url=" rel="nofollow">외부 브라우저로 열기</a>
+    <button type="button" class="kakao-esc-x" id="kakaoEscClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</div>
 <script>
 /* IMG-001: 이미지 로드 실패(error) 시 깨진 <img>를 인라인 !important로 숨겨
    alt 텍스트·깨진 아이콘이 안내 문구/카드 위에 겹치지 않게 한다. (스타일시트의 display:block !important도 무력화) */
@@ -5157,7 +5209,7 @@ function wwRestoreOriginFromDetail() {
   if (o.from === "liquors") { showLiquors({ fromHistory: true }); return; }
   if (o.from === "liquor" && o.name) { showLiquor(o.name, { fromHistory: true }); return; }
   if (o.from === "marts") { showMarts({ fromHistory: true }); return; }
-  if (o.from === "mart" && o.name) { showMart(o.name, { fromHistory: true }); return; }
+  if (o.from === "mart" && o.name) { showMart(o.name, { fromHistory: true, focus: o.focus || "" }); return; }
   if (o.from === "cvs" && o.name) { showCvs(o.name, { fromHistory: true }); return; }
   if (o.from === "store" && typeof o.idx === "number" && o.idx >= 0 && typeof SEONGJI !== "undefined" && SEONGJI.stores[o.idx]) { showStoreLanding(o.idx, o.ret || "seongji", { fromHistory: true, focus: o.focus || "" }); return; }
   showHome({ fromHistory: true });
@@ -5328,7 +5380,7 @@ function openDetailView(id) {
       } else if (viewMode === "liquors") {
         window._wwDetailOrigin = { from: "liquors" };
       } else if (viewMode === "mart") {
-        window._wwDetailOrigin = { from: "mart", name: (typeof martCur !== "undefined" ? martCur : "") };
+        window._wwDetailOrigin = { from: "mart", name: (typeof martCur !== "undefined" ? martCur : ""), focus: (typeof martFocus !== "undefined" ? martFocus : "") };
       } else if (viewMode === "marts") {
         window._wwDetailOrigin = { from: "marts" };
       } else if (viewMode === "cvs") {
@@ -5432,8 +5484,8 @@ function syncViewFromLocation() {
     else showSeongji({ fromHistory: true });
   }
   else if (hh.indexOf("#mart=") === 0) {
-    const mm = parseMartHash(rawH);
-    if (mm) showMart(mm, { fromHistory: true }); else showHome();
+    const mm = parseMartHashInfo(rawH);
+    if (mm) showMart(mm.mart, { fromHistory: true, focus: mm.focus }); else showHome();
   }
   else if (viewMode === "news" || viewMode === "about" || viewMode === "seongji" || viewMode === "mart" || viewMode === "marts" || viewMode === "liquor" || viewMode === "liquors" || viewMode === "cvs" || viewMode === "all" || viewMode === "category") showHome();
 }
@@ -5563,12 +5615,14 @@ window.addEventListener("message", (ev) => {
       else showStorePending(d.id, _f, "detail");
       break;
     }
-    case "wiwi-open-mart": { const mm = String(d.mart || ""); if (MART_LIST.indexOf(mm) >= 0) showMart(mm, { from: "detail" }); break; }
+    case "wiwi-open-mart": { const mm = String(d.mart || ""); if (MART_LIST.indexOf(mm) >= 0) showMart(mm, { from: "detail", focus: String(d.pid || "") }); break; }
     case "wiwi-open-liquor": { const lq = String(d.liquor || ""); if (LIQUOR_LIST.indexOf(lq) >= 0) showLiquor(lq, { from: "detail" }); break; }
   }
 });
 function initPwaBanner() {
   const bar = $("pwaBanner"); if (!bar) return;
+  /* UX-002: 카카오톡 인앱 브라우저에서는 '홈 화면 추가' 불가 → 상단 탈출 배너로 안내하고 하단 PWA 배너는 숨김 */
+  if (/KAKAOTALK/i.test(navigator.userAgent || "")) return;
   const KEY = "wiwi_pwa_hide_until";
   const standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
   if (standalone) return;
@@ -8043,17 +8097,69 @@ var MART_META = {
 var MART_BADGE_CLS = { "행사가": "sale", "할인가": "sale", "특가": "sale", "최저가": "best", "매장가": "store", "매장제보": "store", "기획세트": "set", "잔세트": "set", "전용잔 패키지": "set", "참고가": "ref", "제보": "ref", "창고형": "etc", "한정판": "etc", "픽업가": "etc", "1L 대용량": "etc", "신규": "etc", "하이엔드": "etc", "일시품절": "ref" };
 var MART_SHARE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5.5 12v6.5A1.5 1.5 0 0 0 7 20h10a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>';
 var MART_PH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5h4v3.2c0 .7.3 1.4.9 1.9l1 1c.7.6 1.1 1.5 1.1 2.5V19a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 19v-6.9c0-1 .4-1.9 1.1-2.5l1-1c.6-.5.9-1.2.9-1.9V3.5z"/></svg>';
-var martCur = "코스트코", martSort = "priceAsc", martCat = "전체", martCanBack = false;
+var martCur = "코스트코", martSort = "priceAsc", martCat = "전체", martCanBack = false, martFocus = "";
 
-function parseMartHash(h) {
-  var m = String(h || "").match(/^#mart=(.+)$/);
+function parseMartHashInfo(h) {
+  var m = String(h || "").match(/^#mart=([^&]+)(?:&(.*))?$/);
   if (!m) return null;
   var k = m[1];
   try { k = decodeURIComponent(k); } catch (e) {}
   k = String(k).trim();
-  return MART_LIST.indexOf(k) >= 0 ? k : null;
+  if (MART_LIST.indexOf(k) < 0) return null;
+  var focus = "";
+  String(m[2] || "").split("&").forEach(function (kv) {
+    var eq = kv.indexOf("=");
+    if (eq < 0) return;
+    if (kv.slice(0, eq) === "focus") {
+      var v = kv.slice(eq + 1);
+      try { v = decodeURIComponent(v); } catch (e) {}
+      focus = String(v || "").trim();
+    }
+  });
+  return { mart: k, focus: focus };
 }
-function martHashFor(name) { return "#mart=" + encodeURIComponent(name); }
+function parseMartHash(h) { var o = parseMartHashInfo(h); return o ? o.mart : null; }
+function martHashFor(name, focus) { return "#mart=" + encodeURIComponent(name) + (focus ? "&focus=" + encodeURIComponent(focus) : ""); }
+function martFocusHit(reps, focus) {
+  var f = String(focus || "").toLowerCase();
+  if (!f) return null;
+  var hits = reps.filter(function (it) {
+    var pid = String(it.pid || "").toLowerCase();
+    if (pid === f) return true;
+    if (typeof DETAIL_IDS !== "undefined" && it.pid && DETAIL_IDS[it.pid] && String(DETAIL_IDS[it.pid]).toLowerCase() === f) return true;
+    return false;
+  });
+  if (!hits.length) return null;
+  hits.sort(function (a, b) { return (a.price - b.price) || String(b.date || "").localeCompare(String(a.date || "")); });
+  return hits[0];
+}
+function martSourceBadge(it) {
+  var n = String((it && it.priceNote) || "");
+  var url = String((it && it.sourceUrl) || "");
+  if (/youtu\.?be|youtube\.com/.test(url) || /실측|매대|태그|영상/.test(n)) return '<span class="src-badge sb-store">매장 실측</span>';
+  if (/cafe\.naver\.com/.test(url)) return '<span class="src-badge sb-community">카페 제보</span>';
+  return '<span class="src-badge sb-unknown">출처 확인 중</span>';
+}
+function martFocusCardHtml(it) {
+  var pid = it.pid || "";
+  var img = (typeof BOTTLES !== "undefined" && BOTTLES[pid]) ? BOTTLES[pid] : ((typeof GEM_SET_IMG !== "undefined" && GEM_SET_IMG[pid]) ? GEM_SET_IMG[pid] : "");
+  var badge = it.badge || "";
+  var bcls = MART_BADGE_CLS[badge] || "etc";
+  var origHtml = (it.orig && it.orig > it.price) ? '<s>' + won(it.orig) + '원</s>' : "";
+  var cond = martCondOf(it, martCur);
+  return '<section class="lk-now-card" aria-label="방금 본 상품">'
+    + '<div class="lk-now-head"><span class="lk-now-badge">방금 본 상품</span>' + martSourceBadge(it) + (badge ? '<span class="mrt-bdg ' + bcls + '">' + esc(badge) + '</span>' : '') + '</div>'
+    + '<div class="lk-now-body">'
+    + (img ? '<div class="lk-thumb"><img src="' + img + '" alt="' + esc(it.name) + '" /></div>' : '<div class="lk-thumb" aria-hidden="true">' + MART_PH_SVG + '</div>')
+    + '<div class="lk-now-main"><div class="lk-iname">' + esc(it.name) + '</div>'
+    + (it.spec ? '<div class="lk-ispec">' + esc(it.spec) + '</div>' : '')
+    + '<div class="lk-iprice">' + origHtml + '<b>' + won(it.price) + '원</b></div>'
+    + (cond ? '<div class="lk-icond">' + esc(cond) + '</div>' : '')
+    + '<div class="lk-ifoot">' + esc(it.date || "") + ' 확인 · ' + esc(it.store || "") + '</div>'
+    + '</div></div>'
+    + '<div class="lk-now-lock">' + esc(it.channel || martCur) + ' 매장 확인가 · 외부 상품 페이지 링크 없음</div>'
+    + '</section>';
+}
 function martRecords(name) {
   return ITEMS.filter(function (it) { return it.channel === name && it.price != null; });
 }
@@ -8132,7 +8238,11 @@ function renderMartPage() {
   if (typeof SJ_CAT_ORDER !== "undefined") SJ_CAT_ORDER.forEach(function (k) { if (reps.some(function (x) { return (x.cat || "") === k; })) cats.push(k); });
   reps.forEach(function (x) { var k = x.cat || ""; if (k && cats.indexOf(k) < 0) cats.push(k); });
   if (martCat !== "전체" && cats.indexOf(martCat) < 0) martCat = "전체";
-  var list = reps.filter(function (x) { return martCat === "전체" || (x.cat || "") === martCat; });
+  var focusPid = String(martFocus || "").trim();
+  var focusHit = focusPid ? martFocusHit(reps, focusPid) : null;
+  var focusMiss = !!(focusPid && !focusHit);
+  var repsBase = focusHit ? reps.filter(function (x) { return x !== focusHit; }) : reps;
+  var list = repsBase.filter(function (x) { return martCat === "전체" || (x.cat || "") === martCat; });
   list = martSorted(list);
   var sortLabel = martSort === "priceDesc" ? "높은 가격 순" : (martSort === "latest" ? "최신순" : "낮은 가격 순");
   var top = '<div class="mart-top">'
@@ -8164,11 +8274,14 @@ function renderMartPage() {
   var tools = '<div class="mrt-tools"><div class="mrt-sort" role="tablist" aria-label="정렬">'
     + sBtn("priceAsc", "낮은 가격 순") + sBtn("priceDesc", "높은 가격 순") + sBtn("latest", "최신순")
     + '</div><div class="mrt-cats" id="martCatChips" role="tablist" aria-label="카테고리">' + chips + '</div></div>';
-  var head = '<div class="mrt-head"><h3>이 매장에서 파는 위스키</h3><p>' + sortLabel + ' · <b>' + list.length + '종</b> · 전체 <b>' + reps.length + '종</b></p></div>';
+  var head = '<div class="mrt-head"><h3>' + (focusHit ? '이 매장에서 확인된 다른 제품' : '이 매장에서 파는 위스키') + '</h3><p>' + sortLabel + ' · <b>' + list.length + '종</b> · 전체 <b>' + reps.length + '종</b></p></div>';
   var cards = list.length ? '<div class="mrt-list" id="martList">' + list.map(function (it, i) { return martCardHtml(it, i + 1); }).join("") + '</div>'
     : '<div class="mrt-empty">조건에 맞는 품목이 없어요</div>';
   var foot = '<footer class="mrt-foot"><p class="f1">가격은 매장별·시점별로 달라질 수 있어요</p><p class="f2">위스키월드 · ' + esc(AS_OF) + ' 기준 가격</p></footer>';
-  el.innerHTML = top + hero + sum + tools + head + cards + foot;
+  /* UX-002: #mart=<마트>&focus=<pid> — 방금 본 상품 주황 강조 카드 최상단 고정(클릭 이동 없음 = 루프 방지) · 없으면 안내 후 전체 목록 */
+  var focusHtml = focusHit ? martFocusCardHtml(focusHit) : "";
+  var missHtml = focusMiss ? '<div class="lk-now-missing" role="note"><b>확인된 정보 없음</b> — 방금 본 상품의 확인된 가격이 이 마트에 아직 없습니다. 아래 ' + esc(m) + ' 전체 품목을 보여드립니다.</div>' : "";
+  el.innerHTML = top + focusHtml + missHtml + hero + sum + tools + head + cards + foot;
 }
 function martRerender() {
   var y = window.pageYOffset || document.documentElement.scrollTop || 0;
@@ -8182,17 +8295,19 @@ function showMart(name, opts) {
     /* 상세(iframe) 서브뷰만 닫는다 — detailFrameId 는 유지해 뒤로가기 시 같은 상세를 즉시 복원 */
     if (viewStack.length) { viewStack = []; renderView([]); }
     martCur = name; martSort = "priceAsc"; martCat = "전체";
+    martFocus = String(opts.focus || "").trim();
     applyView("mart");
     setTopTab("marts"); setBottomTab("home");
     renderMartPage();
     jumpTop();
     martCanBack = true;
-    var h = martHashFor(name);
-    try { history.pushState({ wiwi: "mart", mart: name }, "", location.pathname + location.search + h); }
+    var h = martHashFor(name, martFocus);
+    try { history.pushState({ wiwi: "mart", mart: name, focus: martFocus }, "", location.pathname + location.search + h); }
     catch (e) { try { location.hash = h; } catch (e2) {} }
   } else {
     var st = history.state;
     martCur = name;
+    martFocus = String(opts.focus || "").trim();
     applyView("mart");
     setTopTab("marts"); setBottomTab("home");
     renderMartPage();
@@ -8971,7 +9086,7 @@ renderSections();
 renderSeongjiHome();
 renderArchive();
 initSubviews();
-(function () { try { const raw = location.hash || ""; const h = raw.toLowerCase(); if (h === "#browse") showAll({ fromHistory: true }); else if (h === "#guide") showGuide(); else if (h === "#best") showBest(); else if (h === "#about") showAbout(); else if (h === "#news") location.replace("/news/"); else if (h.indexOf("#news=") === 0) location.replace("/news/" + encodeURIComponent(decodeURIComponent(raw.slice(6))) + ".html"); else if (h === "#marts") showMarts({ fromHistory: true }); else if (h === "#liquors") showLiquors({ fromHistory: true }); else if (h.indexOf("#liquor=") === 0) { const lq = parseLiquorHash(raw); if (lq) showLiquor(lq, { fromHistory: true }); else showLiquors({ fromHistory: true }); } else if (h === "#seongji") showSeongji({ fromHistory: true }); else if (h.indexOf("#cvs=") === 0) { const cvn = parseCvsHash(raw); if (cvn) showCvs(cvn, { fromHistory: true }); else showSeongji({ fromHistory: true }); } else if (h.indexOf("#seongji-store=") === 0) { const sg = parseSeongjiStoreHash(raw); if (sg && sg.idx >= 0) showStoreLanding(sg.idx, "seongji", { fromHistory: true }); else showSeongji({ fromHistory: true }); } else if (h.indexOf("#mart=") === 0) { const mm = parseMartHash(raw); if (mm) showMart(mm, { fromHistory: true }); else showHome(); } else { const k = v4KeyFromHash(h); if (k) showV4(k); } } catch (e) {} })();
+(function () { try { const raw = location.hash || ""; const h = raw.toLowerCase(); if (h === "#browse") showAll({ fromHistory: true }); else if (h === "#guide") showGuide(); else if (h === "#best") showBest(); else if (h === "#about") showAbout(); else if (h === "#news") location.replace("/news/"); else if (h.indexOf("#news=") === 0) location.replace("/news/" + encodeURIComponent(decodeURIComponent(raw.slice(6))) + ".html"); else if (h === "#marts") showMarts({ fromHistory: true }); else if (h === "#liquors") showLiquors({ fromHistory: true }); else if (h.indexOf("#liquor=") === 0) { const lq = parseLiquorHash(raw); if (lq) showLiquor(lq, { fromHistory: true }); else showLiquors({ fromHistory: true }); } else if (h === "#seongji") showSeongji({ fromHistory: true }); else if (h.indexOf("#cvs=") === 0) { const cvn = parseCvsHash(raw); if (cvn) showCvs(cvn, { fromHistory: true }); else showSeongji({ fromHistory: true }); } else if (h.indexOf("#seongji-store=") === 0) { const sg = parseSeongjiStoreHash(raw); if (sg && sg.idx >= 0) showStoreLanding(sg.idx, "seongji", { fromHistory: true }); else showSeongji({ fromHistory: true }); } else if (h.indexOf("#mart=") === 0) { const mm = parseMartHashInfo(raw); if (mm) showMart(mm.mart, { fromHistory: true, focus: mm.focus }); else showHome(); } else { const k = v4KeyFromHash(h); if (k) showV4(k); } } catch (e) {} })();
 
 /* ══ 실시간 위스키 검색 자동완성 (전 품목 + 별칭/오타 + 초성 지원) ══ */
 (function initWhiskyAutocomplete() {
@@ -9819,6 +9934,42 @@ document.addEventListener('keydown', function(e){
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindSL);
   else bindSL();
+})();
+</script>
+<script id="ww-ux002-kakao-script">
+(function () {
+  try {
+    var ua = navigator.userAgent || "";
+    if (!/KAKAOTALK/i.test(ua)) return; /* 일반 크롬·사파리·PC에서는 절대 미노출 */
+    var KEY = "wiwi_kakao_esc_closed";
+    var closed = false;
+    try { closed = sessionStorage.getItem(KEY) === "1"; } catch (e) {}
+    var bar = document.getElementById("kakaoEscBanner");
+    if (!bar || closed) return;
+    document.body.classList.add("kakao-inapp");
+    var syncH = function () { try { document.documentElement.style.setProperty("--kakao-esc-h", bar.offsetHeight + "px"); } catch (e) {} };
+    syncH();
+    window.addEventListener("resize", syncH);
+    setTimeout(syncH, 300);
+    var link = document.getElementById("kakaoEscOpen");
+    var target = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href);
+    if (link) {
+      link.setAttribute("href", target);
+      link.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        try { location.href = target; } catch (e) {}
+        setTimeout(function () {
+          try { if (typeof pwaToast === "function") pwaToast("안 열리면 우측 메뉴(⋮) → '다른 브라우저로 열기'"); } catch (e) {}
+        }, 1200);
+      });
+    }
+    var x = document.getElementById("kakaoEscClose");
+    if (x) x.addEventListener("click", function () {
+      try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+      document.body.classList.remove("kakao-inapp");
+      try { bar.style.display = "none"; } catch (e) {}
+    });
+  } catch (e) {}
 })();
 </script>
 </body>
