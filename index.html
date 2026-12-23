@@ -6745,7 +6745,11 @@ function cvsSorted(rows) {
   var arr = rows.slice();
   var price = function (r) { var p = cvsMainPrice(r.it); return p == null ? 9e18 : p; };
   if (cvsSort === "priceAsc") arr.sort(function (a, b) { return (price(a) - price(b)) || (a.stIdx - b.stIdx); });
-  else if (cvsSort === "priceDesc") arr.sort(function (a, b) { return (price(b) - price(a)) || (a.stIdx - b.stIdx); });
+  else if (cvsSort === "priceDesc") arr.sort(function (a, b) {
+    var pa = cvsMainPrice(a.it), pb = cvsMainPrice(b.it);
+    if ((pa == null) !== (pb == null)) return pa == null ? 1 : -1; /* 가격 미확인은 항상 맨 뒤 */
+    return ((pb || 0) - (pa || 0)) || (a.stIdx - b.stIdx);
+  });
   else arr.sort(function (a, b) {
     var ra = sjPopularRank(a.it), rb = sjPopularRank(b.it);
     if ((ra == null) !== (rb == null)) return ra == null ? 1 : -1;
