@@ -870,6 +870,9 @@ body.v7img-blend .r5-thumb img{mix-blend-mode:multiply}
 .crumbs .cr-home{color:#4B5563;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .crumbs .cr-sep{color:#C4C8CE;font-weight:600}
 .crumbs .cr-cur{color:#4B5563}
+/* seq 116560: 경로 2·3단계 클릭 가능 표시(hover 밑줄 + 커서) — 기존 색·크기는 유지 */
+.crumbs .cr-btn{background:none;border:0;padding:0;margin:0;font:inherit;letter-spacing:inherit;color:#4B5563;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+.crumbs .cr-btn:hover,.crumbs .cr-btn:focus-visible{text-decoration:underline;text-underline-offset:2px;color:#111827}
 .jump-tabs{position:sticky;top:52px;z-index:55;display:flex;gap:6px;overflow-x:auto;margin:0;padding:8px 16px;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.3) blur(10px);-webkit-backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid var(--line);scrollbar-width:none}
 .jump-tabs::-webkit-scrollbar{display:none}
 .jt-btn{flex:none;display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:#fff;color:#4B5563;font-size:12px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
@@ -2673,16 +2676,21 @@ function rowsFor(w) {
     function done(ok) {
       frame.classList.add(ok ? 'loaded' : 'error');
       if (!ok) {
-        img.style.display = 'none';
+        /* IMG-001: 깨진 <img>는 인라인 !important로 숨겨(스타일시트의 display:block !important 무력화)
+           alt 텍스트·깨진 아이콘이 '실사 확인 중' 안내와 겹치지 않게 한다 */
+        try { img.style.setProperty('display', 'none', 'important'); } catch (e) { img.style.display = 'none'; }
+        img.setAttribute('data-broken', '1');
+        img.removeAttribute('alt');
+        img.removeAttribute('src');
         var sub = frame.querySelector('.ph-sub');
         if (sub) sub.textContent = '이미지를 불러올 수 없어 실사 확인 중으로 표시합니다';
       }
     }
     img.addEventListener('load', function () { done(true); }, { once: true });
     img.addEventListener('error', function () { done(false); }, { once: true });
-    img.src = p.url || '';
-    if (!p.url) done(false);
-    else if (img.complete) done(img.naturalWidth > 0);
+    if (!p.url) { done(false); return; }
+    img.src = p.url;
+    if (img.complete) done(img.naturalWidth > 0);
 
   }
 
@@ -3768,11 +3776,12 @@ function rowsFor(w) {
   function renderCrumbs(w) {
     var el = document.getElementById('crumbNav');
     if (!el) return;
-    var out = ['<button type="button" class="cr-home" id="crumbHome">홈</button>'];
+    el.setAttribute('data-id', String(w.id || ''));
+    var out = ['<button type="button" class="cr-home" id="crumbHome" data-crumb="home">홈</button>'];
     var cat = String((topChipLabels(w)[0] || w.type || '')).trim();
-    if (cat) out.push('<span class="cr-sep" aria-hidden="true">›</span><span class="cr-cur">' + esc(cat) + '</span>');
+    if (cat) out.push('<span class="cr-sep" aria-hidden="true">›</span><button type="button" class="cr-cur cr-btn" data-crumb="cat" data-cat="' + esc(String(w.cat || '').trim()) + '">' + esc(cat) + '</button>');
     var reg = String(w.region || '').trim();
-    if (reg) out.push('<span class="cr-sep" aria-hidden="true">›</span><span class="cr-cur">' + esc(reg) + '</span>');
+    if (reg) out.push('<span class="cr-sep" aria-hidden="true">›</span><button type="button" class="cr-cur cr-btn" data-crumb="region" data-region="' + esc(reg) + '">' + esc(reg) + '</button>');
     el.innerHTML = out.join('');
   }
   function jumpTopOffset() {
@@ -3809,7 +3818,26 @@ function rowsFor(w) {
   function bindJumpTabs() {
     var bar = document.getElementById('jumpTabs');
     var cr = document.getElementById('crumbNav');
-    if (cr) cr.addEventListener('click', function (e) { var t = e.target; if (t && t.id === 'crumbHome') goHome(); });
+    if (cr) cr.addEventListener('click', function (e) {
+      var t = e.target;
+      var c = t && t.closest ? t.closest('[data-crumb]') : null;
+      if (!c) return;
+      var k = c.getAttribute('data-crumb');
+      if (k === 'home') { goHome(); return; }
+      var wid = cr.getAttribute('data-id') || '';
+      if (k === 'cat') {
+        var ck = c.getAttribute('data-cat') || '';
+        if (window.__WIWI_EMBED__) { wiwiHostPost({ type: 'wiwi-crumb-cat', id: wid, cat: ck, label: c.textContent || '' }); return; }
+        try { location.href = (CONFIG && CONFIG.mainUrl) ? CONFIG.mainUrl : 'index.html'; } catch (err) { location.href = 'index.html'; }
+        return;
+      }
+      if (k === 'region') {
+        var rg = c.getAttribute('data-region') || '';
+        if (window.__WIWI_EMBED__) { wiwiHostPost({ type: 'wiwi-crumb-region', id: wid, region: rg }); return; }
+        try { location.href = (CONFIG && CONFIG.mainUrl) ? CONFIG.mainUrl : 'index.html'; } catch (err) { location.href = 'index.html'; }
+        return;
+      }
+    });
     if (!bar) return;
     bar.addEventListener('click', function (e) {
       var b = e.target && e.target.closest ? e.target.closest('.jt-btn') : null;
@@ -4264,6 +4292,34 @@ document.addEventListener('keydown', function(e){
     var c = t.closest('.ww-contact-link');
     if (c) { e.preventDefault(); post({ type: 'wiwi-open-contact' }); return; }
   }, true);
+})();
+</script>
+<style>
+/* IMG-001: 깨진 이미지는 숨겨 alt/깨진 아이콘이 '실사 확인 중' 안내·카드와 겹치지 않게 */
+.photo-frame img[data-broken="1"], .photo-frame.error #bottleImg,
+img.ww-img-broken, img[data-broken="1"]{display:none !important;visibility:hidden !important}
+</style>
+<script>
+(function(){
+  /* IMG-001: 이미지 로드 실패(error 이벤트) 시 깨진 <img>를 숨긴다 */
+  function wwHideBrokenImg(el){
+    if (!el || el.tagName !== 'IMG') return;
+    if (el.id === 'bottleImg') return; /* 상단 병 이미지는 renderPhoto의 done(false)가 처리 */
+    try { el.style.setProperty('display', 'none', 'important'); } catch (e) { el.style.display = 'none'; }
+    el.classList.add('ww-img-broken');
+    el.setAttribute('data-broken', '1');
+    try { el.removeAttribute('alt'); } catch (e) {}
+    try { el.removeAttribute('src'); } catch (e) {}
+  }
+  window.__wwHideBrokenImg = wwHideBrokenImg;
+  document.addEventListener('error', function (e) { wwHideBrokenImg(e.target); }, true);
+  /* 이미 캡처 전에 로드 실패해 남아 있는 이미지 정리 */
+  try {
+    document.querySelectorAll('img').forEach(function (el) {
+      if (el.id === 'bottleImg') return;
+      if (el.complete && el.getAttribute('src') && el.naturalWidth === 0) wwHideBrokenImg(el);
+    });
+  } catch (e) {}
 })();
 </script>
 </body>
