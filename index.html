@@ -2325,6 +2325,10 @@ body.subview-open .topbar{
   color:#FFFFFF;font-size:13px;font-weight:800;line-height:1;
   display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
 }
+/* 2026-12-23 (대표님): 검색창 브라우저 기본 지우기(파란 X) 숨김 */
+.sl-input::-webkit-search-cancel-button,.sl-input::-webkit-search-decoration,.sl-input::-webkit-search-results-button,.sl-input::-webkit-search-results-decoration,
+.search-input::-webkit-search-cancel-button,.search-input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none;}
+.sl-top .search-ac{left:14px;right:14px;top:calc(100% + 2px);z-index:30;}
 .sl-meta{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:12px 16px;border-bottom:1px solid #F3F4F6;
@@ -9634,6 +9638,7 @@ document.addEventListener('keydown', function(e){
       <button type="button" class="sl-iconbtn" id="slHomeBtn" aria-label="홈으로">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4V14h-5v6.5h-4A1.5 1.5 0 0 1 4 19v-8.5z"/></svg>
       </button>
+      <div class="search-ac" id="slAc" hidden role="listbox" aria-label="위스키 자동완성"></div>
     </div>
     <div class="sl-meta">
       <div class="sl-count" id="slCount">총 <b>0</b>개</div>
@@ -9779,6 +9784,8 @@ document.addEventListener('keydown', function(e){
     var recSub = document.getElementById('slRecSub');
     if (!wrap || !listEl || typeof ITEMS === 'undefined') return;
 
+    var _slAc = document.getElementById('slAc');
+    if (_slAc) { _slAc.hidden = true; _slAc.innerHTML = ''; }
     var q = String(raw || '').trim();
     slQuery = q;
     wrap.classList.toggle('sl-idle', !q);
@@ -9963,6 +9970,7 @@ document.addEventListener('keydown', function(e){
     if (clr) clr.addEventListener('click', function(){
       if (slIn) { slIn.value = ''; slIn.focus(); }
       if (si) si.value = '';
+      var _ca = document.getElementById('slAc'); if (_ca) { _ca.hidden = true; _ca.innerHTML = ''; }
     });
     if (slIn) {
       slIn.addEventListener('keydown', function(e){
@@ -9972,6 +9980,69 @@ document.addEventListener('keydown', function(e){
           if (v) { renderSearchLanding(v); try { slIn.blur(); } catch(err){} }
         }
       });
+    }
+    // 2026-12-23 (대표님): 검색 랜딩 검색창 자동완성 (헤더 자동완성과 같은 규칙: 별칭·오타·초성)
+    var slAc = document.getElementById('slAc');
+    if (slIn && slAc) {
+      var SL_CHO = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+      var slToCho = function(str){ var out = ""; for (var i=0;i<str.length;i++){ var c = str.charCodeAt(i); out += (c >= 0xAC00 && c <= 0xD7A3) ? SL_CHO[Math.floor((c - 0xAC00) / 588)] : str[i]; } return out; };
+      var slAcEsc = function(v){ return String(v == null ? "" : v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); };
+      var slAcHide = function(){ slAc.hidden = true; slAc.innerHTML = ""; };
+      var slAcRender = function(raw){
+        var q = String(raw || "").trim();
+        if (!q) { slAcHide(); return; }
+        var qn = slNorm(q);
+        var qa = slNorm(slApplyAlias(qn));
+        var qs = [qn]; if (qa && qs.indexOf(qa) < 0) qs.push(qa);
+        var isCho = /^[ㄱ-ㅎ]+$/.test(qn);
+        var map = {};
+        for (var i = 0; i < ITEMS.length; i++) {
+          var it = ITEMS[i]; if (!it || !it.name) continue;
+          var pid = it.pid || ("n:" + slNorm(it.name));
+          var nn = slNorm(it.name);
+          var hit = false;
+          for (var k = 0; k < qs.length; k++) { if (qs[k] && nn.indexOf(qs[k]) >= 0) { hit = true; break; } }
+          if (!hit && isCho && slToCho(nn).indexOf(qn) >= 0) hit = true;
+          if (!hit) continue;
+          var price = (typeof it.price === "number" && it.price > 0) ? it.price : 0;
+          if (!map[pid]) map[pid] = { pid: pid, itemId: it.id, name: it.name, cat: it.cat || "", price: price, count: 1, starts: nn.indexOf(qn) === 0 };
+          else { map[pid].count++; if (price && (!map[pid].price || price < map[pid].price)) map[pid].price = price; }
+        }
+        var rows = Object.keys(map).map(function(kk){ return map[kk]; });
+        rows.sort(function(a, b){ if (a.starts !== b.starts) return a.starts ? -1 : 1; return b.count - a.count || a.name.localeCompare(b.name, "ko"); });
+        rows = rows.slice(0, 12);
+        if (!rows.length) { slAcHide(); return; }
+        slAc.innerHTML = rows.map(function(r){
+          var img = slImg(r.pid);
+          var thumb = img ? '<img class="search-ac-thumb" src="' + slAcEsc(img) + '" alt="">' : '<div class="search-ac-thumb" style="display:flex;align-items:center;justify-content:center;font-size:15px;">🥃</div>';
+          var sub = (r.cat ? "위스키 &gt; " + slAcEsc(r.cat) + " · " : "") + "판매처 " + r.count + "곳";
+          return '<button type="button" class="search-ac-item" data-sl-ac-pid="' + slAcEsc(r.pid) + '" data-sl-ac-iid="' + slAcEsc(r.itemId == null ? "" : r.itemId) + '" data-sl-ac-name="' + slAcEsc(r.name) + '">'
+            + thumb
+            + '<div class="search-ac-main"><div class="search-ac-name">' + slAcEsc(r.name) + '</div><div class="search-ac-sub">' + sub + '</div></div>'
+            + (r.price ? '<div class="search-ac-price">' + r.price.toLocaleString("ko-KR") + '원~</div>' : '')
+            + '</button>';
+        }).join("");
+        slAc.hidden = false;
+      };
+      var slAcDeb = null;
+      slIn.addEventListener("input", function(){ clearTimeout(slAcDeb); slAcDeb = setTimeout(function(){ slAcRender(slIn.value); }, 50); });
+      slIn.addEventListener("focus", function(){ if (slIn.value.trim()) slAcRender(slIn.value); });
+      slIn.addEventListener("keydown", function(e){ if (e.key === "Escape") slAcHide(); });
+      slAc.addEventListener("click", function(e){
+        var btn = e.target.closest(".search-ac-item"); if (!btn) return;
+        var name = btn.getAttribute("data-sl-ac-name") || "";
+        var pid = btn.getAttribute("data-sl-ac-pid") || "";
+        var iid = btn.getAttribute("data-sl-ac-iid") || "";
+        slAcHide();
+        try { slIn.value = name; } catch(err){}
+        if (si) si.value = name;
+        try { slIn.blur(); } catch(err){}
+        if (pid) slOpenDetail(pid, iid);
+      });
+      document.addEventListener("click", function(e){
+        if (!e.target.closest || !e.target.closest("#searchLanding .sl-top")) slAcHide();
+      });
+      wrap.addEventListener("scroll", function(){ if (!slAc.hidden) slAcHide(); }, { passive: true });
     }
     wrap.addEventListener('click', function(e){
       var sbtn = e.target.closest('.sl-sortbtn');
