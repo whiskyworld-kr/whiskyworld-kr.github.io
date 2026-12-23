@@ -3496,44 +3496,33 @@ body.kakao-inapp .pwa-banner, body.kakao-inapp .pwa-hint{display:none !important
   document.addEventListener('error', function (e) { wwHideBrokenImg(e.target); }, true);
 })();
 </script>
-<!-- 2026-12-23 최종 확정: ① 흰 바탕 + 파비콘 로고 1.0초 → ② 9:19.5 사진 스플래시 2.2초 → 페이드아웃(0.28s) (총 3.2초) -->
+<!-- 2026-12-24 수정: 9:19.5 사진 스플래시 2.2초 → 페이드아웃(0.28s) (1초 로고 화면 제거) -->
 <div id="wwSplash" aria-hidden="true" style="position:fixed;inset:0;z-index:999999;background:#FFFFFF;overflow:hidden;transition:opacity .28s ease;">
-  <div id="wwSplashLogo" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#FFFFFF;">
-    <img src="./img/site/favicon.png" alt="WW" width="108" height="108" style="width:108px;height:108px;border-radius:26px;box-shadow:0 14px 36px rgba(15,23,42,.16);display:block;" />
-  </div>
-  <img id="wwSplashPhoto" src="./img/site/ww-splash-9x19-5.webp" alt="" width="1080" height="2340" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100dvh;object-fit:cover;object-position:center;display:block;opacity:0;" />
+  <img id="wwSplashPhoto" src="./img/site/ww-splash-9x19-5.webp" alt="위스키월드" width="1080" height="2340" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100dvh;object-fit:cover;object-position:center;display:block;" />
 </div>
 <script>
 (function(){
   var el = document.getElementById('wwSplash');
   if (!el) return;
-  var logo = document.getElementById('wwSplashLogo');
   var photo = document.getElementById('wwSplashPhoto');
-  var t0 = Date.now();
-  var STEP2_AT = 1000;   /* 1단계: 흰 바탕 + 파비콘 로고 1.0초 */
-  var END_AT = 3200;     /* 2단계: 사진 스플래시 2.2초 → 총 3.2초 */
+  var END_AT = 2200;     /* 사진 스플래시 2.2초 */
   var FADE = 300;        /* opacity .28s + 여유 */
-  var ready = !!(photo && photo.complete && photo.naturalWidth > 0);
-  var shown = false;
   try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
-  function reveal() {
-    if (shown || !ready) return;
-    shown = true;
-    if (logo) logo.style.display = 'none';
-    if (photo) photo.style.opacity = '1';
-  }
-  if (photo) {
-    photo.addEventListener('load', function(){ ready = true; if (Date.now() - t0 >= STEP2_AT) reveal(); });
-    photo.addEventListener('error', function(){ ready = false; });
-  }
   function finish() {
     try { document.documentElement.style.overflow = ''; } catch (e) {}
     el.style.opacity = '0';
     el.style.pointerEvents = 'none';
     setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, FADE);
   }
-  setTimeout(reveal, Math.max(0, STEP2_AT - (Date.now() - t0)));
-  setTimeout(finish, Math.max(0, END_AT - (Date.now() - t0)));
+  var started = false;
+  function start() { if (started) return; started = true; setTimeout(finish, END_AT); }
+  if (photo && !(photo.complete && photo.naturalWidth > 0)) {
+    photo.addEventListener('load', start, { once: true });
+    photo.addEventListener('error', start, { once: true });
+    setTimeout(start, 2500);
+  } else {
+    start();
+  }
 })();
 </script>
 
