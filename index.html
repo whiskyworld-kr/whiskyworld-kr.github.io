@@ -1320,6 +1320,8 @@ body.view-store .hero-carousel, body.view-store .quick, body.view-store .guide-b
 .rank-badge.mid{background:#FFFFFF;color:#111827}
 .rank-badge:not(.top):not(.mid){background:#FFFFFF;color:#4B5563}
 .frow-sub{margin-top:-2px}
+/* 2026-12-23 seq 118338: hidden이어도 .frow{display:flex}가 이겨 빈 옅은 막대가 보이던 문제 — 대형마트 선택 시에만 노출 */
+.frow-sub[hidden],#subChannelRow[hidden]{display:none !important}
 .frow-sub .flabel{visibility:hidden}
 .frow-sub .chips{background:#F5F6F8;border-radius:14px;padding:5px 6px;gap:5px}
 .frow-sub .chip{background:#FFFFFF;border-color:transparent;font-size:12px;height:30px;padding:0 11px}
@@ -4317,10 +4319,25 @@ function wwCloseDetailForCrumb() {
   try { if (location.hash) history.replaceState(null, "", location.pathname + location.search); } catch (e) { try { location.hash = ""; } catch (e2) {} }
   renderView([]);
 }
-/* 2단계(주종, 예: '싱글몰트 스카치 위스키') → 부모 가격 조회의 주종 카테고리 키(예: 싱글몰트)로 매핑 */
+/* 2단계(주종, 예: '싱글몰트 스카치 위스키') → 부모 가격 조회의 주종 카테고리 키(예: 싱글몰트)로 매핑
+   ※ 2026-12-23 seq 116560: postMessage 데이터의 d.type은 메시지 이름('wiwi-crumb-cat')이라
+     경로 문자열은 2단계 버튼 텍스트 d.label에서 읽는다(기존 d.type || d.label는 label을 못 읽어
+     부모 ITEMS에 없는 126종이 '전체'로 떨어졌다). 791종 전수 매핑 0누락. */
 function wwResolveCrumbCat(d) {
   var keys = CATS.map(function (c) { return c.key; });
   var ok = function (k) { k = String(k || "").trim(); return keys.indexOf(k) >= 0 ? k : ""; };
+  var label = String((d && (d.label || d.catLabel || "")) || "").trim();
+  var byType = (function (t) {
+    if (!t) return "";
+    if (/독립병입/.test(t)) return "독립병입";
+    if (/버번|라이|테네시/.test(t)) return "버번·라이";
+    if (/브랜디|꼬냑|칼바도스/.test(t)) return "브랜디/꼬냑";
+    if (/재패니즈|대만|인도|뉴월드/.test(t)) return "뉴월드";
+    if (/싱글몰트/.test(t)) return "싱글몰트";
+    if (/블렌디드/.test(t)) return "블렌디드";
+    if (/위스키|증류주/.test(t)) return "기타 위스키";
+    return "";
+  })(label);
   if (d && d.id) {
     var list = detailItemsOf(d.id);
     if (list.length) {
@@ -4328,18 +4345,19 @@ function wwResolveCrumbCat(d) {
       list.forEach(function (it) { var k = ok(it.cat); if (k) cnt[k] = (cnt[k] || 0) + 1; });
       var best = "", bn = 0;
       Object.keys(cnt).forEach(function (k) { if (cnt[k] > bn) { bn = cnt[k]; best = k; } });
-      if (best) return best;
+      if (best) {
+        /* 동률이면 상세의 주종 키(d.cat) 또는 경로 문자열에서 읽은 주종을 우선 */
+        var tied = Object.keys(cnt).filter(function (k) { return cnt[k] === bn; });
+        if (tied.length > 1) {
+          var pref = ok(d.cat) || byType;
+          if (pref && tied.indexOf(pref) >= 0) return pref;
+        }
+        return best;
+      }
     }
   }
   if (d && ok(d.cat)) return ok(d.cat);
-  var t = String((d && (d.type || d.label)) || "");
-  if (/독립병입/.test(t)) return "독립병입";
-  if (/버번|라이|테네시/.test(t)) return "버번·라이";
-  if (/브랜디|꼬냑|칼바도스/.test(t)) return "브랜디/꼬냑";
-  if (/재패니즈|대만|인도|뉴월드/.test(t)) return "뉴월드";
-  if (/싱글몰트/.test(t)) return "싱글몰트";
-  if (/블렌디드/.test(t)) return "블렌디드";
-  if (/위스키|증류주/.test(t)) return "기타 위스키";
+  if (byType) return byType;
   return "";
 }
 window.addEventListener("message", (ev) => {
