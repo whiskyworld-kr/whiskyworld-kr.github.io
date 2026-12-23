@@ -796,6 +796,8 @@ body.v7img-blend .r5-thumb img{mix-blend-mode:multiply}
 .seller-link:active .seller{text-decoration:underline}
 #topList .srow .seller-sub{font-weight:700}
 .top-ctl{margin:2px 0 6px}
+/* UI-FAB-001: 우측 하단 플로팅 버튼(#deShareBtn·#fabTop)이 가격 우측 숫자를 가리지 않게 안전 여백 확보 */
+#topSec .srow, #rows .srow{padding-right:52px}
 /* 최상단 이동 FAB — 하단 고정 CTA(#ctaBtn)와 겹치지 않게 위로 */
 .fab-top{position:fixed;z-index:65;right:max(14px, calc(50% - 215px + 14px));bottom:calc(86px + env(safe-area-inset-bottom));width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:#fff;color:#111;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(17,17,17,.16);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .18s ease, transform .18s ease, visibility .18s;cursor:pointer}
 .fab-top.show{opacity:1;visibility:visible;transform:translateY(0)}
@@ -1894,7 +1896,7 @@ footer, .legal, .ww-footer{
       </div>
       <div class="top-ctl" id="topCtl">
         <label class="top-chk" for="topGroupChk"><input type="checkbox" id="topGroupChk"><span>같은 가격 묶어보기</span></label>
-        <span class="top-sort-wrap"><select id="topSortSel" aria-label="판매처별 금액 비교 정렬"><option value="price" selected>낮은 가격순</option><option value="latest">최신순</option><option value="nearby">가까운 순</option></select><span class="top-sort-arw" aria-hidden="true">▾</span></span>
+        <span class="top-sort-wrap"><select id="topSortSel" aria-label="판매처별 금액 비교 정렬"><option value="price" selected>낮은 가격순</option><option value="general">일반가순(조건 제외)</option><option value="latest">최신순</option><option value="nearby">가까운 순</option></select><span class="top-sort-arw" aria-hidden="true">▾</span></span>
       </div>
       <p class="top-near-msg" id="topNearMsg" role="status" hidden></p>
       <div class="top-list" id="topList"></div>
@@ -3707,7 +3709,7 @@ function rowsFor(w) {
   }
 
   /* TOP 5 후보: 최저가 행 + 최근 120일 내 확인 가격(판매처 브랜드별 1건, 가격 오름차순) */
-  function topRowPool(w) {
+  function topRowPool(w, generalSort) {
     var all = saleRows(w);
     var wp = all.filter(function (r) { return r.price != null; });
     var cb = w.current_best || {};
@@ -3727,12 +3729,16 @@ function rowsFor(w) {
       list.push(cbr); usedKey[cbr._key] = 1; usedSeller[brandKeyOf(cbr)] = 1;
 
     }
-    /* LINK-003: 정렬·TOP 배지는 일반 최저가(조건 없는 확인가) 기준 — 체감가 행은 할인 전 기준가로 비교 */
+    /* SORT-001: 기본 '낮은 가격순'은 화면에 크게 보이는 표시가(r.price) 기준.
+       '일반가순(조건 제외)' 옵션일 때만 LINK-003 일반 최저가(조건 없는 확인가·조건부 행은 할인 전 origPrice) 기준과 floor 게이트 적용 */
     var cand = wp.filter(function (r) {
-      var gp = wwRowGeneralPrice(r);
-      return gp >= floor && daysSince(r.date) <= TOP_WINDOW && !usedKey[r._key];
+      if (daysSince(r.date) > TOP_WINDOW || usedKey[r._key]) return false;
+      if (!generalSort) return true;
+      return wwRowGeneralPrice(r) >= floor;
     });
-    cand.sort(function (a, b) { return ((wwRowGeneralPrice(a) || huge()) - (wwRowGeneralPrice(b) || huge())) || (parseDate(b.date) - parseDate(a.date)); });
+    cand.sort(generalSort
+      ? function (a, b) { return ((wwRowGeneralPrice(a) || huge()) - (wwRowGeneralPrice(b) || huge())) || (parseDate(b.date) - parseDate(a.date)); }
+      : function (a, b) { return ((a.price == null ? huge() : a.price) - (b.price == null ? huge() : b.price)) || (parseDate(b.date) - parseDate(a.date)); });
     for (var i = 0; i < cand.length; i++) {
       var k = brandKeyOf(cand[i]);
       if (usedSeller[k]) continue;
@@ -3829,7 +3835,8 @@ function rowsFor(w) {
     }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 });
   }
   function topRows(w, includeAll) {
-    var pool = topRowPool(w);
+    var generalSort = (state.topSort === 'general');
+    var pool = topRowPool(w, generalSort);
     var nearby = (state.topSort === 'nearby' && state.near);
     if (nearby) pool.forEach(function (r) { r._dist = rowDist(r); });
     var groups = [];
@@ -3863,6 +3870,12 @@ function rowsFor(w) {
       if (g.gprice == null) g.gprice = g.price;
     });
     if (state.topSort === 'price') {
+      /* SORT-001: 낮은 가격순 = 화면에 크게 보이는 표시가(r.price/체감가) 오름차순 — 메인 #browse와 기준 통일 */
+      groups.sort(function (a, b) {
+        return ((a.price == null ? huge() : a.price) - (b.price == null ? huge() : b.price)) || (parseDate(b.date) - parseDate(a.date)) || ((a.gprice == null ? huge() : a.gprice) - (b.gprice == null ? huge() : b.gprice));
+      });
+    } else if (state.topSort === 'general') {
+      /* 일반가순(조건 제외) = LINK-003 일반 최저가(조건 없는 확인가) 기준 */
       groups.sort(function (a, b) {
         return ((a.gprice == null ? huge() : a.gprice) - (b.gprice == null ? huge() : b.gprice)) || ((a.price == null ? huge() : a.price) - (b.price == null ? huge() : b.price)) || (parseDate(b.date) - parseDate(a.date));
       });
@@ -4800,7 +4813,7 @@ function rowsFor(w) {
       if (t.id === 'topGroupChk') { state.topGroup = !!t.checked; state.topOpen = {}; state.sort = (state.topSort === 'latest' ? 'latest' : 'price'); if (state.expanded) renderAllRows(cur()); renderTop(cur()); return; }
       if (t.id === 'topSortSel') {
         if (t.value === 'nearby') { startNearbySort(); return; }
-        state.topSort = (t.value === 'latest') ? 'latest' : 'price';
+        state.topSort = (t.value === 'latest') ? 'latest' : (t.value === 'general' ? 'general' : 'price');
         state.near = null; state.nearMsg = '';
         renderTop(cur()); return;
       }
