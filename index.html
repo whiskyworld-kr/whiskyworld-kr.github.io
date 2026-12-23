@@ -3636,6 +3636,67 @@ body.kakao-inapp .pwa-banner, body.kakao-inapp .pwa-hint{display:none !important
         <p class="wg-note">가능 매장은 배지와 7% 적용 체감가가 자동 계산됩니다</p>
       </article>
 
+      <style>
+      /* ══ 시안: #guidePage 「홈 화면에 추가」 5번째 카드 (wg-card 스타일 연장) ══ */
+      #guidePage .wgp-card{padding-bottom:16px}
+      #guidePage .wgp-toggle{display:flex;gap:4px;margin:0 auto 12px;padding:4px;border-radius:999px;background:#F1F5F9;border:1px solid #E2E8F0;max-width:300px}
+      #guidePage .wgp-tab{flex:1;height:36px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:-.02em;color:#64748B;background:transparent;border:0;cursor:pointer;white-space:nowrap}
+      #guidePage .wgp-tab.active{background:#0F172A;color:#FFFFFF;box-shadow:0 2px 6px rgba(15,23,42,.22)}
+      #guidePage .wgp-panel{display:block}
+      #guidePage .wgp-panel[hidden]{display:none}
+      #guidePage .wgp-platform{margin:0 2px 8px;font-size:12.5px;font-weight:800;color:#B45309;text-align:left;letter-spacing:-.01em}
+      #guidePage .wgp-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+      #guidePage .wgp-step{display:flex;flex-direction:column;gap:5px;padding:7px 7px 9px;border:1px solid #E2E8F0;border-radius:14px;background:#F8FAFC;text-align:left}
+      #guidePage .wgp-art{display:block;width:100%;aspect-ratio:146/86;height:auto;border-radius:10px;overflow:hidden;background:#FFFFFF;border:1px solid #E2E8F0}
+      #guidePage .wgp-art .wgp-tile{display:block;width:100%;height:100%;object-fit:cover}
+      #guidePage .wgp-head{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:#0F172A;line-height:1.3}
+      #guidePage .wgp-num{flex:none;width:17px;height:17px;border-radius:50%;background:#EA580C;color:#FFFFFF;font-size:10.5px;font-weight:800;display:inline-grid;place-items:center;line-height:1;font-style:normal}
+      #guidePage .wgp-desc{font-size:11.5px;font-weight:500;line-height:1.42;color:#475569;word-break:keep-all}
+      #guidePage .wgp-note{margin:12px 0 0;font-size:12px;font-weight:600;color:#475569;line-height:1.45;text-align:center;word-break:keep-all}
+      </style>
+      
+      <!-- 4번째 .wg-card 뒤, .wg-cta 앞에 삽입 -->
+      
+      <article class="wg-card wgp-card" id="wgPwaCard" aria-labelledby="wgpTitle">
+        <span class="wg-chip">홈 화면에 추가</span>
+        <h3 class="wg-h" id="wgpTitle">홈 화면에 <em>WW 아이콘</em>을 추가하고<br>앱처럼 1초 만에 사용하세요</h3>
+        <div class="wgp-toggle" role="tablist" aria-label="기기 선택">
+          <button type="button" role="tab" class="wgp-tab active" data-os="android" aria-selected="true">Android</button>
+          <button type="button" role="tab" class="wgp-tab" data-os="ios" aria-selected="false">iPhone · iPad</button>
+        </div>
+        <div class="wgp-panel" data-panel="ios" hidden>
+          <p class="wgp-platform">iPhone · iPad (Safari)</p>
+          <ol class="wgp-steps"><li class="wgp-step"><span class="wgp-art"><img class="wgp-tile" src="./img/site/guide-pwa-ios-1.webp" alt="Safari 하단 툴바의 공유 버튼 강조" width="584" height="344" loading="lazy"></span><span class="wgp-head"><i class="wgp-num">1</i><strong>공유 버튼 누르기</strong></span><span class="wgp-desc">Safari 하단 중앙의 공유 버튼(↑)을 누르세요.</span></li><li class="wgp-step"><span class="wgp-art"><img class="wgp-tile" src="./img/site/guide-pwa-ios-2.webp" alt="공유 시트에서 홈 화면에 추가 항목 강조" width="584" height="344" loading="lazy"></span><span class="wgp-head"><i class="wgp-num">2</i><strong>‘홈 화면에 추가’ 선택</strong></span><span class="wgp-desc">메뉴를 아래로 내려 ‘홈 화면에 추가’를 선택하세요.</span></li><li class="wgp-step"><span class="wgp-art"><img class="wgp-tile" src="./img/site/guide-pwa-ios-3.webp" alt="홈 화면에 추가 다이얼로그의 추가 버튼 강조" width="584" height="344" loading="lazy"></span><span class="wgp-head"><i class="wgp-num">3</i><strong>‘추가’ 누르기</strong></span><span class="wgp-desc">오른쪽 위 ‘추가’를 누르면 홈 화면에 아이콘이 생겨요.</span></li><li class="wgp-step"><span class="wgp-art"><img class="wgp-tile" src="./img/site/guide-pwa-ios-4.webp" alt="iOS 홈 화면에 생긴 위스키월드 아이콘 강조" width="584" height="344" loading="lazy"></span><span class="wgp-head"><i class="wgp-num">4</i><strong>WW 아이콘 생성</strong></span><span class="wgp-desc">홈 화면에 생긴 WW 아이콘을 누르면 앱처럼 바로 열려요.</span></li></ol>
+        </div>
+        <div class="wgp-panel" data-panel="android">
+          <p class="wgp-platform">Android (Chrome)</p>
+          <ol class="wgp-steps"><li class="wgp-step"><span class="wgp-art"><img class="wgp-tile" src="./img/site/guide-pwa-and-1.webp" alt="Chrome 주소창 오른쪽 점 세 개 메뉴 강조" width="584" height="344" loading="lazy"></span><span class="wgp-head"><i class="wgp-num">1</i><strong>⋮ 메뉴 누르기</strong></span><span class="wgp-desc">Chrome 주소창 오른쪽 ⋮ 메뉴를 누르세요.</span></li><li class="wgp-step"><span class="wgp-art"><img class="wgp-tile" src="./img/site/guide-pwa-and-2.webp" alt="Chrome 메뉴에서 홈 화면에 추가 항목 강조" width="584" height="344" loading="lazy"></span><span class="wgp-head"><i class="wgp-num">2</i><strong>‘홈 화면에 추가’ 선택</strong></span><span class="wgp-desc">‘홈 화면에 추가’ 또는 ‘앱 설치’를 선택하세요.</span></li><li class="wgp-step"><span class="wgp-art"><img class="wgp-tile" src="./img/site/guide-pwa-and-3.webp" alt="홈 화면에 추가 다이얼로그의 추가 버튼 강조" width="584" height="344" loading="lazy"></span><span class="wgp-head"><i class="wgp-num">3</i><strong>‘추가’ 누르기</strong></span><span class="wgp-desc">‘추가’를 누르면 홈 화면에 아이콘이 생겨요.</span></li><li class="wgp-step"><span class="wgp-art"><img class="wgp-tile" src="./img/site/guide-pwa-and-4.webp" alt="Android 홈 화면에 생긴 위스키월드 아이콘 강조" width="584" height="344" loading="lazy"></span><span class="wgp-head"><i class="wgp-num">4</i><strong>WW 아이콘 생성</strong></span><span class="wgp-desc">홈 화면에 생긴 WW 아이콘을 누르면 앱처럼 바로 열려요.</span></li></ol>
+        </div>
+        <p class="wgp-note">카카오톡 안에서 열렸다면 ‘외부 브라우저로 열기’를 먼저 눌러 주세요. 아이폰은 Safari, 안드로이드는 Chrome으로 이어져요.</p>
+      </article>
+      
+      <script>
+      (function(){
+        var card = document.getElementById('wgPwaCard');
+        if (!card) return;
+        function select(os){
+          card.querySelectorAll('.wgp-tab').forEach(function(x){
+            var on = x.getAttribute('data-os') === os; x.classList.toggle('active', on); x.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          card.querySelectorAll('.wgp-panel').forEach(function(p){
+            var on = p.getAttribute('data-panel') === os; p.toggleAttribute('hidden', !on);
+          });
+        }
+        // 기본 활성 탭: Android 먼저 보이게 (대표님 지시)
+        select('android');
+        card.addEventListener('click', function(e){
+          var b = e.target.closest('.wgp-tab');
+          if (!b) return;
+          select(b.getAttribute('data-os'));
+        });
+      })();
+      </script>
+
       <button type="button" class="wg-cta" data-go-home aria-label="지금 최저가 찾으러 가기">지금 최저가 찾으러 가기 &nbsp;→</button>
     </div>
   </section>
