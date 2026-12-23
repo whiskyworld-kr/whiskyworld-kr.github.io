@@ -4,7 +4,7 @@
   "description": "오늘 뜬 마트·편의점·바틀샵·성지 위스키 최저가를 한눈에 보는 위스키월드",
   "start_url": "/",
   "scope": "/",
-  "display": "standalone",
+  "display": "fullscreen",
   "background_color": "#FFFFFF",
   "theme_color": "#FFFFFF",
   "icons": [
