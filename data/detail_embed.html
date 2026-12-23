@@ -3039,9 +3039,23 @@ function rowsFor(w) {
     if (/^이마트/.test(ch)) return '이마트';
     return '';
   }
+  /* 2026-12-23: 리쿼샵 6곳(와인앤모어·가자주류·스타보틀·보틀벙커·위스키파크·주류상회Be) 판매처 행 → 같은 창 #liquor=<샵명> 연결 */
+  function liquorPageOfRow(r) {
+    var ch = String((r && r.channel) || '').trim();
+    if (!ch) return '';
+    if (/보틀\s?벙커/.test(ch)) return '보틀벙커';
+    if (/위스키파크/.test(ch)) return '위스키파크';
+    if (/스타보틀/.test(ch)) return '스타보틀';
+    if (/가자주류/.test(ch)) return '가자주류';
+    if (/와인앤모어/.test(ch)) return '와인앤모어';
+    if (/주류상회Be/.test(ch)) return '주류상회Be';
+    return '';
+  }
   function rowDest(r) {
     var mp = martPageOfRow(r);
     if (mp) return { href: '#mart=' + encodeURIComponent(mp), label: mp + ' 매장 상세 보기', mart: mp };
+    var lp = liquorPageOfRow(r);
+    if (lp) return { href: '#liquor=' + encodeURIComponent(lp), label: lp + ' 리쿼샵 보기', liquor: lp };
     var sjId = findWwSeongjiId(r);
     if (sjId) {
       return { href: '#seongji-store=' + encodeURIComponent(sjId), label: '위스키 성지 매장 보기', storeId: sjId };
@@ -3241,6 +3255,8 @@ function rowsFor(w) {
       ? ('href="' + esc(dest.href) + '" data-store-id="' + esc(dest.storeId) + '"')
       : dest.mart
       ? ('href="' + esc(dest.href) + '" data-mart-page="' + esc(dest.mart) + '"')
+      : dest.liquor
+      ? ('href="' + esc(dest.href) + '" data-liquor-page="' + esc(dest.liquor) + '"')
       : ('href="' + esc(dest.href) + '" target="_blank" rel="noopener noreferrer"');
     return '<a class="seller-link" ' + attrs + ' aria-label="' + esc((sp.brand + (sp.branch ? ' ' + sp.branch : '')) + ' — ' + dest.label) + '" title="' + esc(dest.label) + '">'
       + nameHtml
@@ -4117,6 +4133,15 @@ function rowsFor(w) {
     ev.preventDefault();
     if (window.__WIWI_EMBED__) wiwiHostPost({ type: 'wiwi-open-mart', mart: mp });
     else { try { window.location.href = (CONFIG.mainUrl || 'index.html') + '#mart=' + encodeURIComponent(mp); } catch (e) {} }
+  });
+  document.addEventListener('click', function (ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest('[data-liquor-page]') : null;
+    if (!el) return;
+    var lp = el.getAttribute('data-liquor-page');
+    if (!lp) return;
+    ev.preventDefault();
+    if (window.__WIWI_EMBED__) wiwiHostPost({ type: 'wiwi-open-liquor', liquor: lp });
+    else { try { window.location.href = (CONFIG.mainUrl || 'index.html') + '#liquor=' + encodeURIComponent(lp); } catch (e) {} }
   });
     window.addEventListener('message', function (ev) {
       var d = ev.data;

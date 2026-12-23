@@ -19,6 +19,7 @@
 <title>위스키 월드 · 오늘의 위스키 최저가</title>
 <meta name="description" content="오늘 뜬 마트·편의점·바틀샵 위스키 최저가를 한눈에 보는 위스키 월드 가격 조회." />
 <link rel="canonical" href="https://whiskyworld.kr/" />
+<link rel="alternate" type="application/rss+xml" title="위스키월드 RSS" href="https://whiskyworld.kr/rss.xml" />
 <meta name="robots" content="index,follow" />
 <meta name="naver-site-verification" content="c635ec356b829b0114f8c95447588b01b1e80f6b" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1575974561365559"
@@ -231,6 +232,10 @@
   .chip small{font-size:11px;color:var(--dim);font-weight:500;display:inline-block;flex:none;min-width:24px;text-align:right;font-variant-numeric:tabular-nums}
   .chip.active{background:var(--text);border-color:var(--text);color:#fff}
   .chip.active small{color:rgba(255,255,255,.62)}
+  /* FIX-02: 활성 칩은 hover·focus-visible 상태에서도 어두운 배경 + 흰 글자 유지 */
+  .chip.active:hover,.chip.active:focus-visible{background:var(--text);border-color:var(--text);color:#fff}
+  .chip.active:hover small,.chip.active:focus-visible small{color:rgba(255,255,255,.62)}
+  .sj-area.active:hover,.sj-area.active:focus-visible{background:var(--accent);border-color:var(--accent);color:#fff}
   .archive-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 14px}
   .result-meta{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
   .result-meta b{color:var(--text);font-weight:700}
@@ -1278,6 +1283,7 @@ body.view-store .hero-carousel, body.view-store .quick, body.view-store .guide-b
 .sj-store-name{font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sj-store-ad{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sj-store-sub{font-size:11px;color:var(--dim);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sj-store-note{margin-top:1px;font-weight:600;color:#9CA3AF;letter-spacing:-.01em}
 .sj-store-go{flex:none;display:inline-flex;align-items:center;height:32px;padding:0 11px;border-radius:999px;background:var(--subtle);font-size:11.5px;font-weight:800;color:var(--text);white-space:nowrap}
 .sj-deal-grid{margin-top:2px}
 @media (min-width:1024px){ .sj-store-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))} }
@@ -2630,6 +2636,63 @@ img.ww-img-broken, img[data-broken="1"],
   .gcard:hover{border-color:#FED7AA;box-shadow:0 10px 24px -18px rgba(234,88,12,.45)}
   .gsec-all-btn:hover{border-color:#FDBA74;color:#C2410C}
 }
+
+/* ══ 2026-12-23: 리쿼샵 6곳 허브(#liquors) & 매장 상세(#liquor=) ══ */
+.liquors-page,.liquor-page{display:none}
+body.view-liquors .liquors-page{display:block}
+body.view-liquor .liquor-page{display:block}
+body.view-liquors .hero-carousel, body.view-liquors .quick, body.view-liquors .guide-banner, body.view-liquors .sec, body.view-liquors .best-page, body.view-liquors .guide-page, body.view-liquors .seclist-page, body.view-liquors .events-page, body.view-liquors .event-page, body.view-liquors .cat-view-head, body.view-liquors .v4-page{display:none !important}
+body.view-liquor .hero-carousel, body.view-liquor .quick, body.view-liquor .guide-banner, body.view-liquor .sec, body.view-liquor .best-page, body.view-liquor .guide-page, body.view-liquor .seclist-page, body.view-liquor .events-page, body.view-liquor .event-page, body.view-liquor .cat-view-head, body.view-liquor .v4-page{display:none !important}
+/* 리쿼샵 허브 로고 플레이트 (2×3) */
+.mh-plate.wam{background:linear-gradient(158deg,#F3EEFC 0%,#FAF7FF 46%,#FFFFFF 100%);border-color:#E4D9F6}
+.mh-plate.wam img{mix-blend-mode:normal;width:40px;height:40px;border-radius:11px;box-shadow:0 2px 6px rgba(60,20,120,.18)}
+.mh-plate.kaja{background:linear-gradient(158deg,#FFF1F1 0%,#FFFAFA 46%,#FFFFFF 100%);border-color:#F7D6D8}
+.mh-plate.kaja img{width:100%;height:auto;max-height:none}
+.mh-plate.starbottle{background:linear-gradient(158deg,#262A33 0%,#1B1E25 52%,#14161B 100%);border-color:#343842}
+.mh-plate.starbottle img{mix-blend-mode:normal;width:122px;height:auto}
+.mh-plate.bottlebunker{background:linear-gradient(158deg,#E7F3F3 0%,#F6FBFB 46%,#FFFFFF 100%);border-color:#C6E0DF}
+.mh-plate.bottlebunker img{height:46px;width:auto;mix-blend-mode:normal}
+.mh-plate.whiskeypark{background:linear-gradient(158deg,#EAF5EC 0%,#F7FBF8 46%,#FFFFFF 100%);border-color:#C9E2D0}
+.mh-plate.whiskeypark img{mix-blend-mode:normal;width:128px;height:auto}
+.mh-plate.lmb{background:linear-gradient(158deg,#F4F4F6 0%,#FCFCFD 46%,#FFFFFF 100%);border-color:#E3E5EA}
+.mh-plate.lmb img{width:132px;height:auto}
+/* 리쿼샵 브랜드 배지 */
+.mh-mbdg.wam{background:#F3EEFC;color:#5B21B6;border:1px solid #E1D4F7}
+.mh-mbdg.kaja{background:#FFF0F0;color:#C4001A;border:1px solid #F8CFD2}
+.mh-mbdg.starbottle{background:#1E2128;color:#FFFFFF}
+.mh-mbdg.bottlebunker{background:#E8F3F3;color:#0A5360;border:1px solid #C7E0DF}
+.mh-mbdg.whiskeypark{background:#EAF5EC;color:#0B5D2A;border:1px solid #C9E3D0}
+.mh-mbdg.lmb{background:#FFF2F2;color:#B91C1C;border:1px solid #F6D5D5}
+.mh-dbdg.pick{background:#EEF2FF;color:#3730A3;border:1px solid #DDE4FD}
+.mh-foot .f3{margin:8px 0 0;font-size:10px;font-weight:500;color:#C4C9D0}
+/* 리쿼샵 매장 상세 히어로 */
+.liq-hero .mrt-logo-wrap{min-height:96px}
+.liq-hero .mrt-desc{margin-top:12px}
+.liq-hero-wam{background:linear-gradient(158deg,#F3EEFC 0%,#FAF7FF 46%,#FFFFFF 100%);border-color:#E4D9F6}
+.liq-hero-kaja{background:linear-gradient(158deg,#FFF1F1 0%,#FFFAFA 46%,#FFFFFF 100%);border-color:#F7D6D8}
+.liq-hero-starbottle{background:linear-gradient(158deg,#262A33 0%,#1B1E25 52%,#14161B 100%);border-color:#343842}
+.liq-hero-starbottle .mrt-desc{color:#CBD5E1}
+.liq-hero-bottlebunker{background:linear-gradient(158deg,#E7F3F3 0%,#F6FBFB 46%,#FFFFFF 100%);border-color:#C6E0DF}
+.liq-hero-whiskeypark{background:linear-gradient(158deg,#EAF5EC 0%,#F7FBF8 46%,#FFFFFF 100%);border-color:#C9E2D0}
+.liq-hero-lmb{background:linear-gradient(158deg,#F4F4F6 0%,#FCFCFD 46%,#FFFFFF 100%);border-color:#E3E5EA}
+.liq-logo-wam{width:96px;height:96px;border-radius:22px;mix-blend-mode:normal;box-shadow:0 8px 20px rgba(60,20,120,.18)}
+.liq-logo-kaja{width:230px}
+.liq-logo-starbottle{width:200px;mix-blend-mode:normal}
+.liq-logo-bottlebunker{height:96px;mix-blend-mode:normal}
+.liq-logo-whiskeypark{width:238px;mix-blend-mode:normal}
+.liq-logo-lmb{width:164px}
+.liq-empty{margin-top:14px;text-align:center;padding:40px 16px;border-radius:18px;border:1px dashed var(--line2);background:var(--subtle2)}
+.liq-empty strong{display:block;font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+.liq-empty p{margin:6px 0 0;font-size:12.5px;font-weight:600;color:var(--muted)}
+.liq-empty-btn{margin-top:14px;height:40px;padding:0 18px;border-radius:12px;border:1px solid var(--line2);background:#fff;color:var(--text);font-size:13px;font-weight:800;cursor:pointer}
+@media (min-width:1024px){
+  .mh-plate.wam img{width:46px;height:46px;border-radius:12px}
+  .mh-plate.kaja img{width:124px}
+  .mh-plate.starbottle img{width:122px}
+  .mh-plate.bottlebunker img{height:58px}
+  .mh-plate.whiskeypark img{width:126px}
+  .mh-plate.lmb img{width:128px}
+}
 </style>
 </head>
 <body>
@@ -2699,11 +2762,12 @@ img.ww-img-broken, img[data-broken="1"],
     </div>
     <nav class="top-tabs" id="topTabs" aria-label="바로가기">
       <button class="top-tab active" data-tab="home" type="button">홈</button>
-      <button class="top-tab" data-tab="lowest" type="button">인기 위스키</button>
-      <button class="top-tab" data-tab="all" type="button">가격 조회</button>
-      <button class="top-tab" data-tab="marts" type="button">대형마트</button>
-      <button class="top-tab" data-tab="seongji" type="button">위스키 성지</button>
-      <button class="top-tab" data-tab="news" type="button">주류 소식</button>
+      <button class="top-tab" data-tab="lowest" type="button">인기</button>
+      <button class="top-tab" data-tab="all" type="button">조회</button>
+      <button class="top-tab" data-tab="marts" type="button">마트</button>
+      <button class="top-tab" data-tab="liquors" type="button">리쿼샵</button>
+      <button class="top-tab" data-tab="seongji" type="button">성지</button>
+      <button class="top-tab" data-tab="news" type="button">소식</button>
     </nav>
   </div>
 </div>
@@ -3005,6 +3069,10 @@ img.ww-img-broken, img[data-broken="1"],
   <!-- 2026-12-23 (steering): 대형마트 탭 허브 화면 (#marts) -->
   <section class="marts-page" id="martsPage" aria-label="대형마트"></section>
 
+  <!-- 2026-12-23: 리쿼샵 6곳 허브(#liquors) · 매장 상세(#liquor=) -->
+  <section class="liquors-page" id="liquorsPage" aria-label="리쿼샵"></section>
+  <section class="liquor-page" id="liquorPage" aria-label="리쿼샵 매장 정보"></section>
+
   <!-- v16: 「위스키 월드 소개」 파운더 스토리 랜딩페이지 (#about) -->
   <section class="about-page" id="aboutPage" aria-label="위스키 월드 소개">
     <div class="lp-top about-top"><button type="button" class="cat-back lp-back" id="aboutBack" aria-label="뒤로가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="lp-title">파운더 스토리</span><button type="button" class="cat-home" data-go-home aria-label="홈으로 이동" title="홈으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4V14h-5v6.5h-4A1.5 1.5 0 0 1 4 19v-8.5z"/></svg></button></div>
@@ -3288,7 +3356,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
 }
 
-const TOP_TAB_LABELS = { home: "홈", lowest: "인기 위스키", all: "가격 조회", marts: "대형마트", seongji: "위스키 성지", news: "주류 소식" };
+const TOP_TAB_LABELS = { home: "홈", lowest: "인기", all: "조회", marts: "마트", liquors: "리쿼샵", seongji: "성지", news: "소식" };
 /* 통합 임베드 소스: 상세 랜딩을 같은 파일 안에서 iframe(srcdoc)으로 렌더 */
 /* ── 2026-12-23 로딩 최적화: 상세 뷰 HTML(34MB)을 외부 data/detail_embed.html 로 분리 ──
    최초 상세 진입 시 1회만 fetch → 메모리 캐시. detailSrcdoc 조립 때 <base href>를 동적으로 주입해
@@ -3835,6 +3903,13 @@ function applyView(next) {
   if (next !== "marts" && next !== "mart" && /^#marts$/.test(location.hash || "")) {
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { try { location.hash = ""; } catch (e2) {} }
   }
+  /* 2026-12-23: 리쿼샵 허브·매장 상세 화면이 아닌 뷰로 전환할 때 #liquors / #liquor= 해시 정리 */
+  if (next !== "liquors" && next !== "liquor" && /^#liquors$/.test(location.hash || "")) {
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { try { location.hash = ""; } catch (e2) {} }
+  }
+  if (next !== "liquor" && /^#liquor=/.test(location.hash || "")) {
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { try { location.hash = ""; } catch (e2) {} }
+  }
   viewMode = next;
   document.body.classList.toggle("view-cat", viewMode !== "home");
   document.body.classList.toggle("view-all", viewMode === "all");
@@ -3852,6 +3927,8 @@ function applyView(next) {
   document.body.classList.toggle("view-store", viewMode === "store");
   document.body.classList.toggle("view-mart", viewMode === "mart");
   document.body.classList.toggle("view-marts", viewMode === "marts");
+  document.body.classList.toggle("view-liquors", viewMode === "liquors");
+  document.body.classList.toggle("view-liquor", viewMode === "liquor");
   document.body.classList.toggle("view-news", viewMode === "news");
   document.body.classList.toggle("view-about", viewMode === "about");
   document.body.classList.toggle("v4-view", ["calendar", "recommend", "pairing", "style-guide"].indexOf(viewMode) >= 0);
@@ -4127,6 +4204,7 @@ function bindStatic() {
       }
       if (t === "all") { showAll(); return; }
       if (t === "marts") { showMarts(); return; }
+      if (t === "liquors") { showLiquors(); return; }
       if (t === "seongji") { showSeongji(); return; }
       if (t === "news") { goNews(""); return; }
       if (t === "lowest") {
@@ -4380,6 +4458,11 @@ function syncViewFromLocation() {
   else if (hh.indexOf("#news=") === 0) { location.replace("/news/" + encodeURIComponent(decodeURIComponent(rawH.slice(6))) + ".html"); return; }
   else if (hh === "#seongji") showSeongji({ fromHistory: true });
   else if (hh === "#marts") showMarts({ fromHistory: true });
+  else if (hh === "#liquors") showLiquors({ fromHistory: true });
+  else if (hh.indexOf("#liquor=") === 0) {
+    var lq = parseLiquorHash(rawH);
+    if (lq) showLiquor(lq, { fromHistory: true }); else showLiquors({ fromHistory: true });
+  }
   else if (hh.indexOf("#seongji-store=") === 0) {
     const sg = parseSeongjiStoreHash(rawH);
     if (sg && sg.idx >= 0) showStoreLanding(sg.idx, "seongji", { fromHistory: true }); else showSeongji({ fromHistory: true });
@@ -4388,7 +4471,7 @@ function syncViewFromLocation() {
     const mm = parseMartHash(rawH);
     if (mm) showMart(mm, { fromHistory: true }); else showHome();
   }
-  else if (viewMode === "news" || viewMode === "about" || viewMode === "seongji" || viewMode === "mart" || viewMode === "marts") showHome();
+  else if (viewMode === "news" || viewMode === "about" || viewMode === "seongji" || viewMode === "mart" || viewMode === "marts" || viewMode === "liquor" || viewMode === "liquors") showHome();
 }
 window.addEventListener("hashchange", syncViewFromLocation);
 window.addEventListener("popstate", syncViewFromLocation);
@@ -4500,6 +4583,7 @@ window.addEventListener("message", (ev) => {
     case "wiwi-popular-query": postToFrame(df, { type: "wiwi-popular-list", list: popularDetailList() }); break;
     case "wiwi-open-store": { const idx = SEONGJI.stores.findIndex((s) => s.i === d.id); if (idx >= 0) showStoreLanding(idx, "detail"); break; }
     case "wiwi-open-mart": { const mm = String(d.mart || ""); if (MART_LIST.indexOf(mm) >= 0) showMart(mm, { from: "detail" }); break; }
+    case "wiwi-open-liquor": { const lq = String(d.liquor || ""); if (LIQUOR_LIST.indexOf(lq) >= 0) showLiquor(lq, { from: "detail" }); break; }
   }
 });
 function initPwaBanner() {
@@ -5744,15 +5828,33 @@ function sjPriceOk(w, key) {
 }
 function sjStoreItems(st) {
   const out = [];
-  (st.ev || []).forEach((ev) => ev.it.forEach((it) => out.push({ it: it, ev: ev })));
+  (st.ev || []).forEach((ev) => (ev.it || []).forEach((it) => out.push({ it: it, ev: ev })));
   return out;
 }
-function sjAreasOf(region) { return SEONGJI.areas.filter((a) => region === "전체" || a.r === region); }
-function sjTopAreas(n) { return SEONGJI.areas.slice().sort((a, b) => (b.c - a.c) || (b.s - a.s) || a.n.localeCompare(b.n, "ko")).slice(0, n); }
+/* 2026-12-23: 품목(ev[].it) 합계가 0인 매장은 렌더링에서 숨긴다 — SEONGJI.stores 원본은 보존 */
+function sjStoreCount(st) { return sjStoreItems(st).length; }
+function sjStoreVisible(st) { return sjStoreCount(st) > 0; }
+function sjVisibleStoreRows() {
+  const out = [];
+  SEONGJI.stores.forEach((st, i) => { if (sjStoreVisible(st)) out.push({ st: st, i: i, items: sjStoreItems(st) }); });
+  return out;
+}
+function sjAreasOf(region) {
+  const seen = {};
+  sjVisibleStoreRows().forEach((x) => { seen[x.st.r + "|" + x.st.a] = 1; });
+  return SEONGJI.areas.filter((a) => (region === "전체" || a.r === region) && seen[a.r + "|" + a.n]);
+}
+function sjTopAreas(n) {
+  const cnt = {};
+  sjVisibleStoreRows().forEach((x) => { const k = x.st.r + "|" + x.st.a; cnt[k] = (cnt[k] || 0) + 1; });
+  return SEONGJI.areas.filter((a) => cnt[a.r + "|" + a.n])
+    .map((a) => Object.assign({}, a, { c: cnt[a.r + "|" + a.n] }))
+    .sort((a, b) => (b.c - a.c) || (b.s - a.s) || a.n.localeCompare(b.n, "ko")).slice(0, n);
+}
 function sjStoresOfArea(area) {
-  return SEONGJI.stores.map((st, i) => ({ st: st, i: i }))
-    .filter((x) => x.st.r === area.r && x.st.a === area.n && (x.st.dc > 0 || (x.st.ev || []).length))
-    .sort((a, b) => (b.st.dc - a.st.dc) || (a.i - b.i));
+  return sjVisibleStoreRows()
+    .filter((x) => x.st.r === area.r && x.st.a === area.n)
+    .sort((a, b) => (b.items.length - a.items.length) || (b.st.dc - a.st.dc) || (a.i - b.i));
 }
 function sjVolText(v) { return v ? (v >= 1000 ? (v / 1000) + "L" : v + "ml") : ""; }
 function sjStoreShort(st) { return String(st.n || "").replace(/\s*\([^)]*\)\s*$/, "").trim() || st.n; }
@@ -6009,13 +6111,15 @@ function renderSeongjiTab() {
 
   const storeHits = [];
   SEONGJI.stores.forEach((st, i) => {
+    if (!sjStoreVisible(st)) return; /* 0품목 매장 숨김 */
     if (sjRegion !== "전체" && st.r !== sjRegion) return;
     if (sjArea !== "전체") { if (st.m || st.a !== sjArea) return; }
     const items = sjStoreItems(st).filter((x) => sjPriceOk(x.it.w, sjPrice));
     if (sjPrice !== "전체" && !items.length) return;
     storeHits.push({ st: st, i: i, items: items });
   });
-  storeHits.sort((a, b) => (b.st.dc - a.st.dc) || (a.i - b.i));
+  /* 2026-12-23 (steering): 기본 정렬 = 품목 많은 순 (itemCount 내림차순) */
+  storeHits.sort((a, b) => (b.items.length - a.items.length) || (b.st.dc - a.st.dc) || (a.i - b.i));
 
   /* 대표 특가 리스트: 확인된 품목 전부 (잘라내지 않음) — 유효 품목이 있는 매장만 */
   const deals = [];
@@ -6033,6 +6137,7 @@ function renderSeongjiTab() {
       + '<span class="sj-store-main">'
       + '<span class="sj-store-top"><span class="sj-rbadge">' + esc(st.sb || st.a || st.r || '') + '</span><span class="sj-store-name">' + esc(st.n) + '</span></span>'
       + '<span class="sj-store-ad">' + esc(st.ad || "주소 미확인") + '</span>'
+      + (st.t0 === '편의점' ? '<span class="sj-store-sub sj-store-note">지점별 재고 상이 · 확인일 기준</span>' : '')
       + '</span><span class="sj-store-go">매장 제품 보기 ›</span></button>';
   }).join("") : '<div class="empty"><strong>조건에 맞는 성지 매장이 없어요</strong>다른 지역·동네·가격을 선택해 보세요.</div>';
   $("sjDealHead").innerHTML = '대표 특가 리스트 <span>' + esc(label) + ' · ' + deals.length + '건</span>';
@@ -6634,6 +6739,370 @@ function bindMartsHub() {
   });
 }
 
+
+/* ══ 2026-12-23: 리쿼샵 6곳 허브(#liquors) & 매장 상세(#liquor=) ══ */
+var LIQUOR_LIST = ["와인앤모어", "가자주류", "스타보틀", "보틀벙커", "위스키파크", "주류상회Be"];
+var LIQUOR_META = {
+  "와인앤모어": { key: "wam", aliases: ["와인앤모어"], desc: "신세계L&B 와인·위스키 전문 리쿼샵 · 강남파이낸스센터·역삼센터필드 2개 지점", logo: "./img/logos/liquor-wam.webp" },
+  "가자주류": { key: "kaja", aliases: ["가자주류"], desc: "가자주류 · 안양·목동·인천논현·홍성 4개 지점", logo: "./img/logos/liquor-kaja.webp" },
+  "스타보틀": { key: "starbottle", aliases: ["스타보틀"], desc: "강동 대형 주류매장 · 올림픽공원·신림·합정 3개 지점", logo: "./img/logos/liquor-starbottle.webp" },
+  "보틀벙커": { key: "bottlebunker", aliases: ["보틀벙커", "보틀 벙커"], desc: "롯데마트 주류 전문점 · 서울역·잠실·상무 3개 지점", logo: "./img/logos/liquor-bottlebunker.webp" },
+  "위스키파크": { key: "whiskeypark", aliases: ["위스키파크"], desc: "위스키 전문 리쿼샵 · 강동·강남·성남·수원·안양·구리·목동·연수 8개 지점", logo: "./img/logos/liquor-whiskeypark.svg" },
+  "주류상회Be": { key: "lmb", aliases: ["주류상회Be", "주류상회 Be"], desc: "가맹 40곳 이상 · 가격 데이터 준비 중", logo: "./img/logos/liquor-lmb.webp", emptyStat: "가맹 <b>40곳 이상</b>", emptyStores: "가격 데이터 준비 중" }
+};
+var LIQUOR_BADGE_CLS = { "행사가": "sale", "할인가": "sale", "특가": "sale", "재고정리": "sale", "최저가": "best", "픽업가": "etc", "한정판": "etc", "매장가": "store", "데일리샷": "etc", "참고가": "ref", "기획세트": "set", "잔세트": "set" };
+var LIQUOR_DEAL_RANK = { "최저가": 5, "행사가": 4, "할인가": 4, "특가": 4, "재고정리": 3, "픽업가": 2 };
+var LIQUOR_PH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5h4v3.2c0 .7.3 1.4.9 1.9l1 1c.7.6 1.1 1.5 1.1 2.5V19a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 19v-6.9c0-1 .4-1.9 1.1-2.5l1-1c.6-.5.9-1.2.9-1.9V3.5z"/></svg>';
+var liquorCur = "", liquorSort = "priceAsc", liquorCat = "전체", liquorCanBack = false;
+
+function liqNormStore(store) {
+  var s = String(store || "").replace("데일리샷 스토어 · ", "").replace("(데일리샷 픽업)", "").trim();
+  return s.replace("보틀 벙커", "보틀벙커");
+}
+function liqShopOfItem(it) {
+  var s = String(it.store || "") + " " + String(it.seller || "");
+  for (var i = 0; i < LIQUOR_LIST.length; i++) {
+    var al = LIQUOR_META[LIQUOR_LIST[i]].aliases;
+    for (var j = 0; j < al.length; j++) if (s.indexOf(al[j]) >= 0) return LIQUOR_LIST[i];
+  }
+  return "";
+}
+function liqRecords(name) {
+  return ITEMS.filter(function (it) { return it.price != null && liqShopOfItem(it) === name; });
+}
+function liqReps(name) {
+  var xs = liqRecords(name), groups = {};
+  xs.forEach(function (it) {
+    var pid = it.pid || ("id" + it.id);
+    if (!groups[pid]) groups[pid] = [];
+    groups[pid].push(it);
+  });
+  return Object.keys(groups).map(function (pid) {
+    var g = groups[pid], best = g[0];
+    g.forEach(function (it) { if (it.price < best.price) best = it; });
+    return best;
+  });
+}
+function liqBranches(name) {
+  var xs = liqRecords(name), m = {};
+  xs.forEach(function (it) { var s = liqNormStore(it.store); if (s && s !== name) m[s] = 1; });
+  return Object.keys(m);
+}
+function liqPct(it) {
+  if (it.bpct != null && it.bpct > 0) return Math.round(it.bpct);
+  if (it.orig && it.orig > it.price) return Math.round((1 - it.price / it.orig) * 100);
+  return 0;
+}
+function liqBranchShort(it) {
+  var st = liqNormStore(it.store);
+  for (var i = 0; i < LIQUOR_LIST.length; i++) {
+    var nm = LIQUOR_LIST[i];
+    if (st.indexOf(nm) === 0) { st = st.slice(nm.length).replace(/^[\s·]+/, "").trim(); break; }
+  }
+  return st;
+}
+function liqShortCond(it) {
+  var note = String(it.priceNote || ""), bc = String(it.bcond || ""), badge = String(it.badge || "");
+  if (bc) {
+    var seg = bc.split(" · ");
+    var m = String(seg[0]).match(/([가-힣A-Za-z0-9]+)(?:\([^)]*\))?\s*카드\s*(?:최대\s*)?(\d+(?:\.\d+)?)%\s*캐시백/);
+    if (m) return m[1] + " 카드 " + m[2] + "% 캐시백 반영 시" + (seg[1] ? " · " + seg[1] : "");
+    return seg.slice(0, 2).join(" · ");
+  }
+  if (/12월 행사 위스키/.test(note)) {
+    var b = liqBranchShort(it);
+    return (b ? b + " " : "") + "12월 행사 위스키" + (/종료일 미표기/.test(note) ? " · 종료일 미표기" : "");
+  }
+  if (/재고정리/.test(note)) {
+    var b2 = liqBranchShort(it);
+    var hm = note.match(/(\d{1,2}:\d{2})\s*현재\s*한\s?병/);
+    return (b2 ? b2 + " " : "") + "재고정리 가격" + (hm ? " · " + hm[1] + " 기준 1병" : "");
+  }
+  if (badge === "픽업가") {
+    var pm = note.match(/([가-힣A-Za-z0-9]+)\s*행사\s*(\d{2}\/\d{2}~\d{2}\/\d{2})/);
+    return "데일리샷 픽업가" + (pm ? " · " + pm[1] + " 행사 " + pm[2] : "");
+  }
+  if (badge === "데일리샷") return "데일리샷 스토어 확인가";
+  if (badge === "매장가") return /각인/.test(note) ? "매장가 · 문구 각인 이벤트" : "매장가";
+  if (badge === "행사가") return "매장 행사가";
+  if (badge === "한정판") return "한정판 확인가";
+  return "";
+}
+function liquorHubStats(name) {
+  var reps = liqReps(name);
+  if (!reps.length) return { count: 0, stores: 0, min: null, max: null, avg: null, latest: "" };
+  var prices = reps.map(function (x) { return x.price; });
+  var latest = liqRecords(name).map(function (x) { return x.date || ""; }).sort().pop() || "";
+  return {
+    count: reps.length,
+    stores: liqBranches(name).length,
+    min: Math.min.apply(null, prices),
+    max: Math.max.apply(null, prices),
+    avg: Math.round(prices.reduce(function (a, b) { return a + b; }, 0) / prices.length),
+    latest: latest
+  };
+}
+function liquorHubDeals() {
+  var minBy = {};
+  ITEMS.forEach(function (it) {
+    if (!it.pid || it.price == null) return;
+    if (minBy[it.pid] == null || it.price < minBy[it.pid]) minBy[it.pid] = it.price;
+  });
+  var out = [];
+  ITEMS.forEach(function (it) {
+    if (it.price == null) return;
+    var shop = liqShopOfItem(it); if (!shop) return;
+    var rank = LIQUOR_DEAL_RANK[it.badge || ""]; if (!rank) return;
+    if (/품절|단종/.test(String(it.badge || "") + " " + String(it.name || ""))) return;
+    var pid = it.pid || "";
+    var img = (typeof BOTTLES !== "undefined" && BOTTLES[pid]) ? BOTTLES[pid] : "";
+    if (!img) return;
+    if (minBy[pid] != null && it.price > minBy[pid]) return;
+    out.push({ it: it, shop: shop, pct: liqPct(it), rank: rank });
+  });
+  out.sort(function (a, b) {
+    return (b.pct - a.pct) || (b.rank - a.rank) || (a.it.price - b.it.price)
+      || String(b.it.date || "").localeCompare(String(a.it.date || "")) || (a.it.id - b.it.id);
+  });
+  return out.slice(0, 6);
+}
+function liquorHubDealHtml(x) {
+  var it = x.it, pid = it.pid || "";
+  var key = LIQUOR_META[x.shop].key;
+  var img = (typeof BOTTLES !== "undefined" && BOTTLES[pid]) ? BOTTLES[pid] : "";
+  var did = (typeof DETAIL_IDS !== "undefined" && DETAIL_IDS[pid]) ? DETAIL_IDS[pid] : pid;
+  var unit = (it.vol && it.price != null) ? Math.round(it.price / it.vol * 100) : null;
+  var badge = it.badge || "행사가";
+  var bcls = (badge === "최저가") ? " best" : (badge === "픽업가" ? " pick" : "");
+  var cond = liqShortCond(it);
+  var origHtml = (it.orig && it.orig > it.price) ? '<s>' + won(it.orig) + '원</s>' : "";
+  return '<article class="mh-pcard" role="button" tabindex="0" data-hub-did="' + esc(did) + '" aria-label="' + esc(it.name) + ' 상세 보기">'
+    + '<div class="mh-pthumb"><img src="' + img + '" alt="' + esc(it.name) + '" loading="lazy" /></div>'
+    + '<div class="mh-pbody">'
+    + '<div class="mh-ptags"><span class="mh-mbdg ' + key + '">' + esc(x.shop) + '</span><span class="mh-dbdg' + bcls + '">' + esc(badge) + '</span>' + (x.pct ? '<span class="mh-pct">-' + x.pct + '%</span>' : '') + '</div>'
+    + '<div class="mh-pname">' + esc(it.name) + '</div>'
+    + '<div class="mh-pspec">' + esc(it.spec || "") + '</div>'
+    + '<div class="mh-pprice"><div class="mh-pm">' + origHtml + '<b>' + won(it.price) + '원</b></div>' + (unit ? '<span class="mh-punit">100ml당 ' + won(unit) + '원</span>' : '') + '</div>'
+    + (cond ? '<div class="mh-pcond">' + esc(cond) + '</div>' : '')
+    + '<div class="mh-pfoot"><span class="st">' + esc(liqNormStore(it.store)) + '</span><span class="dot"></span><span class="dt">' + esc(it.date || "") + ' 확인</span></div>'
+    + '</div></article>';
+}
+function renderLiquorsHub() {
+  var el = $("liquorsPage"); if (!el) return;
+  var cards = LIQUOR_LIST.map(function (m) {
+    var meta = LIQUOR_META[m], st = liquorHubStats(m);
+    var statHtml = st.count ? (st.count + '종 · 최저 <b>' + won(st.min) + '원</b>') : (meta.emptyStat || "");
+    var storesHtml = st.count ? ('확인 지점 ' + st.stores + '곳') : (meta.emptyStores || "");
+    return '<button type="button" class="mh-card" data-hub-liquor="' + esc(m) + '" aria-label="' + esc(m) + ' 매장 상세 보기">'
+      + '<span class="mh-plate ' + meta.key + '"><img src="' + meta.logo + '" alt="' + esc(m) + ' 로고" draggable="false" /></span>'
+      + '<span class="mh-txt">'
+      + '<span class="mh-name"><span class="nm">' + esc(m) + '</span><span class="mh-chev" aria-hidden="true">›</span></span>'
+      + '<span class="mh-stat">' + statHtml + '</span>'
+      + '<span class="mh-stores">' + storesHtml + '</span>'
+      + '</span></button>';
+  }).join("");
+  var deals = liquorHubDeals().map(liquorHubDealHtml).join("");
+  el.innerHTML = '<div class="mh-head"><h2>리쿼샵</h2><p>6개 리쿼샵 매장별 위스키 최저가</p></div>'
+    + '<section class="mh-grid" aria-label="리쿼샵 목록">' + cards + '</section>'
+    + '<div class="mh-sec"><h3>지금 리쿼샵 최저가·행사가</h3><span class="mh-sub">리쿼샵 전체 · 할인·행사 우선</span></div>'
+    + '<section class="mh-list" aria-label="지금 리쿼샵 최저가 행사가">' + deals + '</section>'
+    + '<footer class="mh-foot"><p class="f1">가격은 매장별·시점별로 달라질 수 있어요</p><p class="f2">위스키 월드 · ' + esc(AS_OF) + ' 기준 가격</p><p class="f3">리쿼샵 로고는 각 브랜드 공식 채널 자료입니다</p></footer>';
+}
+function showLiquors(opts) {
+  opts = opts || {};
+  var onHash = (location.hash || "") === "#liquors";
+  if (!opts.fromHistory && !onHash) {
+    if (viewStack.length) { viewStack = []; pushedViews = 0; detailFrameId = null; renderView([]); }
+  }
+  applyView("liquors");
+  setTopTab("liquors");
+  setBottomTab("home");
+  renderLiquorsHub();
+  jumpTop();
+  if (!opts.fromHistory && !onHash) {
+    try { history.pushState({ wiwi: "liquors" }, "", location.pathname + location.search + "#liquors"); }
+    catch (e) { try { location.hash = "#liquors"; } catch (e2) {} }
+  }
+}
+function parseLiquorHash(h) {
+  var m = String(h || "").match(/^#liquor=(.+)$/);
+  if (!m) return null;
+  var k = m[1];
+  try { k = decodeURIComponent(k); } catch (e) {}
+  k = String(k).trim();
+  return LIQUOR_LIST.indexOf(k) >= 0 ? k : null;
+}
+function liquorHashFor(name) { return "#liquor=" + encodeURIComponent(name); }
+function liqSorted(list) {
+  var arr = list.slice();
+  if (liquorSort === "priceDesc") arr.sort(function (a, b) { return (b.price - a.price) || String(b.date || "").localeCompare(String(a.date || "")); });
+  else if (liquorSort === "discount") arr.sort(function (a, b) { return (liqPct(b) - liqPct(a)) || (a.price - b.price); });
+  else arr.sort(function (a, b) { return (a.price - b.price) || String(b.date || "").localeCompare(String(a.date || "")); });
+  return arr;
+}
+function liqCardHtml(it, rank) {
+  var pid = it.pid || "";
+  var img = (typeof BOTTLES !== "undefined" && BOTTLES[pid]) ? BOTTLES[pid] : ((typeof GEM_SET_IMG !== "undefined" && GEM_SET_IMG[pid]) ? GEM_SET_IMG[pid] : "");
+  var badge = it.badge || "";
+  var bcls = LIQUOR_BADGE_CLS[badge] || "etc";
+  var cat = it.cat || "";
+  var catHtml = (cat && cat !== badge) ? '<span class="mrt-cat">' + esc(cat) + '</span>' : "";
+  var origHtml = (it.orig && it.orig > it.price) ? '<s>' + won(it.orig) + '원</s>' : "";
+  var unit = (it.price != null && it.vol) ? Math.round(it.price / it.vol * 100) : null;
+  var unitHtml = unit ? '<span class="mrt-punit">100ml당 ' + won(unit) + '원</span>' : "";
+  var cond = liqShortCond(it);
+  var condHtml = cond ? '<div class="mrt-cond">' + esc(cond) + '</div>' : "";
+  var did = (typeof DETAIL_IDS !== "undefined" && DETAIL_IDS[pid]) ? DETAIL_IDS[pid] : pid;
+  var rankCls = "mrt-rank" + (rank <= 3 ? " top" : "");
+  var thumb = img ? '<img src="' + img + '" alt="' + esc(it.name) + '" loading="lazy" />' : LIQUOR_PH_SVG;
+  return '<article class="mrt-card" role="button" tabindex="0" data-liq-did="' + esc(did) + '" aria-label="' + esc(it.name) + ' 상세 보기">'
+    + '<div class="mrt-thumb">' + thumb + '<span class="' + rankCls + '">' + rank + '</span></div>'
+    + '<div class="mrt-body">'
+    + '<div class="mrt-tags">' + (badge ? '<span class="mrt-bdg ' + bcls + '">' + esc(badge) + '</span>' : '') + catHtml + '</div>'
+    + '<div class="mrt-name">' + esc(it.name) + '</div>'
+    + '<div class="mrt-spec">' + esc(it.spec || "") + '</div>'
+    + '<div class="mrt-price"><div class="mrt-pmain">' + origHtml + '<b>' + won(it.price) + '원</b></div>' + unitHtml + '</div>'
+    + condHtml
+    + '<div class="mrt-foot2"><span class="st">' + esc(liqNormStore(it.store) || "") + '</span><span class="dot"></span><span class="dt">' + esc(it.date || "") + ' 확인</span></div>'
+    + '</div></article>';
+}
+function renderLiquorPage() {
+  var el = $("liquorPage"); if (!el) return;
+  var m = liquorCur, meta = LIQUOR_META[m]; if (!meta) return;
+  var all = liqRecords(m), reps = liqReps(m);
+  var top = '<div class="mart-top">'
+    + '<button type="button" class="cat-back lp-back" id="liquorBack" aria-label="뒤로가기">' + WIWI_BACK_SVG + '</button>'
+    + '<span class="lp-title" id="liquorTitle">' + esc(m) + '</span>'
+    + '<button type="button" class="cat-home lp-share-btn" id="liquorShare" aria-label="공유" title="공유">' + MART_SHARE_SVG + '</button>'
+    + '</div>';
+  var hero = '<div class="mrt-hero liq-hero liq-hero-' + meta.key + '">'
+    + '<div class="mrt-logo-wrap"><img class="mrt-logo liq-logo liq-logo-' + meta.key + '" src="' + meta.logo + '" alt="' + esc(m) + ' 로고" draggable="false" /></div>'
+    + '<p class="mrt-desc">' + esc(meta.desc) + '</p>'
+    + '</div>';
+  var foot = '<footer class="mrt-foot"><p class="f1">가격은 매장별·시점별로 달라질 수 있어요</p><p class="f2">위스키 월드 · ' + esc(AS_OF) + ' 기준 가격</p></footer>';
+  if (!reps.length) {
+    el.innerHTML = top + hero
+      + '<div class="liq-empty"><strong>가격 데이터 준비 중</strong><p>곧 업데이트 예정</p><button type="button" class="liq-empty-btn" id="liquorAllBtn">전체 리쿼샵 보기</button></div>'
+      + foot;
+    return;
+  }
+  var st = liquorHubStats(m);
+  var sum = '<div class="mrt-sum">'
+    + '<div class="mrt-sum-top"><div class="mrt-sum-k">매장에서 파는 위스키</div><div class="mrt-sum-n">' + st.count + '<span>종</span></div></div>'
+    + '<div class="mrt-sum-stats">'
+    + '<div><span>최저가</span><b>' + won(st.min) + '원</b></div>'
+    + '<div><span>평균가</span><b>' + won(st.avg) + '원</b></div>'
+    + '<div><span>최고가</span><b>' + won(st.max) + '원</b></div>'
+    + '</div>'
+    + '<div class="mrt-sum-foot"><span>최근 업데이트 ' + esc(st.latest || AS_OF) + '</span><span><i>확인 지점</i> ' + st.stores + '곳</span></div>'
+    + '</div>';
+  var cats = [];
+  if (typeof SJ_CAT_ORDER !== "undefined") SJ_CAT_ORDER.forEach(function (k) { if (reps.some(function (x) { return (x.cat || "") === k; })) cats.push(k); });
+  reps.forEach(function (x) { var k = x.cat || ""; if (k && cats.indexOf(k) < 0) cats.push(k); });
+  if (liquorCat !== "전체" && cats.indexOf(liquorCat) < 0) liquorCat = "전체";
+  var list = reps.filter(function (x) { return liquorCat === "전체" || (x.cat || "") === liquorCat; });
+  list = liqSorted(list);
+  var sortLabel = liquorSort === "priceDesc" ? "가격이 높은 순으로" : (liquorSort === "discount" ? "할인율이 높은 순으로" : "가격이 낮은 순으로");
+  var sBtn = function (k, label) {
+    return '<button type="button" class="mrt-sbtn' + (liquorSort === k ? " active" : "") + '" data-liq-sort="' + k + '" aria-pressed="' + (liquorSort === k ? "true" : "false") + '">' + label + '</button>';
+  };
+  var chips = '<button type="button" class="chip' + (liquorCat === "전체" ? " active" : "") + '" data-liq-cat="전체" aria-pressed="' + (liquorCat === "전체" ? "true" : "false") + '">전체</button>'
+    + cats.map(function (k) {
+      var lbl = (typeof SJ_CAT_LABEL !== "undefined" && SJ_CAT_LABEL[k]) ? SJ_CAT_LABEL[k] : k;
+      return '<button type="button" class="chip' + (liquorCat === k ? " active" : "") + '" data-liq-cat="' + esc(k) + '" aria-pressed="' + (liquorCat === k ? "true" : "false") + '">' + esc(lbl) + '</button>';
+    }).join("");
+  var tools = '<div class="mrt-tools"><div class="mrt-sort" role="tablist" aria-label="정렬">'
+    + sBtn("priceAsc", "낮은 가격 순") + sBtn("priceDesc", "높은 가격 순") + sBtn("discount", "할인율 순")
+    + '</div><div class="mrt-cats" id="liquorCatChips" role="tablist" aria-label="카테고리">' + chips + '</div></div>';
+  var head = '<div class="mrt-head"><h3>이 매장에서 파는 위스키</h3><p>' + sortLabel + ' <b>' + list.length + '종</b> · 전체 <b>' + reps.length + '종</b></p></div>';
+  var cards = list.length ? '<div class="mrt-list" id="liquorList">' + list.map(function (it, i) { return liqCardHtml(it, i + 1); }).join("") + '</div>'
+    : '<div class="mrt-empty">조건에 맞는 품목이 없어요</div>';
+  el.innerHTML = top + hero + sum + tools + head + cards + foot;
+}
+function liqRerender() {
+  var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+  renderLiquorPage();
+  try { window.scrollTo(0, y); } catch (e) {}
+}
+function showLiquor(name, opts) {
+  opts = opts || {};
+  if (LIQUOR_LIST.indexOf(name) < 0) return;
+  if (!opts.fromHistory) {
+    if (viewStack.length) { viewStack = []; pushedViews = 0; renderView([]); }
+    liquorCur = name; liquorSort = "priceAsc"; liquorCat = "전체";
+    applyView("liquor");
+    setTopTab("liquors"); setBottomTab("home");
+    renderLiquorPage();
+    jumpTop();
+    liquorCanBack = true;
+    var h = liquorHashFor(name);
+    try { history.pushState({ wiwi: "liquor", liquor: name }, "", location.pathname + location.search + h); }
+    catch (e) { try { location.hash = h; } catch (e2) {} }
+  } else {
+    var st = history.state;
+    liquorCur = name;
+    applyView("liquor");
+    setTopTab("liquors"); setBottomTab("home");
+    renderLiquorPage();
+    liquorCanBack = !!(st && st.wiwi === "liquor");
+  }
+}
+function liquorBackNav() {
+  if (/^#liquor=/.test(location.hash || "") && liquorCanBack) { try { history.back(); return; } catch (e) {} }
+  showLiquors();
+}
+function liquorToast(msg) { try { if (typeof v4Toast === "function") v4Toast(msg); } catch (e) {} }
+function liquorShare() {
+  var url = shareBase() + liquorHashFor(liquorCur);
+  var done = function () { liquorToast(liquorCur + " 매장 링크를 복사했어요"); };
+  var fail = function () { liquorToast("링크 복사에 실패했어요"); };
+  var legacy = function () {
+    var ok = false;
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = url; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, url.length);
+      ok = document.execCommand("copy"); document.body.removeChild(ta);
+    } catch (e) {}
+    if (ok) done(); else fail();
+  };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, legacy); return; }
+  } catch (e) {}
+  legacy();
+}
+function bindLiquor() {
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    if (!t.closest("#liquorPage")) return;
+    if (t.closest("#liquorBack")) { liquorBackNav(); return; }
+    if (t.closest("#liquorShare")) { liquorShare(); return; }
+    if (t.closest("#liquorAllBtn")) { showLiquors(); return; }
+    var sb = t.closest("[data-liq-sort]");
+    if (sb) { liquorSort = sb.getAttribute("data-liq-sort") || "priceAsc"; liqRerender(); return; }
+    var cb = t.closest("[data-liq-cat]");
+    if (cb) { liquorCat = cb.getAttribute("data-liq-cat") || "전체"; liqRerender(); return; }
+    var card = t.closest("#liquorPage .mrt-card");
+    if (card) { var did = card.getAttribute("data-liq-did"); if (did) openDetailView(did); return; }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var t = e.target;
+    if (t && t.classList && t.classList.contains("mrt-card") && t.closest && t.closest("#liquorPage")) {
+      e.preventDefault();
+      var did = t.getAttribute("data-liq-did");
+      if (did) openDetailView(did);
+    }
+  });
+}
+function bindLiquorsHub() {
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var lc = t.closest("[data-hub-liquor]");
+    if (lc) { var m = lc.getAttribute("data-hub-liquor"); if (m) showLiquor(m); return; }
+  });
+}
+
 /* ══ v17: 공통 `<` 뒤로가기 아이콘 ══ */
 const WIWI_HOME_BTN = '<button type="button" class="cat-home" data-go-home aria-label="홈으로 이동" title="홈으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4V14h-5v6.5h-4A1.5 1.5 0 0 1 4 19v-8.5z"/></svg></button>';
 const WIWI_BACK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
@@ -6875,6 +7344,8 @@ bindNews();
 bindSeongji();
 bindMart();
 bindMartsHub();
+bindLiquor();
+bindLiquorsHub();
 initFabTop();
 updateWishDot();
 renderCompare();
@@ -6882,7 +7353,7 @@ renderSections();
 renderSeongjiHome();
 renderArchive();
 initSubviews();
-(function () { try { const raw = location.hash || ""; const h = raw.toLowerCase(); if (h === "#guide") showGuide(); else if (h === "#best") showBest(); else if (h === "#about") showAbout(); else if (h === "#news") location.replace("/news/"); else if (h.indexOf("#news=") === 0) location.replace("/news/" + encodeURIComponent(decodeURIComponent(raw.slice(6))) + ".html"); else if (h === "#marts") showMarts({ fromHistory: true }); else if (h === "#seongji") showSeongji({ fromHistory: true }); else if (h.indexOf("#seongji-store=") === 0) { const sg = parseSeongjiStoreHash(raw); if (sg && sg.idx >= 0) showStoreLanding(sg.idx, "seongji", { fromHistory: true }); else showSeongji({ fromHistory: true }); } else if (h.indexOf("#mart=") === 0) { const mm = parseMartHash(raw); if (mm) showMart(mm, { fromHistory: true }); else showHome(); } else { const k = v4KeyFromHash(h); if (k) showV4(k); } } catch (e) {} })();
+(function () { try { const raw = location.hash || ""; const h = raw.toLowerCase(); if (h === "#guide") showGuide(); else if (h === "#best") showBest(); else if (h === "#about") showAbout(); else if (h === "#news") location.replace("/news/"); else if (h.indexOf("#news=") === 0) location.replace("/news/" + encodeURIComponent(decodeURIComponent(raw.slice(6))) + ".html"); else if (h === "#marts") showMarts({ fromHistory: true }); else if (h === "#liquors") showLiquors({ fromHistory: true }); else if (h.indexOf("#liquor=") === 0) { const lq = parseLiquorHash(raw); if (lq) showLiquor(lq, { fromHistory: true }); else showLiquors({ fromHistory: true }); } else if (h === "#seongji") showSeongji({ fromHistory: true }); else if (h.indexOf("#seongji-store=") === 0) { const sg = parseSeongjiStoreHash(raw); if (sg && sg.idx >= 0) showStoreLanding(sg.idx, "seongji", { fromHistory: true }); else showSeongji({ fromHistory: true }); } else if (h.indexOf("#mart=") === 0) { const mm = parseMartHash(raw); if (mm) showMart(mm, { fromHistory: true }); else showHome(); } else { const k = v4KeyFromHash(h); if (k) showV4(k); } } catch (e) {} })();
 
 /* ══ 실시간 위스키 검색 자동완성 (전 품목 + 별칭/오타 + 초성 지원) ══ */
 (function initWhiskyAutocomplete() {
