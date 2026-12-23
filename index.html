@@ -15,7 +15,7 @@
 <link rel="manifest" href="/manifest.json?v=20261224_iconrestore" />
 
 <link rel="icon" type="image/png" href="./img/site/favicon.png" />
-<link rel="preload" as="image" href="./img/site/ww-splash-9x19-5.webp?v=20261224_nowarn" type="image/webp" fetchpriority="high" />
+<link rel="preload" as="image" href="./img/site/ww-splash-9x19-5.webp?v=20261224_edge" type="image/webp" fetchpriority="high" />
 <link rel="apple-touch-icon" href="https://whiskyworld.kr/apple-touch-icon.png?v=20261222_wwonly" />
 <title>위스키월드 · 오늘의 위스키 최저가</title>
 <meta name="description" content="오늘 뜬 마트·편의점·바틀샵 위스키 최저가를 한눈에 보는 위스키월드 가격 조회." />
@@ -3496,9 +3496,10 @@ body.kakao-inapp .pwa-banner, body.kakao-inapp .pwa-hint{display:none !important
   document.addEventListener('error', function (e) { wwHideBrokenImg(e.target); }, true);
 })();
 </script>
-<!-- 2026-12-24 수정: 9:19.5 사진 스플래시 2.3초만 → 페이드아웃(0.28s) + 스플래시 동안 상태바 천장 톤(#B2ACA3) → 종료 시 #FFFFFF 복귀 -->
-<div id="wwSplash" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:999999;background:#B2ACA3;overflow:hidden;transition:opacity .28s ease;">
-  <img id="wwSplashPhoto" src="./img/site/ww-splash-9x19-5.webp?v=20261224_nowarn" alt="위스키월드" width="1080" height="2340" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;min-height:100lvh;object-fit:cover;object-position:center;display:block;" />
+<!-- 2026-12-24 수정: 상단 천장 톤(#B2ACA3) 완전 일치 + 하단 흰 띠 제거(#351F11 배경·2.3s 후 원복) -->
+<style id="wwSplashBgStyle">html,body{background:#351F11!important;overflow:hidden!important}</style>
+<div id="wwSplash" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:999999;background:linear-gradient(to bottom,#B2ACA3 0%,#B2ACA3 50%,#351F11 50%,#351F11 100%);overflow:hidden;transition:opacity .28s ease;">
+  <img id="wwSplashPhoto" src="./img/site/ww-splash-9x19-5.webp?v=20261224_edge" alt="위스키월드" width="1080" height="2340" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;min-height:100lvh;object-fit:cover;object-position:center;display:block;" />
 </div>
 <script>
 (function(){
@@ -3506,11 +3507,13 @@ body.kakao-inapp .pwa-banner, body.kakao-inapp .pwa-hint{display:none !important
   if (!el) return;
   var photo = document.getElementById('wwSplashPhoto');
   var tc = document.getElementById('wwThemeColor') || document.querySelector('meta[name="theme-color"]');
+  var bgSt = document.getElementById('wwSplashBgStyle');
   var END_AT = 2300;     /* 사진 스플래시 2.3초 */
   var FADE = 300;        /* opacity .28s + 여유 */
   try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
   function finish() {
     try { document.documentElement.style.overflow = ''; } catch (e) {}
+    if (bgSt && bgSt.parentNode) bgSt.parentNode.removeChild(bgSt);
     if (tc) tc.setAttribute('content', '#FFFFFF');
     el.style.opacity = '0';
     el.style.pointerEvents = 'none';
