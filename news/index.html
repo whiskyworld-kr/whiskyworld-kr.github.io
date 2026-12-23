@@ -248,6 +248,489 @@ h1{font-size:clamp(28px,5vw,40px);line-height:1.28;letter-spacing:-0.035em;font-
 @media (max-width:430px){.site-head .top-nav{font-size:12.5px;letter-spacing:-.04em}}
 @media (max-width:360px){.site-head .top-nav{font-size:11.5px}}
 </style>
+<style id="ww-final-20261223">
+/* ============================================================================
+   위스키월드 (whiskyworld.kr) — UI 패치 CSS · 2026-12-23
+   ----------------------------------------------------------------------------
+   근거: 2026-12-23 라이브 실측 QA
+         downloads/haru-wiwi-qa/2026-12-23_detail200/report.md
+         downloads/haru-wiwi-qa/2026-12-23_detail200/issues_200plus.csv
+
+   [적용 위치 — 아래 3개 문서의 style 블록 맨 끝(마지막 닫는 태그 바로 앞)에 붙여넣기]
+     1) index.html                 ← 카드·홈·조회·마트·성지·필터칩·터치타깃
+     2) data/detail_embed.html     ← 상세 iframe (제목 위계·배지·추천카드)
+     3) news/index.html (외 /news/ 템플릿) ← 소식 필터·배지 보정
+   ※ 한 파일 전체를 1·2·3 모두에 그대로 붙여도 된다(없는 셀렉터는 무해).
+   ※ 기존 스타일에 !important 가 많아, 덮어써야 하는 속성에만 !important 를 썼다.
+   ※ 이 파일은 라이브 사이트를 수정하지 않는다(로컬 주입 검증 전용 산출물).
+   ※ [2026-12-23 19:50 KST 라이브 배포분과의 관계]
+      개발팀이 QA 일부를 먼저 반영했다(썸네일 img 중앙정렬, 가격 슬롯 44px+.p-benefit
+      상시 렌더, 칩 active #1F2430, D-day 빨강, 카드할인 파랑(p-btag.card), 온누리
+      r6 사각 통일). 이 패치는 그 위에 덧붙여 다음 '남은 것'을 마무리하고, 이미
+      반영된 규칙은 같은 값/같은 방향으로 맞춰 충돌하지 않게 했다.
+        · 썸네일 정사각 1:1 통일 (PC 140×180 / 모바일 173×152 비율 역전 잔존)
+        · 가격 블록 높이 44 vs 45.2 → 45.2 슬롯 일치 (블록 top 1.2px 잔차 제거)
+        · 홈 가로행 카드 높이 균일화 (.hscroll stretch)
+        · 상세 H2/H3 위계(17/900·19/900 → 17/800 & 15/700)
+        · 용량 배지 3규격→1 (photo-vol 24/11.5, r5-vol 19/10 → 22/11)
+        · 카드할인 파랑 통일 확장(p-bn-badge·sj-bdg.c-card까지 20px/#EFF6FF/#1D4ED8)
+        · 온누리 사각 r6 21px/10.5px 로 확장 통일(sj-bdg.c-onnuri ↔ r5-badge.onnuri)
+        · 공식 확인가 .s 변형 18px → 22px 통일
+        · 터치 타깃 44px(모바일), /news/ 필터 active·배지 규격, r5 가격 13.5px 통일
+   ----------------------------------------------------------------------------
+   목차
+     01. 디자인 토큰 (--ww-*)
+     02. 카드 썸네일 — 중앙 정렬 + 정사각(1:1) 통일 + 클리핑 제거
+     03. 카드 가격선 정렬 + 홈 가로행 높이 균일화
+     04. 상세 제목 위계 (H2 > H3, 굵기 통일)
+     05. 배지·라벨 통일 (용량 / 카드할인 / D-day / 온누리 / 공식 확인가)
+     06. 필터 칩 active 색 통일 (#1F2430)
+     07. 터치 타깃 최소 44px (모바일)
+     08. 상세 추천카드(r5) 가격·날짜 보정
+     09. /news/ 소식 페이지 보정
+   ========================================================================= */
+
+
+/* ==========================================================================
+   01. 디자인 토큰 (--ww-*)
+   기존 :root 변수(--bg·--text·--accent …)는 건드리지 않고 별도 접두사로 추가.
+   ========================================================================= */
+:root{
+  /* ── 색 ── */
+  --ww-accent: #FF5A1F;            /* 브랜드 주황 (로고·포인트) */
+  --ww-accent-strong: #EA580C;     /* 진한 주황 (링크·강조) */
+  --ww-accent-soft: #FFF3EC;
+  --ww-danger: #E53935;            /* 할인·쿠폰 등 혜택 빨강 (p-btag 기본) */
+  --ww-danger-text: #E5484D;       /* D-day·마감 강조 빨강 */
+  --ww-danger-soft: #FFF0EC;       /* 혜택(p-btag 기본) 배경 — 라이브 값 */
+  --ww-danger-border: #FFD3C7;     /* 혜택(p-btag 기본) 테두리 — 라이브 값 */
+  --ww-dday-soft: #FFF0F0;         /* D-day 배지 배경 */
+  --ww-dday-border: #F7C2C4;       /* (예비) D-day 테두리 — 라이브 19:50 은 border 0 */
+  --ww-info: #1D4ED8;              /* 카드할인·안내 파랑 (라이브 19:50 통일값) */
+  --ww-info-soft: #EFF6FF;         /* 카드할인 배지 배경 */
+  --ww-info-border: #BFDBFE;       /* 카드할인 배지 테두리 */
+  --ww-success: #047857;           /* 공식 확인가 초록 */
+  --ww-success-soft: #ECFDF5;
+  --ww-text: #1F2430;              /* 기본 본문 (PC 기준 --text 값과 동일) */
+  --ww-text-strong: #111827;       /* 제목·최저가 가격 */
+  --ww-muted: #6B7280;             /* 판매처·보조 */
+  --ww-dim: #8A9099;               /* 날짜·메타 */
+  --ww-line: #E7EAEE;              /* 카드 테두리 */
+  --ww-chip-active: #1F2430;       /* 필터 칩 active 배경(전 그룹 공통) */
+  --ww-onnuri: #C2410C;            /* 온누리 배지 글자 */
+  --ww-onnuri-soft: #FFEDD5;       /* 온누리 배지 배경 (라이브 19:50 통일값) */
+
+  /* ── 폰트 스케일 (--ww-fs-h1 ~ --ww-fs-caption) ── */
+  --ww-fs-h1: 23px;                /* 페이지 대표 타이틀 (모바일) */
+  --ww-fs-h2: 19.5px;              /* 섹션 타이틀 (홈·조회 sec-head h2) */
+  --ww-fs-h3: 17px;                /* 상세 섹션 h2 (제품 정보·테이스팅 노트…) */
+  --ww-fs-h4: 15px;                /* 상세 섹션 내 h3 (매거진 소제목 mag-sub) */
+  --ww-fs-title: 16px;             /* 큰 제목·가격 강조 */
+  --ww-fs-body: 14px;              /* 카드 제목·본문 */
+  --ww-fs-small: 12.5px;           /* 보조 설명 */
+  --ww-fs-caption: 11.5px;         /* 판매처·메타 */
+  --ww-fs-badge: 11px;             /* 배지 기본 글씨 */
+
+  /* ── radius ── */
+  --ww-r-card: 18px;
+  --ww-r-thumb: 12px;              /* 썸네일 (PC·모바일 공통) */
+  --ww-r-badge-rect: 6px;          /* 사각 배지 */
+  --ww-r-badge-pill: 999px;        /* 알약 배지 */
+  --ww-r-btn: 11px;
+
+  /* ── 배지 규격 ── */
+  --ww-badge-h: 22px;              /* md: 용량·D-day·공식 확인가 */
+  --ww-badge-pad-x: 8px;
+  --ww-badge-h-sm: 20px;           /* sm: 카드할인(mt-card 계열) 인라인 배지 */
+  --ww-badge-pad-x-sm: 6px;
+  --ww-fs-badge-sm: 10.5px;
+
+  /* ── 레이아웃 슬롯 ── */
+  --ww-thumb-pad: 8px;             /* 썸네일 이미지 안쪽 대칭 여백 */
+  --ww-price-slot: 45.2px;         /* 가격 블록 높이 = pt 6 + 취소선 16 + 혜택가 23.2 */
+  --ww-benefit-slot: 24px;         /* 혜택 줄(.p-benefit) 높이 — 라이브 19:50 기준 */
+
+  /* ── 접근성 ── */
+  --ww-touch-min: 44px;            /* 터치 타깃 최소 44px */
+}
+
+@media (min-width: 1024px){
+  :root{ --ww-fs-h1: 27px; }       /* PC 페이지 타이틀 */
+}
+
+
+/* ==========================================================================
+   02. 카드 썸네일 — 중앙 정렬 + 정사각(1:1) + 클리핑 제거
+   실측 원인:
+     · 기본 .p-thumb img { position:absolute; left:8px; top:6px; width:calc(100%-16px) }
+       + 후행 규칙 .p-card .p-thumb img { width:auto !important; max-width:100% !important }
+       → PC: 폭이 thumb 폭에 맞춰진 img가 left:8px 로 밀려 중심 +8.0px · 우측 8px 잘림
+       → 모바일: img 132px + left:8px → 중심 −12.5px · 우측 33px 여백
+       → 홈: img 156px + left:8px → 중심 −10.0px
+     · 썸네일 박스 비율이 PC 140×180(0.78) vs 모바일 173×152(1.14) 로 역전
+   수정:
+     · .p-thumb 는 전 화면 aspect-ratio 1/1 (PC 140×140 · 모바일 173×173 · 홈 192/142 정사각)
+     · img 는 inset:0 + width/height 100% + object-fit:contain + object-position:center
+   ========================================================================= */
+
+.pcard .p-thumb,
+.p-card .p-thumb,
+.sj-card .p-thumb,
+#sjHomeDeals .sj-card > .p-thumb{
+  position: relative !important;
+  aspect-ratio: 1 / 1 !important;
+  flex: 0 0 auto !important;              /* #sjHomeDeals 의 flex-basis 142/180px 해제 */
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 0 !important;
+  border-radius: var(--ww-r-thumb) !important;   /* PC 12 / 모바일 14 혼재 → 12 통일 */
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+.p-thumb img,
+.p-card .p-thumb img,
+.pcard .p-thumb img,
+.sj-card .p-thumb img,
+#sjHomeDeals .sj-card > .p-thumb img{
+  position: absolute !important;
+  inset: 0 !important;
+  left: 0 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  padding: var(--ww-thumb-pad) !important;  /* 대칭 8px — 라이브 19:50 배포와 동일 */
+  border: 0 !important;
+  box-sizing: border-box !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+/* 깨진 이미지 숨김 규칙(IMG-001)은 패치보다 우선 유지 */
+.p-thumb img[data-broken="1"],
+.p-card .p-thumb img[data-broken="1"],
+.sj-card .p-thumb img[data-broken="1"],
+#sjHomeDeals .sj-card > .p-thumb img[data-broken="1"]{
+  display: none !important;
+  visibility: hidden !important;
+}
+
+
+/* ==========================================================================
+   03. 카드 가격선 정렬 + 홈 가로행 높이 균일화
+   [19:00 QA 원인] .p-price 에 margin-top:auto 가 걸려 있는데
+     - 일반 카드: 가격 아래 .p-tags(22px + mt6) 만 존재
+     - 할인 카드: 취소선1줄+혜택가1줄(48.9px) 아래 .p-benefit(20+5)+.p-tags
+     → 같은 행에서 가격 블록 top 이 44.7px 어긋남 (혼재 행 46/207)
+   [19:50 라이브 선반영] 개발팀이 모든 카드에 <div class="p-benefit"> 을
+     상시 렌더하고 .p-price{min-height:44px}·.p-orig{height:16px}·.p-benefit{height:24px}
+     로 슬롯을 잡았다. → 가격 숫자(.p-now) 줄은 정렬되지만,
+     할인 카드 가격 블록은 45.2px(6+16+23.2), 일반 카드는 44px 로 남아
+     .p-price 블록 top 이 1.2px 어긋난다.
+   [패치]
+     · 가격 블록 최소 높이를 45.2px(--ww-price-slot)로 맞춰 두 카드의 블록 top·높이를
+       완전히 일치시킨다(내용은 align-content:flex-end 로 하단 정렬 유지).
+     · 홈 가로행 .hscroll > .p-card 에 height:100% 가 걸려 flex stretch 가 풀려
+       카드 높이가 카드별로 달랐다(19:00 실측 333 vs 359px, 19:50 배포 후에도 1.2px 잔차)
+       → height:auto + align-self:stretch 로 같은 줄 카드를 같은 높이로 늘린다.
+     · 혜택 줄(.p-benefit)이 없는 구버전 템플릿 호환용으로만 아래 여백을 예약한다(:has).
+   ========================================================================= */
+
+/* 3-1. 홈 가로행 카드 높이 균일화 */
+.hscroll > .p-card,
+.hscroll > .pcard,
+.rail > .p-card,
+.card-rail > .p-card{
+  height: auto !important;
+  align-self: stretch !important;
+}
+
+/* 3-2. 가격 블록 공통 슬롯 (할인 45.2px = 일반 45.2px) */
+.p-card .p-price{
+  margin-top: auto !important;
+  min-height: var(--ww-price-slot) !important;   /* 45.2px (라이브 44px 위에 덧씀) */
+  box-sizing: border-box !important;
+  align-content: flex-end !important;            /* 두 줄(취소선+혜택가)은 아래로 모음 */
+}
+
+/* 3-3. 구버전 템플릿(.p-benefit 이 아예 없는 카드) 호환 — 현 라이브엔 적용 안 됨 */
+.p-card:not(:has(.p-benefit)) .p-price:not(.p-bn-price){
+  align-items: flex-end !important;
+  margin-bottom: var(--ww-benefit-slot) !important;
+}
+
+
+/* ==========================================================================
+   04. 상세 제목 위계 (H2 > H3 · 굵기 통일)
+   실측: H2 17px/800 ↔ 17px/900 혼재(52/52 상세 전부), H3(.mag-sub) 19px/900 >
+         H2 17px → 위계 역전.
+   수정: 상세 H2 = 17px/800,  H3 = 15px/700,  .desc-head h2(19px)도 H2 로 편입.
+   ========================================================================= */
+
+.v6-info-head h2,
+.v8-info-head h2,
+.v8-sec-title h2,
+.mag-head h2,
+.r5-head h2,
+.sec-head h2,
+.desc-head h2{
+  font-size: var(--ww-fs-h3) !important;     /* 17px */
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--ww-text-strong) !important;
+  line-height: 1.4 !important;
+}
+
+.mag-sub,
+.v7-dist-head h3{
+  font-size: var(--ww-fs-h4) !important;     /* 15px — H2(17px)보다 작게 */
+  font-weight: 700 !important;
+  line-height: 1.45 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--ww-text) !important;
+}
+
+
+/* ==========================================================================
+   05. 배지·라벨 통일
+   [19:50 라이브 선반영] 개발팀이
+     · .mt-badge 20px/10.5px/r6 로 통일, .p-btag.card(카드할인) 파랑 #EFF6FF/#1D4ED8,
+     · .p-tags .p-dday 빨강(#FFF0F0/#E5484D, border 0)
+     · .sj-bdg.c-onnuri / .r5-badge.onnuri → r6 사각 #FFEDD5
+   를 반영했다. 패치는 그 방향을 유지·확장해 남은 3규격(용량 배지·공식 확인가·
+   .s 변형)과 p-bn-badge·sj-bdg.c-card 를 같은 규격으로 마무리한다.
+   ========================================================================= */
+
+/* 5-1. 용량 배지 1규격 — .p-vol(목록 11/22) · .photo-vol(상세 히어로 11.5/24) · .r5-vol(상세 추천 10/19) */
+.p-vol,
+.photo-frame .p-vol,
+.r5-vol{
+  height: var(--ww-badge-h) !important;                 /* 22px */
+  padding: 0 var(--ww-badge-pad-x) !important;          /* 0 8px */
+  font-size: var(--ww-fs-badge) !important;             /* 11px */
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  border-radius: var(--ww-r-badge-pill) !important;
+  background: #FFFFFF !important;
+  border: 1px solid #D6DAE0 !important;
+  color: #374151 !important;
+}
+
+/* 5-2. '카드할인' 배지 1종 — .mt-badge.mt-card · .p-btag.card · .p-bn-badge(상세) · .sj-bdg.c-card
+       19:50 배포에서 파랑(#EFF6FF/#1D4ED8/#BFDBFE)으로 방향이 잡혀 그 기준으로
+       상세 p-bn-badge 와 성지 sj-bdg.c-card 까지 같은 20px/10.5px/r6 로 맞춘다. */
+.mt-badge.mt-card,
+.p-btag.card,
+.p-bn-badge,
+.sj-bdg.c-card,
+.sj-card .sj-bdg.c-card{
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: var(--ww-badge-h-sm) !important;              /* 20px */
+  padding: 0 var(--ww-badge-pad-x-sm) !important;       /* 0 6px */
+  font-size: var(--ww-fs-badge-sm) !important;          /* 10.5px */
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.01em !important;
+  border-radius: var(--ww-r-badge-rect) !important;     /* 6px */
+  background: var(--ww-info-soft) !important;           /* #EFF6FF */
+  color: var(--ww-info) !important;                     /* #1D4ED8 */
+  border: 1px solid var(--ww-info-border) !important;   /* #BFDBFE */
+  white-space: nowrap !important;
+}
+
+/* 5-3. D-day 배지 — 목록 .p-tags .p-dday ↔ 상세 .dday-badge
+       19:50 배포에서 목록도 빨강으로 바뀌었다(굵기 700 vs 800, 테두리 유무만 차이).
+       → 두 곳 모두 22px/11px/800/r6, bg #FFF0F0 · color #E5484D · border 0 으로 일치.
+       종료(.ended)는 기존 회색 유지(선택자에서 제외). */
+.p-card .p-tags .p-dday:not(.ended),
+.p-tags .p-dday:not(.ended),
+.dday-badge:not(.ended){
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: var(--ww-badge-h) !important;                 /* 22px */
+  padding: 0 var(--ww-badge-pad-x) !important;          /* 0 8px */
+  font-size: var(--ww-fs-badge) !important;             /* 11px */
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.02em !important;
+  border-radius: var(--ww-r-badge-rect) !important;     /* 6px */
+  background: var(--ww-dday-soft) !important;           /* #FFF0F0 */
+  color: var(--ww-danger-text) !important;              /* #E5484D */
+  border: 0 !important;                                 /* 라이브 19:50 기준 border 0 */
+  white-space: nowrap !important;
+}
+
+/* 5-4. '온누리' 배지 — 성지 카드 .sj-bdg.c-onnuri ↔ 상세 추천 .r5-badge.onnuri
+       19:50 배포에서 둘 다 r6 사각 #FFEDD5 로 바뀌었다(크기 19/10 vs 21/10.5 만 다름)
+       → 21px / 10.5px / r6 / #FFEDD5 / #C2410C 로 크기까지 일치시킨다.
+       (문구 '온누리' → '온누리 7%' 는 JS 텍스트 수정 — text_fixes_checklist.md 참조) */
+.sj-bdg.c-onnuri,
+.sj-card .sj-bdg.c-onnuri,
+.r5-badge.onnuri{
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 21px !important;
+  padding: 0 8px !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.01em !important;
+  border-radius: var(--ww-r-badge-rect) !important;     /* 6px 사각 (라이브 정렬) */
+  background: var(--ww-onnuri-soft) !important;         /* #FFEDD5 */
+  color: var(--ww-onnuri) !important;                   /* #C2410C */
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* 5-5. '공식 확인가' — .src-badge(20/10.5) · .s(18/10) · .p-label-row .src-badge(22/11)
+       → 전부 22px / 11px / radius 6px 한 규격 (상세 한 화면에 두 크기 공존 해소) */
+.src-badge,
+.src-badge.s,
+.p-label-row .src-badge{
+  display: inline-flex !important;
+  align-items: center !important;
+  height: var(--ww-badge-h) !important;
+  padding: 0 var(--ww-badge-pad-x) !important;
+  font-size: var(--ww-fs-badge) !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  border-radius: var(--ww-r-badge-rect) !important;
+}
+
+
+/* ==========================================================================
+   06. 필터 칩 active 색 통일
+   실측: #archiveCatChips(.arch-cats) active #111111 ↔ 나머지 5그룹 #1F2430
+         (모바일은 var(--text)=#191919 라 한층 더 다름)
+   수정: 모든 필터 칩 active = --ww-chip-active(#1F2430)
+   ========================================================================= */
+
+.chip.active,
+.arch-cats .chip.active,
+.frow-sub .chip.active,
+.v4-food-chip.active,
+.news-chip.active,
+.chip.active:hover,
+.chip.active:focus-visible,
+.arch-cats .chip.active:hover,
+.arch-cats .chip.active:focus-visible,
+.frow-sub .chip.active:hover,
+.frow-sub .chip.active:focus-visible{
+  background: var(--ww-chip-active) !important;
+  border-color: var(--ww-chip-active) !important;
+  color: #FFFFFF !important;
+}
+
+.chip.active small,
+.arch-cats .chip.active small,
+.frow-sub .chip.active small{
+  color: rgba(255,255,255,.62) !important;
+}
+
+
+/* ==========================================================================
+   07. 터치 타깃 최소 44px (모바일)
+   실측: 상단 탭 .top-tab 높이 40px(폭 10~35px) · 필터칩 .chip 32px · 소식 필터 36px
+   수정: 모바일(≤1023px)에서만 최소 44px. PC 레이아웃은 그대로.
+   ========================================================================= */
+
+@media (max-width: 1023px){
+  .top-tab{
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: var(--ww-touch-min) !important;
+    min-width: var(--ww-touch-min) !important;
+    height: var(--ww-touch-min) !important;
+  }
+
+  .chip,
+  .frow-sub .chip,
+  .news-chip{
+    height: var(--ww-touch-min) !important;
+    min-height: var(--ww-touch-min) !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  .arch-filter-btn,
+  .filter-btn{
+    min-height: var(--ww-touch-min) !important;
+    height: var(--ww-touch-min) !important;
+  }
+
+  /* /news/ 상단 7탭(.site-head .top-nav a) — 높이 44px 보장 */
+  .site-head .top-nav a{
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: var(--ww-touch-min) !important;
+  }
+}
+
+
+/* ==========================================================================
+   08. 상세 추천카드(r5) 가격·날짜 보정
+   - .r5-price 13.5px(일반) ↔ 13px(할인, data-bb-did) → 13.5px 통일
+   - 취소선 정가 <s> 10px → 10.5px 통일
+   - 날짜/메타 색 #9AA0A6 ↔ #8A9099 ↔ #8A919C → --ww-dim(#8A9099) 통일
+   ========================================================================= */
+
+.r5-card .r5-price,
+.r5-card[data-bb-did] .r5-price{
+  font-size: 13.5px !important;
+  letter-spacing: -0.02em !important;
+  white-space: nowrap !important;
+}
+
+.r5-card .r5-price s,
+.r5-card[data-bb-did] .r5-price s{
+  font-size: 10.5px !important;
+  margin-right: 4px !important;
+}
+
+.r5-meta,
+.srow-addr.srow-date{
+  color: var(--ww-dim) !important;
+}
+
+
+/* ==========================================================================
+   09. /news/ 소식 페이지 보정
+   - 필터 버튼 active(주황 #EA580C) → --ww-chip-active 통일
+   - .nbadge / .nstatus 24px·11.5px → 배지 규격 22px·11px
+   - 본문 14.5px → 14px
+   ========================================================================= */
+
+/* [적용 시 제외] /news/ 필터 active 색은 기존 브랜드 주황(#EA580C) 유지 — .filter-btn[aria-pressed="true"] 검정 통일 규칙은 적용하지 않음 */
+
+.nbadge,
+.nstatus{
+  height: var(--ww-badge-h) !important;
+  padding-left: var(--ww-badge-pad-x) !important;
+  padding-right: var(--ww-badge-pad-x) !important;
+  font-size: var(--ww-fs-badge) !important;
+  font-weight: 800 !important;
+}
+
+.nstatus{
+  border-radius: var(--ww-r-badge-rect) !important;
+}
+
+.ncard p{
+  font-size: var(--ww-fs-body) !important;
+}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
