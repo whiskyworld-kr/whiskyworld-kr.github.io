@@ -216,6 +216,7 @@
   body.view-cat #setSection,
   body.view-cat #giftSection,
   body.view-cat #dailySection,
+  body.view-cat #guideArchiveSec,
   body.view-cat #archive .sec-head{display:none}
   body.view-cat .quick{margin-top:14px}
   body.view-cat .archive{margin-top:16px}
@@ -2605,6 +2606,30 @@ img.ww-img-broken, img[data-broken="1"],
 .p-card .p-thumb img[data-broken="1"], .p-thumb img[data-broken="1"],
 .sj-card .p-thumb img[data-broken="1"], .compare-thumb img[data-broken="1"],
 .wish-thumb img[data-broken="1"], .mh-pthumb img[data-broken="1"]{display:none !important;visibility:hidden !important}
+
+/* ══ 2026-12-23: 홈 「위스키 가이드 & 아카이브」 섹션 ══ */
+.gsec-sub{margin:-2px 0 12px;font-size:12.5px;font-weight:500;color:var(--muted);line-height:1.45;letter-spacing:-.01em;text-align:center}
+.gsec .sec-head .sh-l{text-align:center}
+.gsec-all{grid-column:3;justify-self:end;align-self:center;display:inline-flex;align-items:center;gap:2px;height:30px;padding:0 2px;font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap;letter-spacing:-.01em}
+.gsec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gcard{display:flex;flex-direction:column;gap:5px;min-width:0;padding:13px 13px 12px;border:1px solid var(--line2);border-radius:16px;background:#fff;color:var(--text);transition:border-color .15s,box-shadow .15s}
+.gcard:active{background:var(--subtle2)}
+.gcard-tag{align-self:flex-start;display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:#FFF7ED;border:1px solid #FED7AA;color:#C2410C;font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.gcard b{font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gcard-desc{font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gcard-more{margin-top:auto;padding-top:2px;font-size:11.5px;font-weight:800;color:var(--accent)}
+.gsec-foot{display:flex;justify-content:center;margin-top:12px}
+.gsec-all-btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border-radius:12px;border:1px solid var(--line2);background:#fff;color:var(--text);font-size:13px;font-weight:800;letter-spacing:-.01em}
+.gsec-all-btn:active{background:var(--subtle)}
+@media (min-width:1024px){
+  .gsec .sec-head .sh-l{text-align:center}
+  .gsec-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .gcard{padding:16px 15px 14px}
+  .gcard b{font-size:14.5px}
+  .gcard-desc{font-size:12px}
+  .gcard:hover{border-color:#FED7AA;box-shadow:0 10px 24px -18px rgba(234,88,12,.45)}
+  .gsec-all-btn:hover{border-color:#FDBA74;color:#C2410C}
+}
 </style>
 </head>
 <body>
@@ -2902,6 +2927,26 @@ img.ww-img-broken, img[data-broken="1"],
     <div class="hscroll" id="dailyRow"></div>
   </section>
 
+  <!-- 2026-12-23: 홈 「위스키 가이드 & 아카이브」 — 에디토리얼 가이드 노출 강화 -->
+  <section class="sec gsec" id="guideArchiveSec" aria-label="위스키 가이드 &amp; 아카이브">
+    <div class="sec-head">
+      <div class="sh-l"><span class="sh-kicker">WHISKY GUIDE</span><h2>위스키 가이드 &amp; 아카이브</h2></div>
+      <a class="gsec-all" href="/guide/">전체 가이드 20편 ›</a>
+    </div>
+    <p class="gsec-sub">가격을 읽기 전에 알아 두면 좋은 입문·비교·보관·세금 기준을 정리했습니다</p>
+    <div class="gsec-grid">
+    <a class="gcard" href="/guide/sherry-under-100k.html"><span class="gcard-tag">셰리 · 입문</span><b>10만 원 이하 셰리 캐스크 위스키 비교 가이드</b><span class="gcard-desc">올로로소·PX 차이와 셰리 숙성·피니시 구분법</span><span class="gcard-more">읽기 →</span></a>
+    <a class="gcard" href="/guide/peated-beginner-order.html"><span class="gcard-tag">피트 · 입문</span><b>피트 위스키 입문 순서와 브랜드별 특징 비교</b><span class="gcard-desc">PPM의 의미와 은은한 스모크부터 적응하는 순서</span><span class="gcard-more">읽기 →</span></a>
+    <a class="gcard" href="/guide/scotch-regions-map-guide.html"><span class="gcard-tag">스카치 · 지역</span><b>스카치 위스키 5대 지역 특징 비교</b><span class="gcard-desc">스페이사이드·하이랜드·아일라·로우랜드·캠벨타운</span><span class="gcard-more">읽기 →</span></a>
+    <a class="gcard" href="/guide/cask-types-explained.html"><span class="gcard-tag">캐스크 · 심화</span><b>위스키 캐스크 종류 완벽 정리</b><span class="gcard-desc">버번·올로로소·PX·포트·와인 캐스크 차이와 숙성 구분</span><span class="gcard-more">읽기 →</span></a>
+    <a class="gcard" href="/guide/glassware-storage-guide.html"><span class="gcard-tag">잔 · 보관</span><b>글렌캐런·온더락 잔 선택과 위스키 보관 기본 원칙</b><span class="gcard-desc">직사광선·온도·코르크 관리까지 보관 체크포인트</span><span class="gcard-more">읽기 →</span></a>
+    <a class="gcard" href="/guide/korean-whisky-tax-basics.html"><span class="gcard-tag">세금 · 가격</span><b>한국 위스키 가격 구조 이해</b><span class="gcard-desc">종가세·교육세·부가세와 마트 가격 차이의 이유</span><span class="gcard-more">읽기 →</span></a>
+    <a class="gcard" href="/guide/onnuri-local-currency.html"><span class="gcard-tag">결제 · 절약</span><b>온누리상품권·지역화폐로 위스키 합리적으로 사는 법</b><span class="gcard-desc">할인율·한도 확인과 체감가 계산법</span><span class="gcard-more">읽기 →</span></a>
+    <a class="gcard" href="/guide/mart-whisky-shopping-checklist.html"><span class="gcard-tag">장보기 · 실전</span><b>대형마트·트레이더스·코스트코 위스키 장보기 체크리스트</b><span class="gcard-desc">재고·행사·픽업 조건과 계산대 점검 항목</span><span class="gcard-more">읽기 →</span></a>
+    </div>
+    <div class="gsec-foot"><a class="gsec-all-btn" href="/guide/">전체 가이드 20편 보기 ›</a></div>
+  </section>
+
   <section class="sec archive" id="archive">
     <div class="sec-head"><div class="sh-l"><h2>위스키 가격 조회</h2></div></div>
     <!-- v7 ㉑ 최상단 카테고리 칩 (홈 원형 카테고리와 동일 9종·동일 라벨) -->
@@ -3027,6 +3072,8 @@ img.ww-img-broken, img[data-broken="1"],
   <footer class="ww-footer" style="text-align:center;padding:24px 16px 100px;border-top:1px solid #E5E7EB;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;gap:8px;">
   <div style="display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;font-size:12px;color:#6B7280;line-height:1.4;">
     <a class="foot-link" href="/guide/" style="text-decoration:none;color:#111827;font-weight:700;">위스키 가이드</a>
+    <span style="color:#D1D5DB;">·</span>
+    <a class="foot-link" href="/news/" style="text-decoration:none;color:#111827;font-weight:700;">주류 소식</a>
     <span style="color:#D1D5DB;">·</span>
     <a class="foot-link" href="/about.html" style="text-decoration:none;color:inherit;">서비스 소개</a>
     <span style="color:#D1D5DB;">·</span>
@@ -4327,8 +4374,8 @@ function syncViewFromLocation() {
   else if (hh === "#guide") showGuide();
   else if (hh === "#best") showBest();
   else if (hh === "#about") showAbout();
-  else if (hh === "#news") showNews("");
-  else if (hh.indexOf("#news=") === 0) showNews(decodeURIComponent(rawH.slice(6)));
+  else if (hh === "#news") { location.replace("/news/"); return; }
+  else if (hh.indexOf("#news=") === 0) { location.replace("/news/" + encodeURIComponent(decodeURIComponent(rawH.slice(6))) + ".html"); return; }
   else if (hh === "#seongji") showSeongji({ fromHistory: true });
   else if (hh === "#marts") showMarts({ fromHistory: true });
   else if (hh.indexOf("#seongji-store=") === 0) {
@@ -6630,14 +6677,14 @@ function newsRichText(s) {
   });
 }
 function newsPinRowHtml(n) {
-  return '<button type="button" class="news-pin' + (n.pinTag === "소개" ? " pin-rose" : " pin-amber") + '" data-news="' + esc(n.id) + '">' +
+  return '<a class="news-pin' + (n.pinTag === "소개" ? " pin-rose" : " pin-amber") + '" href="/news/' + esc(n.id) + '.html" data-news="' + esc(n.id) + '">' +
     '<span class="news-pin-top"><span class="news-pin-badge">공지</span><span class="news-pin-title">[' + esc(n.pinTag || "공지") + '] ' + esc(n.pinLabel || n.title) + '</span></span>' +
-    '<span class="news-pin-meta">운영자 · ' + esc(newsShortDate(n.date)) + '</span></button>';
+    '<span class="news-pin-meta">운영자 · ' + esc(newsShortDate(n.date)) + '</span></a>';
 }
 function newsRowHtml(n) {
-  return '<button type="button" class="news-row" data-news="' + esc(n.id) + '">' +
+  return '<a class="news-row" href="/news/' + esc(n.id) + '.html" data-news="' + esc(n.id) + '">' +
     '<span class="news-row-top"><span class="news-tag t-' + newsCatKey(n.cat) + '">[' + esc(n.cat) + ']</span><span class="news-row-title">' + esc(n.title) + '</span></span>' +
-    '<span class="news-row-meta">' + newsStatusHtml(n) + esc(n.srcShort || n.place || "위스키 월드") + ' · ' + esc(newsShortDate(n.date)) + '</span></button>';
+    '<span class="news-row-meta">' + newsStatusHtml(n) + esc(n.srcShort || n.place || "위스키 월드") + ' · ' + esc(newsShortDate(n.date)) + '</span></a>';
 }
 function renderNewsList() {
   const pinEl = $("newsPinned"), el = $("newsList");
@@ -6762,9 +6809,7 @@ function showNews(id) {
   jumpTop();
 }
 function goNews(id) {
-  const h = "#news" + (id ? "=" + encodeURIComponent(id) : "");
-  if ((location.hash || "") === h) { showNews(id || ""); return; }
-  location.hash = h;
+  location.href = id ? ("/news/" + encodeURIComponent(id) + ".html") : "/news/";
 }
 function jumpNewsSearch(q) {
   activeCat = "전체"; activeTag = "전체"; activePrice = "전체"; activeRegion = "전체"; activeChannel = "전체";
@@ -6835,7 +6880,7 @@ renderSections();
 renderSeongjiHome();
 renderArchive();
 initSubviews();
-(function () { try { const raw = location.hash || ""; const h = raw.toLowerCase(); if (h === "#guide") showGuide(); else if (h === "#best") showBest(); else if (h === "#about") showAbout(); else if (h === "#news") showNews(""); else if (h.indexOf("#news=") === 0) showNews(decodeURIComponent(raw.slice(6))); else if (h === "#marts") showMarts({ fromHistory: true }); else if (h === "#seongji") showSeongji({ fromHistory: true }); else if (h.indexOf("#seongji-store=") === 0) { const sg = parseSeongjiStoreHash(raw); if (sg && sg.idx >= 0) showStoreLanding(sg.idx, "seongji", { fromHistory: true }); else showSeongji({ fromHistory: true }); } else if (h.indexOf("#mart=") === 0) { const mm = parseMartHash(raw); if (mm) showMart(mm, { fromHistory: true }); else showHome(); } else { const k = v4KeyFromHash(h); if (k) showV4(k); } } catch (e) {} })();
+(function () { try { const raw = location.hash || ""; const h = raw.toLowerCase(); if (h === "#guide") showGuide(); else if (h === "#best") showBest(); else if (h === "#about") showAbout(); else if (h === "#news") location.replace("/news/"); else if (h.indexOf("#news=") === 0) location.replace("/news/" + encodeURIComponent(decodeURIComponent(raw.slice(6))) + ".html"); else if (h === "#marts") showMarts({ fromHistory: true }); else if (h === "#seongji") showSeongji({ fromHistory: true }); else if (h.indexOf("#seongji-store=") === 0) { const sg = parseSeongjiStoreHash(raw); if (sg && sg.idx >= 0) showStoreLanding(sg.idx, "seongji", { fromHistory: true }); else showSeongji({ fromHistory: true }); } else if (h.indexOf("#mart=") === 0) { const mm = parseMartHash(raw); if (mm) showMart(mm, { fromHistory: true }); else showHome(); } else { const k = v4KeyFromHash(h); if (k) showV4(k); } } catch (e) {} })();
 
 /* ══ 실시간 위스키 검색 자동완성 (전 품목 + 별칭/오타 + 초성 지원) ══ */
 (function initWhiskyAutocomplete() {
