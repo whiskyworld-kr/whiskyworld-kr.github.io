@@ -3492,6 +3492,52 @@ body.kakao-inapp .pwa-banner, body.kakao-inapp .pwa-hint{display:none !important
 .mart-page .src-badge{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;flex:none}
 .mart-page .mrt-bdg{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
 </style>
+<style id="ww-gemini-batch-20261224">
+/* UI-CHIP-001: 위스키 가격 조회 필터 타원 버튼 약 10% 축소 */
+#archive .arch-cats .chip,
+#archive .filters .chip {
+  height: 29px !important;
+  padding: 0 10.5px !important;
+  font-size: 11.3px !important;
+  gap: 3px !important;
+}
+#archive .arch-cats .chip .cnt,
+#archive .filters .chip .cnt {
+  font-size: 10px !important;
+}
+/* UI-GUIDE-001: 모바일에서 '위스키 가이드 & 아카이브' ↔ '전체 가이드 20편 ›' 겹침 해소 */
+@media (max-width: 600px) {
+  .gsec .sec-head {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 2px !important;
+  }
+  .gsec .sec-head .sh-l {
+    width: 100% !important;
+    text-align: center !important;
+  }
+  .gsec-all {
+    display: none !important;
+  }
+  /* UI-FAB-002: 모바일 플로팅 버튼 컴팩트화 및 겹침 완화 */
+  #fabTop, #shareSiteBtn {
+    width: 38px !important;
+    height: 38px !important;
+    right: 10px !important;
+    opacity: 0.88 !important;
+  }
+  #fabTop.show, #fabTop.on, #shareSiteBtn.show, #shareSiteBtn.on {
+    opacity: 0.88 !important;
+  }
+  #fabTop {
+    bottom: calc(74px + env(safe-area-inset-bottom)) !important;
+  }
+  #shareSiteBtn {
+    bottom: calc(120px + env(safe-area-inset-bottom)) !important;
+  }
+}
+</style>
 </head>
 <body>
 <!-- UX-002: 카카오톡 인앱 브라우저 탈출 안내 배너 (KAKAOTALK UA에서만 표시 · 닫힘 sessionStorage) -->
@@ -4257,7 +4303,7 @@ const TOP_TAB_LABELS = { home: "홈", lowest: "인기", all: "조회", marts: "�
 let DETAIL_EMBED = null;
 let _wwDetailEmbedPromise = null;
 function wwDetailEmbedUrl() {
-  try { return new URL("./data/detail_embed.html?v=20261224_1255_balv", location.href).href; } catch (e) { return "./data/detail_embed.html?v=20261224_1255_balv"; }
+  try { return new URL("./data/detail_embed.html?v=20261224_sync1", location.href).href; } catch (e) { return "./data/detail_embed.html?v=20261224_sync1"; }
 }
 function wwLoadDetailEmbed() {
   if (DETAIL_EMBED) return Promise.resolve(DETAIL_EMBED);
