@@ -2549,10 +2549,14 @@ function rowsFor(w) {
     return !!(pr && pr.ended);
   }
   function effectiveBestRow(w) {
-    var valid = saleRows(w).filter(function (r) { return r && r.price != null; });
-    if (valid.length) {
-      valid.sort(function (a, b) { return a.price - b.price; });
-      return valid[0];
+    /* SYNC-002: 최근 120일(TOP_WINDOW) 내 유효 sale 행을 먼저 비교 — 오래된 과거 기록이 '현재 확인 최저가'로 올라오지 않게.
+       최근 행이 없을 때만 전체 saleRows → 유효 current_best 순으로 폴백 */
+    var all = saleRows(w).filter(function (r) { return r && r.price != null; });
+    var recent = all.filter(function (r) { return daysSince(r.date) <= TOP_WINDOW; });
+    var pool = recent.length ? recent : all;
+    if (pool.length) {
+      pool.sort(function (a, b) { return a.price - b.price; });
+      return pool[0];
     }
     var cb = w && w.current_best;
     if (cb && cb.price != null && !isSoldOutRow(cb) && !isEventEndedRow(cb)) return cb;
