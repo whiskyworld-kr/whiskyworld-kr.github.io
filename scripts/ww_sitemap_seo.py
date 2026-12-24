@@ -119,7 +119,7 @@ def cmd_indexnow(args):
         return 0
 
     payload = json.dumps(
-        {"host": HOST, "key": INDEXNOW_KEY, "keyLocation": f"{SITE}/{INDEXNOW_KEY}.txt", "urlList": urls},
+        {"host": HOST, "key": INDEXNOW_KEY, "urlList": urls},
         ensure_ascii=False,
     ).encode("utf-8")
 
