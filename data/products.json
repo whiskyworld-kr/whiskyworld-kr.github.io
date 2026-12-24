@@ -7,9 +7,9 @@
  "primary_key": "id",
  "id_rule": "1병·1용량 = 1 고유 ID. detail_id는 index.html DETAIL_IDS[pid]로 상세 레코드(wiwi-data)와 연결.",
  "counts": {
-  "products": 971,
+  "products": 985,
   "from_wiwi": 941,
-  "in_bottles": 957,
+  "in_bottles": 971,
   "with_detail_id": 935,
   "vol_missing": 21,
   "img_missing": 14,
@@ -1014,7 +1014,21 @@
    "naked-malt",
    "glenallachie-11-marsala",
    "glendronach-ode-to-the-valley",
-   "glendronach-ode-to-the-embers"
+   "glendronach-ode-to-the-embers",
+   "benromach-unpeated-12",
+   "benromach-cask-strength-2015-batch1",
+   "kiwon-eagle",
+   "speyburn-sherry-cask-finish",
+   "hart-brothers-islay-single-malt",
+   "singleton-dufftown-15",
+   "traveller-blend-no-40",
+   "jack-daniels-fire",
+   "jack-daniels-honey",
+   "jack-daniels-apple",
+   "jim-beam-honey",
+   "jim-beam-pineapple",
+   "windsor-w-ice",
+   "golden-blue-quartz"
   ],
   "detail_ids": [
    "glenallachie-10-cs",
@@ -94309,6 +94323,272 @@
    "category": "싱글몰트",
    "region": "하이랜드",
    "img": "./img/bottles/glendronach-ode-to-the-embers.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": null,
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "benromach-unpeated-12",
+   "name_ko": "벤로막 언피티드 12년",
+   "name_en": "Benromach Contrasts: Unpeated 12 Years Old",
+   "vol_ml": 700,
+   "abv": 46.0,
+   "category": "싱글몰트",
+   "region": "스페이사이드",
+   "img": "./img/bottles/benromach-unpeated-12.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": "스코틀랜드",
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "benromach-cask-strength-2015-batch1",
+   "name_ko": "벤로막 캐스크 스트렝스 2015 배치 1",
+   "name_en": "Benromach Cask Strength Vintage 2015 Batch 01",
+   "vol_ml": 700,
+   "abv": 58.8,
+   "category": "싱글몰트",
+   "region": "스페이사이드",
+   "img": "./img/bottles/benromach-cask-strength-2015-batch1.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": "스코틀랜드",
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "kiwon-eagle",
+   "name_ko": "기원 독수리",
+   "name_en": "Ki One Eagle",
+   "vol_ml": 700,
+   "abv": 43.0,
+   "category": "기타 위스키",
+   "region": "한국",
+   "img": "./img/bottles/kiwon-eagle.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": "기타",
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "speyburn-sherry-cask-finish",
+   "name_ko": "스페이번 셰리캐스크",
+   "name_en": "Speyburn Sherry Cask Finish",
+   "vol_ml": 700,
+   "abv": 40.0,
+   "category": "싱글몰트",
+   "region": "스페이사이드",
+   "img": "./img/bottles/speyburn-sherry-cask-finish.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": "스코틀랜드",
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "hart-brothers-islay-single-malt",
+   "name_ko": "하트 브라더스 아일라 싱글몰트",
+   "name_en": "Hart Brothers Islay Single Malt",
+   "vol_ml": 700,
+   "abv": 50.0,
+   "category": "독립병입",
+   "region": "아일라",
+   "img": "./img/bottles/hart-brothers-islay-single-malt.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": "스코틀랜드",
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "singleton-dufftown-15",
+   "name_ko": "싱글톤 더프타운 15년",
+   "name_en": "The Singleton of Dufftown 15 Years Old",
+   "vol_ml": 700,
+   "abv": 40.0,
+   "category": "싱글몰트",
+   "region": "스페이사이드",
+   "img": "./img/bottles/singleton-dufftown-15.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": "스코틀랜드",
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "traveller-blend-no-40",
+   "name_ko": "트래블러",
+   "name_en": "Traveller Whiskey Blend No. 40",
+   "vol_ml": 750,
+   "abv": 45.0,
+   "category": "블렌디드",
+   "region": "미국",
+   "img": "./img/bottles/traveller-blend-no-40.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": "미국",
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "jack-daniels-fire",
+   "name_ko": "잭다니엘스 파이어",
+   "name_en": "Jack Daniel's Tennessee Fire",
+   "vol_ml": 700,
+   "abv": 35.0,
+   "category": "버번·라이",
+   "region": "테네시",
+   "img": "./img/bottles/jack-daniels-fire.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": "미국",
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "jack-daniels-honey",
+   "name_ko": "잭다니엘스 허니",
+   "name_en": "Jack Daniel's Tennessee Honey",
+   "vol_ml": 700,
+   "abv": 35.0,
+   "category": "버번·라이",
+   "region": "테네시",
+   "img": "./img/bottles/jack-daniels-honey.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": "미국",
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "jack-daniels-apple",
+   "name_ko": "잭다니엘스 애플",
+   "name_en": "Jack Daniel's Tennessee Apple",
+   "vol_ml": 700,
+   "abv": 35.0,
+   "category": "버번·라이",
+   "region": "테네시",
+   "img": "./img/bottles/jack-daniels-apple.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": "미국",
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "jim-beam-honey",
+   "name_ko": "짐빔 허니",
+   "name_en": "Jim Beam Honey",
+   "vol_ml": 750,
+   "abv": 32.5,
+   "category": "버번·라이",
+   "region": "켄터키",
+   "img": "./img/bottles/jim-beam-honey.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": "미국",
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "jim-beam-pineapple",
+   "name_ko": "짐빔 파인애플",
+   "name_en": "Jim Beam Pineapple",
+   "vol_ml": 750,
+   "abv": 32.5,
+   "category": "버번·라이",
+   "region": "켄터키",
+   "img": "./img/bottles/jim-beam-pineapple.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": "미국",
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "windsor-w-ice",
+   "name_ko": "윈저 W 아이스",
+   "name_en": "W ICE by Windsor",
+   "vol_ml": 450,
+   "abv": 35.0,
+   "category": "블렌디드",
+   "region": "스코틀랜드",
+   "img": "./img/bottles/windsor-w-ice.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": "스코틀랜드",
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "golden-blue-quartz",
+   "name_ko": "골든블루 쿼츠",
+   "name_en": "GoldenBlue Quartz",
+   "vol_ml": 700,
+   "abv": 36.5,
+   "category": "블렌디드",
+   "region": "블렌디드",
+   "img": "./img/bottles/golden-blue-quartz.webp",
    "aliases": [],
    "in_bottles": true,
    "detail_id": null,
