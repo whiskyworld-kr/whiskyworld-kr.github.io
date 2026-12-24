@@ -1,7 +1,7 @@
 {
  "schema": "ww-ssot/products/1",
  "ssot_version": "WW-SSOT-20261224/phase1",
- "generated_at": "2026-12-24T16:50:00+09:00",
+ "generated_at": "2026-12-24T20:25:00+09:00",
  "source_commit": "43c217a",
  "as_of": "2026-12-24",
  "primary_key": "id",
@@ -9,10 +9,10 @@
  "counts": {
   "products": 952,
   "from_wiwi": 933,
-  "in_bottles": 939,
+  "in_bottles": 941,
   "with_detail_id": 927,
   "vol_missing": 21,
-  "img_missing": 13,
+  "img_missing": 11,
   "duplicate_groups": 11
  },
  "wiwi_meta": {
@@ -996,7 +996,9 @@
    "royal-brackla-22-tokaji",
    "grants-triple-wood-1l",
    "glenfarclas-15",
-   "windsor-21-500"
+   "windsor-21-500",
+   "black-bull-100-proof",
+   "highland-park-40"
   ],
   "detail_ids": [
    "glenallachie-10-cs",
@@ -91353,9 +91355,9 @@
    "abv": 50.0,
    "category": "블렌디드",
    "region": "스페이사이드",
-   "img": null,
+   "img": "./img/bottles/black-bull-100-proof.webp?v=20261224",
    "aliases": [],
-   "in_bottles": false,
+   "in_bottles": true,
    "detail_id": "black-bull-100-proof",
    "detail_channel_count": 1,
    "region_label": "스코틀랜드",
@@ -91372,7 +91374,17 @@
     "name_ko": "블랙불 100 프루프",
     "name_en": "Black Bull 100 Proof Blended Scotch Whisky",
     "synthetic": true,
-    "photo": {},
+    "photo": {
+     "thumb": "./img/bottles/black-bull-100-proof.webp?v=20261224",
+     "main": "./img/bottles/black-bull-100-proof.webp?v=20261224",
+     "url": "./img/bottles/black-bull-100-proof.webp?v=20261224",
+     "source_type": "공식 수입사",
+     "source_name": "리커팟컴퍼니(공식 수입사) liquorpot.co.kr \"블랙불\" 상품 이미지",
+     "verified_at": "2026-12-24",
+     "match_status": "일치(검은병 구형 카일로 라벨 — 공식 수입사 '블랙불' 50% 700ml)",
+     "note": "12/24 WW-CLEANUP-FEAT SEONGJI-IMG-2 · 800×800 순백 정규화 (라벨 하단 KYLOE 표기 육안 확인)",
+     "source_page": "https://liquorpot.co.kr/product/black-bull/"
+    },
     "coverage": {
      "2026": "확인(1건)"
     },
@@ -92645,9 +92657,9 @@
    "abv": null,
    "category": "싱글몰트",
    "region": "오크니",
-   "img": null,
+   "img": "./img/bottles/highland-park-40.webp?v=20261224",
    "aliases": [],
-   "in_bottles": false,
+   "in_bottles": true,
    "detail_id": "highland-park-40",
    "detail_channel_count": 0,
    "region_label": "스코틀랜드",
@@ -92664,7 +92676,17 @@
     "name_ko": "하이랜드파크 40년",
     "name_en": "Highland Park 40 Years",
     "synthetic": true,
-    "photo": {},
+    "photo": {
+     "thumb": "./img/bottles/highland-park-40.webp?v=20261224",
+     "main": "./img/bottles/highland-park-40.webp?v=20261224",
+     "url": "./img/bottles/highland-park-40.webp?v=20261224",
+     "source_type": "브랜드 공식숍",
+     "source_name": "Highland Park 공식 온라인숍 shop.highlandparkwhisky.com \"40 Year Old\" 상품 이미지",
+     "verified_at": "2026-12-24",
+     "match_status": "일치(47.5%·700ml 현행 보틀+우드 케이스)",
+     "note": "12/24 WW-CLEANUP-FEAT SEONGJI-IMG-2 · 800×800 순백 정규화",
+     "source_page": "https://shop.highlandparkwhisky.com/products/40-year-old"
+    },
     "coverage": {
      "2026": "확인(1건)"
     },

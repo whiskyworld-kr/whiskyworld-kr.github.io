@@ -1,7 +1,7 @@
 {
  "schema": "ww-ssot/stores/1",
  "ssot_version": "WW-SSOT-20261224/phase1",
- "generated_at": "2026-12-24T16:50:00+09:00",
+ "generated_at": "2026-12-24T20:40:00+09:00",
  "source_commit": "43c217a",
  "primary_key": "id",
  "hide_branch_brands": [
@@ -445,7 +445,7 @@
    "name": "우성그린마트",
    "hide_branch": true,
    "region": "서울",
-   "address": "서울특별시 양천구 지양로 78",
+   "address": "서울 양천구 지양로 78",
    "phone": "02-2697-7070",
    "hours": null,
    "parking": "불가/불편 — 마트 자체 주차 어려움, 인근 해맞이 공영주차장 이용(제보), '주차가 좀 불편'·'주차 애매'",
@@ -480,7 +480,7 @@
     ],
     "dc": 40,
     "tc": 40,
-    "ad": "서울특별시 양천구 지양로 78",
+    "ad": "서울 양천구 지양로 78",
     "ph": "02-2697-7070",
     "pk": "불가/불편 — 마트 자체 주차 어려움, 인근 해맞이 공영주차장 이용(제보), '주차가 좀 불편'·'주차 애매'",
     "pks": "불가/불편",
@@ -489,9 +489,11 @@
     "t0": "재래시장·마트",
     "sjc": 3,
     "r0": "서울",
-    "sb": "양천"
+    "sb": "양천",
+    "mapUrl": "https://naver.me/FU3iKYzs"
    },
-   "detail_store_id": "useong-green"
+   "detail_store_id": "useong-green",
+   "map_url": "https://naver.me/FU3iKYzs"
   },
   {
    "id": "seoul_useong_jaega_gyeyang",
@@ -2852,7 +2854,7 @@
    "name": "우성그린마트",
    "hide_branch": true,
    "region": null,
-   "address": "서울 양천구 지양로 78 (신월동 928-1, 우성상가)",
+   "address": "서울 양천구 지양로 78",
    "phone": "02-2697-7070",
    "hours": "",
    "parking": null,
@@ -2865,7 +2867,7 @@
     "id": "useong-green",
     "name": "우성그린마트",
     "category": "market",
-    "address": "서울 양천구 지양로 78 (신월동 928-1, 우성상가)",
+    "address": "서울 양천구 지양로 78",
     "lat": 37.522662,
     "lng": 126.83361,
     "phone": "02-2697-7070",
@@ -3005,8 +3007,10 @@
       "source": "위린이 아카이브",
       "note": "전용잔 세트(단품 아님)"
      }
-    ]
-   }
+    ],
+    "mapUrl": "https://naver.me/FU3iKYzs"
+   },
+   "map_url": "https://naver.me/FU3iKYzs"
   },
   {
    "id": "bottle-cork-seocho",
@@ -4911,7 +4915,7 @@
    "k": "우성그린마트",
    "lat": 37.522662,
    "lng": 126.83361,
-   "ad": "서울 양천구 지양로 78 (신월동 928-1, 우성상가)",
+   "ad": "서울 양천구 지양로 78",
    "store_id": "seoul_useong_green_sinwol"
   },
   {

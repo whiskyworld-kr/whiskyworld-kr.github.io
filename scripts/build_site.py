@@ -132,6 +132,8 @@ def rebuild_seongji(offers_doc, stores_doc):
                     item["tg"] = o.get("tg")
                 if "soldout" in item:
                     item["soldout"] = 1 if o.get("sold_out") else 0
+                if o.get("checked_at") is not None:
+                    item["ck"] = o.get("checked_at")  # FEAT-001: 가격 신선도 3단계 라벨 기준일(checked_at)
                 items.append(item)
             if item_map and len(item_map) != len(items):
                 raise ValueError(f"SEONGJI item count mismatch: {sid} ev{ei}")
@@ -201,6 +203,8 @@ def rebuild_wiwi(products_doc, offers_doc):
                 r["source_url"] = o.get("source_url")
             if "origPrice" in r:
                 r["origPrice"] = o.get("list_price")
+            if o.get("volume_ml") is not None and "vol" not in r:
+                r["vol"] = o["volume_ml"]  # FEAT-002: 용량(vol_ml) 불일치 행 제외용
             rows.append(r)
         out = {}
         inserted = False
