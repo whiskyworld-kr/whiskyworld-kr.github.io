@@ -12,10 +12,33 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" id="wwThemeColor" content="#B2ACA3" />
+<script>
+/* SPLASH-PC-001·002 (2026-12-24): 스플래시는 '해시 없는 홈(/) 최초 진입'에서만 세션당 1회 노출한다.
+   PC(≥768px)·해시 딥링크(#store=·#detail=·#seongji-store=·#liquor=·#browse 등)·세션 재진입은 아예 띄우지 않는다.
+   깜빡임 없이 막기 위해 head의 아주 이른 시점에 결정하고, html.ww-splash-on 클래스로만 스플래시를 켠다. */
+(function () {
+  var on = false;
+  try {
+    var h = location.hash || "";
+    var isPC = !!(window.matchMedia && window.matchMedia("(min-width: 768px)").matches);
+    var seen = false;
+    try { seen = sessionStorage.getItem("ww_splash_seen") === "1"; } catch (e) {}
+    on = !isPC && !h && !seen;
+    if (on) { try { sessionStorage.setItem("ww_splash_seen", "1"); } catch (e) {} }
+    if (on) document.documentElement.className = (document.documentElement.className ? document.documentElement.className + " " : "") + "ww-splash-on";
+  } catch (e) { on = false; }
+  window.__wwSplashOn = on;
+  try {
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) tc.setAttribute("content", on ? "#B2ACA3" : "#FFFFFF");
+  } catch (e) {}
+})();
+</script>
+<style id="wwSplashGate">html:not(.ww-splash-on) #wwSplash{display:none!important}</style>
 <link rel="manifest" href="/manifest.json?v=20261224_fullscreen" />
 
 <link rel="icon" type="image/png" href="./img/site/favicon.png" />
-<link rel="preload" as="image" href="./img/site/ww-splash-9x19-5.webp?v=20261224_edge" type="image/webp" fetchpriority="high" />
+<link rel="preload" as="image" href="./img/site/ww-splash-9x19-5.webp?v=20261224_edge" type="image/webp" media="(max-width: 767px)" fetchpriority="high" />
 <link rel="apple-touch-icon" href="https://whiskyworld.kr/apple-touch-icon.png?v=20261222_wwonly" />
 <title>위스키월드 · 오늘의 위스키 최저가</title>
 <meta name="description" content="오늘 뜬 마트·편의점·바틀샵 위스키 최저가를 한눈에 보는 위스키월드 가격 조회." />
@@ -1913,8 +1936,8 @@ body.subview-open #shareSiteBtn{display:none !important}
   .subview{top:0 !important;bottom:0 !important;height:100vh !important}
   .hscroll,.pgrid.hscroll,.rail,.card-rail{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto !important;gap:12px !important;padding:2px 16px 10px !important;margin:0 -16px !important}
   .hscroll > .pcard,.hscroll > .p-card,.hscroll > .sj-more-card{flex:0 0 152px !important;min-width:152px !important;max-width:152px !important}
-  #fabTop{right:calc(50% - 480px + 18px) !important;bottom:calc(86px + env(safe-area-inset-bottom)) !important}
-  #shareSiteBtn{right:calc(50% - 480px + 18px) !important;bottom:calc(138px + env(safe-area-inset-bottom)) !important}
+  #fabTop{right:max(18px, calc(50% - 480px + 18px)) !important;bottom:calc(86px + env(safe-area-inset-bottom)) !important}
+  #shareSiteBtn{right:max(18px, calc(50% - 480px + 18px)) !important;bottom:calc(138px + env(safe-area-inset-bottom)) !important}
   #wwInstallToast,#wwShareToast{max-width:520px !important}
 }
 
@@ -1922,8 +1945,8 @@ body.subview-open #shareSiteBtn{display:none !important}
 .tag:not(.hot):not(.deal):not(.sale),.ptag:not(.hot):not(.deal):not(.sale),.p-tag:not(.hot):not(.deal):not(.sale),.p-tags .tag:not(.hot),.badge-set{background:#FFFFFF !important;color:#374151 !important;border:1.5px solid #4B5563 !important;font-weight:700 !important;border-radius:7px !important;padding:2px 8px !important}
 
 @media (min-width:561px),(min-width:1024px){
-  #fabTop{right:calc(50% - 480px + 18px) !important;bottom:calc(86px + env(safe-area-inset-bottom)) !important;left:auto !important;border:1.5px solid #111 !important;background:#fff !important;color:#111 !important}
-  #shareSiteBtn{right:calc(50% - 480px + 18px) !important;bottom:calc(138px + env(safe-area-inset-bottom)) !important;left:auto !important;border:1.5px solid #111 !important;background:#fff !important;color:#111 !important}
+  #fabTop{right:max(18px, calc(50% - 480px + 18px)) !important;bottom:calc(86px + env(safe-area-inset-bottom)) !important;left:auto !important;border:1.5px solid #111 !important;background:#fff !important;color:#111 !important}
+  #shareSiteBtn{right:max(18px, calc(50% - 480px + 18px)) !important;bottom:calc(138px + env(safe-area-inset-bottom)) !important;left:auto !important;border:1.5px solid #111 !important;background:#fff !important;color:#111 !important}
 }
 
 /* ══ PC 960px 3열 그리드 + 병 썸네일 확대 + 가로 스크롤 화살표 ══ */
@@ -2486,11 +2509,13 @@ body.view-mart .hero-carousel, body.view-mart .quick, body.view-mart .guide-bann
 .mrt-cat{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:6px;background:#F7F8FA;font-size:10.5px;font-weight:600;color:#6B7280;white-space:nowrap}
 .mrt-name{margin-top:5px;font-size:15px;font-weight:700;letter-spacing:-.02em;line-height:1.32;color:var(--text)}
 .mrt-spec{margin-top:2px;font-size:11.5px;font-weight:500;letter-spacing:-.01em;line-height:1.4;color:var(--muted)}
-.mrt-price{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:5px}
-.mrt-pmain{display:flex;align-items:baseline;gap:5px;min-width:0}
+/* CSS-OVERLAP-001 (2026-12-24): 390px 모바일에서 6자리 원가+할인가+'100ml당 …원'이 겹치지 않게 줄바꿈 허용
+   CSS-FAB-003 (2026-12-24): 우측 우하단 플로팅 버튼(#fabTop·#shareSiteBtn, x 334~376) 아래로 '100ml당 …원'이 지나가지 않게 우측 44px 여백 */
+.mrt-price{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 6px;margin-top:5px;margin-right:44px}
+.mrt-pmain{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 5px;min-width:0}
 .mrt-pmain s{font-size:11.5px;font-weight:600;color:#9CA3AF;text-decoration-thickness:1.2px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .mrt-pmain b{font-size:18.5px;font-weight:800;letter-spacing:-.03em;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
-.mrt-punit{font-size:11px;font-weight:600;letter-spacing:-.01em;color:#6B7280;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mrt-punit{font-size:11px;font-weight:600;letter-spacing:-.01em;color:#6B7280;white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums}
 .mrt-cond{margin-top:2px;font-size:10.5px;font-weight:600;color:#9CA3AF;line-height:1.35;letter-spacing:-.01em}
 .mrt-foot2{margin-top:5px;display:flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:#9CA3AF;min-width:0}
 .mrt-foot2 .st{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#6B7280;font-weight:600}
@@ -2860,6 +2885,13 @@ html body .sj-card .p-thumb{padding:0 !important}
 .mh-plate.whiskeypark img{width:96px}
 .mh-plate.wam img{width:106px;height:auto;max-height:none}
 .mh-plate.kaja img{width:104px;height:auto;max-height:none}
+</style>
+<style id="ui-logo-001-fallback">
+/* UI-LOGO-001 (2026-12-24): 로고 이미지 로드 실패 시 빈 색상 박스가 되지 않도록 텍스트 워드마크로 대체 */
+.ww-logo-fb{display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:0 4px;font-weight:800;letter-spacing:-.03em;color:#111827;white-space:nowrap;line-height:1.1;text-align:center}
+.mh-plate .ww-logo-fb{font-size:15px}
+.cvh-plate .ww-logo-fb{font-size:14px}
+.mrt-logo-wrap .ww-logo-fb{font-size:17px}
 </style>
 
 <style id="link003-final">
@@ -3479,6 +3511,14 @@ body.kakao-inapp .pwa-banner, body.kakao-inapp .pwa-hint{display:none !important
 (function(){
   function wwHideBrokenImg(el){
     if (!el || el.tagName !== 'IMG') return;
+    /* UI-LOGO-001 (2026-12-24): 브랜드 로고 이미지가 실패하면 빈 색 박스 대신 브랜드명 텍스트 워드마크로 대체 */
+    try {
+      var lg = el.closest ? el.closest('.mh-plate, .cvh-plate, .mrt-logo-wrap') : null;
+      if (lg && !lg.querySelector('.ww-logo-fb')) {
+        var lgName = String(el.getAttribute('alt') || '').replace(/\s*로고$/, '').trim();
+        if (lgName) { var lgSp = document.createElement('span'); lgSp.className = 'ww-logo-fb'; lgSp.textContent = lgName; lg.appendChild(lgSp); }
+      }
+    } catch (e) {}
     try { el.style.setProperty('display', 'none', 'important'); } catch (e) { el.style.display = 'none'; }
     el.classList.add('ww-img-broken');
     el.setAttribute('data-broken', '1');
@@ -3497,30 +3537,45 @@ body.kakao-inapp .pwa-banner, body.kakao-inapp .pwa-hint{display:none !important
 })();
 </script>
 <!-- 2026-12-24 수정: 상단 천장 톤(#B2ACA3) 완전 일치 + 하단 흰 띠 제거(#351F11 배경·2.3s 후 원복) -->
-<style id="wwSplashBgStyle">html,body{background:#351F11!important;overflow:hidden!important}</style>
+<style id="wwSplashBgStyle">html.ww-splash-on, html.ww-splash-on body{background:#351F11!important;overflow:hidden!important}</style>
 <div id="wwSplash" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:999999;background:linear-gradient(to bottom,#B2ACA3 0%,#B2ACA3 50%,#351F11 50%,#351F11 100%);overflow:hidden;transition:opacity .28s ease;">
   <img id="wwSplashPhoto" src="./img/site/ww-splash-9x19-5.webp?v=20261224_edge" alt="위스키월드" width="1080" height="2340" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;min-height:100lvh;object-fit:cover;object-position:center;display:block;" />
 </div>
 <script>
 (function(){
   var el = document.getElementById('wwSplash');
-  if (!el) return;
-  var photo = document.getElementById('wwSplashPhoto');
   var tc = document.getElementById('wwThemeColor') || document.querySelector('meta[name="theme-color"]');
   var bgSt = document.getElementById('wwSplashBgStyle');
   var END_AT = 2300;     /* 사진 스플래시 2.3초 */
   var FADE = 300;        /* opacity .28s + 여유 */
-  try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
-  function finish() {
+  function restore() {
     try { document.documentElement.style.overflow = ''; } catch (e) {}
+    try { document.documentElement.classList.remove('ww-splash-on'); } catch (e) {}
     if (bgSt && bgSt.parentNode) bgSt.parentNode.removeChild(bgSt);
     if (tc) tc.setAttribute('content', '#FFFFFF');
+  }
+  /* SPLASH-PC-001·002 (2026-12-24): PC(≥768px)·해시 딥링크·세션 재진입은 스플래시를 띄우지 않고 흔적 없이 정리 */
+  if (!window.__wwSplashOn || !el) {
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+    restore();
+    return;
+  }
+  var photo = document.getElementById('wwSplashPhoto');
+  var done = false;
+  try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
+  function finish() {
+    if (done) return; done = true;
     el.style.opacity = '0';
     el.style.pointerEvents = 'none';
-    setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, FADE);
+    try { document.documentElement.style.overflow = ''; } catch (e) {}
+    try { if (tc) tc.setAttribute('content', '#FFFFFF'); } catch (e) {}
+    /* 페이드가 끝나는 시점에 배경 스타일·스플래시 클래스를 원복하고 요소를 제거한다 */
+    setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); restore(); }, FADE);
   }
   var started = false;
   function start() { if (started) return; started = true; setTimeout(finish, END_AT); }
+  /* 스플래시가 떠 있는 동안 해시가 생기면(딥링크 이동·뒤로가기 등) 즉시 걷어낸다 */
+  window.addEventListener('hashchange', function(){ if (!done) finish(); });
   if (photo && !(photo.complete && photo.naturalWidth > 0)) {
     photo.addEventListener('load', start, { once: true });
     photo.addEventListener('error', start, { once: true });
@@ -4201,7 +4256,7 @@ const TOP_TAB_LABELS = { home: "홈", lowest: "인기", all: "조회", marts: "�
 let DETAIL_EMBED = null;
 let _wwDetailEmbedPromise = null;
 function wwDetailEmbedUrl() {
-  try { return new URL("./data/detail_embed.html?v=20261224_sort3", location.href).href; } catch (e) { return "./data/detail_embed.html?v=20261224_sort3"; }
+  try { return new URL("./data/detail_embed.html?v=20261224_fab2", location.href).href; } catch (e) { return "./data/detail_embed.html?v=20261224_fab2"; }
 }
 function wwLoadDetailEmbed() {
   if (DETAIL_EMBED) return Promise.resolve(DETAIL_EMBED);
@@ -4805,38 +4860,41 @@ function renderCatHead() {
   $("catCount").textContent = coming ? "준비 중" : filtered().length + "건";
   document.body.classList.toggle("view-coming", coming);
 }
+/* HIST-01 (2026-12-24): 화면 전환 시 이전 화면의 해시를 replaceState 로 즉시 지우면 그 히스토리 항목이
+   통째로 '/' 로 덮여 뒤로가기 스택(#liquors → #seongji → #browse → /)이 무너진다.
+   → 새 화면이 같은 틱 안에 자기 해시를 pushState 로 쌓는 경우에는 지우지 않고(스택 보존),
+   push 없이 뷰만 전환되는 경우(예: 탭에서 홈 복귀)에만 한 틱 뒤에 정리한다. */
+var _WW_ROUTE_HASHES = [
+  [/^#browse$/, ["all"]],
+  [/^#store=/, ["store"]],
+  [/^#seongji(-store)?(=|$)/, ["seongji", "store", "cvs"]],
+  [/^#mart=/, ["mart"]],
+  [/^#marts$/, ["marts", "mart"]],
+  [/^#cvs=/, ["cvs"]],
+  [/^#liquors$/, ["liquors", "liquor"]],
+  [/^#liquor=/, ["liquor"]],
+  [/^#guide$/, ["guide"]],
+  [/^#best$/, ["best"]]
+];
+var _wwHashClearTimer = null;
+function wwScheduleHashClear(hashAtCall) {
+  if (_wwHashClearTimer) clearTimeout(_wwHashClearTimer);
+  _wwHashClearTimer = setTimeout(function () {
+    _wwHashClearTimer = null;
+    if ((location.hash || "") !== hashAtCall) return; /* 같은 틱에 pushState 로 새 해시가 들어옴 → 이전 항목 보존 */
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { try { location.hash = ""; } catch (e2) {} }
+  }, 0);
+}
+function wwHashOwnedBy(hash, next) {
+  if (!hash) return true;
+  for (var i = 0; i < _WW_ROUTE_HASHES.length; i++) {
+    if (_WW_ROUTE_HASHES[i][0].test(hash)) return _WW_ROUTE_HASHES[i][1].indexOf(next) >= 0;
+  }
+  return true; /* 해시 라우트가 아닌 해시(#detail=·#news= 등)는 applyView 가 건드리지 않는다 */
+}
 function applyView(next) {
-  /* 2026-12-23 NAV-004: 가격 조회(#browse) 화면이 아닌 뷰로 전환할 때 #browse 해시 정리 */
-  if (next !== "all" && /^#browse$/.test(location.hash || "")) {
-    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { try { location.hash = ""; } catch (e2) {} }
-  }
-  /* v14 추가 5: 다른 화면으로 전환하면 매장 상세 해시(#store=) 정리 */
-  if (next !== "store" && /^#store=/.test(location.hash || "")) {
-    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { try { location.hash = ""; } catch (e2) {} }
-  }
-  /* 2026-12-23: 성지 화면이 아닌 뷰로 전환할 때 성지 탭 해시(#seongji / #seongji-store=) 정리 */
-  if (next !== "seongji" && next !== "store" && next !== "cvs" && /^#seongji(-store)?(=|$)/.test(location.hash || "")) {
-    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { try { location.hash = ""; } catch (e2) {} }
-  }
-  /* 2026-12-23: 마트 상세 화면이 아닌 뷰로 전환할 때 마트 해시(#mart=) 정리 */
-  if (next !== "mart" && /^#mart=/.test(location.hash || "")) {
-    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { try { location.hash = ""; } catch (e2) {} }
-  }
-  /* 2026-12-23 (steering): 대형마트 허브 화면이 아닌 뷰로 전환할 때 #marts 해시 정리 */
-  if (next !== "marts" && next !== "mart" && /^#marts$/.test(location.hash || "")) {
-    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { try { location.hash = ""; } catch (e2) {} }
-  }
-  /* 2026-12-23 (steering): 편의점 3사 브랜드 상세 화면(#cvs=)이 아닌 뷰로 전환할 때 해시 정리 */
-  if (next !== "cvs" && /^#cvs=/.test(location.hash || "")) {
-    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { try { location.hash = ""; } catch (e2) {} }
-  }
-  /* 2026-12-23: 리쿼샵 허브·매장 상세 화면이 아닌 뷰로 전환할 때 #liquors / #liquor= 해시 정리 */
-  if (next !== "liquors" && next !== "liquor" && /^#liquors$/.test(location.hash || "")) {
-    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { try { location.hash = ""; } catch (e2) {} }
-  }
-  if (next !== "liquor" && /^#liquor=/.test(location.hash || "")) {
-    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { try { location.hash = ""; } catch (e2) {} }
-  }
+  var _curHashAtApply = location.hash || "";
+  if (!wwHashOwnedBy(_curHashAtApply, next)) wwScheduleHashClear(_curHashAtApply);
   viewMode = next;
   document.body.classList.toggle("view-cat", viewMode !== "home");
   document.body.classList.toggle("view-all", viewMode === "all");
@@ -5115,7 +5173,8 @@ function bindStatic() {
   $("sortSelect").addEventListener("change", (e) => { sortBy = e.target.value; renderCards(); });
 
   $("catBack").addEventListener("click", () => showHome());
-  $("guideOpen").addEventListener("click", () => showGuide());
+  /* HIST-03 (2026-12-24): 이용 가이드 배너 클릭 → 해시(#guide)를 push 해 뒤로가기 스택에 남긴다 */
+  $("guideOpen").addEventListener("click", () => goGuide());
   $("guideBack").addEventListener("click", () => showHome());
   $("bestBack").addEventListener("click", () => showHome());
   $("bestTabs").addEventListener("click", (e) => {
@@ -5135,25 +5194,25 @@ function bindStatic() {
     b.addEventListener("click", () => {
       const t = b.dataset.tab;
       const _curH = location.hash || "";
-      const _onSeongjiH = _curH === "#seongji" || _curH.indexOf("#seongji-store=") === 0;
       clearV4HashIfAny();
-      /* 2026-12-23: 탭 해시(#seongji 등)는 뒤로가기를 위해 남겨 두고, 열려 있는 상세 서브뷰만 닫는다 */
-      if (viewStack.length) exitSubviews();
-      if (t === "home") {
-        if (_onSeongjiH || _curH === "#browse") { try { history.pushState({ wiwi: "home" }, "", location.pathname + location.search); } catch (e) { try { location.hash = ""; } catch (e2) {} } }
-        showHome(); return;
+      /* HIST-01 (2026-12-24): 이전 화면의 해시(#browse·#seongji·#liquors…)를 replaceState 로 지우면
+         그 히스토리 항목이 '/' 로 덮여 뒤로가기 스택이 무너진다 → 해시는 남기고 상세 서브뷰(iframe)만 닫는다 */
+      wwCloseSubviewsNoHash();
+      if (t === "home" || t === "lowest") {
+        /* 현재 해시가 있는 화면에서 홈으로 갈 때는 새 히스토리 항목을 쌓아 뒤로가기로 돌아올 수 있게 한다 */
+        if (_curH) { try { history.pushState({ wiwi: "home" }, "", location.pathname + location.search); } catch (e) { try { location.hash = ""; } catch (e2) {} } }
+        if (t === "home") { showHome(); return; }
+        if (viewMode !== "home") { activeCat = "전체"; applyView("home"); renderArchive(); }
+        setBottomTab("home");
+        setTopTab("lowest");
+        scrollToSec("bestSection", true);
+        return;
       }
       if (t === "all") { showAll(); return; }
       if (t === "marts") { showMarts(); return; }
       if (t === "liquors") { showLiquors(); return; }
       if (t === "seongji") { showSeongji(); return; }
       if (t === "news") { goNews(""); return; }
-      if (t === "lowest") {
-        if (viewMode !== "home") { activeCat = "전체"; applyView("home"); renderArchive(); }
-        setBottomTab("home");
-        setTopTab("lowest");
-        scrollToSec("bestSection", true);
-      }
     });
   });
 
@@ -5487,13 +5546,20 @@ function exitSubviews() {
   try { if (location.hash) history.replaceState(null, "", location.pathname + location.search); } catch (e) { try { location.hash = ""; } catch (e2) {} }
   renderView([]);
 }
+/* HIST-01 (2026-12-24): 상세 서브뷰(iframe)만 닫고 현재 히스토리 해시는 건드리지 않는다 (탭 이동·화면 전환 직전용) */
+function wwCloseSubviewsNoHash() {
+  if (!viewStack.length && !detailFrameId) return;
+  pushedViews = 0; detailFrameId = null;
+  viewStack = [];
+  try { renderView([]); } catch (e) {}
+}
 function syncTopH() {
   try { var bar = document.querySelector(".topbar"); document.documentElement.style.setProperty("--wiwi-top-h", (bar ? bar.offsetHeight : 0) + "px"); } catch (e) {}
 }
 function naverMapUrl(q) { return "https://m.map.naver.com/search2/search.naver?query=" + encodeURIComponent(String(q || "")); }
 /* v14 추가 5 (PC 브라우저 자체 뒤로가기 지원): 상세(#detail=)·성지 매장 상세(#store=) 상태를 URL 해시로 동기화.
    hashchange / popstate 를 모두 같은 동기화 함수로 처리한다. */
-function syncViewFromLocation() {
+function _wwSyncViewFromLocationDo() {
   /* NAV-201·202: history.back() 은 popstate·hashchange 를 연달아 발생시킨다 — 같은 위치에 대한 중복 동기화는 1회만 처리 */
   var _sk = (location.hash || "") + "|" + ((history.state && history.state.wiwi) || "");
   var _now = Date.now();
@@ -5567,7 +5633,34 @@ function syncViewFromLocation() {
     const mm = parseMartHashInfo(rawH);
     if (mm) showMart(mm.mart, { fromHistory: true, focus: mm.focus }); else showHome();
   }
-  else if (viewMode === "news" || viewMode === "about" || viewMode === "seongji" || viewMode === "mart" || viewMode === "marts" || viewMode === "liquor" || viewMode === "liquors" || viewMode === "cvs" || viewMode === "all" || viewMode === "category") showHome();
+  else if (viewMode === "news" || viewMode === "about" || viewMode === "guide" || viewMode === "best" || viewMode === "seongji" || viewMode === "mart" || viewMode === "marts" || viewMode === "liquor" || viewMode === "liquors" || viewMode === "cvs" || viewMode === "all" || viewMode === "category") showHome();
+}
+/* UI-TAB-001 (2026-12-24): popstate/hashchange 뒤 밑줄 인디케이터(.top-tab.active::after)와 탭 활성 클래스(볼드)를
+   라우트 기준으로 다시 맞춘다 — 두 표시 모두 .top-tab.active 하나에서 나오므로 클래스가 어긋나면 둘이 어긋난다. */
+function wwTopTabForRoute() {
+  var h = (location.hash || "").toLowerCase();
+  if (viewStack.length || h.indexOf("#detail=") === 0) return null; /* 상세 서브뷰에서는 탭 유지 */
+  if (h === "#browse") return "all";
+  if (h === "#seongji" || h.indexOf("#seongji-store=") === 0 || h.indexOf("#store=") === 0 || h.indexOf("#cvs=") === 0) return "seongji";
+  if (h === "#marts" || h.indexOf("#mart=") === 0) return "marts";
+  if (h === "#liquors" || h.indexOf("#liquor=") === 0) return "liquors";
+  if (h === "#guide" || h === "#best" || h === "#about" || h === "#news" || h.indexOf("#news=") === 0 || v4KeyFromHash(h)) return "";
+  if (h === "") {
+    if (viewMode === "all" || viewMode === "category") return "all";
+    if (viewMode === "guide" || viewMode === "best" || viewMode === "about" || viewMode === "news") return "";
+    if (viewMode === "home") return "home";
+  }
+  return null;
+}
+function wwSyncTopTabFromRoute() {
+  var want = wwTopTabForRoute();
+  if (want === null || want === undefined) return;
+  var cur = document.querySelector(".top-tab.active");
+  if ((cur ? cur.dataset.tab : "") !== want) setTopTab(want);
+}
+function syncViewFromLocation() {
+  try { _wwSyncViewFromLocationDo(); } catch (e) {}
+  try { wwSyncTopTabFromRoute(); } catch (e2) {}
 }
 window.addEventListener("hashchange", syncViewFromLocation);
 window.addEventListener("popstate", syncViewFromLocation);
@@ -7303,7 +7396,7 @@ function showSeongji(opts) {
   opts = opts || {};
   wwForceCloseSearchLanding();
   const _onHash = (location.hash || "") === "#seongji";
-  if (!opts.fromHistory && !_onHash) exitSubviews();
+  /* HIST-01: exitSubviews() 로 이전 화면 해시(#browse·#liquors…)를 지우지 않는다 — 아래에서 #seongji 를 push 해 스택 보존 */
   if (viewStack.length) { viewStack = []; pushedViews = 0; detailFrameId = null; renderView([]); }
   if (!opts.fromHistory && !_onHash) {
     try { history.pushState({ wiwi: "seongji" }, "", location.pathname + location.search + "#seongji"); }
@@ -8483,7 +8576,7 @@ function martHubDealHtml(x) {
   var bcls = (badge === "최저가") ? " best" : "";
   var cond = it.bcond || "";
   return '<article class="mh-pcard" role="button" tabindex="0" data-hub-did="' + esc(did) + '" aria-label="' + esc(it.name) + ' 상세 보기">'
-    + '<div class="mh-pthumb"><img src="' + img + '" alt="' + esc(it.name) + '" loading="lazy" /></div>'
+    + '<div class="mh-pthumb"><img src="' + img + '" alt="' + esc(it.name) + '" decoding="async" /></div>'
     + '<div class="mh-pbody">'
     + '<div class="mh-ptags"><span class="mh-mbdg ' + key + '">' + esc(it.channel) + '</span><span class="mh-dbdg' + bcls + '">' + esc(badge) + '</span>' + (x.pct ? '<span class="mh-pct">-' + x.pct + '%</span>' : '') + '</div>'
     + '<div class="mh-pname">' + esc(it.name) + '</div>'
@@ -8687,7 +8780,7 @@ function liquorHubDealHtml(x) {
   var cond = liqShortCond(it);
   var origHtml = (it.orig && it.orig > it.price) ? '<s>' + won(it.orig) + '원</s>' : "";
   return '<article class="mh-pcard" role="button" tabindex="0" data-hub-did="' + esc(did) + '" aria-label="' + esc(it.name) + ' 상세 보기">'
-    + '<div class="mh-pthumb"><img src="' + img + '" alt="' + esc(it.name) + '" loading="lazy" /></div>'
+    + '<div class="mh-pthumb"><img src="' + img + '" alt="' + esc(it.name) + '" decoding="async" /></div>'
     + '<div class="mh-pbody">'
     + '<div class="mh-ptags"><span class="mh-mbdg ' + key + '">' + esc(x.shop) + '</span><span class="mh-dbdg' + bcls + '">' + esc(badge) + '</span>' + (x.pct ? '<span class="mh-pct">-' + x.pct + '%</span>' : '') + '</div>'
     + '<div class="mh-pname">' + esc(it.name) + '</div>'
@@ -9113,6 +9206,11 @@ function showAbout() {
 function goAbout() {
   if ((location.hash || "") === "#about") { showAbout(); return; }
   location.hash = "#about";
+}
+/* HIST-03 (2026-12-24): 이용 가이드도 해시(#guide)를 남겨 뒤로가기 스택에 남긴다 (goAbout 과 동일 패턴) */
+function goGuide() {
+  if ((location.hash || "") === "#guide") { showGuide(); return; }
+  location.hash = "#guide";
 }
 function bindNews() {
   document.addEventListener("click", (e) => {

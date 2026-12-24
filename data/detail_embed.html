@@ -1018,8 +1018,8 @@ body.v7img-blend .r5-thumb img{mix-blend-mode:multiply}
   .top-bar,.buy-bar,.btm-bar,.sticky-bar,.dock,.cta-bar,header,footer{max-width:960px !important;left:50% !important;right:auto !important;transform:translateX(-50%) !important;width:100% !important}
   #ptStage{max-width:520px !important;margin-left:auto !important;margin-right:auto !important}
   #ptStage svg{max-height:220px !important;width:100% !important;height:auto !important}
-  #fabTop{right:calc(50% - 480px + 18px) !important;bottom:calc(98px + env(safe-area-inset-bottom)) !important}
-  #deShareBtn{right:calc(50% - 480px + 18px) !important;bottom:calc(150px + env(safe-area-inset-bottom)) !important}
+  #fabTop{right:max(18px, calc(50% - 480px + 18px)) !important;bottom:calc(98px + env(safe-area-inset-bottom)) !important}
+  #deShareBtn{right:max(18px, calc(50% - 480px + 18px)) !important;bottom:calc(150px + env(safe-area-inset-bottom)) !important}
   .photo-sec,.photo-sec .photo-frame,.photo-sec .photo-frame img{background:#FFFFFF !important;border:0 !important;box-shadow:none !important;max-width:100% !important}
   .photo-sec .photo-frame{display:flex !important;align-items:center !important;justify-content:center !important;margin:0 auto !important;aspect-ratio:1/1 !important;max-height:360px !important}
 }
@@ -1034,8 +1034,8 @@ body.v7img-blend .r5-thumb img{mix-blend-mode:multiply}
 .pt-sum-grid .pt-sum-cell:first-child .v{color:#EA580C !important;font-weight:800 !important}
 
 @media (min-width:561px),(min-width:1024px){
-  #fabTop{right:calc(50% - 480px + 18px) !important;bottom:calc(98px + env(safe-area-inset-bottom)) !important;left:auto !important;border:1.5px solid #111 !important;background:#fff !important;color:#111 !important}
-  #deShareBtn{right:calc(50% - 480px + 18px) !important;bottom:calc(150px + env(safe-area-inset-bottom)) !important;left:auto !important;border:1.5px solid #111 !important;background:#fff !important;color:#111 !important}
+  #fabTop{right:max(18px, calc(50% - 480px + 18px)) !important;bottom:calc(98px + env(safe-area-inset-bottom)) !important;left:auto !important;border:1.5px solid #111 !important;background:#fff !important;color:#111 !important}
+  #deShareBtn{right:max(18px, calc(50% - 480px + 18px)) !important;bottom:calc(150px + env(safe-area-inset-bottom)) !important;left:auto !important;border:1.5px solid #111 !important;background:#fff !important;color:#111 !important}
 }
 
 #fabTop:not(.show):not(.on),#deShareBtn:not(.show):not(.on){opacity:0 !important;pointer-events:none !important;transform:translateY(8px) !important}
@@ -5069,6 +5069,19 @@ document.addEventListener('keydown', function(e){
 /* IMG-001: 깨진 이미지는 숨겨 alt/깨진 아이콘이 '실사 확인 중' 안내·카드와 겹치지 않게 */
 .photo-frame img[data-broken="1"], .photo-frame.error #bottleImg,
 img.ww-img-broken, img[data-broken="1"]{display:none !important;visibility:hidden !important}
+</style>
+<style id="ww-fab-002">
+/* ══ UI-FAB-002 (2026-12-24): 우하단 플로팅 버튼(#deShareBtn·#fabTop, 폭 42 + 우측 여백)의 우측 레인과
+   우측 끝 컨트롤(정렬 드롭다운·전체 채널 더보기·데일리샷 배너 버튼·제품 정보 표·추천 카드·히어로 화살표)이
+   겹치지 않도록 안전 여백 62px 확보 — 모바일 390(버튼 x 334~376) · PC 960 셸(버튼 x 900~942) 공통 ══ */
+#topSec .top-ctl{margin-right:62px !important;padding-right:10px !important}
+#topSec #moreBtn{width:calc(100% - 62px) !important;padding-right:0 !important}
+#topSec .chips.gchips{margin-right:62px !important;padding-right:0 !important}
+.ds-ref-banner{margin-right:64px !important}
+#infoSec .v8-info-table, #infoSec .v8-taste-box, #infoSec .v9-b-list, #infoSec .label-card{margin-right:62px !important}
+.r5-row{margin-right:62px !important}
+.de-rail-btn.next{right:52px !important}
+#histSec .pt-seg{margin-right:58px !important}
 </style>
 <script>
 (function(){
