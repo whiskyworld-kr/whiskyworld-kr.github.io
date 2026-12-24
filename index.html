@@ -2743,7 +2743,8 @@ body.view-liquor .hero-carousel, body.view-liquor .quick, body.view-liquor .guid
   .mh-plate.lmb img{width:128px}
 }
 
-/* ══ 2026-12-23 (steering): 위스키 성지 개편 — 편의점 3사 허브 + 오프라인 성지 분리 / #cvs= 브랜드 상세 ══ */
+/* ══ 2026-12-23 (steering): 위스키 성지 개편 — 편의점 허브 + 오프라인 성지 분리 / #cvs= 브랜드 상세 ══
+   2026-12-25 (steering): 세븐일레븐 제외 → 편의점 2사(GS25·CU) · 카드 그리드 2열 · GS25 로고 ×0.9 ══ */
 .cvs-page{display:none}
 body.view-cvs .cvs-page{display:block}
 body.view-cvs .hero-carousel, body.view-cvs .quick, body.view-cvs .guide-banner, body.view-cvs .sec, body.view-cvs .best-page, body.view-cvs .guide-page, body.view-cvs .seclist-page, body.view-cvs .events-page, body.view-cvs .event-page, body.view-cvs .cat-view-head, body.view-cvs .v4-page{display:none !important}
@@ -2756,13 +2757,13 @@ body.view-cvs .hero-carousel, body.view-cvs .quick, body.view-cvs .guide-banner,
 .cvh-sec h3{margin:0;position:relative;padding-left:11px;font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.3;color:var(--text)}
 .cvh-sec h3::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:4px;border-radius:2px;background:var(--text)}
 .cvh-sub{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:-.01em;white-space:nowrap}
-.cvh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cvh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .cvh-card{display:flex;flex-direction:column;align-items:stretch;text-align:left;min-width:0;position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 8px 9px;box-shadow:0 1px 2px rgba(24,32,48,.05);cursor:pointer;font:inherit;color:inherit;width:100%}
 .cvh-card:active{background:#FAFAFB}
 .cvh-plate{height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;padding:0 6px;overflow:hidden}
 .cvh-plate img{width:auto;max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
 .cvh-plate.gs25{background:linear-gradient(158deg,#E9F5FE 0%,#F6FBFF 48%,#FFFFFF 100%);border-color:#CBE5F7}
-.cvh-plate.gs25 img{width:84px;height:auto}
+.cvh-plate.gs25 img{width:73.8px;height:auto}
 .cvh-plate.cu{background:linear-gradient(158deg,#F1F9E8 0%,#FAFDF6 48%,#FFFFFF 100%);border-color:#D7ECC4}
 .cvh-plate.cu img{height:31px;width:auto}
 .cvh-plate.seven{background:linear-gradient(158deg,#FFF4E8 0%,#FFFBF6 48%,#FFFFFF 100%);border-color:#F5DFC6}
@@ -2816,7 +2817,7 @@ a.cvb-cta:active{filter:brightness(.985)}
 .mrt-hero.cvb-hero.gs25{background:linear-gradient(158deg,#E9F5FE 0%,#F6FBFF 46%,#FFFFFF 100%);border-color:#CBE5F7}
 .mrt-hero.cvb-hero.cu{background:linear-gradient(158deg,#F1F9E8 0%,#FAFDF6 46%,#FFFFFF 100%);border-color:#D7ECC4}
 .mrt-hero.cvb-hero.seven{background:linear-gradient(158deg,#FFF4E8 0%,#FFFBF6 46%,#FFFFFF 100%);border-color:#F5DFC6}
-.mrt-logo.cvb-logo.gs25{width:190px}
+.mrt-logo.cvb-logo.gs25{width:171px}
 .mrt-logo.cvb-logo.cu{height:54px}
 .mrt-logo.cvb-logo.seven{height:62px}
 .cvb-sum-note{margin:7px 0 0;font-size:10px;font-weight:500;color:#A6ADB7;line-height:1.45;letter-spacing:-.01em}
@@ -2843,7 +2844,7 @@ a.cvb-cta:active{filter:brightness(.985)}
   .cvh-grid{gap:14px}
   .cvh-card{padding:16px 18px 16px;border-radius:20px}
   .cvh-plate{height:72px;border-radius:14px;padding:0 12px}
-  .cvh-plate.gs25 img{width:124px}
+  .cvh-plate.gs25 img{width:111.6px}
   .cvh-plate.cu img{height:46px}
   .cvh-plate.seven img{height:54px}
   .cvh-name{margin-top:11px;font-size:17.5px;padding:0}
@@ -4005,12 +4006,12 @@ body.kakao-inapp .pwa-banner, body.kakao-inapp .pwa-hint{display:none !important
     </div>
   </section>
 
-  <!-- #seongji v20 (2026-12-23 steering): 위스키 성지 — 편의점 3사 허브 + 오프라인 성지(품목 5종 이상) -->
+  <!-- #seongji v20 (2026-12-23 steering): 위스키 성지 — 편의점 2사 허브 + 오프라인 성지(품목 5종 이상) -->
   <section class="seongji-page" id="seongjiPage" aria-label="위스키 성지">
     <div id="sjHub"></div>
   </section>
 
-  <!-- 2026-12-23 (steering): 편의점 3사 브랜드 상세 화면 (#cvs=GS25 / #cvs=CU / #cvs=세븐일레븐) -->
+  <!-- 2026-12-23 (steering): 편의점 2사 브랜드 상세 화면 (#cvs=GS25 / #cvs=CU) -->
   <section class="cvs-page" id="cvsPage" aria-label="편의점 브랜드별 위스키"></section>
 
   <!-- #store v11: 성지 매장 랜딩페이지 -->
@@ -7158,7 +7159,7 @@ function sjPriceOk(w, key) {
   if (key === "40만+") return w > 400000;
   return true;
 }
-/* 2026-12-23 (steering): 편의점 3사(GS25·CU·세븐일레븐) 통계·목록은 순수 위스키만 —
+/* 2026-12-23 (steering): 편의점 통계·목록은 순수 위스키만 —
    SEONGJI.stores 원본 데이터는 삭제하지 않고 표시·집계 단계에서만 와인·샴페인·기타 증류주를 제외한다. */
 const SJ_CVS_PLACEHOLDER_PREFIX = ["행사 가격표 이미지", "자체 행사 가격표 이미지", "통큰세일 환급", "매장특가 제품", "위스키 14종", "월 행사상품·한정특가", "2차 예약 상품 목록"];
 function sjIsPlaceholderItem(it) {
@@ -7996,11 +7997,11 @@ function bindSeongji() {
 
 
 
-/* ══ 2026-12-23 (steering): 위스키 성지 개편 — 편의점 3사 허브 + 오프라인 성지(품목 5종 이상) / #cvs= 브랜드 상세 ══ */
+/* ══ 2026-12-23 (steering): 위스키 성지 개편 — 편의점 허브 + 오프라인 성지(품목 5종 이상) / #cvs= 브랜드 상세 ══
+   2026-12-25 (steering): 세븐일레븐 제외(화면 노출만) — 데이터 원본 유지 ══ */
 var CVS_BRANDS = [
   { key: "gs25", name: "GS25", app: "우리동네GS", cta: "우리동네GS 앱에서 확인 (와인25플러스)", appUrl: "https://play.google.com/store/apps/details?id=com.gsr.gs25", urls: { android: "https://play.google.com/store/apps/details?id=com.gsr.gs25", ios: "https://apps.apple.com/kr/app/%EC%9A%B0%EB%A6%AC%EB%8F%99%EB%84%A4gs-gs25-gs%EB%8D%94%ED%94%84%EB%A0%88%EC%8B%9C-%EC%99%80%EC%9D%B825%ED%94%8C%EB%9F%AC%EC%8A%A4/id426644449", web: "https://www.woodongs.com/" }, logo: "./img/logos/cvs-gs25.svg", match: function (n) { return /GS25|와인25/.test(n); } },
   { key: "cu", name: "CU", app: "포켓CU", cta: "포켓CU 앱에서 확인 (CU BAR)", appUrl: "https://play.google.com/store/apps/details?id=com.bgfcu.membership", urls: { android: "https://play.google.com/store/apps/details?id=com.bgfcu.membership", ios: "https://apps.apple.com/kr/app/%ED%8F%AC%EC%BC%93cu/id573144133", web: "https://www.pocketcu.co.kr/" }, logo: "./img/logos/cvs-cu.svg", match: function (n) { return /CU/.test(n) && !/GS25/.test(n); } },
-  { key: "seven", name: "세븐일레븐", app: "세븐앱", cta: "세븐일레븐 앱에서 확인 (주류전문관)", appUrl: "https://play.google.com/store/apps/details?id=kr.co.kork7app", urls: { android: "https://play.google.com/store/apps/details?id=kr.co.kork7app", ios: "https://apps.apple.com/kr/app/%EC%84%B8%EB%B8%90%EC%9D%BC%EB%A0%88%EB%B8%90/id1253773772", web: "https://www.7-eleven.co.kr/" }, logo: "./img/logos/cvs-7eleven.svg", match: function (n) { return /세븐일레븐/.test(n); } }
 ];
 /* 2026-12-23: #cvs= 상단 배너 — 기기에 따라 공식 앱(Play/App Store)·PC 공식 웹으로 자동 분기 */
 function cvsPlatform() {
@@ -8019,8 +8020,7 @@ function cvsAppUrl(brand) {
 var CVS_LIST = CVS_BRANDS.map(function (b) { return b.name; });
 var CVS_META = {
   "GS25": { desc: "GS25 · 와인25플러스에서 확인된 위스키", national: "와인25플러스(전국)" },
-  "CU": { desc: "CU · 포켓CU 앱 픽업에서 확인된 위스키", national: "앱 픽업(전국)" },
-  "세븐일레븐": { desc: "세븐일레븐 · 세븐앱 PAYCO 픽업에서 확인된 위스키", national: "전국 PAYCO 픽업" }
+  "CU": { desc: "CU · 포켓CU 앱 픽업에서 확인된 위스키", national: "앱 픽업(전국)" }
 };
 var CVS_BADGE_CLS = { "자체특가": "store", "N페이 20%": "np", "점포특가": "sale", "와인25플러스": "gs", "온누리": "onnuri" };
 var CVS_PHONE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.6" width="10" height="18.8" rx="2.4"/><path d="M10.6 18.4h2.8"/></svg>';
@@ -8073,9 +8073,12 @@ function cvsBrandData(brand) {
   };
   return { brand: brand, rows: rows, stats: stats };
 }
+/* 2026-12-25 (steering): 성지 편의점 — 세븐일레븐은 화면 노출에서만 제외(SEONGJI.stores 원본 유지) */
+function sjCvsHiddenStore(st) { return !!(st && st.t0 === "편의점" && /세븐일레븐|7-Eleven|7eleven/i.test(String(st.n || ""))); }
 function cvsOfflineRows() {
   var rows = [];
   SEONGJI.stores.forEach(function (st, idx) {
+    if (sjCvsHiddenStore(st)) return;
     var items = sjStoreItems(st);
     if (!items.length) return;
     var cnt = items.length;
@@ -8138,6 +8141,7 @@ function renderSeongjiHub() {
   off.forEach(function (r) { offIdx[r.idx] = 1; });
   var under = [];
   SEONGJI.stores.forEach(function (st, idx) {
+    if (sjCvsHiddenStore(st)) return;
     var items = sjStoreItems(st);
     if (!items.length || offIdx[idx]) return;
     var ws = items.filter(function (x) { return x.it.w != null && !sjIsPlaceholderItem(x.it); }).map(function (x) { return x.it.w; });
@@ -8151,9 +8155,9 @@ function renderSeongjiHub() {
   var srows = off.map(function (r, i) { return cvhRowHtml(r, i + 1); }).join("");
   var urows = under.map(function (r, i) { return cvhRowHtml(r, off.length + i + 1); }).join("");
 
-  el.innerHTML = '<div class="cvh-head"><h2>위스키 성지</h2><p>편의점 3사와 품목 5종 이상 오프라인 성지 ' + off.length + '곳</p></div>'
-    + '<div class="cvh-sec"><h3>편의점 3사 한눈에</h3><span class="cvh-sub">3사 · ' + threeTotal + '종</span></div>'
-    + '<section class="cvh-grid" aria-label="편의점 3사">' + cards + '</section>'
+  el.innerHTML = '<div class="cvh-head"><h2>위스키 성지</h2><p>편의점 2사와 품목 5종 이상 오프라인 성지 ' + off.length + '곳</p></div>'
+    + '<div class="cvh-sec"><h3>편의점 2사 한눈에</h3><span class="cvh-sub">' + data.length + '사 · ' + threeTotal + '종</span></div>'
+    + '<section class="cvh-grid" aria-label="편의점 2사">' + cards + '</section>'
     + '<div class="cvh-sec"><h3>오프라인 위스키 성지</h3><span class="cvh-sub">품목 5종 이상 · 많은 순</span></div>'
     + '<section class="cvh-list" aria-label="오프라인 위스키 성지">' + srows + '</section>'
     + '<button type="button" class="cvh-note" id="cvhNote" aria-expanded="false" data-under-n="' + under.length + '"><span class="cvh-note-t">품목 5종 미만 ' + under.length + '곳 보기</span><span class="chev" aria-hidden="true">▾</span></button>'
