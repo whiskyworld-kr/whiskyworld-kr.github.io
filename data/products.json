@@ -1,7 +1,7 @@
 {
  "schema": "ww-ssot/products/1",
  "ssot_version": "WW-SSOT-20261224/phase1",
- "generated_at": "2026-12-24T15:02:20+09:00",
+ "generated_at": "2026-12-24T15:45:00+09:00",
  "source_commit": "43c217a",
  "as_of": "2026-12-24",
  "primary_key": "id",
@@ -24990,7 +24990,7 @@
    "id": "x-4885191d",
    "name_ko": "부커스 26-01",
    "name_en": null,
-   "vol_ml": 700,
+   "vol_ml": 750,
    "abv": 64.55,
    "category": "버번·라이",
    "region": "켄터키",
@@ -25074,7 +25074,7 @@
     "beginner": "",
     "enthusiast": "",
     "deals": {},
-    "vol": 700,
+    "vol": 750,
     "country": "미국"
    }
   },
