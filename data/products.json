@@ -7,9 +7,9 @@
  "primary_key": "id",
  "id_rule": "1병·1용량 = 1 고유 ID. detail_id는 index.html DETAIL_IDS[pid]로 상세 레코드(wiwi-data)와 연결.",
  "counts": {
-  "products": 960,
+  "products": 971,
   "from_wiwi": 941,
-  "in_bottles": 946,
+  "in_bottles": 957,
   "with_detail_id": 935,
   "vol_missing": 21,
   "img_missing": 14,
@@ -1003,7 +1003,18 @@
    "glenfiddich-project-xx",
    "benriach-12",
    "knob-creek-9-1l",
-   "highland-park-spirit-of-the-bear-1l"
+   "highland-park-spirit-of-the-bear-1l",
+   "michters-small-batch",
+   "michters-barrel-strength-rye-2025",
+   "auchentoshan-american-oak",
+   "auchentoshan-three-wood",
+   "auchentoshan-12",
+   "nikka-tailored",
+   "johnnie-walker-blonde-700",
+   "naked-malt",
+   "glenallachie-11-marsala",
+   "glendronach-ode-to-the-valley",
+   "glendronach-ode-to-the-embers"
   ],
   "detail_ids": [
    "glenallachie-10-cs",
@@ -94098,6 +94109,215 @@
     "tags": [],
     "cat": "싱글몰트"
    }
+  },
+  {
+   "id": "michters-small-batch",
+   "name_ko": "믹터스 스몰배치 버번",
+   "name_en": "Michter's Small Batch Bourbon",
+   "vol_ml": 700,
+   "abv": 45.7,
+   "category": "버번·라이",
+   "region": "켄터키",
+   "img": "./img/bottles/michters-small-batch.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": null,
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "michters-barrel-strength-rye-2025",
+   "name_ko": "믹터스 배럴 스트렝스 라이 2025",
+   "name_en": "Michter's Barrel Strength Rye 2025 Release",
+   "vol_ml": 700,
+   "abv": null,
+   "category": "버번·라이",
+   "region": "켄터키",
+   "img": "./img/bottles/michters-barrel-strength-rye-2025.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": null,
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "auchentoshan-american-oak",
+   "name_ko": "오켄토션 아메리칸 오크",
+   "name_en": "Auchentoshan American Oak",
+   "vol_ml": 700,
+   "abv": 40.0,
+   "category": "싱글몰트",
+   "region": "로우랜드",
+   "img": "./img/bottles/auchentoshan-american-oak.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": null,
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "auchentoshan-three-wood",
+   "name_ko": "오켄토션 쓰리우드",
+   "name_en": "Auchentoshan Three Wood",
+   "vol_ml": 700,
+   "abv": 43.0,
+   "category": "싱글몰트",
+   "region": "로우랜드",
+   "img": "./img/bottles/auchentoshan-three-wood.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": null,
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "auchentoshan-12",
+   "name_ko": "오켄토션 12년",
+   "name_en": "Auchentoshan 12 Years Old",
+   "vol_ml": 700,
+   "abv": 40.0,
+   "category": "싱글몰트",
+   "region": "로우랜드",
+   "img": "./img/bottles/auchentoshan-12.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": null,
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "nikka-tailored",
+   "name_ko": "더 닛카 테일러드",
+   "name_en": "The Nikka Tailored",
+   "vol_ml": 700,
+   "abv": 43.0,
+   "category": "블렌디드",
+   "region": "일본",
+   "img": "./img/bottles/nikka-tailored.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": null,
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "johnnie-walker-blonde-700",
+   "name_ko": "조니워커 블론드 700ml",
+   "name_en": "Johnnie Walker Blonde",
+   "vol_ml": 700,
+   "abv": 40.0,
+   "category": "블렌디드",
+   "region": "블렌디드",
+   "img": "./img/bottles/johnnie-walker-blonde-700.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": null,
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "naked-malt",
+   "name_ko": "네이키드 몰트",
+   "name_en": "Naked Malt",
+   "vol_ml": 700,
+   "abv": 40.0,
+   "category": "블렌디드",
+   "region": "스코틀랜드",
+   "img": "./img/bottles/naked-malt.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": null,
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "glenallachie-11-marsala",
+   "name_ko": "글렌알라키 11년 마르살라",
+   "name_en": "GlenAllachie 11 Years Old Marsala Finish",
+   "vol_ml": 700,
+   "abv": null,
+   "category": "싱글몰트",
+   "region": "스페이사이드",
+   "img": "./img/bottles/glenallachie-11-marsala.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": null,
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "glendronach-ode-to-the-valley",
+   "name_ko": "글렌드로낙 오드 투 더 밸리",
+   "name_en": "Glendronach Ode to the Valley",
+   "vol_ml": 700,
+   "abv": null,
+   "category": "싱글몰트",
+   "region": "하이랜드",
+   "img": "./img/bottles/glendronach-ode-to-the-valley.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": null,
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
+  },
+  {
+   "id": "glendronach-ode-to-the-embers",
+   "name_ko": "글렌드로낙 오드 투 더 엠버스",
+   "name_en": "Glendronach Ode to the Embers",
+   "vol_ml": 700,
+   "abv": null,
+   "category": "싱글몰트",
+   "region": "하이랜드",
+   "img": "./img/bottles/glendronach-ode-to-the-embers.webp",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": null,
+   "detail_channel_count": null,
+   "region_label": null,
+   "sources": [
+    "bottles"
+   ],
+   "detail": null
   }
  ]
 }
