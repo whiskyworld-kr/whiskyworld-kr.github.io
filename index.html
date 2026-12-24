@@ -1641,7 +1641,7 @@ body.view-store .store-top{position:sticky;top:var(--wiwi-top-h,0px);z-index:45;
 .sj-home-sub{margin:-2px 0 10px;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em}
 .hscroll .sj-card.sj-more-card{flex:0 0 142px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:14px 10px;border:1.5px dashed #CBD2DB;border-radius:18px;background:#FAFBFD;color:var(--text);cursor:pointer;min-height:236px;text-align:center}
 .sj-more-card .sj-more-ic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#111;color:#fff;font-size:20px;font-weight:800;line-height:1}
-.sj-more-card b{font-size:15.5px;font-weight:800;letter-spacing:-.02em}
+.sj-more-card b{font-size:15.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 .sj-more-card span:last-child{font-size:11.5px;font-weight:600;color:#6B7280}
 .sj-more-card:active{background:#F1F4F8}
 @media (min-width:1024px){
@@ -1924,9 +1924,13 @@ body.view-cat #giftSection .sec-head .sh-l::after{content:none!important;display
 @media (min-width:1024px){#shareSiteBtn{right:28px !important;bottom:84px !important}}
 body.subview-open #shareSiteBtn{display:none !important}
 
-.sj-more-card{display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;gap:8px !important;text-align:center !important;padding:24px 12px !important;border:1.5px dashed #CBD5E1 !important;border-radius:16px !important;background:#F8FAFC !important;min-height:220px !important;cursor:pointer !important}
+.sj-more-card{display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;gap:8px !important;text-align:center !important;padding:24px 12px !important;border:1.5px dashed #CBD5E1 !important;border-radius:16px !important;background:#F8FAFC !important;min-height:220px !important;cursor:pointer !important;white-space:nowrap !important}
+/* MORE-CARD-LAYOUT-TIDY (2026-12-24): 보조 텍스트 제거 후 '더 보기' 줄바꿈 금지 · 모바일 홈 레일 5개 카드 폭을 일반 카드(142px)와 동일하게 */
+@media (max-width:560px){
+  .hscroll > .pcard.sj-more-card{flex:0 0 142px !important;width:142px !important;min-width:142px !important;max-width:142px !important}
+}
 .sj-more-card .sj-more-ic{width:44px !important;height:44px !important;border-radius:50% !important;background:#1F2937 !important;color:#FFFFFF !important;display:flex !important;align-items:center !important;justify-content:center !important;font-size:20px !important;font-weight:700 !important;margin:0 !important}
-.sj-more-card b{font-size:15px !important;font-weight:800 !important;color:#111827 !important;line-height:1.2 !important}
+.sj-more-card b{font-size:15px !important;font-weight:800 !important;color:#111827 !important;line-height:1.2 !important;white-space:nowrap !important}
 .sj-more-card span:not(.sj-more-ic){font-size:12.5px !important;font-weight:500 !important;color:#6B7280 !important;line-height:1.3 !important}
 @media (min-width:1024px){
   .hscroll,.pgrid.hscroll,.rail,.card-rail{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto !important;gap:16px !important;scroll-snap-type:x proximity !important;padding-bottom:12px !important}
@@ -3916,33 +3920,33 @@ body.kakao-inapp .pwa-banner, body.kakao-inapp .pwa-hint{display:none !important
   </section>
 
   <section class="sec sj-home" id="seongjiHomeSection" aria-label="오늘의 지역별 위스키 성지">
-    <div class="sec-head"><div class="sh-l"><h2>오늘의 지역별 위스키 성지</h2></div><button type="button" class="sh-more" id="sjHomeMore">더보기<span class="chev" aria-hidden="true">›</span></button></div>
+    <div class="sec-head"><div class="sh-l"><h2>오늘의 지역별 위스키 성지</h2></div></div>
     <p class="sj-home-sub">성지에서 가장 인기 있는 위스키 특가 10</p>
     <div class="hscroll sj-deals" id="sjHomeDeals"></div>
   </section>
 
   <section class="sec" id="bestSection">
-    <div class="sec-head"><div class="sh-l"><h2>인기 위스키</h2></div><button type="button" class="sh-more" data-more="best">더보기<span class="chev" aria-hidden="true">›</span></button></div>
+    <div class="sec-head"><div class="sh-l"><h2>인기 위스키</h2></div></div>
     <div class="hscroll" id="bestRow"></div>
   </section>
 
   <section class="sec" id="chanceSection">
-    <div class="sec-head"><div class="sh-l"><span class="sh-kicker">HOT DEALS</span><h2>지금 잡아야 할 초특가</h2></div><button type="button" class="sh-more" data-more="chance">더보기<span class="chev" aria-hidden="true">›</span></button></div>
+    <div class="sec-head"><div class="sh-l"><span class="sh-kicker">HOT DEALS</span><h2>지금 잡아야 할 초특가</h2></div></div>
     <div class="hscroll" id="chanceRow"></div>
   </section>
 
   <section class="sec" id="setSection">
-    <div class="sec-head"><div class="sh-l"><h2>전용잔 기획세트</h2></div><button type="button" class="sh-more" data-more="set">더보기<span class="chev" aria-hidden="true">›</span></button></div>
+    <div class="sec-head"><div class="sh-l"><h2>전용잔 기획세트</h2></div></div>
     <div class="hscroll" id="setRow"></div>
   </section>
 
   <section class="sec" id="giftSection">
-    <div class="sec-head"><div class="sh-l"><h2>연말 선물 추천</h2></div><button type="button" class="sh-more" data-more="gift">더보기<span class="chev" aria-hidden="true">›</span></button></div>
+    <div class="sec-head"><div class="sh-l"><h2>연말 선물 추천</h2></div></div>
     <div class="hscroll" id="giftRow"></div>
   </section>
 
   <section class="sec" id="dailySection">
-    <div class="sec-head"><div class="sh-l"><h2>10만 원 이하 데일리</h2></div><button type="button" class="sh-more" data-more="daily">더보기<span class="chev" aria-hidden="true">›</span></button></div>
+    <div class="sec-head"><div class="sh-l"><h2>10만 원 이하 데일리</h2></div></div>
     <div class="hscroll" id="dailyRow"></div>
   </section>
 
@@ -4684,19 +4688,21 @@ function homeRailKey(it) {
   return nm ? (nm + "|" + vol) : "";
 }
 function renderSections() {
-  const seenRail = {};
+  /* RAIL-COUNT-10 (2026-12-24): 레일마다 독립 localSeen — 섹션 공통 seenRail 공유 시 뒤 레일 카드가 10개 미만으로 줄던 문제 복구 */
   const railPick = (arr, n) => {
+    const localSeen = {};
     const out = [];
     for (let i = 0; i < arr.length && out.length < n; i++) {
       const k = homeRailKey(arr[i]);
-      if (!k || seenRail[k]) continue;
-      seenRail[k] = 1;
+      if (!k || localSeen[k]) continue;
+      localSeen[k] = 1;
       out.push(arr[i]);
     }
     return out;
   };
-  const best = ITEMS.filter((i) => i.best > 0).sort((a, b) => a.best - b.best);
-  $("bestRow").innerHTML = railPick(best, 10).map((it, i) => pCard(it, i + 1)).join("") + '<button type="button" class="pcard sj-more-card" data-more="best" aria-label="인기 위스키 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>인기 위스키 전체</span></button>';
+  /* RAIL-COUNT-10 (2026-12-24): best>0 태그는 4개뿐 → '주간 인기 BEST' 페이지와 같은 bestSorted() 정렬을 넘겨 railPick이 중복 상품명(조니워커 블랙 12년 동일 용량)을 건너뛰고 고유 10개를 채우게 함 */
+  const best = bestSorted();
+  $("bestRow").innerHTML = railPick(best, 10).map((it, i) => pCard(it, i + 1)).join("") + '<button type="button" class="pcard sj-more-card" data-more="best" aria-label="인기 위스키 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b></button>';
 
   const chance = ITEMS.filter((i) => i.chance).sort((a, b) => {
     const ua = per100(a), ub = per100(b);
@@ -4705,20 +4711,20 @@ function renderSections() {
     if (ub == null) return -1;
     return ua !== ub ? ua - ub : b.date.localeCompare(a.date);
   });
-  $("chanceRow").innerHTML = railPick(chance, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="chance" aria-label="지금 잡아야 할 초특가 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>초특가 전체</span></button>';
+  $("chanceRow").innerHTML = railPick(chance, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="chance" aria-label="지금 잡아야 할 초특가 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b></button>';
 
   const sets = ITEMS.filter((i) => i.isSet).sort((a, b) => {
     const pa = a.price == null ? Infinity : a.price, pb = b.price == null ? Infinity : b.price;
     if (pa !== pb) return pa - pb;
     return b.date.localeCompare(a.date);
   });
-  $("setRow").innerHTML = railPick(sets, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="set" aria-label="전용잔 기획세트 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>전용잔 세트 전체</span></button>';
+  $("setRow").innerHTML = railPick(sets, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="set" aria-label="전용잔 기획세트 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b></button>';
 
   const gift = giftList();
-  $("giftRow").innerHTML = railPick(gift, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="gift" aria-label="연말 선물 추천 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>연말 선물 전체</span></button>';
+  $("giftRow").innerHTML = railPick(gift, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="gift" aria-label="연말 선물 추천 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b></button>';
 
   const daily = ITEMS.filter((i) => i.daily).sort((a, b) => (a.price || 0) - (b.price || 0));
-  $("dailyRow").innerHTML = railPick(daily, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="daily" aria-label="10만 원 이하 데일리 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>10만 이하 전체</span></button>';
+  $("dailyRow").innerHTML = railPick(daily, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="daily" aria-label="10만 원 이하 데일리 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b></button>';
 }
 
 /* ── archive ────────────────────────────────── */
@@ -5360,6 +5366,9 @@ function bindStatic() {
     if (card) { openDetail(Number(card.dataset.id)); return; }
     const row = t.closest(".compare-row");
     if (row) { openDetail(Number(row.dataset.id)); return; }
+    /* MORE-CARD-CLICK-FIX (2026-12-24): 레일 끝 '→ 더 보기' 카드(.sj-more-card[data-more]) 클릭 — best는 인기 페이지, 나머지는 섹션 목록 */
+    const moreCard = t.closest(".sj-more-card[data-more]");
+    if (moreCard) { const k = moreCard.dataset.more || "chance"; if (k === "best") showBest(); else showSecList(k); return; }
     const moreBtn = t.closest(".sh-more");
     if (moreBtn) { const k = moreBtn.dataset.more || "chance"; if (k === "best") showBest(); else showSecList(k); return; }
   });
@@ -7464,7 +7473,7 @@ function renderSeongjiHome() {
     seen[key] = 1; pick.push(x);
   }
   dealsEl.innerHTML = pick.map((x) => sjCardHtml(x.st, x.i, x.it, x.ev)).join("")
-    + '<button type="button" class="sj-card sj-more-card" id="sjHomeMoreCard" aria-label="위스키 성지 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b><span>위스키 성지 전체</span></button>';
+    + '<button type="button" class="sj-card sj-more-card" id="sjHomeMoreCard" aria-label="위스키 성지 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b></button>';
 }
 
 function renderSeongjiTab() {
@@ -7942,7 +7951,7 @@ function renderStorePage() {
 function bindSeongji() {
   document.addEventListener("click", (e) => {
     const t = e.target; if (!t || !t.closest) return;
-    if (t.closest("#sjHomeMore")) { showSeongji(); return; }
+    /* REMOVE-HEADER-MORE-DUPLICATE (2026-12-24): 헤더 #sjHomeMore 제거 → 성지 레일 끝 '→ 더 보기' 카드(#sjHomeMoreCard)가 성지 탭 진입 */
     if (t.closest("#sjHomeMoreCard")) { showSeongji(); return; }
     const rBtn = t.closest("[data-sj-region]");
     if (rBtn) { sjRegion = rBtn.getAttribute("data-sj-region"); sjArea = "전체"; renderSeongjiTab(); return; }
