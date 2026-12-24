@@ -38,6 +38,7 @@
 <link rel="manifest" href="/manifest.json?v=20261224_fullscreen" />
 
 <link rel="icon" type="image/png" href="./img/site/favicon.png" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="preload" as="image" href="./img/site/ww-splash-9x19-5.webp?v=20261224_edge" type="image/webp" media="(max-width: 767px)" fetchpriority="high" />
 <link rel="apple-touch-icon" href="https://whiskyworld.kr/apple-touch-icon.png?v=20261222_wwonly" />
 <title>위스키월드 · 오늘의 위스키 최저가</title>
@@ -3538,6 +3539,8 @@ body.kakao-inapp .pwa-banner, body.kakao-inapp .pwa-hint{display:none !important
   }
 }
 </style>
+<style id="wwSeoH1">/* SEO-001 (2026-12-24): 홈 문서 H1 1개 — 시각 디자인 변화 없이 스크린리더·검색엔진에만 노출 */
+.ww-sr-only{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}</style>
 </head>
 <body>
 <!-- UX-002: 카카오톡 인앱 브라우저 탈출 안내 배너 (KAKAOTALK UA에서만 표시 · 닫힘 sessionStorage) -->
@@ -3657,6 +3660,8 @@ body.kakao-inapp .pwa-banner, body.kakao-inapp .pwa-hint{display:none !important
 
 <div class="wrap">
 <main>
+  <!-- SEO-001 (2026-12-24): 홈 상단 문서 H1 — 화면 변화 없는 시맨틱 헤딩(스크린리더·검색엔진용) -->
+  <h1 class="ww-sr-only">위스키월드 · 오늘의 위스키 최저가</h1>
   <!-- 오늘의 픽 배너 슬롯: 나중에 배너 콘텐츠가 들어갈 자리입니다. 지금은 비노출(hidden · 높이 0)로 자리만 확보합니다. -->
   <div id="pick-banner-slot" aria-hidden="true" hidden></div>
 
@@ -4604,7 +4609,7 @@ function renderCompare() {
     const best = cheapestOf(p.pid);
     if (!best) return "";
     return '<button class="compare-row" data-id="' + best.id + '" type="button">'
-      + '<span class="compare-thumb"><img src="' + (BOTTLES[p.pid] || '') + '" alt="" /></span>'
+      + '<span class="compare-thumb"><img src="' + (BOTTLES[p.pid] || '') + '" alt="' + esc(p.label) + '" /></span>'
       + '<span class="compare-name">' + esc(p.label) + '<small>' + esc(best.seller) + '</small></span>'
       + '<span class="compare-price"><em>최저</em>' + (best.price != null ? won(best.price) + '원~' : '확인 중') + '</span>'
       + CHEVRON
@@ -5116,7 +5121,7 @@ function renderWishList() {
     return;
   }
   el.innerHTML = list.map((it) => '<div class="wish-row" data-id="' + it.id + '">'
-    + '<span class="wish-thumb"><img src="' + (BOTTLES[it.pid] || '') + '" alt="" /></span>'
+    + '<span class="wish-thumb"><img src="' + (BOTTLES[it.pid] || '') + '" alt="' + esc(it.name) + '" /></span>'
     + '<span class="wish-info" role="button" tabindex="0"><span class="wish-name">' + esc(it.name) + '</span><span class="wish-sub">' + esc(it.seller) + (it.price != null ? ' · ' + won(it.price) + '원' : '') + '</span></span>'
     + '<button class="wish-del" type="button" data-wdel="' + it.id + '" aria-label="찜 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
     + '</div>').join("");
@@ -9120,10 +9125,15 @@ function newsStatusHtml(n) {
     return '<span class="news-status ns-' + k + '">' + esc(t) + '</span>';
   }).join("");
 }
+/* BUG-002 (2026-12-24): 인라인 @핸들에 인스타 주소를 임의 조합하던 템플릿 제거 —
+   실제 계정 주소가 확인된 핸들만 링크로 만들고 나머지 @핸들은 원문 그대로 둔다. */
+const NEWS_IG_LINKS = { "bunnahabhainkr": "https://www.instagram.com/bunnahabhainkr/" };
 function newsRichText(s) {
   return esc(s).replace(/(https?:\/\/[^\s<>"']+)|@([A-Za-z0-9._]{3,30})/g, function (m, url, handle) {
     if (url) return '<a class="nd-inline-link" href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + '</a>';
-    return '<a class="nd-inline-link" href="https://www.instagram.com/' + handle + '/" target="_blank" rel="noopener noreferrer">@' + handle + '</a>';
+    const ig = NEWS_IG_LINKS[String(handle || '').toLowerCase()];
+    if (!ig) return '@' + handle;
+    return '<a class="nd-inline-link" href="' + ig + '" target="_blank" rel="noopener noreferrer">@' + handle + '</a>';
   });
 }
 function newsPinRowHtml(n) {
@@ -9525,7 +9535,7 @@ initSubviews();
       const itemsHtml = top.map(({ row }) => {
         const imgSrc = (typeof BOTTLES !== "undefined" && BOTTLES[row.pid]) ? BOTTLES[row.pid] : "";
         const thumbHtml = imgSrc
-          ? `<img class="search-ac-thumb" src="${imgSrc}" alt="" />`
+          ? `<img class="search-ac-thumb" src="${imgSrc}" alt="${escHtml(row.name)}" />`
           : `<div class="search-ac-thumb" style="display:flex;align-items:center;justify-content:center;font-size:16px;">🥃</div>`;
         const priceTxt = row.minPrice > 0 ? row.minPrice.toLocaleString("ko-KR") + "원~" : "";
         const catLabel = row.cat ? `위스키 > ${escHtml(row.cat)}` : "위스키";
@@ -10190,7 +10200,7 @@ document.addEventListener('keydown', function(e){
         if (!rows.length) { slAcHide(); return; }
         slAc.innerHTML = rows.map(function(r){
           var img = slImg(r.pid);
-          var thumb = img ? '<img class="search-ac-thumb" src="' + slAcEsc(img) + '" alt="">' : '<div class="search-ac-thumb" style="display:flex;align-items:center;justify-content:center;font-size:15px;">🥃</div>';
+          var thumb = img ? '<img class="search-ac-thumb" src="' + slAcEsc(img) + '" alt="' + slAcEsc(r.name) + '">' : '<div class="search-ac-thumb" style="display:flex;align-items:center;justify-content:center;font-size:15px;">🥃</div>';
           var sub = (r.cat ? "위스키 &gt; " + slAcEsc(r.cat) + " · " : "") + "판매처 " + r.count + "곳";
           return '<button type="button" class="search-ac-item" data-sl-ac-pid="' + slAcEsc(r.pid) + '" data-sl-ac-iid="' + slAcEsc(r.itemId == null ? "" : r.itemId) + '" data-sl-ac-name="' + slAcEsc(r.name) + '">'
             + thumb
