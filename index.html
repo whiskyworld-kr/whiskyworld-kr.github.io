@@ -2763,7 +2763,7 @@ body.view-cvs .hero-carousel, body.view-cvs .quick, body.view-cvs .guide-banner,
 .cvh-plate{height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;padding:0 6px;overflow:hidden}
 .cvh-plate img{width:auto;max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
 .cvh-plate.gs25{background:linear-gradient(158deg,#E9F5FE 0%,#F6FBFF 48%,#FFFFFF 100%);border-color:#CBE5F7}
-.cvh-plate.gs25 img{width:73.8px;height:auto}
+.cvh-plate.gs25 img{width:62.7px;height:auto}
 .cvh-plate.cu{background:linear-gradient(158deg,#F1F9E8 0%,#FAFDF6 48%,#FFFFFF 100%);border-color:#D7ECC4}
 .cvh-plate.cu img{height:31px;width:auto}
 .cvh-plate.seven{background:linear-gradient(158deg,#FFF4E8 0%,#FFFBF6 48%,#FFFFFF 100%);border-color:#F5DFC6}
@@ -2773,6 +2773,7 @@ body.view-cvs .hero-carousel, body.view-cvs .quick, body.view-cvs .guide-banner,
 .cvh-stat b{font-weight:800;color:var(--accent)}
 .cvh-stores{margin-top:1px;margin-bottom:6px;padding:0 1px;font-size:10.5px;font-weight:600;color:var(--dim);letter-spacing:-.02em;white-space:nowrap}
 .cvh-app{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;align-self:stretch;height:22px;border-radius:7px;font-size:10px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.cvh-app .cvh-app-arr{margin-left:2px;font-size:12px;line-height:1;font-weight:800;opacity:.85}
 .cvh-card.gs25 .cvh-app{background:#EAF5FE;color:#0B6FBF}
 .cvh-card.cu .cvh-app{background:#F0F9E6;color:#4C7A1F}
 .cvh-card.seven .cvh-app{background:#FFF3E5;color:#B4530A}
@@ -2844,7 +2845,7 @@ a.cvb-cta:active{filter:brightness(.985)}
   .cvh-grid{gap:14px}
   .cvh-card{padding:16px 18px 16px;border-radius:20px}
   .cvh-plate{height:72px;border-radius:14px;padding:0 12px}
-  .cvh-plate.gs25 img{width:111.6px}
+  .cvh-plate.gs25 img{width:94.9px}
   .cvh-plate.cu img{height:46px}
   .cvh-plate.seven img{height:54px}
   .cvh-name{margin-top:11px;font-size:17.5px;padding:0}
@@ -7543,7 +7544,7 @@ function showSeongji(opts) {
   }
   applyView("seongji");
   setTopTab("seongji");
-  setBottomTab("home");
+  setBottomTab("");
   renderSeongjiHub();
   jumpTop();
 }
@@ -7567,7 +7568,7 @@ function showStoreLanding(idx, from, opts) {
   storeSort = "reco"; storeCat = "전체"; storePrice = "전체"; storeTag = "전체";
   applyView("store");
   setTopTab("seongji");
-  setBottomTab("home");
+  setBottomTab("");
   renderStorePage();
   jumpTop();
   const h = storeHashFor(idx, storeReturn, storeFocus);
@@ -7600,7 +7601,7 @@ function showStorePending(key, focus, from, opts) {
   storeReturn = (_f === "detail" || _f === "home" || _f === "browse" || _f === "search") ? _f : "seongji";
   applyView("store");
   setTopTab("seongji");
-  setBottomTab("home");
+  setBottomTab("");
   renderStorePendingPage();
   jumpTop();
   const h = pendingStoreHash(q, storeFocus);
@@ -8075,10 +8076,21 @@ function cvsBrandData(brand) {
 }
 /* 2026-12-25 (steering): 성지 편의점 — 세븐일레븐은 화면 노출에서만 제외(SEONGJI.stores 원본 유지) */
 function sjCvsHiddenStore(st) { return !!(st && st.t0 === "편의점" && /세븐일레븐|7-Eleven|7eleven/i.test(String(st.n || ""))); }
+/* 2026-12-25 (SEONGJI-UX-CLEANUP): 리쿼샵/주류백화점 업태 매장은 성지 '오프라인 위스키 성지' 목록에서 제외 — 데이터 원본은 유지(리쿼샵 탭 소관) */
+function sjLiquorShopStore(st) {
+  if (!st) return false;
+  var t = String(st.t || ""), t0 = String(st.t0 || "");
+  return t0 === "주류 전문점" || t0 === "백화점" || /리쿼샵|주류백화점/.test(t);
+}
+/* 2026-12-25 (SEONGJI-UX-CLEANUP): 전국 체인·앱 기획전 등 비오프라인 항목은 '오프라인 위스키 성지' 목록에서 제외(편의점 카드에 이미 포함) */
+function sjNotOfflineStore(st) {
+  if (!st) return false;
+  return String(st.r || "") === "전국" || /전국\s*체인/.test(String(st.al || "")) || /앱\s*기획전|앱\s*픽업|온라인/.test(String(st.n || ""));
+}
 function cvsOfflineRows() {
   var rows = [];
   SEONGJI.stores.forEach(function (st, idx) {
-    if (sjCvsHiddenStore(st)) return;
+    if (sjCvsHiddenStore(st) || sjLiquorShopStore(st) || sjNotOfflineStore(st)) return;
     var items = sjStoreItems(st);
     if (!items.length) return;
     var cnt = items.length;
@@ -8122,7 +8134,8 @@ function renderSeongjiHub() {
   var data = CVS_BRANDS.map(function (b) { return cvsBrandData(b); });
   var union = {};
   data.forEach(function (d) { d.rows.forEach(function (r) { union[cvsPidOf(r.it)] = 1; }); });
-  var threeTotal = Object.keys(union).length;
+  /* 2026-12-25 (SEONGJI-UX-CLEANUP): 카드 합계(130+90=220종)와 다른 값이라 '중복 제외' 명시 — 두 브랜드 pid 중복 제거 고유 수 */
+  var uniqTotal = Object.keys(union).length;
   var cards = data.map(function (d) {
     var b = d.brand, st = d.stats;
     var storesLabel = (b.key === "seven" && st.stores <= 1) ? "전국 PAYCO 픽업" : ("지점 " + st.stores + "곳");
@@ -8132,7 +8145,7 @@ function renderSeongjiHub() {
       + '<span class="cvh-name">' + esc(b.name) + '</span>'
       + '<span class="cvh-stat">' + st.count + '종 · 최저 ' + minHtml + '</span>'
       + '<span class="cvh-stores">' + esc(storesLabel) + '</span>'
-      + '<span class="cvh-app">' + esc(b.app) + '</span>'
+      + '<span class="cvh-app">' + esc(b.app) + '<span class="cvh-app-arr" aria-hidden="true">›</span></span>'
       + '</button>';
   }).join("");
 
@@ -8141,7 +8154,7 @@ function renderSeongjiHub() {
   off.forEach(function (r) { offIdx[r.idx] = 1; });
   var under = [];
   SEONGJI.stores.forEach(function (st, idx) {
-    if (sjCvsHiddenStore(st)) return;
+    if (sjCvsHiddenStore(st) || sjLiquorShopStore(st) || sjNotOfflineStore(st)) return;
     var items = sjStoreItems(st);
     if (!items.length || offIdx[idx]) return;
     var ws = items.filter(function (x) { return x.it.w != null && !sjIsPlaceholderItem(x.it); }).map(function (x) { return x.it.w; });
@@ -8156,7 +8169,7 @@ function renderSeongjiHub() {
   var urows = under.map(function (r, i) { return cvhRowHtml(r, off.length + i + 1); }).join("");
 
   el.innerHTML = '<div class="cvh-head"><h2>위스키 성지</h2><p>편의점 2사와 품목 5종 이상 오프라인 성지 ' + off.length + '곳</p></div>'
-    + '<div class="cvh-sec"><h3>편의점 2사 한눈에</h3><span class="cvh-sub">' + data.length + '사 · ' + threeTotal + '종</span></div>'
+    + '<div class="cvh-sec"><h3>편의점 2사 한눈에</h3><span class="cvh-sub">중복 제외 ' + uniqTotal + '종</span></div>'
     + '<section class="cvh-grid" aria-label="편의점 2사">' + cards + '</section>'
     + '<div class="cvh-sec"><h3>오프라인 위스키 성지</h3><span class="cvh-sub">품목 5종 이상 · 많은 순</span></div>'
     + '<section class="cvh-list" aria-label="오프라인 위스키 성지">' + srows + '</section>'
@@ -8322,7 +8335,7 @@ function showCvs(name, opts) {
     if (viewStack.length) { viewStack = []; pushedViews = 0; detailFrameId = null; renderView([]); }
     cvsCur = brand.name; cvsSort = "reco"; cvsCat = "전체";
     applyView("cvs");
-    setTopTab("seongji"); setBottomTab("home");
+    setTopTab("seongji"); setBottomTab("");
     renderCvsPage();
     jumpTop();
     cvsCanBack = true;
@@ -8333,7 +8346,7 @@ function showCvs(name, opts) {
     var st = history.state;
     cvsCur = brand.name;
     applyView("cvs");
-    setTopTab("seongji"); setBottomTab("home");
+    setTopTab("seongji"); setBottomTab("");
     renderCvsPage();
     cvsCanBack = !!(st && st.wiwi === "cvs");
   }
@@ -8618,7 +8631,7 @@ function showMart(name, opts) {
     martCur = name; martSort = "priceAsc"; martCat = "전체";
     martFocus = String(opts.focus || "").trim();
     applyView("mart");
-    setTopTab("marts"); setBottomTab("home");
+    setTopTab("marts"); setBottomTab("");
     renderMartPage();
     jumpTop();
     martCanBack = true;
@@ -8630,7 +8643,7 @@ function showMart(name, opts) {
     martCur = name;
     martFocus = String(opts.focus || "").trim();
     applyView("mart");
-    setTopTab("marts"); setBottomTab("home");
+    setTopTab("marts"); setBottomTab("");
     renderMartPage();
     martCanBack = !!(st && st.wiwi === "mart");
   }
@@ -8762,7 +8775,7 @@ function showMarts(opts) {
   }
   applyView("marts");
   setTopTab("marts");
-  setBottomTab("home");
+  setBottomTab("");
   renderMartsHub();
   jumpTop();
   if (!opts.fromHistory && !onHash) {
@@ -8967,7 +8980,7 @@ function showLiquors(opts) {
   }
   applyView("liquors");
   setTopTab("liquors");
-  setBottomTab("home");
+  setBottomTab("");
   renderLiquorsHub();
   jumpTop();
   if (!opts.fromHistory && !onHash) {
@@ -9084,7 +9097,7 @@ function showLiquor(name, opts) {
     if (viewStack.length) { viewStack = []; renderView([]); }
     liquorCur = name; liquorSort = "priceAsc"; liquorCat = "전체";
     applyView("liquor");
-    setTopTab("liquors"); setBottomTab("home");
+    setTopTab("liquors"); setBottomTab("");
     renderLiquorPage();
     jumpTop();
     liquorCanBack = true;
@@ -9095,7 +9108,7 @@ function showLiquor(name, opts) {
     var st = history.state;
     liquorCur = name;
     applyView("liquor");
-    setTopTab("liquors"); setBottomTab("home");
+    setTopTab("liquors"); setBottomTab("");
     renderLiquorPage();
     liquorCanBack = !!(st && st.wiwi === "liquor");
   }
