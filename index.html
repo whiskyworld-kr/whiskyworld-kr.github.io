@@ -3622,15 +3622,15 @@ body.kakao-inapp .pwa-banner, body.kakao-inapp .pwa-hint{display:none !important
       <button type="button" class="cat-home" data-go-home aria-label="홈으로 이동" title="홈으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4V14h-5v6.5h-4A1.5 1.5 0 0 1 4 19v-8.5z"/></svg></button>
     </div>
     <nav class="bp-tabs" id="bestTabs" aria-label="카테고리">
-      <button type="button" class="bp-tab active" data-bcat="전체">전체</button>
-      <button type="button" class="bp-tab" data-bcat="싱글몰트">싱글몰트</button>
-      <button type="button" class="bp-tab" data-bcat="블렌디드">블렌디드</button>
-      <button type="button" class="bp-tab" data-bcat="버번·라이">버번</button>
-      <button type="button" class="bp-tab" data-bcat="셰리">셰리</button>
-      <button type="button" class="bp-tab" data-bcat="피트">피트</button>
-      <button type="button" class="bp-tab" data-bcat="독립병입">독립병입</button>
-      <button type="button" class="bp-tab" data-bcat="기획세트">잔세트</button>
-      <button type="button" class="bp-tab" data-bcat="브랜디/꼬냑">브랜디/꼬냑</button>
+      <button type="button" class="bp-tab active" data-bcat="전체" aria-pressed="true">전체</button>
+      <button type="button" class="bp-tab" data-bcat="싱글몰트" aria-pressed="false">싱글몰트</button>
+      <button type="button" class="bp-tab" data-bcat="블렌디드" aria-pressed="false">블렌디드</button>
+      <button type="button" class="bp-tab" data-bcat="버번·라이" aria-pressed="false">버번</button>
+      <button type="button" class="bp-tab" data-bcat="셰리" aria-pressed="false">셰리</button>
+      <button type="button" class="bp-tab" data-bcat="피트" aria-pressed="false">피트</button>
+      <button type="button" class="bp-tab" data-bcat="독립병입" aria-pressed="false">독립병입</button>
+      <button type="button" class="bp-tab" data-bcat="기획세트" aria-pressed="false">잔세트</button>
+      <button type="button" class="bp-tab" data-bcat="브랜디/꼬냑" aria-pressed="false">브랜디/꼬냑</button>
     </nav>
     <div class="cards" id="bestGrid"></div>
   </section>
@@ -4999,9 +4999,14 @@ function bestCatMatch(it, cat) {
 function isEndedPeriod(it) {
   try { const p = parsePeriodRange((it && (it.priceNote || it.period)) || ""); return !!(p && p.ended); } catch (e) { return false; }
 }
+/* 2026-12-24 (AUDIT2-068~073): 기간 종료·품절·오픈예정 행은 인기 목록 맨 아래로 */
+function isSunkCard(it) {
+  if (isEndedPeriod(it)) return true;
+  return /^(품절|단종|오픈예정)/.test(String((it && it.badge) || ""));
+}
 function bestSorted() {
   return ITEMS.slice().sort((a, b) => {
-    const ae = isEndedPeriod(a), be = isEndedPeriod(b);
+    const ae = isSunkCard(a), be = isSunkCard(b);
     if (ae !== be) return ae ? 1 : -1;
     const ap = a.price == null, bp = b.price == null;
     if (ap !== bp) return ap ? 1 : -1;
@@ -5203,7 +5208,7 @@ function bindStatic() {
     const b = e.target.closest ? e.target.closest(".bp-tab") : null;
     if (!b) return;
     bestCat = b.dataset.bcat || "전체";
-    $("bestTabs").querySelectorAll(".bp-tab").forEach((x) => x.classList.toggle("active", x === b));
+    $("bestTabs").querySelectorAll(".bp-tab").forEach((x) => { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
     renderBestPage();
   });
   $("btnLegal").addEventListener("click", () => openSheet("legalModal"));
