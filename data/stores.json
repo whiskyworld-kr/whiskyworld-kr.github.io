@@ -1,7 +1,7 @@
 {
  "schema": "ww-ssot/stores/1",
  "ssot_version": "WW-SSOT-20261224/phase1",
- "generated_at": "2026-12-25T17:25:00+09:00",
+ "generated_at": "2026-12-25T18:30:00+09:00",
  "source_commit": "43c217a",
  "primary_key": "id",
  "hide_branch_brands": [
