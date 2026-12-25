@@ -7370,17 +7370,16 @@ function sjStoreItems(st) {
 }
 /* 2026-12-23: 품목(ev[].it) 합계가 0인 매장은 렌더링에서 숨긴다 — SEONGJI.stores 원본은 보존 */
 function sjStoreCount(st) { return sjStoreItems(st).length; }
-/* SEONGJI-PRUNE-LOW-ITEM-STORES-20261225: 초소형 성지 매장 비노출(프론트 전용 · SEONGJI.stores 원본 유지)
-   기준 = live_item_count(sjStoreItems(st).length): 0종 숨김 · 1~2종 숨김(지정 예외 2곳 유지) · 3~4종 유지(보강 우선) · 5종 이상 유지.
+/* SEONGJI-PRUNE-FINAL-20261225: 성지 노출 최종 기준(프론트 전용 · SEONGJI.stores 원본 유지)
+   기준 = live_item_count(sjStoreItems(st).length): 5종 미만 숨김 · 5종 이상 노출 · 지정 예외 2곳만 5종 미만이어도 유지.
    데이터가 보강돼 5종 이상이 되면 별도 목록 없이 자동으로 다시 노출된다. */
 const SJ_MIN_VISIBLE_ITEMS = 5;
 const SJ_KEEP_LOW_STORE_IDS = ["seoul_namdaemun_liquor", "incheon_whiskeypark_yeonsu"];
 function sjStoreVisible(st) {
   const n = sjStoreCount(st);
   if (n >= SJ_MIN_VISIBLE_ITEMS) return true; /* 5종 이상 — 항상 노출 */
-  if (n >= 3) return true; /* 3~4종 — 목록 유지(보강 우선순위) */
   if (n <= 0) return false; /* 0종 — 숨김 */
-  return SJ_KEEP_LOW_STORE_IDS.indexOf(String((st && st.i) || "")) >= 0; /* 1~2종 — 예외 2곳만 유지 */
+  return SJ_KEEP_LOW_STORE_IDS.indexOf(String((st && st.i) || "")) >= 0; /* 5종 미만 — 예외 2곳만 유지 */
 }
 function sjVisibleStoreRows() {
   const out = [];
@@ -8722,8 +8721,10 @@ function renderSeongjiHub() {
     + '<section class="cvh-grid" aria-label="편의점 2사">' + cards + '</section>'
     + '<div class="cvh-sec"><h3>오프라인 위스키 성지</h3><span class="cvh-sub">품목 5종 이상 · 많은 순</span></div>'
     + '<section class="cvh-list" aria-label="오프라인 위스키 성지">' + srows + '</section>'
-    + '<button type="button" class="cvh-note" id="cvhNote" aria-expanded="false" data-under-n="' + under.length + '"><span class="cvh-note-t">품목 5종 미만 ' + under.length + '곳 보기</span><span class="chev" aria-hidden="true">▾</span></button>'
-    + '<div class="cvh-list cvh-under" id="cvhUnder" hidden aria-label="품목 5종 미만 매장">' + urows + '</div>'
+    + (under.length
+      ? '<button type="button" class="cvh-note" id="cvhNote" aria-expanded="false" data-under-n="' + under.length + '"><span class="cvh-note-t">품목 5종 미만 ' + under.length + '곳 보기</span><span class="chev" aria-hidden="true">▾</span></button>'
+        + '<div class="cvh-list cvh-under" id="cvhUnder" hidden aria-label="품목 5종 미만 매장">' + urows + '</div>'
+      : '') /* SEONGJI-PRUNE-FINAL-20261225: 5종 미만 유지 매장이 0곳이면 섹션 자체를 렌더하지 않는다 */
     + '<footer class="cvh-foot"><p class="f1">가격은 매장별·시점별로 달라질 수 있어요</p><p class="f2">위스키월드 · ' + esc(asOf) + ' 기준 가격 · 최저가는 매장 표시·행사가 기준</p><p class="f3">브랜드 로고는 각 사 공식 로고(위키미디어 공용)</p></footer>';
 }
 
