@@ -3579,6 +3579,16 @@ body.kakao-inapp .pwa-banner, body.kakao-inapp .pwa-hint{display:none !important
 /* 맨 아래 팁 한 줄 */
 .sj-ev-tip{position:relative;display:flex;align-items:baseline;gap:6px;margin:7px 0 0;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.62);line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
 .sj-ev-tip b{flex:none;color:#FDBA74;font-weight:800}
+/* SEONGJI-QFIX-BATCH-20261225 (FIX-3): 상시 가격표 아이보리 미니멀 헤더 — 무거운 다크 배너 대신 얇은 요약 헤더 */
+.sj-ev-lite{position:relative;margin:12px 0 0;padding:10px 14px 11px;border-radius:16px;background:#FAF8F3;border:1px solid #EFE9DC}
+.sj-ev-lite-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sj-ev-lite-badge{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:6px;background:#F3EBDD;color:#8A6A2F;font-size:10px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.sj-ev-lite-date{margin-left:auto;font-size:10px;font-weight:700;color:#9A8F7C;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sj-ev-lite-title{margin:6px 0 0;font-size:16px;font-weight:800;letter-spacing:-.025em;line-height:1.25;color:#2A241B;word-break:keep-all}
+.sj-ev-lite-sub{margin:2px 0 0;font-size:11.5px;font-weight:600;letter-spacing:-.01em;line-height:1.4;color:#7C7263;word-break:keep-all}
+.sj-ev-lite-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
+.sj-ev-lite-chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:7px;background:#fff;border:1px solid #E9E1D2;font-size:10.5px;font-weight:700;color:#6B6152;letter-spacing:-.01em;white-space:nowrap}
+.sj-ev-lite-chip.is-key{background:#FFF4E5;border-color:#F6D9B5;color:#B45309;font-weight:800}
 /* 툴바 */
 #storePage .sj-tools{margin:16px 0 0}
 #storePage .sj-tools-top{display:flex;align-items:center;gap:8px}
@@ -3679,6 +3689,9 @@ body.kakao-inapp .pwa-banner, body.kakao-inapp .pwa-hint{display:none !important
   .sj-ev-card b{font-size:16px}
   .sj-ev-ck{font-size:10.5px}
   .sj-ev-tip{font-size:11.5px}
+  .sj-ev-lite{padding:12px 18px 13px}
+  .sj-ev-lite-title{font-size:18px}
+  .sj-ev-lite-sub{font-size:12.5px}
   .sj-tbl-wrap{padding-bottom:40px}
 }
 </style>
@@ -7853,7 +7866,7 @@ function sjQtyOf(it) {
   let m;
   m = joined.match(/재고\s*(\d+)\s*개/); if (m) add("재고 " + m[1] + "개");
   if (/한정\s*수량|한정수량/.test(joined)) add("한정수량");
-  else if (/수량\s*소진/.test(joined)) add("수량 소진 시까지");
+  /* SEONGJI-REMOVE-SOLDOUT-LABEL-20261225(시안): '수량 소진 시까지'는 가격표 라벨로 쓰지 않는다 */
   m = joined.match(/(\d+)\s*병\s*구매/); if (m) add(m[1] + "병 구매");
   m = joined.match(/1인\s*(\d+\s*회)/); if (m) add("1인 " + m[1].replace(/\s+/g, ""));
   m = joined.match(/1회\s*(\d+)\s*개/); if (m) add("1회 " + m[1] + "개");
@@ -7906,7 +7919,7 @@ function sjStoreTableStats(st) {
     if (sjQtyOf(it)) qtyN++;
   });
   const n = items.length;
-  /* WW-FEEDBACK-20261225-1232: 전 매장 2열(상품명|참고가) 통일 — 5열 분기 비활성화 */
+  /* WW-FEEDBACK-20261225-1232: 전 매장 2열(상품명|판매가격) 통일 — 5열 분기 비활성화 */
   return { n: n, origN: origN, discN: discN, qtyN: qtyN, maxRate: maxOrig != null ? maxOrig : maxFin, maxBase: maxOrig != null ? "orig" : (maxFin != null ? "fin" : null), wide: false };
 }
 function sjTblPriceInfo(it, ev) {
@@ -7965,8 +7978,8 @@ function sjBannerMeta(st, stats) {
     if (ck > lastCk) lastCk = ck;
     const hay = String(it.n || "") + " " + (it.bf || []).map((b) => String((b && b.t) || "")).join(" ");
     if (!qtyFlag) {
-      if (/수량\s*소진/.test(hay)) qtyFlag = "행사 수량 소진 시까지";
-      else if (/한정\s*수량|한정수량/.test(hay)) qtyFlag = "한정 수량";
+      /* SEONGJI-REMOVE-SOLDOUT-LABEL-20261225(시안): '행사 수량 소진 시까지' 칩 제거 — 한정 수량만 유지 */
+      if (/한정\s*수량|한정수량/.test(hay)) qtyFlag = "한정 수량";
     }
     let hasOn = false, hasLoc = false;
     (it.bf || []).forEach((b) => {
@@ -7991,13 +8004,85 @@ function sjBannerMeta(st, stats) {
   if (onn > 0) { mode = "onnuri"; rate = topRate(rcOn) || 7; }
   else if (loc > 0) { mode = "local"; rate = topRate(rcLoc) || 8; }
   else if (best) { mode = "deal"; rate = best.rate; }
-  return { n: items.length, mode: mode, rate: rate, best: best, ckShort: ckShort, qtyFlag: qtyFlag, park: sjParkShort(st) };
+  /* SEONGJI-QFIX-BATCH-20261225 (FIX-3): 최대 할인율 = 결제 혜택률·품목 체감/원가 할인율 중 최댓값 — 20% 이상만 다크 배너 */
+  const maxPct = Math.max(Number(rate) || 0, Number(best ? best.rate : 0) || 0, Number((stats && stats.maxRate) || 0) || 0);
+  return { n: items.length, mode: mode, rate: rate, best: best, ckShort: ckShort, ckRaw: lastCk, qtyFlag: qtyFlag, park: sjParkShort(st), maxPct: maxPct };
 }
 function sjRateTxt(r) { return (Math.round(r) === r ? String(r) : r.toFixed(1)); }
+/* SEONGJI-QFIX-BATCH-20261225 (FIX-3): 상시 가격표(최대 할인 20% 미만·온누리·지역화폐)용 아이보리 미니멀 헤더 헬퍼 */
+function sjDateDot(s) {
+  const m = String(s || "").match(/(20\d\d)[-./](\d{1,2})[-./](\d{1,2})/);
+  if (!m) return "";
+  return m[1] + "." + ("0" + m[2]).slice(-2) + "." + ("0" + m[3]).slice(-2);
+}
+function sjCkDot(s) {
+  const c = String(s || "").trim();
+  let m = c.match(/^(20\d\d)[-./](\d{1,2})[-./](\d{1,2})/);
+  if (m) return ("0" + m[2]).slice(-2) + "." + ("0" + m[3]).slice(-2);
+  m = c.match(/^(20\d\d)[-./](\d{1,2})$/);
+  if (m) return m[1] + "." + ("0" + m[2]).slice(-2);
+  return c.replace(/-/g, ".");
+}
+function sjBannerTitleClean(t) {
+  /* 행사 제목에서 날짜·출처·괄호 메모 제거 (예: "2026-12-12 네이버 블로그 12월 가격표 (온누리 특별할인 체감가 병기)" → "12월 가격표") */
+  let s = String(t || "").trim();
+  s = s.replace(/^20\d\d[-./]\d{1,2}[-./]\d{1,2}\s*/, "");
+  s = s.replace(/^\d{1,2}\/\d{1,2}\s*/, "");
+  s = s.replace(/^\d{1,2}:\d{2}\s*/, "");
+  s = s.replace(/^(확인|게시|촬영|실측|판매|개시)\s*[—–\-:]\s*/, "");
+  let prev;
+  do { prev = s; s = s.replace(/\s*\([^()]*\)\s*/g, " "); } while (s !== prev);
+  s = s.replace(/^(네이버\s*블로그|네이버\s*카페|네이버|카페|인스타그램|인스타|유튜브|당근|공식\s*홈페이지|공식몰|매장)\s*[·:\-]?\s*/i, "");
+  s = s.replace(/\s*·\s*/g, " · ").replace(/\s+/g, " ").trim();
+  if (s.length > 20) {
+    const cut = s.split(/\s+[—–]\s+|\s+\+\s+/)[0].trim();
+    if (cut.length >= 4) s = cut;
+  }
+  if (s.length > 26) s = s.slice(0, 25).replace(/\s+\S*$/, "") + "…";
+  return s;
+}
+function sjBannerPubDate(st) {
+  /* 게시일은 '행사 기간'이 아니라 '게시 YYYY.MM.DD'로 표기 — 게시·촬영·업로드 표현이 있는 대표 이벤트의 날짜만 */
+  const evPick = sjEvPick(st);
+  if (!evPick || !evPick.ev) return "";
+  const p = String(evPick.ev.p || "");
+  if (!/게시|촬영|업로드/.test(p)) return "";
+  return sjDateDot(p);
+}
+function sjBannerLiteHtml(st, m) {
+  const name = sjStoreShort(st);
+  const isOn = m.mode === "onnuri", isLoc = m.mode === "local";
+  const rt = m.rate != null ? sjRateTxt(m.rate) : "";
+  const evPick = sjEvPick(st);
+  let badge = "성지 정보", sub = "공개 가격 기준";
+  if (isOn) { badge = "온누리 가맹 성지"; sub = "온누리 " + rt + "% 적용 · 공개 기준"; }
+  else if (isLoc) { badge = "지역화폐 가맹 성지"; sub = "지역화폐 " + rt + "% 적용 · 공개 기준"; }
+  let title = evPick && evPick.ev ? sjBannerTitleClean(evPick.ev.t) : "";
+  if (!title) title = isOn ? "온누리 가격표" : (isLoc ? "지역화폐 가격표" : "매장 가격표");
+  const pub = sjBannerPubDate(st);
+  const ckD = sjCkDot(m.ckRaw || m.ckShort);
+  const dateTxt = (pub ? "게시 " + pub + " · " : "") + (ckD ? "확인 " + ckD : "");
+  const chips = [];
+  if (isOn) chips.push('<span class="sj-ev-lite-chip is-key">온누리 ' + esc(rt) + '%</span>');
+  else if (isLoc) chips.push('<span class="sj-ev-lite-chip is-key">지역화폐 ' + esc(rt) + '%</span>');
+  chips.push('<span class="sj-ev-lite-chip">품목 ' + m.n + '종</span>');
+  chips.push('<span class="sj-ev-lite-chip">주차 ' + esc(m.park) + '</span>');
+  if (m.qtyFlag) chips.push('<span class="sj-ev-lite-chip">' + esc(m.qtyFlag) + '</span>');
+  return '<section class="sj-ev-lite" aria-label="' + esc(name + " · " + badge + " 가격표 안내") + '">'
+    + '<div class="sj-ev-lite-top"><span class="sj-ev-lite-badge">' + esc(badge) + '</span>'
+    + (dateTxt ? '<span class="sj-ev-lite-date">' + esc(dateTxt) + '</span>' : '') + '</div>'
+    + '<h3 class="sj-ev-lite-title">' + esc(title) + '</h3>'
+    + '<p class="sj-ev-lite-sub">' + esc(sub) + '</p>'
+    + '<div class="sj-ev-lite-row">' + chips.join("") + '</div>'
+    + '</section>';
+}
 function sjBannerHtml(st, stats) {
   /* v4 슬림 배너(2026-12-25): 가운데 3단계 플로우 · 비율 바 · 예시 가격 줄을 모두 빼고
      상단 배지 · 매장명 · 부제 · 3칸 미니 카드 · 맨 아래 팁 한 줄만 남긴다 */
   const m = sjBannerMeta(st, stats);
+  /* SEONGJI-QFIX-BATCH-20261225 (FIX-3): 기간 한정 특가(특가 성지·deal) 또는 최대 할인 20%+ 매장만 다크 배너 유지.
+     상시 가격표(온누리·지역화폐 등 최대 할인 20% 미만)는 무거운 다크 배너 대신 아이보리 미니멀 헤더로 경량화 */
+  if (m.mode !== "deal" && (m.maxPct || 0) < 20) return sjBannerLiteHtml(st, m);
   const name = sjStoreShort(st);
   const addr = String(st.ad || "").split(",")[0].trim();
   const svg = (p) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
@@ -8027,13 +8112,13 @@ function sjBannerHtml(st, stats) {
     const isOrig = best.base === "orig";
     badge = "특가 성지";
     kicker = "가격 혜택 가이드";
-    sub = (addr ? addr + " · " : "") + (isOrig ? "정상가 대비 할인 판매" : "표시가 대비 체감 할인");
-    /* 행사 수량 소진 안내는 상단 배지 줄 오른쪽에 작은 칩으로 한 줄 유지 */
+    sub = (addr ? addr + " · " : "") + (isOrig ? "특가 할인 판매" : "표시가 대비 체감 할인");
+    /* 한정 수량 안내는 상단 배지 줄 오른쪽에 작은 칩으로 한 줄 유지 (수량 소진 칩은 20261225 제거) */
     if (m.qtyFlag) flag = '<span class="sj-ev-flag">' + icInfo + esc(m.qtyFlag) + '</span>';
     cards = card("is-key", icTag, isOrig ? "최대 할인" : "최대 체감 할인", esc(rt) + "%")
       + card("", icList, "확인 품목", m.n + "종")
       + card("", icPark, "주차", esc(m.park));
-    tip = '<p class="sj-ev-tip"><b>구매 팁</b><span>' + (isOrig ? "정상가 대비 할인율 기준" : "체감가 기준") + ' · 방문 전 재고 확인 권장</span></p>';
+    tip = '<p class="sj-ev-tip"><b>구매 팁</b><span>' + (isOrig ? "할인율 기준" : "체감가 기준") + ' · 방문 전 재고 확인 권장</span></p>';
     aria = name + " · 최대 " + rt + "% 할인 가이드";
   } else {
     badge = "성지 정보";
@@ -8082,7 +8167,7 @@ function sjTblRowHtml(x, rich) {
     if (orig != null) { if (orig > finalPrice) was = orig; }
     else if (it.w != null && it.w > finalPrice) was = it.w;
   }
-  /* 조건 라벨(앰버 #B45309): 체감가 라벨 → 수량/조건 토큰 (SEONGJI-REMOVE-LIST-PCT-20261225: 정상가 대비 할인율 라벨 제거) */
+  /* 조건 라벨(앰버 #B45309): 체감가 라벨 → 조건 토큰 (SEONGJI-REMOVE-LIST-PCT-20261225: 정상가 대비 할인율 라벨 제거 · SEONGJI-REMOVE-SOLDOUT-LABEL-20261225: 수량 소진 시까지 제거) */
   const labels = [];
   const addLbl = (s) => {
     s = String(s || "").trim();
@@ -8110,8 +8195,8 @@ function sjTblRowHtml(x, rich) {
   return '<tr class="sj-tb-row' + (did ? ' sj-tb-linkrow' : '') + (it.soldout ? ' is-soldout' : '') + '"' + (did ? ' data-did="' + esc(did) + '"' : '') + ' data-p="' + esc(it.p) + '">' + cells + '</tr>';
 }
 function sjTableHtml(st, list, stats) {
-  /* WW-FEEDBACK-20261225-1232: 헤더 상품명 | 참고가 2열 고정 */
-  return '<div class="sj-tbl-wrap" role="region" aria-label="매장 가격표"><table class="sj-tbl sj-tbl-2" id="storeTable"><thead><tr><th scope="col" class="th-name">상품명</th><th scope="col" class="th-num">참고가</th></tr></thead><tbody>'
+  /* WW-FEEDBACK-20261225-1232: 헤더 상품명 | 판매가격 2열 고정 (SEONGJI-SELL-PRICE-HEADER-20261225: 참고가→판매가격) */
+  return '<div class="sj-tbl-wrap" role="region" aria-label="매장 가격표"><table class="sj-tbl sj-tbl-2" id="storeTable"><thead><tr><th scope="col" class="th-name">상품명</th><th scope="col" class="th-num">판매가격</th></tr></thead><tbody>'
     + list.map((x) => sjTblRowHtml(x, !!(stats && stats.origN > 0))).join("") + '</tbody></table></div>';
 }
 function sjStoreResultsHtml(st, list, stats) {
@@ -8447,7 +8532,7 @@ function renderStorePage() {
     + '<p class="lk-sc-cap">매장 정보 · 공개 확인 정보 기준 · 방문 전 확인 권장</p>'
     + sjStoreInfoRows(st)
     + '<a class="lk-map-btn" href="' + esc(sjMapUrl(st)) + '" target="_blank" rel="noopener noreferrer">네이버 플레이스 바로가기 <span aria-hidden="true" style="font-size:16px;font-weight:700;opacity:.9;line-height:1;margin-left:-1px">›</span></a>'
-    + '<p class="lk-sc-note">카페 제보 가격은 현장·재고 상황에 따라 달라질 수 있습니다</p>'
+    + '<p class="lk-sc-note">공개·제보 가격은 현장·재고 상황에 따라 달라질 수 있습니다</p>'
     + '</section>';
   const focus = String(storeFocus || "").trim();
   const hit = focus ? sjFocusItem(st, focus) : null;
