@@ -3457,12 +3457,43 @@ function rowsFor(w) {
 
 
   var SHARE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
+  /* ══ WW-DETAIL-CLEANUP-20261225: 배치 표기를 판매처 행에서 빼고 제품 제목으로 — 단일 배치가 확인된 제품만 ══
+     판정 범위 = 판매처별 금액 비교 후보 행(topRowPool)의 판매처명·상품명·기록 유형에서만 '배치 N' 토큰을 읽는다(메모 문장 속 다른 상품 언급 제외).
+     이름에 이미 배치 표기가 있으면 그대로 두고, 후보 행이 모두 같은 배치일 때만 제목 뒤에 ' 배치 N'을 붙인다. 혼재·일부 판매처만 표기된 제품은 미적용. */
+  var WW_BATCH_TITLE_CACHE = {};
+  function wwBatchTokenOfRow(r) {
+    var s = [r && r.channel, r && r.product, r && r.kind].join(' ');
+    var m = s.match(/(?:배치|batch)\s*[-_.:]?\s*(?:No\.?\s*)?(\d{1,4}(?:-\d{1,2})?[A-Za-z]?)(?![0-9A-Za-z])/i);
+    return m ? ('배치 ' + m[1]) : '';
+  }
+  function wwBatchTitleSuffix(w) {
+    if (!w || !w.id) return '';
+    if (Object.prototype.hasOwnProperty.call(WW_BATCH_TITLE_CACHE, w.id)) return WW_BATCH_TITLE_CACHE[w.id];
+    var out = '';
+    try {
+      if (!/배치|batch|#\d/i.test(String(w.name_ko || ''))) {
+        var pool = topRowPool(w, false).filter(function (r) { return r && r.price != null; });
+        var all = pool.map(wwBatchTokenOfRow);
+        var uniq = {};
+        all.forEach(function (t) { if (t) uniq[t] = 1; });
+        var keys = Object.keys(uniq);
+        if (pool.length && keys.length === 1 && all.every(function (t) { return t === keys[0]; })) out = keys[0];
+      }
+    } catch (e) { out = ''; }
+    WW_BATCH_TITLE_CACHE[w.id] = out;
+    return out;
+  }
+  function wwDisplayTitle(w) {
+    if (!w) return '';
+    var b = wwBatchTitleSuffix(w);
+    return (w.name_ko || '') + (b ? (' ' + b) : '');
+  }
   function renderPhoto(w) {
     var p = w.photo || {};
     var frame = $('#photoFrame');
     var nameEl = $('#topName');
     if (nameEl) nameEl.innerHTML = '<p class="w-en">' + esc(w.name_en) + '</p>' +
-      '<div class="w-name-row"><h1 class="w-name">' + esc(w.name_ko) + '</h1>' +
+      '<div class="w-name-row"><h1 class="w-name">' + esc(wwDisplayTitle(w)) + '</h1>' +
       '<button type="button" class="w-share-btn" id="wiwiShareOpen" aria-label="공유하기" title="공유하기">' + SHARE_SVG + '</button></div>' +
       appealHtml(w);
     frame.className = 'photo-frame';
@@ -4242,7 +4273,8 @@ function rowsFor(w) {
   function sellerLinkHtml(r) {
     var dest = rowDest(r);
     var sp = sellerParts(r);
-    var nameHtml = '<span class="seller" style="color:#111827">' + esc(sp.brand) + '</span>' + (sp.branch ? '<span class="seller-sub">' + esc(sp.branch) + '</span>' : '');
+    /* WW-DETAIL-CLEANUP-20261225: 판매처 행 정리 — 판매처명 옆 지점·배치 등 부가 텍스트(seller-sub) 비노출, 브랜드명만 표시(원본 sellerParts·묶음 키는 그대로) */
+    var nameHtml = '<span class="seller" style="color:#111827">' + esc(sp.brand) + '</span>';
     /* WW-ADSENSE-FINAL-POLICY-LOCK-20261225 (2번): 안전모드에서는 판매처 행 seller-link 앵커를 만들지 않고 판매처명 텍스트만 노출(원본 로직·URL 보존) */
     if (window.WW_ADSENSE_SAFE_MODE) return nameHtml;
     if (!dest || !dest.href) return nameHtml;
@@ -4415,8 +4447,8 @@ function rowsFor(w) {
     var html = '<article class="srow' + (isBest ? ' best' : '') + (isFS ? ' from-store' : '') + '"' + (isFS ? ' data-from-store="1"' : '') + '>';
     if (rank) html += '<span class="rank' + (rank === 1 ? ' r1' : '') + '">' + rank + '</span>';
     html += '<div class="srow-main">' +
-      '<div class="srow-l1">' + (isFS ? '<span class="from-flag">이 매장</span>' : '') + (isBest ? '<span class="best-flag">최저가</span>' : '') + sellerLinkHtml(r) + martBadgeHtml(r) + srcBadgeHtml(r, 's') + '</div>' +
-      '<div class="srow-meta' + (isStaleCheck(r.date) ? ' stale' : '') + '">' + freshBadgeHtml(r.date, { soldOut: isSoldOutRow(r), eventEnded: isEventEndedRow(r) }) + ' ' + esc(srowMetaText(r)) + '</div>' +
+      /* WW-DETAIL-CLEANUP-20261225: 판매처 행 정리 — 출처 배지(앱 확인 등)와 확인일 줄(신선도 배지·확인 날짜) 비노출 */
+      '<div class="srow-l1">' + (isFS ? '<span class="from-flag">이 매장</span>' : '') + (isBest ? '<span class="best-flag">최저가</span>' : '') + sellerLinkHtml(r) + martBadgeHtml(r) + '</div>' +
     '</div>' +
     '<div class="srow-right"><span class="srow-price' + (r.origPrice != null ? ' bn' : '') + '">' + srowPriceHtml(r) + '</span></div></article>';
     return html;
@@ -4434,10 +4466,11 @@ function rowsFor(w) {
     var html = '<div class="srow-grp" data-grp-key="' + esc(g.key) + '"><article class="srow' + (isBest ? ' best' : '') + (repIsFS ? ' from-store' : '') + '"' + (repIsFS ? ' data-from-store="1"' : '') + '>';
     html += '<span class="rank' + (rank === 1 ? ' r1' : '') + '">' + rank + '</span>';
     var distHtml = (state.topSort === 'nearby' && g.dist != null) ? '<span class="srow-dist">' + g.dist.toFixed(1) + 'km</span>' : '';
-    /* v14 피드백 4: 판매처·확인일은 TOP 5 행에서 표시 — 지점 주소가 없는 판매처(온라인 등)는 확인일을 아래 줄에 표시 */
-    var subLine = rep.date ? '<div class="srow-addr srow-date' + (isStaleCheck(rep.date) ? ' stale' : '') + '">' + freshBadgeHtml(rep.date, { soldOut: isSoldOutRow(rep), eventEnded: isEventEndedRow(rep) }) + ' ' + esc(fmtConfirmDate(rep.date)) + '</div>' : '';
+    /* WW-DETAIL-CLEANUP-20261225: 판매처 행 정리 — 확인일 줄(신선도 배지 '참고가'·확인 날짜)과 출처 배지(앱 확인 등) 비노출.
+       행에는 순위 + 판매처명 + 가격만 남긴다(원본 데이터·판매처 필터·'이 매장' 강조·거리 표시는 그대로). */
+    var subLine = '';
     html += '<div class="srow-main">' +
-      '<div class="srow-l1">' + (repIsFS ? '<span class="from-flag">이 매장</span>' : '') + sellerLinkHtml(rep) + martBadgeHtml(rep) + srcBadgeHtml(rep, 's') + distHtml + '</div>' +
+      '<div class="srow-l1">' + (repIsFS ? '<span class="from-flag">이 매장</span>' : '') + sellerLinkHtml(rep) + martBadgeHtml(rep) + distHtml + '</div>' +
       subLine +
     '</div>' +
     '<div class="srow-right"><span class="srow-price' + (rep.origPrice != null ? ' bn' : '') + '">' + srowPriceHtml(rep) + '</span></div></article>';
@@ -4787,8 +4820,8 @@ function rowsFor(w) {
   /* ============ 전체 렌더 ============ */
   function renderAll() {
     var w = cur();
-    document.title = w.name_ko + ' — 위스키월드';
-    $('#topTitle').textContent = w.name_ko;
+    document.title = wwDisplayTitle(w) + ' — 위스키월드';
+    $('#topTitle').textContent = wwDisplayTitle(w);
     renderCrumbs(w);
     renderInfo(w);
     renderPhoto(w);
@@ -4828,11 +4861,11 @@ function rowsFor(w) {
   }
   /* ===== 공유하기 시트 ===== */
   function shareUrl() { return buildPageUrl(); }
-  function shareTitle() { var w = cur(); return w.name_ko + ' — ' + APP_NAME; }
+  function shareTitle() { var w = cur(); return wwDisplayTitle(w) + ' — ' + APP_NAME; }
   function shareBody() {
     var w = cur();
-    if (!w.current_best || w.current_best.price == null) return '[' + APP_NAME + '] ' + w.name_ko + ' 가격 확인 중';
-    return '[' + APP_NAME + '] ' + w.name_ko + ' 현재 확인 최저가 ' + won(w.current_best.price) + ' · ' + w.current_best.channel;
+    if (!w.current_best || w.current_best.price == null) return '[' + APP_NAME + '] ' + wwDisplayTitle(w) + ' 가격 확인 중';
+    return '[' + APP_NAME + '] ' + wwDisplayTitle(w) + ' 현재 확인 최저가 ' + won(w.current_best.price) + ' · ' + w.current_best.channel;
   }
   function openShareSheet() { shareCurrent(); }
   function closeShareSheet() { var s = document.getElementById('shareSheet'); if (s) { s.classList.remove('open'); s.setAttribute('aria-hidden', 'true'); } }
@@ -4841,7 +4874,7 @@ function rowsFor(w) {
     var url = shareUrl();
     var cb = effectiveBestRow(w) || {};
     var text = SHARE_MENT;
-    var data = { title: w.name_ko, text: text, url: url };
+    var data = { title: wwDisplayTitle(w), text: text, url: url };
     var shareMessage = SHARE_MENT + '\n\n' + url;
     var legacyCopy = function () {
       var ok = false;
