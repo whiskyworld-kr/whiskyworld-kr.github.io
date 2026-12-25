@@ -10,6 +10,7 @@
    true 동안 아래를 프론트에서 비노출(원본 HTML·데이터·로직은 그대로 보존):
      · 1번: #dsRefBanner (데일리샷 첫 가입 3,000원 · 초대코드 K78QB 배너)
      · 5번: '데일리샷 결제 혜택' 블록 (benefitsHtml 의 dsSeller 분기)
+     · 2번: 외부 주류 구매·주문·판매처 직링크(하단 CTA·판매처 행 seller-link·매장 아코디언 외부 버튼) — WW-ADSENSE-FINAL-POLICY-LOCK-20261225
    심사 통과 후 이 값을 false 로 바꾸면 즉시 복원됩니다. */
 window.WW_ADSENSE_SAFE_MODE = true;
 if (window.WW_ADSENSE_SAFE_MODE) {
@@ -3116,11 +3117,23 @@ function rowsFor(w) {
     var body;
     if (!st) {
       var isChainBrand = ['이마트','코스트코','트레이더스','롯데마트','롯데슈퍼','홈플러스','CU','GS25','세븐일레븐'].indexOf(sp.brand) >= 0;
-      var od = rowDest({ channel: cb.channel, note: cb.note, storeScope: cb.storeScope, source_url: cb.source_url });
-      var isOnlineDest = od.label === '구매 페이지 열기' || od.label === '데일리샷에서 보기';
+      var odRow = { channel: cb.channel, note: cb.note, storeScope: cb.storeScope, source_url: cb.source_url, source: cb.source, kind: cb.kind, price_badge: cb.price_badge };
+      var od = rowDest(odRow);
+      /* WW-ADSENSE-FINAL-POLICY-LOCK-20261225 (2번): 안전모드에서 외부 구매 링크가 차단된 행은 안내 문구를 바꾸고 버튼을 비활성 텍스트로 */
+      var _safeExt = false;
+      if (window.WW_ADSENSE_SAFE_MODE) {
+        try { var _okKey = onlineChannelKey(odRow); _safeExt = !!(_okKey && wwExternalAllowed(odRow)); } catch (e0) { _safeExt = false; }
+      }
+      var isOnlineDest = od.label === '구매 페이지 열기' || od.label === '데일리샷에서 보기' || _safeExt;
+      var saMsg = _safeExt
+        ? '온라인 · 앱 전용 상품 — 애드센스 심사 기간에는 외부 구매 페이지 링크를 표시하지 않습니다'
+        : (isOnlineDest ? '온라인 · 앱 전용 상품 — 공식 구매 페이지에서 확인하세요' : (isChainBrand ? '전국 지점 공통 행사 — 아래 지도에서 가까운 매장을 찾아보세요' : '온라인 · 전국 지점 공통 안내 — 구매처 사이트에서 가까운 픽업 매장을 확인하세요'));
+      var saBtnHtml = (od && od.href)
+        ? '<a class="sa-btn primary" href="' + esc(od.href) + '" target="_blank" rel="noopener noreferrer">' + esc(od.label) + ' ↗</a>'
+        : '<span class="sa-btn primary" aria-disabled="true" style="background:#C4C8CE;border-color:#C4C8CE;color:#fff;pointer-events:none;cursor:default">판매처 정보</span>';
       body = '<div class="sa-inner">' +
-        '<p class="sa-online">' + (isOnlineDest ? '온라인 · 앱 전용 상품 — 공식 구매 페이지에서 확인하세요' : (isChainBrand ? '전국 지점 공통 행사 — 아래 지도에서 가까운 매장을 찾아보세요' : '온라인 · 전국 지점 공통 안내 — 구매처 사이트에서 가까운 픽업 매장을 확인하세요')) + '</p>' +
-        '<div class="sa-btns"><a class="sa-btn primary" href="' + esc(od.href) + '" target="_blank" rel="noopener noreferrer">' + esc(od.label) + ' ↗</a></div>' +
+        '<p class="sa-online">' + saMsg + '</p>' +
+        '<div class="sa-btns">' + saBtnHtml + '</div>' +
         '</div>';
     } else {
       var pays = (st.pay || []).map(function (p) { return '<span class="sa-pay">' + esc(PAY_LABEL[p] || p) + '</span>'; }).join('');
@@ -3533,7 +3546,7 @@ function rowsFor(w) {
     if (!cb || cb.price == null) {
       $('#priceSec').innerHTML = '<div class="price-top"><span class="p-label">가격 확인 중</span></div>' +
         '<div class="p-main"><span class="p-num" style="font-size:26px">가격 확인 중</span></div>' +
-        '<p class="ww-age-slim">본 페이지는 만 19세 이상 대상 주류 가격 정보 아카이브이며, 직접 판매·중개하지 않습니다.</p>' +
+        '<p class="ww-age-slim">본 페이지는 만 19세 이상 대상 주류 가격 정보 아카이브이며<br>직접 판매·중개하지 않습니다.</p>' +
         '<p class="price-foot">아직 공개 웹에서 확인된 판매 가격이 없습니다. 가격이 확인되는 대로 이 페이지에 반영됩니다.</p>';
       return;
     }
@@ -3601,12 +3614,16 @@ function rowsFor(w) {
         '<p class="p-sub tier-rsub"><b>' + esc(rseller) + '</b> · ' + esc(fmtConfirmDate(rb.date)) + (rcond ? ' · ' + esc(rcond) : '') + '</p>' +
         rlink + '</div>';
     }
+    /* WW-DETAIL-NOTICE-2LINE-20261225: 회색 안내(스냅샷 문구) 삭제 후 남는 안내만 조합 */
+    var footLead = (reportHtml ? '<b>제보·체감가</b>는 카페 제보·지역화폐 캐시백 반영가로, 메인 최저가(공식 사이트·앱 확인·매장 실측)를 대신하지 않습니다.' : '') +
+      (_cbOut ? ((reportHtml ? ' · ' : '') + _outLabel + ' 상품입니다. 현재 재고·구매 가능 여부는 판매처에서 확인해 주세요.') : '');
     $('#priceSec').innerHTML = priceHead + evidenceHtml + reportHtml +
       (isOnnuriStore(cb.channel) ? '<p class="onnuri-ok">*온누리 적용 가능</p>' : '') +
       benefitsHtml(w) +
       /* WW-ADSENSE-ALCOHOL-POLICY-FIX-20261225 (4번): 접힌 <details> 안에만 있던 비판매·만 19세 이상 고지를 기본 화면에 한 줄 슬림으로 상시 노출 */
-      '<p class="ww-age-slim">본 페이지는 만 19세 이상 대상 주류 가격 정보 아카이브이며, 직접 판매·중개하지 않습니다.</p>' +
-      '<p class="price-foot">' + (reportHtml ? '<b>제보·체감가</b>는 카페 제보·지역화폐 캐시백 반영가로, 메인 최저가(공식 사이트·앱 확인·매장 실측)를 대신하지 않습니다. · ' : '') + (_cbOut ? (_outLabel + ' 상품입니다. 현재 재고·구매 가능 여부는 판매처에서 확인해 주세요. · ') : '') + '가격은 확인일 시점 스냅샷이며 매장 사정·행사 기간·결제 조건·재고에 따라 달라질 수 있습니다.</p>';
+      '<p class="ww-age-slim">본 페이지는 만 19세 이상 대상 주류 가격 정보 아카이브이며<br>직접 판매·중개하지 않습니다.</p>' +
+      /* WW-DETAIL-NOTICE-2LINE-20261225: 바로 위 회색 안내 문구 삭제(대표님 지시) — 원문 보존: "가격은 확인일 시점 스냅샷이며 매장 사정·행사 기간·결제 조건·재고에 따라 달라질 수 있습니다." */
+      (footLead ? '<p class="price-foot">' + footLead + '</p>' : '');
   }
 
   /* ============ 렌더: 3. 매거진 ============ */
@@ -3989,7 +4006,8 @@ function rowsFor(w) {
     /* LINK-004: 데일리샷(앱·공식 확인) 행은 미등록 오프라인 매장(#seongji-store=)으로 보내지 않고 데일리샷 공식 상품/매장 URL(새 탭)로 연결 */
     if (/데일리샷/.test(String(r.channel || ''))) {
       var _dst = wwSourceType(r);
-      if (_dst === 'app' || _dst === 'official') {
+      /* WW-ADSENSE-FINAL-POLICY-LOCK-20261225 (2번): 안전모드에서는 데일리샷 외부 직링크를 external 로 반환하지 않는다(원본 URL·로직 보존) */
+      if (!window.WW_ADSENSE_SAFE_MODE && (_dst === 'app' || _dst === 'official')) {
         var _dsu = onlinePurchaseUrl(r, '데일리샷');
         if (_dsu) return { type: 'external', href: _dsu, label: '데일리샷에서 보기', ext: true };
       }
@@ -4010,7 +4028,8 @@ function rowsFor(w) {
     if (lp) return { type: 'liquor', liquor: lp, href: '#liquor=' + encodeURIComponent(lp), label: lp + ' 리쿼샵 보기' };
     /* 5) 공식 사이트·앱 확인만 외부 상품 페이지 링크 허용 */
     var ok = onlineChannelKey(r);
-    if (ok && wwExternalAllowed(r)) {
+    /* WW-ADSENSE-FINAL-POLICY-LOCK-20261225 (2번): 안전모드에서는 외부 주류 구매·주문 직링크(와인25+·GS SHOP·롯데온·이마트·CU·주류상회Be 등)를 external 로 반환하지 않는다 — 아래 noLink 분기로 판매처명 텍스트만 노출 */
+    if (!window.WW_ADSENSE_SAFE_MODE && ok && wwExternalAllowed(r)) {
       var ou = onlinePurchaseUrl(r, ok);
       if (ou) return { type: 'external', href: ou, label: '구매 페이지 열기', ext: true };
     }
@@ -4224,6 +4243,8 @@ function rowsFor(w) {
     var dest = rowDest(r);
     var sp = sellerParts(r);
     var nameHtml = '<span class="seller" style="color:#111827">' + esc(sp.brand) + '</span>' + (sp.branch ? '<span class="seller-sub">' + esc(sp.branch) + '</span>' : '');
+    /* WW-ADSENSE-FINAL-POLICY-LOCK-20261225 (2번): 안전모드에서는 판매처 행 seller-link 앵커를 만들지 않고 판매처명 텍스트만 노출(원본 로직·URL 보존) */
+    if (window.WW_ADSENSE_SAFE_MODE) return nameHtml;
     if (!dest || !dest.href) return nameHtml;
     var attrs = dest.storeId
       ? ('href="' + esc(dest.href) + '" data-store-id="' + esc(dest.storeId) + '" data-focus="' + esc((state && state.id) || '') + '"')
@@ -4584,15 +4605,56 @@ function rowsFor(w) {
   function renderCta(w) {
     var cb = effectiveBestRow(w) || {};
     var btn = $('#ctaBtn');
-    if (cb.price == null) { $('#ctaPrice').textContent = '가격 확인 중'; btn.removeAttribute('href'); btn.removeAttribute('title'); btn.setAttribute('aria-disabled', 'true'); return; }
+    var _safe = !!window.WW_ADSENSE_SAFE_MODE;
+    var _ctaSp = btn.querySelector('span');
+    var _ctaArrow = btn.querySelector('svg');
+    /* WW-ADSENSE-FINAL-POLICY-LOCK-20261225 (2번): 안전모드에서는 하단 CTA '구매처 바로가기 ↗'를 항상 비활성(클릭 불가)으로 두고
+       '판매처명 · 가격' 텍스트만 노출한다. 원본 링크 연결 로직은 아래(플래그 false 시) 그대로 보존. */
+    if (_safe) {
+      if (_ctaArrow) _ctaArrow.style.display = 'none';
+      btn.style.fontSize = '12.5px'; btn.style.padding = '0 11px'; btn.style.pointerEvents = 'none';
+      btn.removeAttribute('data-store-id'); btn.removeAttribute('data-mart-page'); btn.removeAttribute('data-liquor-page'); btn.removeAttribute('data-target');
+      btn.removeAttribute('href'); btn.removeAttribute('target'); btn.removeAttribute('rel');
+      btn.setAttribute('aria-disabled', 'true');
+      btn.title = '애드센스 심사 기간 외부 링크 임시 비활성';
+    } else {
+      if (_ctaArrow) _ctaArrow.style.display = '';
+      btn.style.fontSize = ''; btn.style.padding = ''; btn.style.pointerEvents = '';
+      if (_ctaSp) _ctaSp.textContent = '구매처 바로가기';
+    }
+    function safeLabel(row) {
+      var s = sellerParts(row || {});
+      var nm = (s.brand || '').trim() || String((row && row.channel) || '').trim() || '판매처';
+      var pr = $('#ctaPrice') ? $('#ctaPrice').textContent : '';
+      return pr ? (nm + ' · ' + pr) : nm;
+    }
+    if (cb.price == null) {
+      $('#ctaPrice').textContent = '가격 확인 중';
+      btn.removeAttribute('data-store-id'); btn.removeAttribute('data-mart-page'); btn.removeAttribute('data-liquor-page'); btn.removeAttribute('data-target');
+      btn.removeAttribute('href'); btn.removeAttribute('title'); btn.removeAttribute('target'); btn.removeAttribute('rel');
+      btn.setAttribute('aria-disabled', 'true');
+      if (_safe && _ctaSp) _ctaSp.textContent = '가격 확인 중';
+      return;
+    }
     var _cbOut = isSoldOutRow(cb);
     var row = ctaRowFor(w) || cb;
     if (_cbOut) {
       var _gs = []; try { _gs = topRows(w) || []; } catch (e) {}
       if (_gs.length && _gs[0].rows && _gs[0].rows.length) { row = _gs[0].rows[0]; $('#ctaPrice').textContent = won(row.price != null ? row.price : cb.price); }
-      else { $('#ctaPrice').textContent = unavailableLabel(cb); btn.removeAttribute('data-store-id'); btn.removeAttribute('href'); btn.removeAttribute('title'); btn.setAttribute('aria-disabled', 'true'); return; }
+      else {
+        $('#ctaPrice').textContent = unavailableLabel(cb);
+        btn.removeAttribute('data-store-id'); btn.removeAttribute('data-mart-page'); btn.removeAttribute('data-liquor-page'); btn.removeAttribute('data-target');
+        btn.removeAttribute('href'); btn.removeAttribute('title'); btn.removeAttribute('target'); btn.removeAttribute('rel');
+        btn.setAttribute('aria-disabled', 'true');
+        if (_safe && _ctaSp) _ctaSp.textContent = safeLabel(row);
+        return;
+      }
     } else {
       $('#ctaPrice').textContent = won(row && row.price != null ? row.price : cb.price);
+    }
+    if (_safe) {
+      if (_ctaSp) _ctaSp.textContent = safeLabel(row);
+      return;
     }
     var dest = row ? rowDest(row) : null;
     if (dest && dest.href) {

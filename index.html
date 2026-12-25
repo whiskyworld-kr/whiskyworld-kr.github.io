@@ -13,6 +13,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" id="wwThemeColor" content="#857565" />
 <script>
+/* WW-ADSENSE-FINAL-POLICY-LOCK-20261225 — 애드센스 주류 정책 심사 기간 안전모드 플래그(index).
+   true 동안 아래를 프론트에서 비노출(원본 데이터·URL·로직은 그대로 보존):
+     · 2번: 외부 주류 구매·주문·판매처 직링크(이벤트 직링크·이벤트 상품 구매페이지·캘린더 출처 외부직링크·편의점 공식 앱/웹 CTA·전국 성지 판매처 외부링크)
+   허용: 네이버 지도/플레이스 오프라인 매장 위치 링크 · 위스키월드 내부 이동/정책 링크.
+   심사 통과 후 이 값을 false 로 바꾸면 즉시 복원됩니다. */
+window.WW_ADSENSE_SAFE_MODE = true;
+</script>
+<script>
 /* SPLASH-PC-001·002 (2026-12-24): 스플래시는 '해시 없는 홈(/) 최초 진입'에서만 세션당 1회 노출한다.
    PC(≥768px)·해시 딥링크(#store=·#detail=·#seongji-store=·#liquor=·#browse 등)·세션 재진입은 아예 띄우지 않는다.
    깜빡임 없이 막기 위해 head의 아주 이른 시점에 결정하고, html.ww-splash-on 클래스로만 스플래시를 켠다. */
@@ -6617,7 +6625,8 @@ function evProdCard(p, ev) {
     + '<span class="ep-pc-price"><b>' + won(p.price) + '원</b>' + orig + '</span>'
     + (note ? '<span class="ep-pc-note">' + esc(note) + '</span>' : '');
   /* v11 피드백 4: 확인된 외부 구매페이지 URL이 있으면 직링크, 없으면 내부 상세로 연결 */
-  if (p.url) {
+  /* WW-ADSENSE-FINAL-POLICY-LOCK-20261225 (2번): 안전모드에서는 외부 구매페이지 직링크 대신 내부 상세/검색 버튼으로 연결(원본 p.url 보존) */
+  if (p.url && !window.WW_ADSENSE_SAFE_MODE) {
     return '<a class="ev-pcard ep-pcard-ext" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" data-pid="' + esc(p.pid || "") + '" data-event="' + esc(ev.id) + '" aria-label="' + esc(p.name) + (p.price != null ? ' ' + won(p.price) + '원' : '') + ' 외부 구매페이지 열기">'
       + inner + '<span class="ep-pc-ext">구매페이지 열기 ↗</span></a>';
   }
@@ -6676,7 +6685,9 @@ function renderEventPage(id) {
     visual +
     '<div class="ev-cards">' +
       '<section class="ev-c3 ev-where"><span class="ev3-k">어디서</span><strong>' + esc(where.t) + '</strong>' + (where.d ? '<p>' + esc(where.d) + '</p>' : '') +
-        (ev.link ? '<a class="ev3-link" href="' + esc(ev.link) + '" target="_blank" rel="noopener noreferrer">' + esc(ev.linkLabel || "공식 페이지 보기") + ' ↗</a>' : '') + '</section>' +
+        (ev.link ? (window.WW_ADSENSE_SAFE_MODE
+          ? '<span class="ev3-link" aria-disabled="true" style="cursor:default;text-decoration:none;opacity:.72">' + esc(ev.linkLabel || "공식 페이지 보기") + '</span>'
+          : '<a class="ev3-link" href="' + esc(ev.link) + '" target="_blank" rel="noopener noreferrer">' + esc(ev.linkLabel || "공식 페이지 보기") + ' ↗</a>') : '') + '</section>' +
       '<section class="ev-c3 ev-price"><span class="ev3-k">얼마에</span><strong class="ev3-big">' + esc(price.big) + '</strong>' + (price.d ? '<p>' + esc(price.d) + '</p>' : '') + (price.sub ? '<p class="ev3-sub">' + esc(price.sub) + '</p>' : '') + '</section>' +
       '<section class="ev-c3 ev-pay"><span class="ev3-k">어떤 결제 방식으로</span><ul>' + pay.map((x) => '<li>' + esc(x) + '</li>').join("") + '</ul></section>' +
     '</div>' +
@@ -6993,7 +7004,9 @@ function renderCalendar() {
         '<div class="cal-item"><span class="ck">수량·한도</span><span class="cv">' + v4Esc(ev.qty || "미확인") + '</span></div>' +
         '<div class="cal-item"><span class="ck">조건</span><span class="cv">' + v4Esc(ev.conditions || "") + '</span></div>' +
       '</div>' +
-      '<div class="cal-actions"><a class="cal-src" href="' + v4Esc(ev.sourceUrl) + '" target="_blank" rel="noopener noreferrer">출처 · ' + v4Esc(ev.sourceLabel) + ' ↗</a><button type="button" class="cal-ics" data-ics="' + v4Esc(ev.id) + '">＋ .ics 저장</button></div>' +
+      '<div class="cal-actions">' + (window.WW_ADSENSE_SAFE_MODE
+        ? '<span class="cal-src" aria-disabled="true" style="cursor:default;text-decoration:none;opacity:.72">출처 · ' + v4Esc(ev.sourceLabel) + '</span>'
+        : '<a class="cal-src" href="' + v4Esc(ev.sourceUrl) + '" target="_blank" rel="noopener noreferrer">출처 · ' + v4Esc(ev.sourceLabel) + ' ↗</a>') + '<button type="button" class="cal-ics" data-ics="' + v4Esc(ev.id) + '">＋ .ics 저장</button></div>' +
     '</article>';
   }).join("");
 }
@@ -7019,7 +7032,7 @@ function buildICS(ev) {
     "가격: " + (ev.price || "미확인"),
     "수량·한도: " + (ev.qty || "미확인"),
     "조건: " + (ev.conditions || ""),
-    "출처: " + (ev.sourceLabel || "") + " " + (ev.sourceUrl || ""),
+    "출처: " + (ev.sourceLabel || "") + " " + (window.WW_ADSENSE_SAFE_MODE ? "" : (ev.sourceUrl || "")),
     "위스키월드 주간 위스키 캘린더 (" + localDateStr() + " 기준)"
   ].join("\n");
   var lines = [
@@ -7032,7 +7045,7 @@ function buildICS(ev) {
     "SUMMARY:" + icsEsc("[위스키월드] " + ev.title),
     "DESCRIPTION:" + icsEsc(desc),
     "LOCATION:" + icsEsc(ev.location || ev.channel || ""),
-    "URL:" + (ev.sourceUrl || ""),
+    "URL:" + (window.WW_ADSENSE_SAFE_MODE ? "" : (ev.sourceUrl || "")),
     "END:VEVENT", "END:VCALENDAR"
   ];
   return lines.map(icsFold).join("\r\n") + "\r\n";
@@ -7454,6 +7467,8 @@ function sjMapUrl(st) {
   if (st && st.mapUrl) return String(st.mapUrl);
   const name = String(st.n || "");
   if (st.r === "전국" || /앱 픽업|와인25플러스|PAYCO 픽업/.test(name)) {
+    /* WW-ADSENSE-FINAL-POLICY-LOCK-20261225 (2번): 안전모드에서는 전국 앱 픽업 매장의 외부 판매처 직링크를 반환하지 않음(원본 URL 상수 보존) */
+    if (window.WW_ADSENSE_SAFE_MODE) return "";
     if (/CU/.test(name)) return typeof POCKET_CU_URL !== "undefined" ? POCKET_CU_URL : "https://cu.bgfretail.com/";
     if (/GS25|와인25/.test(name)) return typeof GS25_WINE_PLAN_URL !== "undefined" ? GS25_WINE_PLAN_URL : "https://gs25.gsretail.com/";
     if (/세븐일레븐/.test(name)) return typeof SEVEN11_URL !== "undefined" ? SEVEN11_URL : "https://www.7-eleven.co.kr/";
@@ -8678,7 +8693,10 @@ function renderStorePage() {
   /* SEONGJI-DETAIL-ULTRA-CLEAN-20261225: 서브바 타이틀 '위스키 성지' 고정 (매장명은 배너 타이틀에만) */
   const top = '<div class="store-top"><button type="button" class="cat-back lp-back" id="storeBack" aria-label="뒤로가기">' + WIWI_BACK_SVG + '</button><span class="lp-title">위스키 성지</span>' + WIWI_HOME_BTN + '</div>';
   /* hero(중복 매장명 카드) · card(매장 정보 표) 제거 — CTA 버튼과 안내 문구만 배너 바로 아래로 옮긴다 */
-  const cta = '<a class="lk-map-btn" href="' + esc(sjMapUrl(st)) + '" target="_blank" rel="noopener noreferrer">판매처 정보 바로가기</a>'; /* SEONGJI-TEXT-001 */
+  const _sjMapHref = sjMapUrl(st); /* SEONGJI-TEXT-001 */
+  const cta = _sjMapHref
+    ? '<a class="lk-map-btn" href="' + esc(_sjMapHref) + '" target="_blank" rel="noopener noreferrer">판매처 정보 바로가기</a>'
+    : '<span class="lk-map-btn" aria-disabled="true" style="pointer-events:none;cursor:default;opacity:.6">판매처 정보</span>';
   const note = '<p class="lk-sc-note">가격과 재고 확인 후 매장에 방문 바랍니다.</p>'; /* SEONGJI-TEXT-005 */
   /* SEONGJI-UNIFY-DARK-BANNER-ALL-20261225: 빈 매장·focus 분기 포함 전 매장 상단에 다크 배너(매장명 타이틀) 노출 */
   const stats = sjStoreTableStats(st);
@@ -9055,9 +9073,15 @@ function renderCvsPage() {
     + '</div>';
   var ctaTxt = brand.cta || (brand.app + ' 앱에서 확인');
   var ctaHref = (brand.urls && (brand.urls.android || brand.urls.web)) || brand.appUrl || 'https://woodongs.com/';
-  var cta = '<a class="cvb-cta ' + brand.key + '" href="' + esc(ctaHref) + '" data-cvs-app="' + esc(brand.key) + '"'
-    + ' data-url-android="' + esc((brand.urls && brand.urls.android) || '') + '" data-url-ios="' + esc((brand.urls && brand.urls.ios) || '') + '" data-url-pc="' + esc((brand.urls && brand.urls.web) || '') + '"'
-    + ' target="_blank" rel="noopener" aria-label="' + esc(ctaTxt) + ' — 공식 앱/웹 열기">' + CVS_PHONE_SVG + '<span class="txt">' + esc(ctaTxt) + '</span><span class="ch" aria-hidden="true">›</span></a>';
+  var cta;
+  /* WW-ADSENSE-FINAL-POLICY-LOCK-20261225 (2번): 안전모드에서는 편의점 공식 앱/웹(우리동네GS·포켓CU·GS SHOP·플레이/앱스토어) 직링크를 비활성 텍스트로 */
+  if (window.WW_ADSENSE_SAFE_MODE) {
+    cta = '<span class="cvb-cta ' + brand.key + '" aria-disabled="true" style="pointer-events:none;cursor:default;opacity:.72">' + CVS_PHONE_SVG + '<span class="txt">' + esc(ctaTxt) + '</span></span>';
+  } else {
+    cta = '<a class="cvb-cta ' + brand.key + '" href="' + esc(ctaHref) + '" data-cvs-app="' + esc(brand.key) + '"'
+      + ' data-url-android="' + esc((brand.urls && brand.urls.android) || '') + '" data-url-ios="' + esc((brand.urls && brand.urls.ios) || '') + '" data-url-pc="' + esc((brand.urls && brand.urls.web) || '') + '"'
+      + ' target="_blank" rel="noopener" aria-label="' + esc(ctaTxt) + ' — 공식 앱/웹 열기">' + CVS_PHONE_SVG + '<span class="txt">' + esc(ctaTxt) + '</span><span class="ch" aria-hidden="true">›</span></a>';
+  }
   var hasNat = (st.rawStoreNames || []).some(function (n) { return /전국/.test(n); });
   var offlineN = Math.max(0, st.stores - (hasNat ? 1 : 0));
   var scope = (brand.key === "seven") ? "전국 PAYCO 픽업" : ("매장 " + offlineN + "곳 + " + (meta.national || "전국 채널"));
@@ -10026,7 +10050,9 @@ function renderNewsDetail(id) {
   const link = n.link
     ? (/^#/.test(n.link)
         ? '<a class="nd-link" href="' + esc(n.link) + '">' + esc(n.linkLabel || '바로 가기') + ' →</a>'
-        : '<a class="nd-link" href="' + esc(n.link) + '" target="_blank" rel="noopener noreferrer">' + esc(n.linkLabel || '출처 보기') + ' ↗</a>')
+        : (window.WW_ADSENSE_SAFE_MODE
+          ? '<span class="nd-link" aria-disabled="true">' + esc(n.linkLabel || '출처 보기') + '</span>'
+          : '<a class="nd-link" href="' + esc(n.link) + '" target="_blank" rel="noopener noreferrer">' + esc(n.linkLabel || '출처 보기') + ' ↗</a>'))
     : '';
   const more = '<details class="nd-more"><summary>자세한 설명 · 출처 보기</summary>'
     + '<div class="nd-body">' + (n.body || []).map(function (p) { return '<p>' + newsRichText(p) + '</p>'; }).join('') + '</div>'
