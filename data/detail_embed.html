@@ -4265,6 +4265,8 @@ function rowsFor(w) {
   }
   function srcBadgeHtml(r, cls) {
     var b = sourceBadgeOf(r);
+    /* UI-REMOVE-CAFE-REPORT-BADGE-20261225: '카페 제보' 배지 칩은 화면에서만 제거 — 출처 분류(wwSourceType)·외부 링크 차단 규칙·데이터는 그대로 */
+    if (b.k === 'community') return '';
     return '<span class="src-badge sb-' + b.k + (cls ? ' ' + cls : '') + '" title="' + esc(b.label + ' — ' + b.note) + '">' + esc(b.label) + '</span>';
   }
   function wwExternalAllowed(r) { var t = wwSourceType(r); return t === 'official' || t === 'app'; }

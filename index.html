@@ -7370,7 +7370,18 @@ function sjStoreItems(st) {
 }
 /* 2026-12-23: 품목(ev[].it) 합계가 0인 매장은 렌더링에서 숨긴다 — SEONGJI.stores 원본은 보존 */
 function sjStoreCount(st) { return sjStoreItems(st).length; }
-function sjStoreVisible(st) { return sjStoreCount(st) > 0; }
+/* SEONGJI-PRUNE-LOW-ITEM-STORES-20261225: 초소형 성지 매장 비노출(프론트 전용 · SEONGJI.stores 원본 유지)
+   기준 = live_item_count(sjStoreItems(st).length): 0종 숨김 · 1~2종 숨김(지정 예외 2곳 유지) · 3~4종 유지(보강 우선) · 5종 이상 유지.
+   데이터가 보강돼 5종 이상이 되면 별도 목록 없이 자동으로 다시 노출된다. */
+const SJ_MIN_VISIBLE_ITEMS = 5;
+const SJ_KEEP_LOW_STORE_IDS = ["seoul_namdaemun_liquor", "incheon_whiskeypark_yeonsu"];
+function sjStoreVisible(st) {
+  const n = sjStoreCount(st);
+  if (n >= SJ_MIN_VISIBLE_ITEMS) return true; /* 5종 이상 — 항상 노출 */
+  if (n >= 3) return true; /* 3~4종 — 목록 유지(보강 우선순위) */
+  if (n <= 0) return false; /* 0종 — 숨김 */
+  return SJ_KEEP_LOW_STORE_IDS.indexOf(String((st && st.i) || "")) >= 0; /* 1~2종 — 예외 2곳만 유지 */
+}
 function sjVisibleStoreRows() {
   const out = [];
   SEONGJI.stores.forEach((st, i) => { if (sjStoreVisible(st)) out.push({ st: st, i: i, items: sjStoreItems(st) }); });
@@ -7644,6 +7655,7 @@ function renderSeongjiHome() {
   if (!SEONGJI.stores.length) { if (sec) sec.style.display = "none"; return; }
   const pool = [];
   SEONGJI.stores.forEach((st, i) => {
+    if (sjStoreCount(st) < SJ_MIN_VISIBLE_ITEMS) return; /* SEONGJI-PRUNE-LOW-ITEM-STORES-20261225: 홈 성지 레일은 품목 5종 이상 매장만 */
     sjStoreItems(st).forEach((x) => {
       if (sjEvEnded(x.ev)) return; /* 기간 만료 이벤트 제외 */
       const it = x.it;
@@ -8394,7 +8406,7 @@ function sjFocusCardHtml(st, hit) {
   const spec = sjItemSpecTxt(it);
   const cond = sjItemCondTxt(it, ev);
   return '<section class="lk-now-card" aria-label="방금 본 상품">'
-    + '<div class="lk-now-head"><span class="lk-now-badge">방금 본 상품</span><span class="src-badge sb-community">카페 제보</span></div>'
+    + '<div class="lk-now-head"><span class="lk-now-badge">방금 본 상품</span></div>' /* UI-REMOVE-CAFE-REPORT-BADGE-20261225 */
     + '<div class="lk-now-body">'
     + (img ? '<div class="lk-thumb"><img src="' + img + '" alt="' + esc(it.p || '') + '" /></div>' : '<div class="lk-thumb" aria-hidden="true"></div>')
     + '<div class="lk-now-main"><div class="lk-iname">' + esc(it.p || '') + '</div>'
@@ -8413,7 +8425,7 @@ function sjOtherItemHtml(st, x) {
   const cond = sjItemCondTxt(it, ev);
   return '<article class="lk-item-card' + (it.d ? ' lk-item-link' : '') + '"' + (it.d ? ' role="button" tabindex="0" data-did="' + esc(it.d) + '" aria-label="' + esc(it.p || '') + ' 상세 보기"' : '') + '>'
     + (img ? '<div class="lk-thumb"><img src="' + img + '" alt="' + esc(it.p || '') + '" /></div>' : '<div class="lk-thumb" aria-hidden="true"></div>')
-    + '<div class="lk-now-main"><div class="lk-itags"><span class="src-badge sb-community">카페 제보</span>'
+    + '<div class="lk-now-main"><div class="lk-itags">'
     + (it.k ? '<span class="lk-icat">' + esc(it.k) + '</span>' : '') + '</div>'
     + '<div class="lk-iname" style="margin-top:5px;font-size:15px">' + esc(it.p || '') + '</div>'
     + (spec ? '<div class="lk-ispec">' + esc(spec) + '</div>' : '')
@@ -8691,6 +8703,7 @@ function renderSeongjiHub() {
   var under = [];
   SEONGJI.stores.forEach(function (st, idx) {
     if (sjCvsHiddenStore(st) || sjLiquorShopStore(st) || sjNotOfflineStore(st)) return;
+    if (!sjStoreVisible(st)) return; /* SEONGJI-PRUNE-LOW-ITEM-STORES-20261225: 0종·1~2종(예외 제외) 매장 비노출 */
     var items = sjStoreItems(st);
     if (!items.length || offIdx[idx]) return;
     var ws = items.filter(function (x) { return x.it.w != null && !sjIsPlaceholderItem(x.it); }).map(function (x) { return x.it.w; });
@@ -9006,7 +9019,7 @@ function martSourceBadge(it) {
   var n = String((it && it.priceNote) || "");
   var url = String((it && it.sourceUrl) || "");
   if (/youtu\.?be|youtube\.com/.test(url) || /실측|매대|태그|영상/.test(n)) return '<span class="src-badge sb-store">매장 실측</span>';
-  if (/cafe\.naver\.com/.test(url)) return '<span class="src-badge sb-community">카페 제보</span>';
+  if (/cafe\.naver\.com/.test(url)) return ''; /* UI-REMOVE-CAFE-REPORT-BADGE-20261225: 카페 출처 배지 칩 제거('출처 확인 중'으로도 대체하지 않는다 · 링크 정책·데이터 무변경) */
   return '<span class="src-badge sb-unknown">출처 확인 중</span>';
 }
 function martFocusCardHtml(it) {
