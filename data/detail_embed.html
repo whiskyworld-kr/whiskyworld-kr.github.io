@@ -125,8 +125,13 @@ img{display:block}
 .pev-cur{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;background:#EA580C;border:2.5px solid #FFFFFF;box-shadow:0 1px 4px rgba(234,88,12,.42);transform:translate(-50%,-50%);box-sizing:border-box}
 .pev-scale{display:flex;justify-content:space-between;gap:8px;margin-top:1px;font-size:10.5px;font-weight:600;color:#8A919C;font-variant-numeric:tabular-nums}
 .pev-note{margin:7px 0 0;font-size:11.5px;font-weight:600;color:#4B5563;line-height:1.45;letter-spacing:-.01em}
+/* DETAIL-PRICE-RANGE-UX-20261225: 범위 바 하단 우측 '추이 보기 ›' 점프 링크 */
+.pev-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:7px}
+.pev-foot .pev-note{margin:0;flex:1;min-width:0}
+.pev-jump{flex:none;display:inline-flex;align-items:center;gap:2px;height:26px;margin:-4px -4px -4px 0;padding:0 4px;border:0;background:transparent;font-family:inherit;font-size:11.5px;font-weight:800;color:#EA580C;letter-spacing:-.01em;white-space:nowrap;cursor:pointer}
+.pev-jump:active{opacity:.55}
 .price-evidence.pev-short{padding:9px 12px;font-size:11.5px;font-weight:600;color:#8A919C;letter-spacing:-.01em}
-@media (max-width:420px){.pev-scale{font-size:10px}}
+@media (max-width:420px){.pev-scale{font-size:10px}.pev-jump{font-size:11px}}
 
 /* ===== info section ===== */
 .w-name{margin:0;font-size:22px;line-height:1.3;font-weight:800;letter-spacing:-0.03em}
@@ -984,6 +989,13 @@ body.v7img-blend .r5-thumb img{mix-blend-mode:multiply}
 .pt-sum-cell .v{font-size:16px;font-weight:800;color:#111827;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pt-sum-note{margin:8px 2px 0;font-size:11px;font-weight:600;color:#6B7280;text-align:center}
 .pt-sum .dot{display:none}
+/* DETAIL-PRICE-RANGE-UX-20261225: 가격 그래프 기본 접힘 아코디언 · 평균 안내 · 수집 중 안내 */
+.pt-toggle{display:flex;align-items:center;justify-content:center;width:100%;height:44px;margin:8px 0 0;padding:0 12px;border-radius:12px;border:1px solid #FFE0CC;background:#FFF9F4;font-family:inherit;font-size:13px;font-weight:800;color:#111827;letter-spacing:-.015em;cursor:pointer}
+.pt-toggle:active{background:#FFF1E6}
+.pt-toggle[aria-expanded="true"]{border-color:#EEF0F3;background:#F7F8F9}
+.pt-collect{padding:10px 2px;text-align:center;font-size:12.5px;font-weight:600;color:#8A919C;letter-spacing:-.01em}
+.pt-sum-cell.is-avg .k{line-height:1.3}
+.pt-sum-hint{display:inline;font-size:9.5px;font-weight:600;color:#9AA3AE;letter-spacing:-.01em;white-space:normal;word-break:keep-all}
 .benefits .bn-t b{font-weight:800}
 
 .ds-ref-banner{position:relative;overflow:hidden;margin:12px 16px 0;padding:16px 16px;border-radius:18px;background:linear-gradient(135deg,#0f172a 0%,#1e293b 58%,#111827 100%);border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 24px -14px rgba(15,23,42,.55);display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -2218,7 +2230,7 @@ footer, .legal, .ww-footer{
 
   var DATA = null, AS_OF = '2026-12-21', AS_OF_T = 0, LIST = [], BY_ID = {};
   var V7_STORY_KEPT = false; /* v7 ⑧: false=제품 정보만(기본) / true=스토리만 유지 */
-  var state = { id: null, group: 'all', sort: 'price', expanded: false, topGroup: false, topSort: 'price', near: null, nearMsg: '', topOpen: {}, onnuri: {}, sel: null, ptRange: '3m', ptSel: null, ptHover: null };
+  var state = { id: null, group: 'all', sort: 'price', expanded: false, topGroup: false, topSort: 'price', near: null, nearMsg: '', topOpen: {}, onnuri: {}, sel: null, ptRange: '3m', ptSel: null, ptHover: null, ptOpen: false };
   var toastTimer = null;
 
   function $(s, el) { return (el || document).querySelector(s); }
@@ -2302,16 +2314,19 @@ footer, .legal, .ww-footer{
     var word, pctTxt = '';
     if (absd <= 3) word = '비슷함';
     else { word = diff < 0 ? '낮음' : '높음'; pctTxt = (Math.round(absd * 10) / 10) + '% '; }
-    var note = '최근 ' + PEV_LOOKBACK_DAYS + '일 ' + st.n + '건 기준 · 중앙값 대비 ' + (word === '비슷함' ? word : pctTxt + word);
-    var aria = '최근 ' + PEV_LOOKBACK_DAYS + '일 ' + st.n + '건 기준 최저 ' + num(st.min) + '원, 최고 ' + num(st.max) + '원, 중앙값 ' + num(st.median) + '원' + (cur != null ? ', 현재 확인 최저가 ' + num(cur) + '원' : '');
+    /* DETAIL-PRICE-RANGE-UX-20261225: 중앙값(median) 계산은 그대로, 문구만 '평소 시세'로 (낮음/높음 표현 유지) */
+    var rel = (word === '비슷함') ? ('평소 시세와 ' + word) : ('평소 시세보다 ' + pctTxt + word);
+    var note = '최근 ' + PEV_LOOKBACK_DAYS + '일 ' + st.n + '건 · 중앙값 기준 · ' + rel;
+    var aria = '최근 ' + PEV_LOOKBACK_DAYS + '일 ' + st.n + '건 · 중앙값 기준 최저 ' + num(st.min) + '원, 최고 ' + num(st.max) + '원, 평소 시세(중앙값) ' + num(st.median) + '원' + (cur != null ? ', 현재 확인 최저가 ' + num(cur) + '원' : '');
     return '<div class="price-evidence" aria-label="가격 판정 근거">' +
-      '<div class="pev-head"><span class="pev-title">최근 ' + PEV_LOOKBACK_DAYS + '일 가격 범위</span><span class="pev-med">중앙값 ' + num(st.median) + '원</span></div>' +
+      '<div class="pev-head"><span class="pev-title">최근 ' + PEV_LOOKBACK_DAYS + '일 가격 범위</span><span class="pev-med">평소 시세 ' + num(st.median) + '원</span></div>' +
       '<div class="pev-bar" role="img" aria-label="' + esc(aria) + '"><div class="pev-line">' +
       '<span class="pev-median" style="left:' + medP + '%"></span>' +
       (cur != null ? '<span class="pev-cur" style="left:' + curP + '%"></span>' : '') +
       '</div></div>' +
       '<div class="pev-scale"><span>최저 ' + num(st.min) + '원</span><span>최고 ' + num(st.max) + '원</span></div>' +
-      '<p class="pev-note">' + esc(note) + '</p>' +
+      '<div class="pev-foot"><p class="pev-note">' + esc(note) + '</p>' +
+      '<button type="button" class="pev-jump" id="pevJump" aria-label="기간별 가격 추이 보기">추이 보기 ›</button></div>' +
       '</div>';
   }
 
@@ -4547,7 +4562,7 @@ function rowsFor(w) {
         var sAvg = Math.round(ps.reduce(function (a, b) { return a + b; }, 0) / ps.length);
         sumHtml = '<div class="pt-sum-grid">'
           + '<div class="pt-sum-cell"><span class="k">최저</span><span class="v">' + num(sMin) + '원</span></div>'
-          + '<div class="pt-sum-cell"><span class="k">평균</span><span class="v">' + num(sAvg) + '원</span></div>'
+          + '<div class="pt-sum-cell is-avg"><span class="k">평균 <small class="pt-sum-hint">(선택 기간 단순 평균)</small></span><span class="v">' + num(sAvg) + '원</span></div>'
           + '<div class="pt-sum-cell"><span class="k">최고</span><span class="v">' + num(sMax) + '원</span></div>'
           + '</div>'
           + (rws.length === 1 ? '<p class="pt-sum-note">' + esc(rws[0].channel || '') + ' · 최근 1건 확인가 기준</p>' : '');
@@ -4555,41 +4570,47 @@ function rowsFor(w) {
       sumEl.innerHTML = sumHtml;
     }
   }
+  /* DETAIL-PRICE-RANGE-UX-20261225: 가격 그래프 유효 데이터 포인트 최소 기준(3건 미만은 '수집 중' 1줄 안내) */
+  var PT_MIN_POINTS = 3;
   function renderHistory(w) {
     /* 2026-12-23 (PC QA #6): observed_low/high가 null이어도 이력이 2건 이상이면 그래프를 그린다 (아드벡 우거다일·로얄브라클라12 등) */
     var _hs0 = document.getElementById('histSec');
     var _series = (typeof ptSeries === 'function') ? ptSeries(w) : [];
-    if (!w.current_best || w.current_best.price == null || _series.length < 2) { if (_hs0) _hs0.innerHTML = ''; return; }
+    if (!w.current_best || w.current_best.price == null) { if (_hs0) _hs0.innerHTML = ''; return; }
+    /* DETAIL-PRICE-RANGE-UX-20261225: 유효 포인트 3건 미만 품목은 그래프 대신 1줄 안내 */
+    if (_series.length < PT_MIN_POINTS) { if (_hs0) _hs0.innerHTML = '<div class="pt-collect" role="status">가격 추이 데이터 수집 중</div>'; return; }
     var _phv = (w.price_history || []).filter(function (h) { return h.price != null; });
     var _loRow = w.observed_low || _phv.reduce(function (a, b) { return (!a || b.price < a.price) ? b : a; }, null);
     var _hiRow = w.observed_high || _phv.reduce(function (a, b) { return (!a || b.price > a.price) ? b : a; }, null);
     if (!_loRow || !_hiRow) { if (_hs0) _hs0.innerHTML = ''; return; }
-    var low = _loRow, high = _hiRow, c = w.current_best;
-    var range = high.price - low.price;
-    var ratio = range > 0 ? (c.price - low.price) / range : 0;
-    ratio = Math.max(0, Math.min(1, ratio));
-    var leftPct = 4 + ratio * 92;
-    var pinCls = ratio < 0.18 ? 'al' : (ratio > 0.82 ? 'ar' : 'ac');
     var rng = ptRange();
-    var segHtml = '<div class="pt-seg" id="ptSeg" role="tablist" aria-label="기간 선택">' + PT_RANGES.map(function (r) {
-      var on = r.k === rng.k;
-      return '<button type="button" role="tab" data-range="' + r.k + '" class="' + (on ? 'on' : '') + '" aria-selected="' + (on ? 'true' : 'false') + '">' + r.label + '</button>';
-    }).join('') + '</div>';
+    /* DETAIL-PRICE-RANGE-UX-20261225: 기본 접힘 아코디언 — '기간별 가격 추이 보기 ▾' ↔ '기간별 가격 추이 접기 ▴' */
+    var open = !!state.ptOpen;
+    var toggleHtml = '<button type="button" class="pt-toggle" id="ptToggle" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="ptBody">' + (open ? '기간별 가격 추이 접기 ▴' : '기간별 가격 추이 보기 ▾') + '</button>';
+    var bodyHtml = '';
+    if (open) {
+      var segHtml = '<div class="pt-seg" id="ptSeg" role="tablist" aria-label="기간 선택">' + PT_RANGES.map(function (r) {
+        var on = r.k === rng.k;
+        return '<button type="button" role="tab" data-range="' + r.k + '" class="' + (on ? 'on' : '') + '" aria-selected="' + (on ? 'true' : 'false') + '">' + r.label + '</button>';
+      }).join('') + '</div>';
+      bodyHtml = '<div class="pt-body" id="ptBody">' + segHtml +
+        '<div class="pt-stage" id="ptStage"></div>' +
+        '<div class="pt-sum" id="ptSummary"></div></div>';
+    }
 
     $('#histSec').innerHTML =
       '<div class="sec-head pt-head">' +
         '<div class="pt-title-row"><h2>가격 그래프</h2><button type="button" class="pt-help" id="ptHelpBtn" aria-label="집계 기준 보기" aria-expanded="false">?</button></div>' +
         /* v14 피드백 7: 제목 아래 중복 부제 삭제 — 집계 기준 문구는 ? 팝오버에만 유지 */
       '</div>' +
+      toggleHtml +
       '<div class="pt-pop" id="ptPop" role="dialog" aria-label="집계 기준" hidden>' +
         '<p>해외직구·대만픽업 제외, 확인된 국내 판매가 기준</p>' +
         '<p>최소 3일간 1병 이상 판매된 상품의 가격이 노출</p>' +
         '<p>판매되지 않은 기간은 그래프에 포함되지 않음</p>' +
       '</div>' +
-      segHtml +
-      '<div class="pt-stage" id="ptStage"></div>' +
-      '<div class="pt-sum" id="ptSummary"></div>';
-    renderPtChart(w);
+      bodyHtml;
+    if (open) renderPtChart(w);
   }
 
   /* ============ 렌더: 5-2. (v7 최종) 온누리 표시 ============ */
@@ -4789,7 +4810,7 @@ function rowsFor(w) {
   }
   function selectWhisky_orig(id) {
     if (!BY_ID[id]) return;
-    state.id = id; state.sel = null; state.onnuri = {}; state.expanded = false; state.topOpen = {};
+    state.id = id; state.sel = null; state.onnuri = {}; state.expanded = false; state.topOpen = {}; state.ptOpen = false; state.ptSel = null; state.ptHover = null;
     try { history.replaceState(null, '', '?id=' + encodeURIComponent(id)); } catch (e) { /* file:// 등 */ }
     renderAll();
     window.scrollTo(0, 0);
@@ -4900,6 +4921,13 @@ function rowsFor(w) {
     $('#histSec').addEventListener('click', function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
+      /* DETAIL-PRICE-RANGE-UX-20261225: 가격 그래프 접힘/펼침 토글 */
+      if (t.closest('#ptToggle')) {
+        state.ptOpen = !state.ptOpen;
+        state.ptHover = null;
+        renderHistory(cur());
+        return;
+      }
       var seg = t.closest('#ptSeg button');
       if (seg) {
         var k = seg.getAttribute('data-range');
@@ -4945,6 +4973,18 @@ function rowsFor(w) {
         if (state.ptHover) { state.ptHover = null; renderPtChart(cur()); }
       });
     }
+
+    /* DETAIL-PRICE-RANGE-UX-20261225: 상단 '추이 보기 ›' → 가격 그래프 섹션으로 스크롤 + 자동 펼침 */
+    $('#priceSec').addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest || !t.closest('#pevJump')) return;
+      e.preventDefault();
+      state.ptOpen = true;
+      state.ptSel = null;
+      state.ptHover = null;
+      renderHistory(cur());
+      jumpToSection('histSec');
+    });
 
     $('#topSec').addEventListener('click', function (e) {
       var t = e.target;
