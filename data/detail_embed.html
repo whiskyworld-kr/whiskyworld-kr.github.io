@@ -1895,6 +1895,17 @@ footer, .legal, .ww-footer{
   font-size: var(--ww-fs-body) !important;
 }
 
+/* ══ 2026-12-25 (DETAIL-SELLER-JUMP-LINK · DETAIL-GROUP-SAME-PRICE-ON) ══ */
+#topSec{scroll-margin-top:64px}
+.p-seller-jump{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;margin:8px 0 0;padding:9px 12px;border:1px solid var(--line2);border-radius:10px;background:#F8FAFC;color:#111827;font-size:13px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;text-align:center;cursor:pointer}
+.p-seller-jump .arw{font-size:13px;font-weight:700;color:#6B7280;line-height:1}
+.p-seller-jump:active{background:#EEF2F6}
+.top-grp-toggle{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:32px;margin:0 0 2px;border:1px dashed var(--line2);border-radius:9px;background:#F8FAFC;color:#374151;font-size:12px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;cursor:pointer}
+.top-grp-toggle .chev{font-size:9px;color:#9CA3AF;transition:transform .15s}
+.top-grp-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.top-grp-toggle:active{background:#EEF2F6}
+.srow-subs[hidden]{display:none}
+
 </style>
 </head>
 <body>
@@ -1931,7 +1942,7 @@ footer, .legal, .ww-footer{
         <h2>판매처별 금액 비교 (TOP 5)</h2>
       </div>
       <div class="top-ctl" id="topCtl">
-        <label class="top-chk" for="topGroupChk"><input type="checkbox" id="topGroupChk"><span>같은 가격 묶어보기</span></label>
+        <label class="top-chk" for="topGroupChk"><input type="checkbox" id="topGroupChk" checked><span>같은 가격 묶어보기</span></label>
         <span class="top-sort-wrap"><select id="topSortSel" aria-label="판매처별 금액 비교 정렬"><option value="price" selected>낮은 가격순</option><option value="general">일반가순(조건 제외)</option><option value="latest">최신순</option><option value="nearby">가까운 순</option></select><span class="top-sort-arw" aria-hidden="true">▾</span></span>
       </div>
       <p class="top-near-msg" id="topNearMsg" role="status" hidden></p>
@@ -2233,7 +2244,7 @@ footer, .legal, .ww-footer{
 
   var DATA = null, AS_OF = '2026-12-21', AS_OF_T = 0, LIST = [], BY_ID = {};
   var V7_STORY_KEPT = false; /* v7 ⑧: false=제품 정보만(기본) / true=스토리만 유지 */
-  var state = { id: null, group: 'all', sort: 'price', expanded: false, topGroup: false, topSort: 'price', near: null, nearMsg: '', topOpen: {}, onnuri: {}, sel: null, ptRange: '3m', ptSel: null, ptHover: null, ptOpen: false };
+  var state = { id: null, group: 'all', sort: 'price', expanded: false, topGroup: true, topSort: 'price', near: null, nearMsg: '', topOpen: {}, onnuri: {}, sel: null, ptRange: '3m', ptSel: null, ptHover: null, ptOpen: false };
   var toastTimer = null;
 
   function $(s, el) { return (el || document).querySelector(s); }
@@ -3484,6 +3495,10 @@ function rowsFor(w) {
         '</div>'
       : '<div class="price-top"><span class="p-label-row"><span class="p-label">' + (_cbOut ? _outLabel + ' · 최근 확인가' : '현재 확인 최저가') + '</span>' + freshBadgeHtml(cb.date, { soldOut: _cbOut, eventEnded: isEventEndedRow(cb) }) + sellerBadgeHtml + srcBadgeHtml(cb) + '</span></div>' +
         '<div class="p-main"><span class="p-num">' + num(cb.price) + '</span><span class="p-won">원</span>' + convHtml + ddayBadgeHtml(cb) + openPendingBadgeHtml(cb) + '</div>';
+    /* 2026-12-25 (DETAIL-SELLER-JUMP-LINK): 현재 확인 최저가 숫자 바로 아래 '확인 판매처 N곳 비교하기 ›' — 탭 시 판매처별 금액 비교(#topSec)로 부드럽게 이동 */
+    var sellerN = 0;
+    try { var _jumpPool = topRowPool(w, state.topSort === 'general'); sellerN = _jumpPool ? _jumpPool.length : 0; } catch (e) { sellerN = 0; }
+    if (sellerN > 1) priceHead += '<button type="button" class="p-seller-jump" id="sellerJumpBtn" aria-label="확인 판매처 ' + sellerN + '곳 비교하기 — 판매처별 금액 비교로 이동">확인 판매처 ' + sellerN + '곳 비교하기 <span class="arw" aria-hidden="true">›</span></button>';
     var evidenceHtml = priceEvidenceHtml(w, cb);
     /* v14 피드백 4: 상단 최저가·판매처 영역 ↔ 최저가 판매처 TOP 5 1위 행 중복 정리
        — 상단은 '현재 확인 최저가' 금액만, 판매처·확인일은 TOP 5 1위 행(및 판매처 아코디언)에만 표시 */
@@ -4240,7 +4255,7 @@ function rowsFor(w) {
     return html;
   }
   function topRowHtml(g, i, w) {
-    /* 같은 가격 묶어보기 ON 이면 가장 인기 있는 판매처 1개만, OFF(기본 모두보기)는 그룹의 대표 행 */
+    /* 같은 가격 묶어보기 ON 이면 같은 가격은 1행으로 묶고(대표 1곳), OFF 는 그룹의 대표 행 */
     var rep = g.rows[0];
     var sp = sellerParts(rep);
     var rank = i + 1;
@@ -4256,8 +4271,20 @@ function rowsFor(w) {
       '<div class="srow-l1">' + sellerLinkHtml(rep) + martBadgeHtml(rep) + srcBadgeHtml(rep, 's') + distHtml + '</div>' +
       subLine +
     '</div>' +
-    '<div class="srow-right"><span class="srow-price' + (rep.origPrice != null ? ' bn' : '') + '">' + srowPriceHtml(rep) + '</span></div></article></div>';
+    '<div class="srow-right"><span class="srow-price' + (rep.origPrice != null ? ' bn' : '') + '">' + srowPriceHtml(rep) + '</span></div></article>';
+    /* 2026-12-25 (DETAIL-GROUP-SAME-PRICE-ON): 같은 가격으로 묶인 판매처가 2곳 이상이면 대표 1곳 하단에
+       '같은 가격 N건 전체보기' 버튼 — 탭 시 해당 가격 그룹 펼침/접힘('전체보기' ↔ '접기') */
+    if (g.rows.length > 1) {
+      var gOpen = !!state.topOpen[g.key];
+      html += '<button type="button" class="top-grp-toggle" data-grp-toggle="' + esc(g.key) + '" aria-expanded="' + (gOpen ? 'true' : 'false') + '" aria-label="' + esc('같은 가격 ' + g.rows.length + '건 ' + (gOpen ? '접기' : '전체보기')) + '">'
+        + (gOpen ? '접기' : ('같은 가격 ' + g.rows.length + '건 전체보기')) + '<span class="chev" aria-hidden="true">▾</span></button>';
+      html += '<div class="srow-subs"' + (gOpen ? '' : ' hidden') + '>' + g.rows.slice(1).map(function (r) { return topSubRowHtml(r, w); }).join('') + '</div>';
+    }
+    html += '</div>';
     return html;
+  }
+  function topSubRowHtml(r, w) {
+    return srowHtml(r, w, 0).replace('<article class="srow', '<article class="srow sub');
   }
 
   function renderGroupChips(w, all) {
@@ -4336,7 +4363,8 @@ function rowsFor(w) {
     $('#moreWrap').hidden = !(state.expanded && hasMore);
     btn.classList.toggle('open', state.expanded && hasMore);
     btn.setAttribute('aria-expanded', String(state.expanded && hasMore));
-    $('#moreBtnTxt').textContent = state.expanded ? '접기 — TOP 5만 보기' : ('전체 채널 더보기 (' + allGroups.length + '곳)');
+    var totalSellerCount = 0; allGroups.forEach(function (g) { totalSellerCount += g.rows.length; });
+    $('#moreBtnTxt').textContent = state.expanded ? '접기 — TOP 5만 보기' : ('전체 채널 더보기 (' + totalSellerCount + '곳)');
     if (state.expanded && hasMore) {
       var gc = document.getElementById('groupChips'); if (gc) gc.style.display = 'none';
       var rc = document.getElementById('rowCount'); if (rc) rc.style.display = 'none';
@@ -4664,6 +4692,13 @@ function rowsFor(w) {
         renderTop(cur());
         return;
       }
+      /* 2026-12-25 (DETAIL-GROUP-SAME-PRICE-ON): 같은 가격 N건 전체보기 / 접기 토글 */
+      var grpBtn = t.closest('[data-grp-toggle]');
+      if (grpBtn) {
+        var grpKey = grpBtn.getAttribute('data-grp-toggle') || '';
+        if (grpKey) { state.topOpen[grpKey] = !state.topOpen[grpKey]; renderTop(cur()); }
+        return;
+      }
       var gc = t.closest('.gchip');
       if (gc) {
         state.group = gc.dataset.group;
@@ -4677,6 +4712,16 @@ function rowsFor(w) {
         syncSortSeg();
         renderAllRows(cur());
       }
+    });
+
+    /* 2026-12-25 (DETAIL-SELLER-JUMP-LINK): 확인 판매처 N곳 비교하기 › → 판매처별 금액 비교 섹션으로 부드럽게 스크롤 */
+    var _priceSecEl = $('#priceSec');
+    if (_priceSecEl) _priceSecEl.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('#sellerJumpBtn') : null;
+      if (!t) return;
+      e.preventDefault();
+      var sec = document.getElementById('topSec');
+      if (sec) { try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e2) { try { sec.scrollIntoView(); } catch (e3) {} } }
     });
 
     $('#topSec').addEventListener('change', function (e) {
