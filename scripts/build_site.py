@@ -63,7 +63,9 @@ def rebuild_bottles(products_doc):
 def rebuild_items(offers_doc, products_doc):
     """offers(source=items) → index.html ITEMS 배열 (원본 키 순서 유지, 가격·날짜는 offers에서 주입)"""
     pby = {p["id"]: p for p in products_doc["products"]}
-    items_offers = sorted((o for o in offers_doc["offers"] if o["source"] == "items"), key=lambda o: o["seq"])
+    # WW-ADSENSE-AUDIT-EXEC-20261226 (ADS-002): 대표 최저가 이상값으로 플래그된 행(exclude_from_best)은
+    # ITEMS 목록에서도 제외(레코드는 offers.json에 원본 보존, 플래그 해제 시 복원).
+    items_offers = sorted((o for o in offers_doc["offers"] if o["source"] == "items" and not o.get("exclude_from_best")), key=lambda o: o["seq"])
     rows = []
     for o in items_offers:
         if o["product_id"] not in pby:
@@ -266,6 +268,9 @@ def active_offer_rules(offers, today, sby=None):
     excluded = Counter()
     passed = []
     for o in offers:
+        if o.get("exclude_from_best"):
+            excluded["best_excluded(flag)"] += 1
+            continue
         if o.get("is_duty_free"):
             excluded["duty_free"] += 1
             continue

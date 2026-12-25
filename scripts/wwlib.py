@@ -261,9 +261,11 @@ def is_duty_free_row(r):
 
 
 def sale_rows(whisky, as_of=AS_OF):
-    """detail_embed.html saleRows() 이식 — 면세·ref·품절·행사종료 제외"""
+    """detail_embed.html saleRows() 이식 — 면세·ref·품절·행사종료 제외 (WW-ADSENSE-AUDIT-EXEC-20261226: exclude_from_best 플래그 행도 제외)"""
     out = []
     for r in whisky.get("price_history", []) or []:
+        if r.get("exclude_from_best"):
+            continue
         if group_of(r.get("channel")) == "ref":
             continue
         if r.get("price") is None:
