@@ -1979,6 +1979,8 @@ body.subview-open #shareSiteBtn{display:none !important}
 /* ══ 공유/상단 버튼 맨 위 숨김 → 스크롤 80px+ 노출 (PC·모바일 공통) ══ */
 #fabTop:not(.show):not(.on),#shareSiteBtn:not(.show):not(.on){opacity:0 !important;pointer-events:none !important;transform:translateY(8px) !important}
 #fabTop.show,#fabTop.on,#shareSiteBtn.show,#shareSiteBtn.on{opacity:1 !important;pointer-events:auto !important;transform:translateY(0) !important}
+/* ══ SEONGJI-STORE-FAB-HIDE (2026-12-25): 성지 매장 상세(2열 가격표)에서는 우측 고정 FAB 2개를 숨겨 참고가·조건 텍스트 가림 제거. body.view-store 는 applyView()가 매장 상세 진입 시 켜고 다른 화면 전환 시 항상 해제 ══ */
+body.view-store #fabTop,body.view-store #shareSiteBtn{display:none !important}
 
 /* ══ 상세페이지 PC 960px 풀 확장 + 상단 병 잘림 방지 ══ */
 @media (min-width:561px){
