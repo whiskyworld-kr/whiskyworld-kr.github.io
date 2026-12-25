@@ -3563,9 +3563,6 @@ body.kakao-inapp .pwa-banner, body.kakao-inapp .pwa-hint{display:none !important
 .sj-ev-banner::after{content:"";position:absolute;right:-52px;top:-66px;width:188px;height:188px;border-radius:50%;background:radial-gradient(circle,rgba(234,88,12,.36) 0%,rgba(234,88,12,0) 68%);pointer-events:none}
 .sj-ev-top{position:relative;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sj-ev-badge{display:inline-flex;align-items:center;height:21px;padding:0 9px;border-radius:7px;background:linear-gradient(135deg,#F97316,#EA580C);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 4px 10px -4px rgba(234,88,12,.7),inset 0 1px 0 rgba(255,255,255,.25)}
-/* 안내 플래그(행사 수량 소진 등) — v4: 상단 줄 오른쪽에 한 줄로 */
-.sj-ev-flag{position:relative;display:inline-flex;align-items:center;gap:4px;margin-left:auto;height:20px;padding:0 8px;border-radius:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);font-size:10px;font-weight:700;color:rgba(255,255,255,.78);letter-spacing:-.01em;white-space:nowrap}
-.sj-ev-flag svg{width:11px;height:11px;color:#FDBA74;flex:none}
 .sj-ev-title{position:relative;margin:7px 0 0;font-size:18.5px;font-weight:800;letter-spacing:-.03em;line-height:1.24;word-break:keep-all;color:#fff}
 /* 3칸 지표 카드 */
 .sj-ev-cards{position:relative;display:flex;gap:5px;margin-top:9px;margin-bottom:0}
@@ -3575,16 +3572,6 @@ body.kakao-inapp .pwa-banner, body.kakao-inapp .pwa-hint{display:none !important
 .sj-ev-ck svg{width:10px;height:10px;flex:none;color:rgba(253,186,116,.9)}
 .sj-ev-card b{display:block;margin-top:3px;font-size:14.5px;font-weight:800;letter-spacing:-.025em;color:#fff;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sj-ev-card.is-key b{color:#FDBA74}
-/* SEONGJI-QFIX-BATCH-20261225 (FIX-3): 상시 가격표 아이보리 미니멀 헤더 — 무거운 다크 배너 대신 얇은 요약 헤더 */
-.sj-ev-lite{position:relative;margin:12px 0 0;padding:10px 14px 11px;border-radius:16px;background:#FAF8F3;border:1px solid #EFE9DC}
-.sj-ev-lite-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.sj-ev-lite-badge{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:6px;background:#F3EBDD;color:#8A6A2F;font-size:10px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
-.sj-ev-lite-date{margin-left:auto;font-size:10px;font-weight:700;color:#9A8F7C;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
-.sj-ev-lite-title{margin:6px 0 0;font-size:16px;font-weight:800;letter-spacing:-.025em;line-height:1.25;color:#2A241B;word-break:keep-all}
-.sj-ev-lite-sub{margin:2px 0 0;font-size:11.5px;font-weight:600;letter-spacing:-.01em;line-height:1.4;color:#7C7263;word-break:keep-all}
-.sj-ev-lite-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
-.sj-ev-lite-chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:7px;background:#fff;border:1px solid #E9E1D2;font-size:10.5px;font-weight:700;color:#6B6152;letter-spacing:-.01em;white-space:nowrap}
-.sj-ev-lite-chip.is-key{background:#FFF4E5;border-color:#F6D9B5;color:#B45309;font-weight:800}
 /* 툴바 */
 #storePage .sj-tools{margin:16px 0 0}
 #storePage .sj-tools-top{display:flex;align-items:center;gap:8px}
@@ -3683,9 +3670,6 @@ body.kakao-inapp .pwa-banner, body.kakao-inapp .pwa-hint{display:none !important
   .sj-ev-card{padding:8px 10px}
   .sj-ev-card b{font-size:16px}
   .sj-ev-ck{font-size:10.5px}
-  .sj-ev-lite{padding:12px 18px 13px}
-  .sj-ev-lite-title{font-size:18px}
-  .sj-ev-lite-sub{font-size:12.5px}
   .sj-tbl-wrap{padding-bottom:40px}
 }
 </style>
@@ -7979,21 +7963,6 @@ function sjTblPriceInfo(it, ev) {
   const showDisc = hasP && effFin != null && effFin < it.w;
   return { hasP: hasP, w: it.w, effFin: showDisc ? effFin : null, label: showDisc ? label : "", hasOnnuri: hasOnnuri };
 }
-const SJ_EV_GENERIC_RE = /^(행사\s*확인분\s*없음|최근\s*확인\s*품목|공식\s*홈페이지\s*확인|12월\s*확인분|12월\s*구매\s*제보|12월\s*구매·할인\s*제보|12월\s*구매·재고\s*제보|행사\s*가격\(일부\)|12월\s*와인·위스키\s*행사상품|12월\s*매장\s*보유·행사\s*안내)/;
-const SJ_EV_SIGNAL_RE = /(할인|특가|SALE|세일|행사|혜택|쿠폰|이벤트|캐시백|페이백|클리어런스|특별가|한정)/;
-function sjEvPick(st) {
-  const evs = st.ev || [];
-  let pick = null;
-  evs.forEach((ev, i) => {
-    const t = String(ev.t || "").trim();
-    if (!t || SJ_EV_GENERIC_RE.test(t)) return;
-    const g = String(ev.g || "").trim();
-    if (!SJ_EV_SIGNAL_RE.test(t) && !SJ_EV_SIGNAL_RE.test(g)) return;
-    const cnt = (ev.it || []).length;
-    if (!pick || cnt > pick.cnt) pick = { ev: ev, cnt: cnt, idx: i };
-  });
-  return pick;
-}
 function sjParkShort(st) {
   /* DETAIL-FAB-DAILYSHOT-OVERLAP-20261225: '주차 불편' 같은 주관 판정 칩을 만들지 않고
      stores.json에 적힌 사실(무료/유료/가능/불가/인근 공영주차장)만 표기한다 */
@@ -8051,12 +8020,6 @@ function sjBannerMeta(st, stats) {
   return { n: items.length, mode: mode, rate: rate, best: best, ckShort: ckShort, ckRaw: lastCk, qtyFlag: qtyFlag, park: sjParkShort(st), maxPct: maxPct };
 }
 function sjRateTxt(r) { return (Math.round(r) === r ? String(r) : r.toFixed(1)); }
-/* SEONGJI-QFIX-BATCH-20261225 (FIX-3): 상시 가격표(최대 할인 20% 미만·온누리·지역화폐)용 아이보리 미니멀 헤더 헬퍼 */
-function sjDateDot(s) {
-  const m = String(s || "").match(/(20\d\d)[-./](\d{1,2})[-./](\d{1,2})/);
-  if (!m) return "";
-  return m[1] + "." + ("0" + m[2]).slice(-2) + "." + ("0" + m[3]).slice(-2);
-}
 function sjCkDot(s) {
   const c = String(s || "").trim();
   let m = c.match(/^(20\d\d)[-./](\d{1,2})[-./](\d{1,2})/);
@@ -8065,67 +8028,13 @@ function sjCkDot(s) {
   if (m) return m[1] + "." + ("0" + m[2]).slice(-2);
   return c.replace(/-/g, ".");
 }
-function sjBannerTitleClean(t) {
-  /* 행사 제목에서 날짜·출처·괄호 메모 제거 (예: "2026-12-12 네이버 블로그 12월 가격표 (온누리 특별할인 체감가 병기)" → "12월 가격표") */
-  let s = String(t || "").trim();
-  s = s.replace(/^20\d\d[-./]\d{1,2}[-./]\d{1,2}\s*/, "");
-  s = s.replace(/^\d{1,2}\/\d{1,2}\s*/, "");
-  s = s.replace(/^\d{1,2}:\d{2}\s*/, "");
-  s = s.replace(/^(확인|게시|촬영|실측|판매|개시)\s*[—–\-:]\s*/, "");
-  let prev;
-  do { prev = s; s = s.replace(/\s*\([^()]*\)\s*/g, " "); } while (s !== prev);
-  s = s.replace(/^(네이버\s*블로그|네이버\s*카페|네이버|카페|인스타그램|인스타|유튜브|당근|공식\s*홈페이지|공식몰|매장)\s*[·:\-]?\s*/i, "");
-  s = s.replace(/\s*·\s*/g, " · ").replace(/\s+/g, " ").trim();
-  if (s.length > 20) {
-    const cut = s.split(/\s+[—–]\s+|\s+\+\s+/)[0].trim();
-    if (cut.length >= 4) s = cut;
-  }
-  if (s.length > 26) s = s.slice(0, 25).replace(/\s+\S*$/, "") + "…";
-  return s;
-}
-function sjBannerPubDate(st) {
-  /* 게시일은 '행사 기간'이 아니라 '게시 YYYY.MM.DD'로 표기 — 게시·촬영·업로드 표현이 있는 대표 이벤트의 날짜만 */
-  const evPick = sjEvPick(st);
-  if (!evPick || !evPick.ev) return "";
-  const p = String(evPick.ev.p || "");
-  if (!/게시|촬영|업로드/.test(p)) return "";
-  return sjDateDot(p);
-}
-function sjBannerLiteHtml(st, m) {
-  const name = sjStoreShort(st);
-  const isOn = m.mode === "onnuri", isLoc = m.mode === "local";
-  const rt = m.rate != null ? sjRateTxt(m.rate) : "";
-  const evPick = sjEvPick(st);
-  let badge = "성지 정보", sub = "공개 가격 기준";
-  if (isOn) { badge = "온누리 가맹 성지"; sub = "온누리 " + rt + "% 적용 · 공개 기준"; }
-  else if (isLoc) { badge = "지역화폐 가맹 성지"; sub = "지역화폐 " + rt + "% 적용 · 공개 기준"; }
-  let title = evPick && evPick.ev ? sjBannerTitleClean(evPick.ev.t) : "";
-  if (!title) title = isOn ? "온누리 가격표" : (isLoc ? "지역화폐 가격표" : "매장 가격표");
-  const pub = sjBannerPubDate(st);
-  const ckD = sjCkDot(m.ckRaw || m.ckShort);
-  const dateTxt = (pub ? "게시 " + pub + " · " : "") + (ckD ? "확인 " + ckD : "");
-  const chips = [];
-  if (isOn) chips.push('<span class="sj-ev-lite-chip is-key">온누리 ' + esc(rt) + '%</span>');
-  else if (isLoc) chips.push('<span class="sj-ev-lite-chip is-key">지역화폐 ' + esc(rt) + '%</span>');
-  chips.push('<span class="sj-ev-lite-chip">품목 ' + m.n + '종</span>');
-  /* DETAIL-FAB-DAILYSHOT-OVERLAP-20261225: 주차 값이 "인근 공영주차장"이면 칩을 그대로("인근 공영주차장"), 아니면 "주차 가능" 형태 */
-  chips.push('<span class="sj-ev-lite-chip">' + esc(/^인근/.test(m.park) ? m.park : "주차 " + m.park) + '</span>');
-  if (m.qtyFlag) chips.push('<span class="sj-ev-lite-chip">' + esc(m.qtyFlag) + '</span>');
-  return '<section class="sj-ev-lite" aria-label="' + esc(name + " · " + badge + " 가격표 안내") + '">'
-    + '<div class="sj-ev-lite-top"><span class="sj-ev-lite-badge">' + esc(badge) + '</span>'
-    + (dateTxt ? '<span class="sj-ev-lite-date">' + esc(dateTxt) + '</span>' : '') + '</div>'
-    + '<h3 class="sj-ev-lite-title">' + esc(title) + '</h3>'
-    + '<p class="sj-ev-lite-sub">' + esc(sub) + '</p>'
-    + '<div class="sj-ev-lite-row">' + chips.join("") + '</div>'
-    + '</section>';
-}
+/* SEONGJI-UNIFY-DARK-BANNER-ALL-20261225 · SEONGJI-STRICT-SCHEMA-NO-EXTRA-COPY-20261225:
+   전 성지 매장(빈 매장·focus 분기 포함) 단일 다크 배너 — 고정 필드 5개만 노출한다.
+   ① 배지(지역화폐 가맹 성지 | 온누리 가맹 성지 | 성지 정보) ② 매장명 ③ KPI1 할인율/주차·공개가
+   ④ 확인 품목 N종 ⑤ 최근 확인 MM.DD.
+   행사명·증정·홍보 카피·보조 문구·수량 플래그 등 지정 밖 텍스트 노드는 넣지 않는다. */
 function sjBannerHtml(st, stats) {
-  /* v4 슬림 배너(2026-12-25) → SEONGJI-DETAIL-ULTRA-CLEAN-20261225:
-     배지 단독 · 매장명 타이틀 · KPI 3칸 박스만 남긴다 (kicker·주소/결제 sub·하단 tip 삭제) */
   const m = sjBannerMeta(st, stats);
-  /* SEONGJI-QFIX-BATCH-20261225 (FIX-3): 기간 한정 특가(특가 성지·deal) 또는 최대 할인 20%+ 매장만 다크 배너 유지.
-     상시 가격표(온누리·지역화폐 등 최대 할인 20% 미만)는 무거운 다크 배너 대신 아이보리 미니멀 헤더로 경량화 */
-  if (m.mode !== "deal" && (m.maxPct || 0) < 20) return sjBannerLiteHtml(st, m);
   const name = sjStoreShort(st);
   const svg = (p) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
   const icTicket = svg('<path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v14"/>');
@@ -8133,38 +8042,30 @@ function sjBannerHtml(st, stats) {
   const icClock = svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>');
   const icPark = svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9.5 16.5V7.5h3.3a2.7 2.7 0 0 1 0 5.4H9.5"/>');
   const icTag = svg('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.6" cy="7.6" r="1.2" fill="currentColor" stroke="none"/>');
-  const icInfo = svg('<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/>');
   const card = (cls, icon, label, val) => '<div class="sj-ev-card' + (cls ? ' ' + cls : '') + '"><span class="sj-ev-ck">' + icon + label + '</span><b>' + val + '</b></div>';
-
-  let badge = "", flag = "", cards = "", aria = name + " 성지 정보";
-
+  const rt = m.rate != null ? sjRateTxt(m.rate) : "";
+  const ck = sjCkDot(m.ckRaw || m.ckShort) || String(m.ckShort || "");
+  let badge = "성지 정보", cards = "";
   if (m.mode === "onnuri" || m.mode === "local") {
     const isOn = m.mode === "onnuri";
-    const rt = sjRateTxt(m.rate);
     badge = isOn ? "온누리 가맹 성지" : "지역화폐 가맹 성지";
-    cards = card("is-key", icTicket, isOn ? "상품권 할인" : "지역화폐 할인", isOn ? "온누리 " + esc(rt) + "%" : esc(rt) + "%")
+    cards = card("is-key", icTicket, isOn ? "온누리 할인" : "지역화폐 할인", esc(rt) + "%")
       + card("", icList, "확인 품목", m.n + "종")
-      + card("", icClock, "최근 확인", esc(m.ckShort));
-    aria = name + " · " + (isOn ? "온누리" : "지역화폐") + " 결제 혜택 가이드";
+      + card("", icClock, "최근 확인", esc(ck));
   } else if (m.mode === "deal") {
-    const rt = sjRateTxt(m.rate), best = m.best || {};
-    const isOrig = best.base === "orig";
-    badge = "특가 성지";
-    /* 한정 수량 안내는 상단 배지 줄 오른쪽에 작은 칩으로 한 줄 유지 (수량 소진 칩은 20261225 제거) */
-    if (m.qtyFlag) flag = '<span class="sj-ev-flag">' + icInfo + esc(m.qtyFlag) + '</span>';
-    cards = card("is-key", icTag, isOrig ? "최대 할인" : "최대 체감 할인", esc(rt) + "%")
+    const best = m.best || {};
+    cards = card("is-key", icTag, best.base === "orig" ? "최대 할인" : "체감 할인", esc(rt) + "%")
       + card("", icList, "확인 품목", m.n + "종")
-      + card("", icPark, "주차", esc(m.park));
-    aria = name + " · 최대 " + rt + "% 할인 가이드";
+      + card("", icClock, "최근 확인", esc(ck));
   } else {
-    badge = "성지 정보";
-    cards = card("", icList, "확인 품목", m.n + "종")
-      + card("", icClock, "최근 확인", esc(m.ckShort))
-      + card("", icPark, "주차", esc(m.park));
+    let park = String(m.park || "");
+    if (/^인근/.test(park)) park = /공영/.test(park) ? "공영주차장" : "주차장";
+    cards = (park && park !== "미확인" ? card("", icPark, "주차", esc(park)) : card("", icTag, "가격 기준", "공개가"))
+      + card("", icList, "확인 품목", m.n + "종")
+      + card("", icClock, "최근 확인", esc(ck));
   }
-
-  return '<section class="sj-ev-banner sj-ev-b3 sj-ev-b3--' + m.mode + '" aria-label="' + esc(aria) + '">'
-    + '<div class="sj-ev-top"><span class="sj-ev-badge">' + esc(badge) + '</span>' + flag + '</div>'
+  return '<section class="sj-ev-banner sj-ev-b3 sj-ev-b3--' + m.mode + '" aria-label="' + esc(name + " · " + badge) + '">'
+    + '<div class="sj-ev-top"><span class="sj-ev-badge">' + esc(badge) + '</span></div>'
     + '<h3 class="sj-ev-title">' + esc(name) + '</h3>'
     + '<div class="sj-ev-cards">' + cards + '</div>'
     + '</section>';
@@ -8549,13 +8450,16 @@ function renderStorePage() {
   /* hero(중복 매장명 카드) · card(매장 정보 표) 제거 — CTA 버튼과 안내 문구만 배너 바로 아래로 옮긴다 */
   const cta = '<a class="lk-map-btn" href="' + esc(sjMapUrl(st)) + '" target="_blank" rel="noopener noreferrer">판매처 정보 <span aria-hidden="true" style="font-size:16px;font-weight:700;opacity:.9;line-height:1;margin-left:-1px">›</span></a>';
   const note = '<p class="lk-sc-note">공개·제보 가격은 현장·재고 상황에 따라 달라질 수 있습니다</p>';
+  /* SEONGJI-UNIFY-DARK-BANNER-ALL-20261225: 빈 매장·focus 분기 포함 전 매장 상단에 다크 배너(매장명 타이틀) 노출 */
+  const stats = sjStoreTableStats(st);
+  const banner = sjBannerHtml(st, stats);
   const focus = String(storeFocus || "").trim();
   const hit = focus ? sjFocusItem(st, focus) : null;
   if (focus) {
     if (hit) {
       const others = all.filter((x) => x.it !== hit.it);
       const othersHtml = others.length ? others.map((x) => sjOtherItemHtml(st, x)).join("") : '<div class="empty"><strong>확인된 다른 제품이 없어요</strong>이 지점의 다른 확인 품목은 아직 없습니다.</div>';
-      el.innerHTML = top + cta + note
+      el.innerHTML = top + banner + cta + note
         + sjFocusCardHtml(st, hit)
         + '<div class="lk-sec-head"><h3>이 지점에서 확인된 다른 제품</h3><span>확인 품목 총 ' + all.length + '종</span></div>'
         + othersHtml;
@@ -8563,20 +8467,18 @@ function renderStorePage() {
     }
     /* 해당 지점에 focus 상품 정보가 없으면 안내 후 지점 전체 목록 fallback */
     const miss = '<div class="lk-now-missing" role="note"><b>확인된 정보 없음</b> — 방금 본 상품의 확인된 가격이 이 지점에 아직 없습니다. 아래 지점 전체 품목을 보여드립니다.</div>';
-    if (!all.length) { el.innerHTML = top + cta + note + miss + '<div class="empty"><strong>확인된 품목이 없어요</strong>이 매장의 행사·가격은 아직 공개 기록에서 확인되지 않았습니다.</div>'; return; }
+    if (!all.length) { el.innerHTML = top + banner + cta + note + miss + '<div class="empty"><strong>확인된 품목이 없어요</strong>이 매장의 행사·가격은 아직 공개 기록에서 확인되지 않았습니다.</div>'; return; }
     const full = all.map((x) => sjOtherItemHtml(st, x)).join("");
-    el.innerHTML = top + cta + note + miss + '<div class="lk-sec-head"><h3>이 지점에서 확인된 제품</h3><span>확인 품목 총 ' + all.length + '종</span></div>' + full;
+    el.innerHTML = top + banner + cta + note + miss + '<div class="lk-sec-head"><h3>이 지점에서 확인된 제품</h3><span>확인 품목 총 ' + all.length + '종</span></div>' + full;
     return;
   }
   if (!all.length) {
-    el.innerHTML = top + cta + note + '<div class="empty"><strong>확인된 품목이 없어요</strong>이 매장의 행사·가격은 아직 공개 기록에서 확인되지 않았습니다.</div>';
+    el.innerHTML = top + banner + cta + note + '<div class="empty"><strong>확인된 품목이 없어요</strong>이 매장의 행사·가격은 아직 공개 기록에서 확인되지 않았습니다.</div>';
     return;
   }
   /* ══ WW-FEEDBACK-20261225-1231: 필터 칩·정렬 드롭다운 제거 — 검색창 + 건수 + 표만 유지 ══ */
-  const stats = sjStoreTableStats(st);
   storePrice = "전체"; storeCat = "전체"; storeTag = "전체"; storeSort = "reco"; /* 제거된 컨트롤 상태 고정 */
   const list = sjStoreSorted(sjStoreFiltered(st));
-  const banner = sjBannerHtml(st, stats);
   const tools = '<div class="sj-tools" id="storeTools">'
     + '<div class="sj-tools-top">'
     + '<div class="sj-searchbox"><svg class="sj-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>'

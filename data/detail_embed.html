@@ -176,6 +176,7 @@ img{display:block}
 .icon-link.off{color:#C4C8CE}
 /* v11.1: 7일+ 지난 기록 흐림 제거 — TOP 5·전체 채널 판매처명 #111827 유지 */
 .more-btn{width:100%;height:44px;margin-top:12px;border-radius:11px;border:1px solid var(--line2);background:#fff;font-size:13px;font-weight:700;color:#111;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.more-btn[hidden]{display:none} /* additional_fix: 표시 판매처 === 전체(또는 ≤5곳)일 때 숨김 */
 .more-btn:active{background:#F7F7F8}
 .more-btn .chev{font-size:10px;color:var(--text3);transition:transform .15s}
 .more-btn.open .chev{transform:rotate(180deg)}
@@ -4475,13 +4476,16 @@ function rowsFor(w) {
     $('#topList').innerHTML = top5.map(function (g, i) { return topRowHtml(g, i, w); }).join('');
     $('#topList').style.display = '';
     var btn = $('#moreBtn');
-    var hasMore = rest.length > 0;
+    /* SEONGJI-UNIFY-DARK-BANNER-ALL-20261225 (additional_fix): TOP 5에 모든 판매처가 이미 표시되거나(표시 === 전체)
+       전체 판매처가 5곳 이하이면 '전체 채널 더보기 (N곳)' 버튼을 숨긴다 (표시 6곳 < 전체 7곳 등은 기존 동작 유지) */
+    var totalSellerCount = 0; allGroups.forEach(function (g) { totalSellerCount += g.rows.length; });
+    var shownSellerCount = 0; top5.forEach(function (g) { shownSellerCount += g.rows.length; });
+    var hasMore = rest.length > 0 && totalSellerCount > shownSellerCount && totalSellerCount > 5;
     btn.hidden = !hasMore;
     if (!hasMore) state.expanded = false;
     $('#moreWrap').hidden = !(state.expanded && hasMore);
     btn.classList.toggle('open', state.expanded && hasMore);
     btn.setAttribute('aria-expanded', String(state.expanded && hasMore));
-    var totalSellerCount = 0; allGroups.forEach(function (g) { totalSellerCount += g.rows.length; });
     $('#moreBtnTxt').textContent = state.expanded ? '접기 — TOP 5만 보기' : ('전체 채널 더보기 (' + totalSellerCount + '곳)');
     if (state.expanded && hasMore) {
       var gc = document.getElementById('groupChips'); if (gc) gc.style.display = 'none';
