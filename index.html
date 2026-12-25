@@ -8082,7 +8082,7 @@ function sjTblRowHtml(x, rich) {
     if (orig != null) { if (orig > finalPrice) was = orig; }
     else if (it.w != null && it.w > finalPrice) was = it.w;
   }
-  /* 조건 라벨(앰버 #B45309): 체감가 라벨 → 정상가 대비 할인율 → (정상가 데이터 매장) 수량/조건 토큰 */
+  /* 조건 라벨(앰버 #B45309): 체감가 라벨 → 수량/조건 토큰 (SEONGJI-REMOVE-LIST-PCT-20261225: 정상가 대비 할인율 라벨 제거) */
   const labels = [];
   const addLbl = (s) => {
     s = String(s || "").trim();
@@ -8093,10 +8093,6 @@ function sjTblRowHtml(x, rich) {
     labels.push(s);
   };
   if (pi.effFin != null && pi.label) addLbl(pi.label);
-  if (orig != null && finalPrice != null && orig > finalPrice) {
-    const pct = Math.round((orig - finalPrice) / orig * 1000) / 10;
-    if (pct >= 1) addLbl("정상가 대비 " + sjPctTxt(pct) + "↓");
-  }
   if (rich) {
     const cond = sjTblCond(it, ev, true);
     if (cond) String(cond).split(" · ").forEach(addLbl);
