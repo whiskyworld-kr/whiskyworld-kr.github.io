@@ -1,7 +1,7 @@
 {
  "schema": "ww-ssot/stores/1",
  "ssot_version": "WW-SSOT-20261224/phase1",
- "generated_at": "2026-12-25T10:05:00+09:00",
+ "generated_at": "2026-12-25T17:25:00+09:00",
  "source_commit": "43c217a",
  "primary_key": "id",
  "hide_branch_brands": [
@@ -358,10 +358,10 @@
   ]
  },
  "counts": {
-  "stores_total": 137,
+  "stores_total": 136,
   "seongji": 55,
   "detail": 14,
-  "brand": 68,
+  "brand": 67,
   "coords": 129,
   "hide_branch": 15
  },
@@ -4866,21 +4866,6 @@
    "id": "brand__위스키월드",
    "brand": "위스키월드",
    "name": "위스키월드",
-   "hide_branch": false,
-   "region": null,
-   "address": null,
-   "phone": null,
-   "hours": null,
-   "parking": null,
-   "lat": null,
-   "lng": null,
-   "channel_group": "shop",
-   "source": "brand"
-  },
-  {
-   "id": "brand__데일리샷 파트너 매장",
-   "brand": "데일리샷 파트너 매장",
-   "name": "데일리샷 파트너 매장",
    "hide_branch": false,
    "region": null,
    "address": null,

@@ -1,16 +1,16 @@
 {
  "schema": "ww-ssot/products/1",
  "ssot_version": "WW-SSOT-20261224/phase1",
- "generated_at": "2026-12-25T10:05:00+09:00",
+ "generated_at": "2026-12-25T17:25:00+09:00",
  "source_commit": "43c217a",
  "as_of": "2026-12-25",
  "primary_key": "id",
  "id_rule": "1병·1용량 = 1 고유 ID. detail_id는 index.html DETAIL_IDS[pid]로 상세 레코드(wiwi-data)와 연결.",
  "counts": {
-  "products": 1000,
-  "from_wiwi": 957,
-  "in_bottles": 971,
-  "with_detail_id": 951,
+  "products": 992,
+  "from_wiwi": 949,
+  "in_bottles": 963,
+  "with_detail_id": 943,
   "vol_missing": 26,
   "img_missing": 29,
   "duplicate_groups": 11
@@ -95,7 +95,6 @@
    "glenmorangie-original-12",
    "glenallachie-15",
    "glenallachie-21",
-   "glen-grant-15",
    "glen-grant-21",
    "aberlour-12",
    "aultmore-12",
@@ -205,7 +204,6 @@
    "nomad-outland-reserve-10",
    "tamnavulin-12",
    "johnnie-walker-red-1750",
-   "johnnie-walker-black-ruby-bottle",
    "jack-daniels-blackberry",
    "jack-daniels-old-no7-giftset",
    "jack-daniels-apple-giftset",
@@ -221,7 +219,6 @@
    "x-f6a820a6",
    "x-8019f0c8",
    "x-df2cc9b5",
-   "x-dcbad152",
    "x-198b2c96",
    "x-b78420d9",
    "x-6eecc585",
@@ -255,7 +252,6 @@
    "x-c2de3d79",
    "x-b1eac54f",
    "x-58b70672",
-   "x-ac07d72a",
    "x-88fc49b5",
    "x-31a082a5",
    "x-c81757db",
@@ -310,7 +306,6 @@
    "springbank-18-2024",
    "x-17d8ee43",
    "x-c7ef1b0a",
-   "x-77ea2bb6",
    "x-7260f6b9",
    "ballantines-10-500",
    "x-758709f2",
@@ -342,7 +337,6 @@
    "glen-grant-15-set",
    "glenlivet-15-set",
    "johnnie-walker-blue-yang-set",
-   "x-ee699e94",
    "x-a4b03440",
    "x-9072f6ae",
    "x-a2af36fa",
@@ -418,7 +412,6 @@
    "x-4232adf5",
    "x-94848417",
    "x-a999046e",
-   "x-27082529",
    "x-cf1e24e5",
    "x-a88f8e5e",
    "redbreast-15",
@@ -458,7 +451,6 @@
    "x-ed6bb0a8",
    "x-e7c0df76",
    "x-eef0439e",
-   "x-1c1aab44",
    "x-4d49e1e0",
    "ardbeg-10",
    "ardbeg-corryvreckan",
@@ -1057,7 +1049,6 @@
    "johnnie-walker-black",
    "johnnie-walker-double-black",
    "balvenie-12-single-barrel",
-   "glen-grant-15",
    "glenlivet-15",
    "glenlivet-18",
    "glenallachie-15",
@@ -1181,7 +1172,6 @@
    "arran-sauternes-cask",
    "the-lakes-resfeber",
    "arran-port-cask",
-   "johnnie-walker-black-ruby-bottle",
    "glenturret-luna-newyear",
    "dalmore-17",
    "tamnavulin-12",
@@ -1231,7 +1221,6 @@
    "x-94183462",
    "x-c718722d",
    "x-c7ef1b0a",
-   "x-77ea2bb6",
    "x-7260f6b9",
    "x-447bb3d1",
    "x-d638b2c7",
@@ -1257,10 +1246,8 @@
    "x-b096e241",
    "x-48f26f3d",
    "x-eef0439e",
-   "x-1c1aab44",
    "x-df2cc9b5",
    "x-4f4bf448",
-   "x-dcbad152",
    "x-ed6bb0a8",
    "x-be40c17b",
    "x-b78420d9",
@@ -1380,8 +1367,6 @@
    "x-4232adf5",
    "x-94848417",
    "x-a999046e",
-   "x-ac07d72a",
-   "x-27082529",
    "x-88fc49b5",
    "x-cf1e24e5",
    "x-31a082a5",
@@ -1395,7 +1380,6 @@
    "x-5d2ae10b",
    "x-a91d8afc",
    "x-690de4c4",
-   "x-ee699e94",
    "x-2bc0a9a9",
    "x-a9800e1e",
    "x-130991c7",
@@ -2009,7 +1993,6 @@
    "johnnie-walker-black",
    "johnnie-walker-double-black",
    "balvenie-12-single-barrel",
-   "glen-grant-15",
    "glenlivet-15",
    "glenlivet-18",
    "glenallachie-15",
@@ -2129,7 +2112,6 @@
    "arran-sauternes-cask",
    "arran-port-cask",
    "johnnie-walker-red-1750",
-   "johnnie-walker-black-ruby-bottle",
    "buffalo-trace-1l",
    "jack-daniels-blackberry",
    "jack-daniels-old-no7-giftset",
@@ -2167,7 +2149,6 @@
    "x-72cfa0de",
    "x-229943f5",
    "x-c718722d",
-   "x-77ea2bb6",
    "x-447bb3d1",
    "x-d638b2c7",
    "x-82876aca",
@@ -2192,7 +2173,6 @@
    "x-eef0439e",
    "x-df2cc9b5",
    "x-4f4bf448",
-   "x-dcbad152",
    "x-198b2c96",
    "x-a1d0f05f",
    "x-ed6bb0a8",
@@ -2287,8 +2267,6 @@
    "x-a999046e",
    "x-b1eac54f",
    "x-58b70672",
-   "x-ac07d72a",
-   "x-27082529",
    "x-88fc49b5",
    "x-cf1e24e5",
    "x-31a082a5",
@@ -2304,7 +2282,6 @@
    "x-f2a03bec",
    "x-a91d8afc",
    "x-690de4c4",
-   "x-ee699e94",
    "x-2bc0a9a9",
    "x-a9800e1e",
    "x-dc7fa857",
@@ -2962,7 +2939,6 @@
    "arran-port-cask",
    "johnnie-walker-red-1750",
    "johnnie-walker-double-black",
-   "johnnie-walker-black-ruby-bottle",
    "buffalo-trace-1l",
    "jack-daniels-blackberry",
    "jack-daniels-old-no7-giftset",
@@ -4054,10 +4030,13 @@
    "category": "싱글몰트",
    "region": "스페이사이드",
    "img": "./img/bottles/macallan-15-double-cask.webp?v=20261223",
-   "aliases": [],
+   "aliases": [
+    "x-ac07d72a",
+    "맥캘란 더블캐스크 15년"
+   ],
    "in_bottles": true,
    "detail_id": "macallan-15-double-cask",
-   "detail_channel_count": 4,
+   "detail_channel_count": 7,
    "region_label": "스코틀랜드",
    "sources": [
     "wiwi",
@@ -4065,7 +4044,8 @@
     "bottles",
     "detail_ids",
     "dcc",
-    "region"
+    "region",
+    "seongji"
    ],
    "detail": {
     "no": 5,
@@ -4088,7 +4068,7 @@
     "coverage": {
      "2024": "확인(3건)",
      "2025": "확인(3건)",
-     "2026": "확인(10건)"
+     "2026": "확인(11건)"
     },
     "observed_low": {
      "date": "2026-12-21",
@@ -6425,114 +6405,6 @@
    }
   },
   {
-   "id": "glen-grant-15",
-   "name_ko": "글렌그란트 15년 배치 스트렝스",
-   "name_en": "The Glen Grant 15 Years Old Batch Strength",
-   "vol_ml": 700,
-   "abv": 50.0,
-   "category": "싱글몰트",
-   "region": "스페이사이드",
-   "img": "./img/bottles/glen-grant-15.webp",
-   "aliases": [],
-   "in_bottles": true,
-   "detail_id": "glen-grant-15",
-   "detail_channel_count": 2,
-   "region_label": null,
-   "sources": [
-    "wiwi",
-    "items",
-    "bottles",
-    "detail_ids",
-    "dcc"
-   ],
-   "detail": {
-    "no": 27,
-    "id": "glen-grant-15",
-    "name_ko": "글렌그란트 15년 배치 스트렝스",
-    "name_en": "The Glen Grant 15 Years Old Batch Strength",
-    "synthetic": true,
-    "photo": {
-     "url": "./img/bottles/glen-grant-15.webp",
-     "source_type": "판매처·공식 공개 실사",
-     "verified_at": "2026-12-20",
-     "match_status": "일치",
-     "note": "",
-     "embedded": "base64",
-     "thumb": "./img/bottles/glen-grant-15.webp",
-     "main": "./img/bottles/glen-grant-15.webp"
-    },
-    "coverage": {
-     "2026": "확인(2건)"
-    },
-    "observed_low": {
-     "date": "2026-12-22",
-     "year": 2026,
-     "price": 84900,
-     "channel": "코스트코",
-     "kind": "매대가(일반 기프트박스·유리잔 없음)",
-     "product": "글렌그란트 15년 배치 스트렝스 700ml",
-     "source": "위스키 코냑 클럽 카페 · 12/22 17:00 정기 시세",
-     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/983330",
-     "verified_at": "2026-12-22",
-     "note": "코스트코 매대 '글렌그란트 15년 700ml 84,900원' · 12/22 15:59 사진 확인: The Glen Grant 15 배치 스트렝스 일반 기프트박스(유리잔 없음) — 기존 유리잔 동봉 패키지 표기를 일반 기프트박스로 정정 · 작성자 '세트가 아니었네요?? 지점마다 다른거 같다' · 100ml당 12,129원 · 08:00 회차 드램랩 표기 정정",
-     "storeScope": "chain",
-     "how_to_buy": "코스트코 매장 방문 → 글렌그란트 15년 배치 스트렝스 700ml 84,900원 결제(회원카드 필요·지점별 구성 차이 가능)",
-     "observed_at": "2026-12-22T17:00:00+09:00",
-     "period": "확인 시점 2026-12-22 15:59(코스트코·지점 미표기)"
-    },
-    "observed_high": {
-     "date": "2026-12-22",
-     "year": 2026,
-     "price": 84900,
-     "channel": "코스트코",
-     "kind": "매대가(일반 기프트박스·유리잔 없음)",
-     "product": "글렌그란트 15년 배치 스트렝스 700ml",
-     "source": "위스키 코냑 클럽 카페 · 12/22 17:00 정기 시세",
-     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/983330",
-     "verified_at": "2026-12-22",
-     "note": "코스트코 매대 '글렌그란트 15년 700ml 84,900원' · 12/22 15:59 사진 확인: The Glen Grant 15 배치 스트렝스 일반 기프트박스(유리잔 없음) — 기존 유리잔 동봉 패키지 표기를 일반 기프트박스로 정정 · 작성자 '세트가 아니었네요?? 지점마다 다른거 같다' · 100ml당 12,129원 · 08:00 회차 드램랩 표기 정정",
-     "storeScope": "chain",
-     "how_to_buy": "코스트코 매장 방문 → 글렌그란트 15년 배치 스트렝스 700ml 84,900원 결제(회원카드 필요·지점별 구성 차이 가능)",
-     "observed_at": "2026-12-22T17:00:00+09:00",
-     "period": "확인 시점 2026-12-22 15:59(코스트코·지점 미표기)"
-    },
-    "current_best": {
-     "date": "2026-12-22",
-     "year": 2026,
-     "price": 84900,
-     "channel": "코스트코",
-     "kind": "최저가",
-     "product": "글렌그란트 15년 배치 스트렝스 700ml",
-     "source": "위스키 코냑 클럽 카페 · 12/22 17:00 정기 시세",
-     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/983330",
-     "verified_at": "2026-12-22",
-     "note": "코스트코 매대 '글렌그란트 15년 700ml 84,900원' · 12/22 15:59 사진 확인: The Glen Grant 15 배치 스트렝스 일반 기프트박스(유리잔 없음) — 기존 유리잔 동봉 패키지 표기를 일반 기프트박스로 정정 · 작성자 '세트가 아니었네요?? 지점마다 다른거 같다' · 100ml당 12,129원 · 08:00 회차 드램랩 표기 정정",
-     "storeScope": "chain",
-     "how_to_buy": "코스트코 매장 방문 → 글렌그란트 15년 배치 스트렝스 700ml 84,900원 결제(회원카드 필요·지점별 구성 차이 가능)",
-     "observed_at": "2026-12-22T17:00:00+09:00",
-     "period": "확인 시점 2026-12-22 15:59(코스트코·지점 미표기)"
-    },
-    "judgment": "보류",
-    "judgment_detail": "국내 판매 기록(2026-12-22 정정 확인) 기준.",
-    "missing_years": [
-     "2024",
-     "2025"
-    ],
-    "region": "스페이사이드",
-    "type": "싱글몰트 스카치 위스키",
-    "abv": "50%",
-    "abv_detail": "",
-    "spec": "50% · 700ml · 스페이사이드 · 싱글몰트",
-    "tags": [
-     "CS/고도수"
-    ],
-    "vol": 700,
-    "cat": "싱글몰트",
-    "deals": {},
-    "country": "스코틀랜드"
-   }
-  },
-  {
    "id": "glenlivet-15",
    "name_ko": "글렌리벳 15년",
    "name_en": "The Glenlivet 15 Years Old",
@@ -6643,10 +6515,13 @@
    "category": "기획세트",
    "region": "스페이사이드",
    "img": "./img/bottles/glenlivet-18.webp",
-   "aliases": [],
+   "aliases": [
+    "x-ee699e94",
+    "더 글렌리벳 18년"
+   ],
    "in_bottles": true,
    "detail_id": "glenlivet-18",
-   "detail_channel_count": 5,
+   "detail_channel_count": 6,
    "region_label": "스코틀랜드",
    "sources": [
     "wiwi",
@@ -6674,7 +6549,7 @@
      "main": "./img/bottles/glenlivet-18.webp"
     },
     "coverage": {
-     "2026": "확인(2건)"
+     "2026": "확인(3건)"
     },
     "observed_low": {
      "date": "2026-12-24",
@@ -6703,21 +6578,17 @@
      "storeScope": "branch"
     },
     "current_best": {
-     "date": "2026-12-20",
+     "date": "2026-12-21",
      "year": 2026,
      "price": 149800,
-     "channel": "이마트 온라인",
+     "channel": "이마트",
      "kind": "최저가",
      "product": "더 글렌리벳 18년",
-     "source": "이마트",
-     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/982380",
-     "verified_at": "2026-12-20",
-     "note": "이마트 온라인 주문 영수증(12/17 풀린 물량 · 299,800 → 27년 설 행사 -150,000 → 149,800) · 15:30 이마트 양재점 199,800원 대비 -50,000원 · 100ml당 21,400원",
-     "storeScope": "branch",
-     "origPrice": 299800,
-     "benefitTag": "할인",
-     "benefitPct": 50,
-     "benefitCond": "27년 설 행사 상품 -150,000원 · 영수증 확인"
+     "source": "위스키 코냑 클럽 카페 · 공개 웹 12/21 정기 시세",
+     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/982796",
+     "verified_at": "2026-12-21",
+     "note": "신세계포인트 적립 할인 · 제휴 카드 행사 · 100ml당 42,829원",
+     "storeScope": "branch"
     },
     "judgment": "보류",
     "judgment_detail": "국내 판매 기록(2026-12-20 확인) 기준.",
@@ -10135,14 +10006,16 @@
   },
   {
    "id": "glenfiddich-23-grand-cru",
-   "name_ko": "글렌피딕 23년 그랑크뤼",
+   "name_ko": "글렌피딕 23년 그랑크루",
    "name_en": null,
    "vol_ml": 700,
    "abv": 40.0,
    "category": "싱글몰트",
    "region": "스페이사이드",
    "img": "./img/bottles/glenfiddich-23-grand-cru.webp",
-   "aliases": [],
+   "aliases": [
+    "x-dcbad152"
+   ],
    "in_bottles": true,
    "detail_id": "glenfiddich-23-grand-cru",
    "detail_channel_count": 3,
@@ -10158,7 +10031,7 @@
    "detail": {
     "no": 63,
     "id": "glenfiddich-23-grand-cru",
-    "name_ko": "글렌피딕 23년 그랑크뤼",
+    "name_ko": "글렌피딕 23년 그랑크루",
     "name_en": "",
     "synthetic": true,
     "photo": {
@@ -10172,39 +10045,40 @@
      "main": "./img/bottles/glenfiddich-23-grand-cru.webp"
     },
     "coverage": {
-     "2026": "확인(7건)"
+     "2025": "확인(3건)",
+     "2026": "확인(8건)"
     },
     "observed_low": {
-     "date": "2026-11",
-     "year": 2026,
-     "price": 410000,
-     "channel": "데일리샷 헤이위스키",
+     "date": "2025-12-11",
+     "year": 2025,
+     "price": 399900,
+     "channel": "코스트코 공세점",
      "kind": "과거 시세",
-     "product": "",
-     "source": "과거 시세 히스토리 · dailyshot.co",
-     "source_url": "https://dailyshot.co/m/items/20645/sellers?seller=3612",
-     "verified_at": "2026-12-21",
-     "note": "",
+     "product": "글렌피딕 23년 그랑크루",
+     "source": "술한잔 가격 기록",
+     "source_url": "https://soolhanjan.com/alcohol/224/%EA%B8%80%EB%A0%8C%ED%94%BC%EB%94%95-23%EB%85%84-%EA%B7%B8%EB%9E%91-%ED%81%AC%EB%A3%A8",
+     "verified_at": "2026-12-22",
+     "note": "술한잔 공개 가격 기록 · 코스트코 공세점 · 2026-12-22 수집",
      "storeScope": "branch"
     },
     "observed_high": {
-     "date": "2026-12-21",
+     "date": "2026-10-22",
      "year": 2026,
-     "price": 499800,
-     "channel": "이마트 온라인",
-     "kind": "한정판매(온라인·12/21 10시 판매 개시)",
-     "product": "글렌피딕 23년 그랑크뤼",
-     "source": "위스키 코냑 클럽 카페 · 공개 웹 12/21 정기 시세",
-     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/982618",
-     "verified_at": "2026-12-21",
-     "note": "신세계포인트 적립 할인",
+     "price": 530000,
+     "channel": "GS25",
+     "kind": "과거 시세",
+     "product": "글렌피딕 23년 그랑크루",
+     "source": "Alcoholic View 가격 기록",
+     "source_url": "https://www.alcoholicview.co.kr/products/%EA%B8%80%EB%A0%8C%ED%94%BC%EB%94%95%2023%EB%85%84%20%EA%B7%B8%EB%9E%91%ED%81%AC%EB%A3%A8%20700ML",
+     "verified_at": "2026-12-22",
+     "note": "Alcoholic View 공개 가격 기록 · GS25   조건 확인 필요",
      "storeScope": "branch"
     },
     "current_best": {
      "price": 429800,
      "date": "2026-12-20",
      "channel": "이마트 온라인",
-     "product": "글렌피딕 23년 그랑크뤼",
+     "product": "글렌피딕 23년 그랑크루",
      "source": "이마트",
      "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/982219",
      "verified_at": "2026-12-20",
@@ -16592,10 +16466,13 @@
    "category": "기획세트",
    "region": "블렌디드",
    "img": "./img/bottles/johnnie-walker-black-ruby.webp",
-   "aliases": [],
+   "aliases": [
+    "johnnie-walker-black-ruby-bottle",
+    "조니워커 블랙 라벨 루비 에디션"
+   ],
    "in_bottles": true,
    "detail_id": "johnnie-walker-black-ruby",
-   "detail_channel_count": 2,
+   "detail_channel_count": 3,
    "region_label": "기타",
    "sources": [
     "wiwi",
@@ -16622,7 +16499,9 @@
      "thumb": "./img/bottles/johnnie-walker-black-ruby.webp",
      "main": "./img/bottles/johnnie-walker-black-ruby.webp"
     },
-    "coverage": {},
+    "coverage": {
+     "2026": "확인(4건)"
+    },
     "observed_low": {
      "date": "2026-12-21",
      "year": 2026,
@@ -16637,14 +16516,16 @@
      "storeScope": "branch"
     },
     "observed_high": {
-     "price": 52800,
-     "date": "2026-12-20",
-     "channel": "이마트 광산점",
-     "product": "조니워커 블랙 루비 잔세트",
-     "source": "이마트",
-     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/982318",
-     "verified_at": "2026-12-20",
-     "note": "이마트 광산점 12/20 매대 사진 확인 · 전용잔 2개 선물세트 · 신세계포인트 적립 시 · 100ml당 7,543원",
+     "date": "2026-11-15",
+     "year": 2026,
+     "price": 54808,
+     "channel": "이마트 성남점",
+     "kind": "과거 시세",
+     "product": "조니워커 블랙 라벨 루비 에디션",
+     "source": "술한잔 가격 기록",
+     "source_url": "https://soolhanjan.com/alcohol/7225/%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4-%EB%B8%94%EB%9E%99-%EB%A3%A8%EB%B9%84",
+     "verified_at": "2026-12-22",
+     "note": "술한잔 공개 가격 기록 · 이마트 성남점 · 2026-12-22 수집",
      "storeScope": "branch"
     },
     "current_best": {
@@ -18521,108 +18402,6 @@
    }
   },
   {
-   "id": "johnnie-walker-black-ruby-bottle",
-   "name_ko": "조니워커 블랙 라벨 루비 에디션",
-   "name_en": null,
-   "vol_ml": 700,
-   "abv": 40.0,
-   "category": "블렌디드",
-   "region": "블렌디드",
-   "img": "./img/bottles/johnnie-walker-black-ruby-bottle.webp?v=20261223",
-   "aliases": [],
-   "in_bottles": true,
-   "detail_id": "johnnie-walker-black-ruby-bottle",
-   "detail_channel_count": 2,
-   "region_label": "기타",
-   "sources": [
-    "wiwi",
-    "items",
-    "bottles",
-    "detail_ids",
-    "dcc",
-    "region"
-   ],
-   "detail": {
-    "no": 147,
-    "id": "johnnie-walker-black-ruby-bottle",
-    "name_ko": "조니워커 블랙 라벨 루비 에디션",
-    "name_en": "",
-    "synthetic": true,
-    "photo": {
-     "url": "./img/bottles/johnnie-walker-black-ruby-bottle.webp?v=20261223",
-     "source_type": "판매처·공식 공개 실사",
-     "verified_at": "2026-12-21",
-     "match_status": "제공 메타 기준(라벨 육안 재검증 전)",
-     "note": "상세·사진 정보 보강(빈 사진 우선)",
-     "embedded": "base64",
-     "source_name": "houseofmalt.co.uk",
-     "source_page": "https://www.houseofmalt.co.uk/wp-content/uploads/2025/10/Johnnie-Walker-Black-Ruby-Blended-Scotch-Whisky-70cl.jpg",
-     "source_info": "https://www.johnniewalker.com/en-gb/our-whisky/core-range/johnnie-walker-black-ruby",
-     "match_basis": "v18 조사 데이터 의 해당 품목 image_url — HTTP 200·이미지 형식(H 480px) 검증 후 WebP 인라인 임베딩. 병 라벨 육안 대조는 별도 검증 전.",
-     "thumb": "./img/bottles/johnnie-walker-black-ruby-bottle.webp?v=20261223",
-     "main": "./img/bottles/johnnie-walker-black-ruby-bottle.webp?v=20261223"
-    },
-    "coverage": {
-     "2026": "확인(4건)"
-    },
-    "observed_low": {
-     "date": "2026-11-19",
-     "year": 2026,
-     "price": 49980,
-     "channel": "트레이더스 송림점",
-     "kind": "과거 시세",
-     "product": "조니워커 블랙 라벨 루비 에디션",
-     "source": "술한잔 가격 기록",
-     "source_url": "https://soolhanjan.com/alcohol/7225/%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4-%EB%B8%94%EB%9E%99-%EB%A3%A8%EB%B9%84",
-     "verified_at": "2026-12-22",
-     "note": "술한잔 공개 가격 기록 · 트레이더스 홀세일 클럽 송림점 · 2026-12-22 수집",
-     "storeScope": "branch"
-    },
-    "observed_high": {
-     "date": "2026-11-15",
-     "year": 2026,
-     "price": 54808,
-     "channel": "이마트 성남점",
-     "kind": "과거 시세",
-     "product": "조니워커 블랙 라벨 루비 에디션",
-     "source": "술한잔 가격 기록",
-     "source_url": "https://soolhanjan.com/alcohol/7225/%EC%A1%B0%EB%8B%88%EC%9B%8C%EC%BB%A4-%EB%B8%94%EB%9E%99-%EB%A3%A8%EB%B9%84",
-     "verified_at": "2026-12-22",
-     "note": "술한잔 공개 가격 기록 · 이마트 성남점 · 2026-12-22 수집",
-     "storeScope": "branch"
-    },
-    "current_best": {
-     "price": 49980,
-     "date": "2026-12-20",
-     "channel": "트레이더스 부산 명지점",
-     "product": "조니워커 블랙 라벨 루비 에디션",
-     "source": "트레이더스",
-     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/982381",
-     "verified_at": "2026-12-20",
-     "note": "트레이더스 부산 명지점 12/20 매대 태그 확인(일반병) · 이마트 광산점 루비 잔세트 52,800원 대비 낮음 · 100ml당 7,140원",
-     "storeScope": "branch"
-    },
-    "judgment": "보류",
-    "judgment_detail": "국내 판매 기록(2026-12-20 확인) 기준.",
-    "missing_years": [
-     "2024",
-     "2025"
-    ],
-    "region": "블렌디드",
-    "type": "블렌디드 스카치 위스키",
-    "abv": "40%",
-    "abv_detail": "",
-    "spec": "40% · 700ml · 블렌디드 스카치",
-    "tags": [
-     "입문"
-    ],
-    "vol": 700,
-    "cat": "블렌디드",
-    "deals": {},
-    "country": "스코틀랜드"
-   }
-  },
-  {
    "id": "buffalo-trace-1l",
    "name_ko": "버팔로 트레이스",
    "name_en": null,
@@ -18731,7 +18510,6 @@
    "region": "테네시",
    "img": "./img/bottles/jack-daniels-blackberry.webp",
    "aliases": [
-    "잭다니엘 블랙베리",
     "잭다니엘 블랙배리",
     "잭다니엘스 블랙베리",
     "테네시 블랙베리",
@@ -23529,98 +23307,6 @@
    }
   },
   {
-   "id": "x-77ea2bb6",
-   "name_ko": "벤로막 12년 셰리",
-   "name_en": null,
-   "vol_ml": 700,
-   "abv": 46.0,
-   "category": "싱글몰트",
-   "region": "스페이사이드",
-   "img": "./img/bottles/ext-benromach-12-yo.webp",
-   "aliases": [],
-   "in_bottles": true,
-   "detail_id": "x-77ea2bb6",
-   "detail_channel_count": 1,
-   "region_label": null,
-   "sources": [
-    "wiwi",
-    "items",
-    "bottles",
-    "detail_ids",
-    "dcc",
-    "seongji"
-   ],
-   "detail": {
-    "no": 201,
-    "id": "x-77ea2bb6",
-    "name_ko": "벤로막 12년 셰리",
-    "name_en": "",
-    "photo": {
-     "thumb": "./img/bottles/ext-benromach-12-yo.webp",
-     "main": "./img/bottles/ext-benromach-12-yo.webp",
-     "url": "./img/bottles/ext-benromach-12-yo.webp"
-    },
-    "coverage": {
-     "2026": "확인(1건)"
-    },
-    "observed_low": {
-     "date": "2026-12-22",
-     "year": 2026,
-     "price": 109000,
-     "channel": "모닝마트 일산점",
-     "kind": "행사가 109,000원 (모닝 또 쓸어담기 앙코르 4개점·현장 구매·특가 상품은 20% 할인 제외)",
-     "product": "벤로막 12Y 셰리 700ml",
-     "source": "위스키 코냑 클럽 카페 · 12/22 21:30 정기 시세",
-     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/983479",
-     "verified_at": "2026-12-22",
-     "note": "모닝마트 4개점(일산·은평·성남·탄현·공통 가격표) '모닝 또 쓸어담기 앙코르(모모쓸2)' 행사 가격표 — 벤로막 12Y 셰리 700ml 109,000원 · 700ml·46% · 100ml당 15,571원 · 12/22 16:00~1/3 20:00 · 예약 불가·현장 구매만·특가 상품은 전체 20% 할인 제외·빈티지 변경 가능·재고 소진 시 조기 종료·주류 담당 직원 11~20시 · 모닝마트 12월 가격표(일산 114,000·은평 119,000) 대비 낮음",
-     "storeScope": "branch"
-    },
-    "observed_high": {
-     "date": "2026-12-21",
-     "year": 2026,
-     "price": 130000,
-     "channel": "GS25 와인25플러스",
-     "kind": "할인 판매가",
-     "product": "벤로막 12년 셰리",
-     "source": "위스키 코냑 클럽 카페 · 공개 웹 12/21 정기 시세",
-     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/982568",
-     "verified_at": "2026-12-21",
-     "note": "GS25 와인25플러스 할인 판매가",
-     "storeScope": "branch"
-    },
-    "current_best": {
-     "date": "2026-12-22",
-     "year": 2026,
-     "price": 109000,
-     "channel": "모닝마트 일산점",
-     "kind": "최저가",
-     "product": "벤로막 12Y 셰리 700ml",
-     "source": "위스키 코냑 클럽 카페 · 12/22 21:30 정기 시세",
-     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/983479",
-     "verified_at": "2026-12-22",
-     "note": "모닝마트 4개점(일산·은평·성남·탄현·공통 가격표) '모닝 또 쓸어담기 앙코르(모모쓸2)' 행사 가격표 — 벤로막 12Y 셰리 700ml 109,000원 · 700ml·46% · 100ml당 15,571원 · 12/22 16:00~1/3 20:00 · 예약 불가·현장 구매만·특가 상품은 전체 20% 할인 제외·빈티지 변경 가능·재고 소진 시 조기 종료·주류 담당 직원 11~20시 · 모닝마트 12월 가격표(일산 114,000·은평 119,000) 대비 낮음",
-     "storeScope": "branch"
-    },
-    "judgment": "",
-    "judgment_detail": "",
-    "missing_years": [
-     "2024",
-     "2025"
-    ],
-    "region": "스페이사이드",
-    "type": "싱글몰트 스카치 위스키",
-    "abv": "46%",
-    "abv_detail": "",
-    "abv_source": "",
-    "beginner": "",
-    "enthusiast": "",
-    "deals": {},
-    "vol": 700,
-    "country": "스코틀랜드"
-   }
-  },
-  {
    "id": "x-7260f6b9",
    "name_ko": "벤로막 오가닉 2015",
    "name_en": null,
@@ -25877,86 +25563,6 @@
    }
   },
   {
-   "id": "x-1c1aab44",
-   "name_ko": "글렌그란트 10년",
-   "name_en": null,
-   "vol_ml": 700,
-   "abv": 40.0,
-   "category": null,
-   "region": "스페이사이드",
-   "img": "./img/bottles/x-1c1aab44.webp",
-   "aliases": [],
-   "in_bottles": true,
-   "detail_id": "x-1c1aab44",
-   "detail_channel_count": null,
-   "region_label": null,
-   "sources": [
-    "wiwi",
-    "bottles",
-    "detail_ids"
-   ],
-   "detail": {
-    "no": 227,
-    "id": "x-1c1aab44",
-    "name_ko": "글렌그란트 10년",
-    "name_en": "",
-    "photo": {
-     "thumb": "./img/bottles/x-1c1aab44.webp",
-     "main": "./img/bottles/x-1c1aab44.webp",
-     "url": "./img/bottles/x-1c1aab44.webp",
-     "embedded": "base64",
-     "source_type": "판매처(데일리샷)",
-     "source_name": "데일리샷 상품 이미지",
-     "verified_at": "2026-12-21",
-     "match_status": "일치",
-     "note": "2026-12-21 데일리샷 상품 썸네일 WebP 인라인 임베드"
-    },
-    "coverage": {
-     "2026": "확인(2건)"
-    },
-    "observed_low": {
-     "date": "2026-12-21",
-     "year": 2026,
-     "price": 49800,
-     "channel": "CU BAR",
-     "kind": "행사가",
-     "product": "글렌그란트 10년",
-     "source": "위스키 코냑 클럽 카페 · 공개 웹 12/21 정기 시세",
-     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/982559",
-     "verified_at": "2026-12-21",
-     "note": "42% 할인",
-     "storeScope": "branch"
-    },
-    "observed_high": {
-     "date": "2026-12-21",
-     "year": 2026,
-     "price": 49800,
-     "channel": "CU BAR",
-     "kind": "행사가",
-     "product": "글렌그란트 10년",
-     "source": "위스키 코냑 클럽 카페 · 공개 웹 12/21 정기 시세",
-     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/982559",
-     "verified_at": "2026-12-21",
-     "note": "42% 할인",
-     "storeScope": "branch"
-    },
-    "current_best": null,
-    "judgment": "",
-    "judgment_detail": "",
-    "missing_years": [],
-    "region": "스페이사이드",
-    "type": "싱글몰트 스카치 위스키",
-    "abv": "40%",
-    "abv_detail": "",
-    "abv_source": "",
-    "beginner": "",
-    "enthusiast": "",
-    "deals": {},
-    "vol": 700,
-    "country": "스코틀랜드"
-   }
-  },
-  {
    "id": "x-df2cc9b5",
    "name_ko": "더 글렌그란트 25년",
    "name_en": null,
@@ -26056,16 +25662,20 @@
   {
    "id": "x-4f4bf448",
    "name_ko": "더 글렌그란트 15년",
-   "name_en": null,
+   "name_en": "The Glen Grant 15 Years Old Batch Strength",
    "vol_ml": 700,
    "abv": 50.0,
    "category": "싱글몰트",
    "region": "스페이사이드",
    "img": "./img/bottles/ext-glen-grant-batch-strength-15-year-old-single-malt-scotch.webp",
-   "aliases": [],
+   "aliases": [
+    "glen-grant-15",
+    "글렌그란트 15년 배치 스트렝스",
+    "The Glen Grant 15 Years Old Batch Strength"
+   ],
    "in_bottles": true,
    "detail_id": "x-4f4bf448",
-   "detail_channel_count": 3,
+   "detail_channel_count": 6,
    "region_label": null,
    "sources": [
     "wiwi",
@@ -26079,7 +25689,7 @@
     "no": 229,
     "id": "x-4f4bf448",
     "name_ko": "더 글렌그란트 15년",
-    "name_en": "",
+    "name_en": "The Glen Grant 15 Years Old Batch Strength",
     "photo": {
      "thumb": "./img/bottles/ext-glen-grant-batch-strength-15-year-old-single-malt-scotch.webp",
      "main": "./img/bottles/ext-glen-grant-batch-strength-15-year-old-single-malt-scotch.webp",
@@ -26087,20 +25697,23 @@
     },
     "coverage": {
      "2025": "확인(5건)",
-     "2026": "확인(6건)"
+     "2026": "확인(8건)"
     },
     "observed_low": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "year": 2026,
-     "price": 86800,
-     "channel": "트레이더스",
-     "kind": "매장가",
-     "product": "글렌그란트 15년 700ml",
-     "source": "유튜브 트레이더스 스타필드 안성점 매장 영상 · 3:10",
-     "source_url": "https://youtu.be/cS_wkmnz8kU",
-     "verified_at": "2026-12-21",
-     "note": "트레이더스 스타필드 안성점 매장 태그",
-     "storeScope": "branch"
+     "price": 84900,
+     "channel": "코스트코",
+     "kind": "매대가(일반 기프트박스·유리잔 없음)",
+     "product": "글렌그란트 15년 배치 스트렝스 700ml",
+     "source": "위스키 코냑 클럽 카페 · 12/22 17:00 정기 시세",
+     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/983330",
+     "verified_at": "2026-12-22",
+     "note": "코스트코 매대 '글렌그란트 15년 700ml 84,900원' · 12/22 15:59 사진 확인: The Glen Grant 15 배치 스트렝스 일반 기프트박스(유리잔 없음) — 기존 유리잔 동봉 패키지 표기를 일반 기프트박스로 정정 · 작성자 '세트가 아니었네요?? 지점마다 다른거 같다' · 100ml당 12,129원 · 08:00 회차 드램랩 표기 정정",
+     "storeScope": "chain",
+     "how_to_buy": "코스트코 매장 방문 → 글렌그란트 15년 배치 스트렝스 700ml 84,900원 결제(회원카드 필요·지점별 구성 차이 가능)",
+     "observed_at": "2026-12-22T17:00:00+09:00",
+     "period": "확인 시점 2026-12-22 15:59(코스트코·지점 미표기)"
     },
     "observed_high": {
      "date": "2026-12-01",
@@ -26115,21 +25728,27 @@
      "storeScope": "branch"
     },
     "current_best": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "year": 2026,
-     "price": 86800,
-     "channel": "트레이더스",
+     "price": 84900,
+     "channel": "코스트코",
      "kind": "최저가",
-     "product": "글렌그란트 15년 700ml",
-     "source": "유튜브 트레이더스 스타필드 안성점 매장 영상 · 3:10",
-     "source_url": "https://youtu.be/cS_wkmnz8kU",
-     "verified_at": "2026-12-21",
-     "note": "트레이더스 스타필드 안성점 매장 태그",
-     "storeScope": "branch"
+     "product": "글렌그란트 15년 배치 스트렝스 700ml",
+     "source": "위스키 코냑 클럽 카페 · 12/22 17:00 정기 시세",
+     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/983330",
+     "verified_at": "2026-12-22",
+     "note": "코스트코 매대 '글렌그란트 15년 700ml 84,900원' · 12/22 15:59 사진 확인: The Glen Grant 15 배치 스트렝스 일반 기프트박스(유리잔 없음) — 기존 유리잔 동봉 패키지 표기를 일반 기프트박스로 정정 · 작성자 '세트가 아니었네요?? 지점마다 다른거 같다' · 100ml당 12,129원 · 08:00 회차 드램랩 표기 정정",
+     "storeScope": "chain",
+     "how_to_buy": "코스트코 매장 방문 → 글렌그란트 15년 배치 스트렝스 700ml 84,900원 결제(회원카드 필요·지점별 구성 차이 가능)",
+     "observed_at": "2026-12-22T17:00:00+09:00",
+     "period": "확인 시점 2026-12-22 15:59(코스트코·지점 미표기)"
     },
-    "judgment": "",
-    "judgment_detail": "",
-    "missing_years": [],
+    "judgment": "보류",
+    "judgment_detail": "국내 판매 기록(2026-12-22 정정 확인) 기준.",
+    "missing_years": [
+     "2024",
+     "2025"
+    ],
     "region": "스페이사이드",
     "type": "싱글몰트 스카치 위스키",
     "abv": "50%",
@@ -26139,106 +25758,13 @@
     "enthusiast": "",
     "deals": {},
     "vol": 700,
-    "country": "스코틀랜드"
-   }
-  },
-  {
-   "id": "x-dcbad152",
-   "name_ko": "글렌피딕 23년 그랑크루",
-   "name_en": null,
-   "vol_ml": 700,
-   "abv": 40.0,
-   "category": null,
-   "region": "스페이사이드",
-   "img": "./img/bottles/x-dcbad152.webp",
-   "aliases": [],
-   "in_bottles": true,
-   "detail_id": "x-dcbad152",
-   "detail_channel_count": 1,
-   "region_label": null,
-   "sources": [
-    "wiwi",
-    "bottles",
-    "detail_ids",
-    "dcc"
-   ],
-   "detail": {
-    "no": 230,
-    "id": "x-dcbad152",
-    "name_ko": "글렌피딕 23년 그랑크루",
-    "name_en": "",
-    "photo": {
-     "url": "./img/bottles/x-dcbad152.webp",
-     "source_type": "판매처·공식 공개 실사",
-     "source_name": "cdn.diffords.com",
-     "source_page": "https://cdn.diffords.com/contrib/bws/2021/04/60808d45b907f.jpg",
-     "source_info": "https://shop.us.glenfiddich.com/products/glenfiddich-grand-cru",
-     "verified_at": "2026-12-21",
-     "match_status": "제공 메타 기준(라벨 육안 재검증 전)",
-     "match_basis": "v18 조사 데이터 의 해당 품목 image_url — HTTP 200·이미지 형식(H 480px) 검증 후 WebP 인라인 임베딩. 병 라벨 육안 대조는 별도 검증 전.",
-     "note": "상세·사진 정보 보강(빈 사진 우선)",
-     "embedded": "base64",
-     "thumb": "./img/bottles/x-dcbad152.webp",
-     "main": "./img/bottles/x-dcbad152.webp"
-    },
-    "coverage": {
-     "2025": "확인(3건)",
-     "2026": "확인(1건)"
-    },
-    "observed_low": {
-     "date": "2025-12-11",
-     "year": 2025,
-     "price": 399900,
-     "channel": "코스트코 공세점",
-     "kind": "과거 시세",
-     "product": "글렌피딕 23년 그랑크루",
-     "source": "술한잔 가격 기록",
-     "source_url": "https://soolhanjan.com/alcohol/224/%EA%B8%80%EB%A0%8C%ED%94%BC%EB%94%95-23%EB%85%84-%EA%B7%B8%EB%9E%91-%ED%81%AC%EB%A3%A8",
-     "verified_at": "2026-12-22",
-     "note": "술한잔 공개 가격 기록 · 코스트코 공세점 · 2026-12-22 수집",
-     "storeScope": "branch"
-    },
-    "observed_high": {
-     "date": "2026-10-22",
-     "year": 2026,
-     "price": 530000,
-     "channel": "GS25",
-     "kind": "과거 시세",
-     "product": "글렌피딕 23년 그랑크루",
-     "source": "Alcoholic View 가격 기록",
-     "source_url": "https://www.alcoholicview.co.kr/products/%EA%B8%80%EB%A0%8C%ED%94%BC%EB%94%95%2023%EB%85%84%20%EA%B7%B8%EB%9E%91%ED%81%AC%EB%A3%A8%20700ML",
-     "verified_at": "2026-12-22",
-     "note": "Alcoholic View 공개 가격 기록 · GS25   조건 확인 필요",
-     "storeScope": "branch"
-    },
-    "current_best": {
-     "date": "2025-12-11",
-     "year": 2025,
-     "price": 399900,
-     "channel": "코스트코",
-     "kind": "과거 시세",
-     "product": "글렌피딕 23년 그랑크루",
-     "source": "술한잔 가격 기록",
-     "source_url": "https://soolhanjan.com/alcohol/224/%EA%B8%80%EB%A0%8C%ED%94%BC%EB%94%95-23%EB%85%84-%EA%B7%B8%EB%9E%91-%ED%81%AC%EB%A3%A8",
-     "verified_at": "2026-12-22",
-     "note": "술한잔 공개 가격 기록 · 코스트코 공세점 · 2026-12-22 수집",
-     "storeScope": "chain"
-    },
-    "judgment": "",
-    "judgment_detail": "",
-    "missing_years": [
-     "2024"
+    "country": "스코틀랜드",
+    "synthetic": true,
+    "spec": "50% · 700ml · 스페이사이드 · 싱글몰트",
+    "tags": [
+     "CS/고도수"
     ],
-    "region": "스페이사이드",
-    "type": "싱글몰트 스카치 위스키",
-    "abv": "40%",
-    "abv_detail": "",
-    "abv_source": "",
-    "beginner": "",
-    "enthusiast": "",
-    "deals": {},
-    "vol": 700,
-    "country": "스코틀랜드"
+    "cat": "싱글몰트"
    }
   },
   {
@@ -28580,10 +28106,13 @@
    "category": null,
    "region": "스페이사이드",
    "img": "./img/bottles/ext-glen-grant-10-year-old-whiskey-70-cl-whisky-283857561519.webp",
-   "aliases": [],
+   "aliases": [
+    "x-1c1aab44",
+    "글렌그란트 10년"
+   ],
    "in_bottles": true,
    "detail_id": "x-55a76fde",
-   "detail_channel_count": 1,
+   "detail_channel_count": 2,
    "region_label": null,
    "sources": [
     "wiwi",
@@ -28603,19 +28132,19 @@
     },
     "coverage": {
      "2025": "확인(2건)",
-     "2026": "확인(3건)"
+     "2026": "확인(5건)"
     },
     "observed_low": {
-     "date": "2025-08-29",
-     "year": 2025,
+     "date": "2026-12-21",
+     "year": 2026,
      "price": 49800,
-     "channel": "조양마트",
-     "kind": "과거 시세",
-     "product": "더 글렌그란트 10년",
-     "source": "술한잔 가격 기록",
-     "source_url": "https://soolhanjan.com/alcohol/1938/%EA%B8%80%EB%A0%8C-%EA%B7%B8%EB%9E%80%ED%8A%B8-10%EB%85%84",
-     "verified_at": "2026-12-22",
-     "note": "술한잔 공개 가격 기록 · 조양마트 · 2026-12-22 수집",
+     "channel": "CU BAR",
+     "kind": "행사가",
+     "product": "글렌그란트 10년",
+     "source": "위스키 코냑 클럽 카페 · 공개 웹 12/21 정기 시세",
+     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/982559",
+     "verified_at": "2026-12-21",
+     "note": "42% 할인",
      "storeScope": "branch"
     },
     "observed_high": {
@@ -34634,10 +34163,13 @@
    "category": "싱글몰트",
    "region": "하이랜드",
    "img": "https://www.saq.com/media/catalog/product/1/1/11948868-1_1725890283.png",
-   "aliases": [],
+   "aliases": [
+    "x-27082529",
+    "글렌모렌지 12년 오리지널"
+   ],
    "in_bottles": true,
    "detail_id": "x-6a82835c",
-   "detail_channel_count": 1,
+   "detail_channel_count": 3,
    "region_label": null,
    "sources": [
     "wiwi",
@@ -34658,46 +34190,46 @@
      "url": "https://www.saq.com/media/catalog/product/1/1/11948868-1_1725890283.png"
     },
     "coverage": {
-     "2026": "확인(1건)"
+     "2026": "확인(2건)"
     },
     "observed_low": {
-     "date": "2026-12-19",
+     "date": "2026-12-12",
      "year": 2026,
-     "price": 69800,
-     "channel": "트레이더스",
+     "price": 65800,
+     "channel": "우성그린마트",
      "kind": "매장가",
-     "product": "글렌모렌지 디 오리지널 12년",
-     "source": "유튜브 위스키 성지 (트레이더스 연말 위스키, 2026-12-19 게시)",
-     "source_url": "https://youtu.be/_vfIUIZznTg",
+     "product": "글렌모렌지 12년 오리지널",
+     "source": "네이버 블로그 '오늘 뭐 안주?' (우성그린마트 12월 가격표, 2026-12-12 게시)",
+     "source_url": "https://blog.naver.com/what_anzu_today/224513288884",
      "verified_at": "2026-12-21",
-     "note": "유튜브 위스키 성지 (트레이더스 연말 위스키, 2026-12-19 게시) · 69,800원. 데일리샷 66,000원",
-     "storeScope": "chain"
+     "note": "네이버 블로그 '오늘 뭐 안주?' (우성그린마트 12월 가격표, 2026-12-12 게시) · 65,800원(체감 59,220원) · 체감가는 12/10~31 디지털 온누리 특별할인 특별할인 적용 글쓴이 계산가(표시가와 구분)",
+     "storeScope": "branch"
     },
     "observed_high": {
-     "date": "2026-12-19",
+     "date": "2026-12-21",
      "year": 2026,
      "price": 69800,
      "channel": "트레이더스",
      "kind": "매장가",
-     "product": "글렌모렌지 디 오리지널 12년",
-     "source": "유튜브 위스키 성지 (트레이더스 연말 위스키, 2026-12-19 게시)",
-     "source_url": "https://youtu.be/_vfIUIZznTg",
+     "product": "글렌모렌지 12년 오리지널 700ml",
+     "source": "유튜브 트레이더스 스타필드 안성점 매장 영상 · 1:25",
+     "source_url": "https://youtu.be/cS_wkmnz8kU",
      "verified_at": "2026-12-21",
-     "note": "유튜브 위스키 성지 (트레이더스 연말 위스키, 2026-12-19 게시) · 69,800원. 데일리샷 66,000원",
-     "storeScope": "chain"
+     "note": "트레이더스 스타필드 안성점 매장 태그",
+     "storeScope": "branch"
     },
     "current_best": {
-     "date": "2026-12-19",
+     "date": "2026-12-12",
      "year": 2026,
-     "price": 69800,
-     "channel": "트레이더스",
+     "price": 65800,
+     "channel": "우성그린마트",
      "kind": "최저가",
-     "product": "글렌모렌지 디 오리지널 12년",
-     "source": "유튜브 위스키 성지 (트레이더스 연말 위스키, 2026-12-19 게시)",
-     "source_url": "https://youtu.be/_vfIUIZznTg",
+     "product": "글렌모렌지 12년 오리지널",
+     "source": "네이버 블로그 '오늘 뭐 안주?' (우성그린마트 12월 가격표, 2026-12-12 게시)",
+     "source_url": "https://blog.naver.com/what_anzu_today/224513288884",
      "verified_at": "2026-12-21",
-     "note": "유튜브 위스키 성지 (트레이더스 연말 위스키, 2026-12-19 게시) · 69,800원. 데일리샷 66,000원",
-     "storeScope": "chain"
+     "note": "네이버 블로그 '오늘 뭐 안주?' (우성그린마트 12월 가격표, 2026-12-12 게시) · 65,800원(체감 59,220원) · 체감가는 12/10~31 디지털 온누리 특별할인 특별할인 적용 글쓴이 계산가(표시가와 구분)",
+     "storeScope": "branch"
     },
     "judgment": "",
     "judgment_detail": "",
@@ -36053,191 +35585,6 @@
      "source_url": "https://youtu.be/srlvbESQ3EE",
      "verified_at": "2026-12-21",
      "note": "유튜브 세모똥tv (신동백마트 라인업, 2026-12-14 게시) · 매대 가격표 판독: 48,000원 · 원문 표기: GLENGOYNE 10",
-     "storeScope": "branch"
-    },
-    "judgment": "",
-    "judgment_detail": "",
-    "missing_years": [],
-    "region": "하이랜드",
-    "type": "싱글몰트 스카치 위스키",
-    "abv": "40%",
-    "abv_detail": "",
-    "abv_source": "",
-    "beginner": "",
-    "enthusiast": "",
-    "deals": {},
-    "vol": 700,
-    "country": "스코틀랜드"
-   }
-  },
-  {
-   "id": "x-ac07d72a",
-   "name_ko": "맥캘란 더블캐스크 15년",
-   "name_en": null,
-   "vol_ml": 700,
-   "abv": 43.0,
-   "category": "싱글몰트",
-   "region": "스페이사이드",
-   "img": "./img/bottles/x-ac07d72a.webp",
-   "aliases": [],
-   "in_bottles": true,
-   "detail_id": "x-ac07d72a",
-   "detail_channel_count": 1,
-   "region_label": null,
-   "sources": [
-    "wiwi",
-    "items",
-    "bottles",
-    "detail_ids",
-    "dcc",
-    "seongji"
-   ],
-   "detail": {
-    "no": 369,
-    "id": "x-ac07d72a",
-    "name_ko": "맥캘란 더블캐스크 15년",
-    "name_en": "",
-    "photo": {
-     "url": "./img/bottles/x-ac07d72a.webp",
-     "source_type": "판매처·공식 공개 실사",
-     "source_name": "brand-assets.edrington.com",
-     "source_page": "https://brand-assets.edrington.com/transform/21b14325-6dbe-474d-9971-10d6ea37d027/MAC-2025-DC15-BottleFront-Transparent-1x1-RGB-150dpi-initial?quality=100&io=transform%3Afit%2Cwidth%3A599%2Cheight%3A599",
-     "source_info": "https://www.themacallan.com/en/single-malt-scotch-whisky/double-cask-15-years-old",
-     "verified_at": "2026-12-21",
-     "match_status": "제공 메타 기준(라벨 육안 재검증 전)",
-     "match_basis": "v18 조사 데이터 의 해당 품목 image_url — HTTP 200·이미지 형식(H 480px) 검증 후 WebP 인라인 임베딩. 병 라벨 육안 대조는 별도 검증 전.",
-     "note": "상세·사진 정보 보강(빈 사진 우선)",
-     "embedded": "base64",
-     "thumb": "./img/bottles/x-ac07d72a.webp",
-     "main": "./img/bottles/x-ac07d72a.webp"
-    },
-    "coverage": {
-     "2026": "확인(1건)"
-    },
-    "observed_low": {
-     "date": "2026-12-12",
-     "year": 2026,
-     "price": 189000,
-     "channel": "우성그린마트",
-     "kind": "매장가",
-     "product": "맥캘란 더블캐스크 15년",
-     "source": "네이버 블로그 '오늘 뭐 안주?' (우성그린마트 12월 가격표, 2026-12-12 게시)",
-     "source_url": "https://blog.naver.com/what_anzu_today/224513288884",
-     "verified_at": "2026-12-21",
-     "note": "네이버 블로그 '오늘 뭐 안주?' (우성그린마트 12월 가격표, 2026-12-12 게시) · 189,000원(체감 170,100원) · 체감가는 12/10~31 디지털 온누리 특별할인 특별할인 적용 글쓴이 계산가(표시가와 구분)",
-     "storeScope": "branch"
-    },
-    "observed_high": {
-     "date": "2026-12",
-     "year": 2026,
-     "price": 218700,
-     "channel": "GS25 용운센터점",
-     "kind": "행사가",
-     "product": "맥캘란 더블캐스크 15년 700ML",
-     "source": "위스키월드 성지 · GS25 용운센터점",
-     "verified_at": "2026-12-21",
-     "note": "온누리 7% 적용가 203,391원 / 대전사랑 13% 적용가 190,269원 · 온누리 7% 203,391원 · 지역화폐 190,269원 · 최종 체감가 190,269원 · 온누리 할인",
-     "storeScope": "branch"
-    },
-    "current_best": {
-     "date": "2026-12-12",
-     "year": 2026,
-     "price": 189000,
-     "channel": "우성그린마트",
-     "kind": "최저가",
-     "product": "맥캘란 더블캐스크 15년",
-     "source": "네이버 블로그 '오늘 뭐 안주?' (우성그린마트 12월 가격표, 2026-12-12 게시)",
-     "source_url": "https://blog.naver.com/what_anzu_today/224513288884",
-     "verified_at": "2026-12-21",
-     "note": "네이버 블로그 '오늘 뭐 안주?' (우성그린마트 12월 가격표, 2026-12-12 게시) · 189,000원(체감 170,100원) · 체감가는 12/10~31 디지털 온누리 특별할인 특별할인 적용 글쓴이 계산가(표시가와 구분)",
-     "storeScope": "branch"
-    },
-    "judgment": "",
-    "judgment_detail": "",
-    "missing_years": [],
-    "region": "스페이사이드",
-    "type": "싱글몰트 스카치 위스키",
-    "abv": "43%",
-    "abv_detail": "",
-    "abv_source": "",
-    "beginner": "",
-    "enthusiast": "",
-    "deals": {},
-    "vol": 700,
-    "country": "스코틀랜드"
-   }
-  },
-  {
-   "id": "x-27082529",
-   "name_ko": "글렌모렌지 12년 오리지널",
-   "name_en": null,
-   "vol_ml": 700,
-   "abv": 40.0,
-   "category": "싱글몰트",
-   "region": "하이랜드",
-   "img": "./img/bottles/ext-glenmornagie-12yo-bourbon-cask-new.webp",
-   "aliases": [],
-   "in_bottles": true,
-   "detail_id": "x-27082529",
-   "detail_channel_count": 2,
-   "region_label": null,
-   "sources": [
-    "wiwi",
-    "items",
-    "bottles",
-    "detail_ids",
-    "dcc"
-   ],
-   "detail": {
-    "no": 370,
-    "id": "x-27082529",
-    "name_ko": "글렌모렌지 12년 오리지널",
-    "name_en": "",
-    "photo": {
-     "thumb": "./img/bottles/ext-glenmornagie-12yo-bourbon-cask-new.webp",
-     "main": "./img/bottles/ext-glenmornagie-12yo-bourbon-cask-new.webp",
-     "url": "./img/bottles/ext-glenmornagie-12yo-bourbon-cask-new.webp"
-    },
-    "coverage": {
-     "2026": "확인(1건)"
-    },
-    "observed_low": {
-     "date": "2026-12-12",
-     "year": 2026,
-     "price": 65800,
-     "channel": "우성그린마트",
-     "kind": "매장가",
-     "product": "글렌모렌지 12년 오리지널",
-     "source": "네이버 블로그 '오늘 뭐 안주?' (우성그린마트 12월 가격표, 2026-12-12 게시)",
-     "source_url": "https://blog.naver.com/what_anzu_today/224513288884",
-     "verified_at": "2026-12-21",
-     "note": "네이버 블로그 '오늘 뭐 안주?' (우성그린마트 12월 가격표, 2026-12-12 게시) · 65,800원(체감 59,220원) · 체감가는 12/10~31 디지털 온누리 특별할인 특별할인 적용 글쓴이 계산가(표시가와 구분)",
-     "storeScope": "branch"
-    },
-    "observed_high": {
-     "date": "2026-12-21",
-     "year": 2026,
-     "price": 69800,
-     "channel": "트레이더스",
-     "kind": "매장가",
-     "product": "글렌모렌지 12년 오리지널 700ml",
-     "source": "유튜브 트레이더스 스타필드 안성점 매장 영상 · 1:25",
-     "source_url": "https://youtu.be/cS_wkmnz8kU",
-     "verified_at": "2026-12-21",
-     "note": "트레이더스 스타필드 안성점 매장 태그",
-     "storeScope": "branch"
-    },
-    "current_best": {
-     "date": "2026-12-12",
-     "year": 2026,
-     "price": 65800,
-     "channel": "우성그린마트",
-     "kind": "최저가",
-     "product": "글렌모렌지 12년 오리지널",
-     "source": "네이버 블로그 '오늘 뭐 안주?' (우성그린마트 12월 가격표, 2026-12-12 게시)",
-     "source_url": "https://blog.naver.com/what_anzu_today/224513288884",
-     "verified_at": "2026-12-21",
-     "note": "네이버 블로그 '오늘 뭐 안주?' (우성그린마트 12월 가격표, 2026-12-12 게시) · 65,800원(체감 59,220원) · 체감가는 12/10~31 디지털 온누리 특별할인 특별할인 적용 글쓴이 계산가(표시가와 구분)",
      "storeScope": "branch"
     },
     "judgment": "",
@@ -37796,94 +37143,6 @@
    }
   },
   {
-   "id": "x-ee699e94",
-   "name_ko": "더 글렌리벳 18년",
-   "name_en": null,
-   "vol_ml": 700,
-   "abv": 40.0,
-   "category": "싱글몰트",
-   "region": "스페이사이드",
-   "img": "./img/bottles/ext-78a806242020e90af6a6fdb42e9bc46b.webp",
-   "aliases": [],
-   "in_bottles": true,
-   "detail_id": "x-ee699e94",
-   "detail_channel_count": 2,
-   "region_label": null,
-   "sources": [
-    "wiwi",
-    "items",
-    "bottles",
-    "detail_ids",
-    "dcc"
-   ],
-   "detail": {
-    "no": 391,
-    "id": "x-ee699e94",
-    "name_ko": "더 글렌리벳 18년",
-    "name_en": "",
-    "photo": {
-     "thumb": "./img/bottles/ext-78a806242020e90af6a6fdb42e9bc46b.webp",
-     "main": "./img/bottles/ext-78a806242020e90af6a6fdb42e9bc46b.webp",
-     "url": "./img/bottles/ext-78a806242020e90af6a6fdb42e9bc46b.webp"
-    },
-    "coverage": {
-     "2026": "확인(1건)"
-    },
-    "observed_low": {
-     "date": "2026-12-21",
-     "year": 2026,
-     "price": 149800,
-     "channel": "이마트",
-     "kind": "카드행사가(신세계포인트 적립시 할인·글래스 2개 진열)",
-     "product": "더 글렌리벳 18년",
-     "source": "위스키 코냑 클럽 카페 · 공개 웹 12/21 정기 시세",
-     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/982796",
-     "verified_at": "2026-12-21",
-     "note": "신세계포인트 적립 할인 · 제휴 카드 행사 · 100ml당 42,829원",
-     "storeScope": "branch"
-    },
-    "observed_high": {
-     "date": "2026-12-21",
-     "year": 2026,
-     "price": 159000,
-     "channel": "푸르네마트 (은평 본점 주류할인센터)",
-     "kind": "매장 판매가(재입고)",
-     "product": "더 글렌리벳 18년",
-     "source": "위스키 코냑 클럽 카페 · 공개 웹 12/21 정기 시세",
-     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/982718",
-     "verified_at": "2026-12-21",
-     "note": "온누리 상품권 할인 적용 가능 · 100ml당 22,714원",
-     "storeScope": "branch"
-    },
-    "current_best": {
-     "date": "2026-12-21",
-     "year": 2026,
-     "price": 149800,
-     "channel": "이마트",
-     "kind": "최저가",
-     "product": "더 글렌리벳 18년",
-     "source": "위스키 코냑 클럽 카페 · 공개 웹 12/21 정기 시세",
-     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/982796",
-     "verified_at": "2026-12-21",
-     "note": "신세계포인트 적립 할인 · 제휴 카드 행사 · 100ml당 42,829원",
-     "storeScope": "branch"
-    },
-    "judgment": "",
-    "judgment_detail": "",
-    "missing_years": [],
-    "region": "스페이사이드",
-    "type": "싱글몰트 스카치 위스키",
-    "abv": "40%",
-    "abv_detail": "",
-    "abv_source": "",
-    "beginner": "",
-    "enthusiast": "",
-    "deals": {},
-    "vol": 700,
-    "country": "스코틀랜드"
-   }
-  },
-  {
    "id": "x-2bc0a9a9",
    "name_ko": "러셀 리저브 싱글배럴 글라스 세트",
    "name_en": null,
@@ -37981,10 +37240,13 @@
    "category": "싱글몰트",
    "region": "스페이사이드",
    "img": "./img/bottles/ext-brmob.12yov2.webp",
-   "aliases": [],
+   "aliases": [
+    "x-77ea2bb6",
+    "벤로막 12년 셰리"
+   ],
    "in_bottles": true,
    "detail_id": "x-a9800e1e",
-   "detail_channel_count": 1,
+   "detail_channel_count": 3,
    "region_label": null,
    "sources": [
     "wiwi",
@@ -38005,7 +37267,7 @@
      "url": "./img/bottles/ext-brmob.12yov2.webp"
     },
     "coverage": {
-     "2026": "확인(1건)"
+     "2026": "확인(2건)"
     },
     "observed_low": {
      "date": "2026-12-21",
@@ -38021,15 +37283,16 @@
      "storeScope": "branch"
     },
     "observed_high": {
-     "date": "2026-12-01",
+     "date": "2026-12-21",
      "year": 2026,
-     "price": 116500,
-     "channel": "GS25 송탄스위첸점",
-     "kind": "행사가",
-     "product": "벤로막 12년 셰리캐스크 700ml",
-     "source": "위스키월드 성지 · GS25 송탄스위첸점",
+     "price": 130000,
+     "channel": "GS25 와인25플러스",
+     "kind": "할인 판매가",
+     "product": "벤로막 12년 셰리",
+     "source": "위스키 코냑 클럽 카페 · 공개 웹 12/21 정기 시세",
+     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/982568",
      "verified_at": "2026-12-21",
-     "note": "점포특가(카드 조건 없음). 경기지역화폐 평택카드 8% 적용 체감가 107,180원 · 지역화폐 107,180원 · 점포특가",
+     "note": "GS25 와인25플러스 할인 판매가",
      "storeScope": "branch"
     },
     "current_best": {
@@ -38047,7 +37310,10 @@
     },
     "judgment": "",
     "judgment_detail": "",
-    "missing_years": [],
+    "missing_years": [
+     "2024",
+     "2025"
+    ],
     "region": "스페이사이드",
     "type": "싱글몰트 스카치 위스키",
     "abv": "46%",
@@ -96116,6 +95382,72 @@
     ],
     "cat": "버번·라이"
    }
+  }
+ ],
+ "alias_merges": [
+  {
+   "from": "x-ee699e94",
+   "to": "glenlivet-18",
+   "from_name": "더 글렌리벳 18년",
+   "to_name": "글렌리벳 18년",
+   "merged_at": "2026-12-25",
+   "task": "DISPATCH-2SELLERS-FIX-20261225"
+  },
+  {
+   "from": "x-27082529",
+   "to": "x-6a82835c",
+   "from_name": "글렌모렌지 12년 오리지널",
+   "to_name": "글렌모렌지 디 오리지널 12년",
+   "merged_at": "2026-12-25",
+   "task": "DISPATCH-2SELLERS-FIX-20261225"
+  },
+  {
+   "from": "x-77ea2bb6",
+   "to": "x-a9800e1e",
+   "from_name": "벤로막 12년 셰리",
+   "to_name": "벤로막 12년 셰리 캐스크",
+   "merged_at": "2026-12-25",
+   "task": "DISPATCH-2SELLERS-FIX-20261225"
+  },
+  {
+   "from": "glen-grant-15",
+   "to": "x-4f4bf448",
+   "from_name": "글렌그란트 15년 배치 스트렝스",
+   "to_name": "더 글렌그란트 15년",
+   "merged_at": "2026-12-25",
+   "task": "DISPATCH-2SELLERS-FIX-20261225"
+  },
+  {
+   "from": "johnnie-walker-black-ruby-bottle",
+   "to": "johnnie-walker-black-ruby",
+   "from_name": "조니워커 블랙 라벨 루비 에디션",
+   "to_name": "조니워커 블랙 루비",
+   "merged_at": "2026-12-25",
+   "task": "DISPATCH-2SELLERS-FIX-20261225"
+  },
+  {
+   "from": "x-ac07d72a",
+   "to": "macallan-15-double-cask",
+   "from_name": "맥캘란 더블캐스크 15년",
+   "to_name": "맥캘란 15년 더블 캐스크",
+   "merged_at": "2026-12-25",
+   "task": "DISPATCH-2SELLERS-FIX-20261225"
+  },
+  {
+   "from": "x-1c1aab44",
+   "to": "x-55a76fde",
+   "from_name": "글렌그란트 10년",
+   "to_name": "더 글렌그란트 10년",
+   "merged_at": "2026-12-25",
+   "task": "DISPATCH-2SELLERS-FIX-20261225"
+  },
+  {
+   "from": "x-dcbad152",
+   "to": "glenfiddich-23-grand-cru",
+   "from_name": "글렌피딕 23년 그랑크루",
+   "to_name": "글렌피딕 23년 그랑크루",
+   "merged_at": "2026-12-25",
+   "task": "DISPATCH-2SELLERS-FIX-20261225"
   }
  ]
 }
