@@ -450,7 +450,7 @@
    "address": "서울 양천구 지양로 78",
    "phone": "02-2697-7070",
    "hours": null,
-   "parking": "불가/불편 — 마트 자체 주차 어려움, 인근 해맞이 공영주차장 이용(제보), '주차가 좀 불편'·'주차 애매'",
+   "parking": "자체 주차 어려움 · 인근 해맞이 공영주차장 이용",
    "lat": 37.522662,
    "lng": 126.8336,
    "channel_group": "mart",
@@ -484,7 +484,7 @@
     "tc": 40,
     "ad": "서울 양천구 지양로 78",
     "ph": "02-2697-7070",
-    "pk": "불가/불편 — 마트 자체 주차 어려움, 인근 해맞이 공영주차장 이용(제보), '주차가 좀 불편'·'주차 애매'",
+    "pk": "자체 주차 어려움 · 인근 해맞이 공영주차장 이용",
     "pks": "불가/불편",
     "lat": 37.522662,
     "lng": 126.8336,
@@ -492,10 +492,14 @@
     "sjc": 3,
     "r0": "서울",
     "sb": "양천",
-    "mapUrl": "https://naver.me/FU3iKYzs"
+    "mapUrl": "https://naver.me/FU3iKYzs",
+    "placeId": 34367540,
+    "placeUrl": "https://m.place.naver.com/place/34367540/home"
    },
    "detail_store_id": "useong-green",
-   "map_url": "https://naver.me/FU3iKYzs"
+   "map_url": "https://naver.me/FU3iKYzs",
+   "place_id": 34367540,
+   "naver_place_url": "https://m.place.naver.com/place/34367540/home"
   },
   {
    "id": "seoul_useong_jaega_gyeyang",
@@ -548,8 +552,8 @@
    "region": "서울",
    "address": "서울특별시 은평구 응암로4길 20, 양지시장 지하1~지상1층 (응암동)",
    "phone": null,
-   "hours": null,
-   "parking": "불편 — 인근 공영주차장 이용",
+   "hours": "24시간 영업",
+   "parking": "주차 불가",
    "lat": 37.586515,
    "lng": 126.917622,
    "channel_group": "shop",
@@ -575,15 +579,20 @@
     "dc": 10,
     "tc": 10,
     "ad": "서울특별시 은평구 응암로4길 20, 양지시장 지하1~지상1층 (응암동)",
-    "pk": "불편 — 인근 공영주차장 이용",
-    "pks": "불편",
+    "pk": "주차 불가",
+    "pks": "불가",
     "lat": 37.586515,
     "lng": 126.917622,
     "t0": "재래시장·마트",
     "sjc": 3,
     "r0": "서울",
-    "sb": "은평"
-   }
+    "sb": "은평",
+    "placeId": 1958876860,
+    "placeUrl": "https://m.place.naver.com/place/1958876860/home",
+    "hr": "24시간 영업"
+   },
+   "place_id": 1958876860,
+   "naver_place_url": "https://m.place.naver.com/place/1958876860/home"
   },
   {
    "id": "seoul_morning_ilsan",
@@ -593,8 +602,8 @@
    "region": "경기",
    "address": "경기 고양시 일산동구 일산로 74-23",
    "phone": "070-8856-8830",
-   "hours": null,
-   "parking": null,
+   "hours": "24시간 영업",
+   "parking": "주차 가능(무료)",
    "lat": null,
    "lng": null,
    "channel_group": "shop",
@@ -638,8 +647,15 @@
     "t0": "재래시장·마트",
     "sjc": 3,
     "r0": "경기",
-    "sb": "일산"
-   }
+    "sb": "일산",
+    "placeId": 1539785054,
+    "placeUrl": "https://m.place.naver.com/place/1539785054/home",
+    "hr": "24시간 영업",
+    "pk": "주차 가능(무료)",
+    "pks": "가능(무료)"
+   },
+   "place_id": 1539785054,
+   "naver_place_url": "https://m.place.naver.com/place/1539785054/home"
   },
   {
    "id": "seoul_morning_seongnam",
@@ -649,8 +665,8 @@
    "region": "경기",
    "address": "경기도 성남시 수정구 희망로 520 1층",
    "phone": null,
-   "hours": null,
-   "parking": null,
+   "hours": "24시간 영업",
+   "parking": "주차 가능(무료)",
    "lat": 37.4503,
    "lng": 127.152485,
    "channel_group": "shop",
@@ -681,8 +697,15 @@
     "t0": "재래시장·마트",
     "sjc": 3,
     "r0": "경기",
-    "sb": "성남"
-   }
+    "sb": "성남",
+    "placeId": 1245329377,
+    "placeUrl": "https://m.place.naver.com/place/1245329377/home",
+    "hr": "24시간 영업",
+    "pk": "주차 가능(무료)",
+    "pks": "가능(무료)"
+   },
+   "place_id": 1245329377,
+   "naver_place_url": "https://m.place.naver.com/place/1245329377/home"
   },
   {
    "id": "seoul_jiomart_bongcheon",
@@ -692,7 +715,7 @@
    "region": "서울",
    "address": "서울특별시 관악구 은천로 28, 봉일프라자 (봉천동)",
    "phone": null,
-   "hours": null,
+   "hours": "매일 08:30~22:00",
    "parking": null,
    "lat": 37.485908,
    "lng": 126.93839,
@@ -731,8 +754,13 @@
     "t0": "재래시장·마트",
     "sjc": 3,
     "r0": "서울",
-    "sb": "관악"
-   }
+    "sb": "관악",
+    "placeId": 585737706,
+    "placeUrl": "https://m.place.naver.com/place/585737706/home",
+    "hr": "매일 08:30~22:00"
+   },
+   "place_id": 585737706,
+   "naver_place_url": "https://m.place.naver.com/place/585737706/home"
   },
   {
    "id": "seoul_dongbu_mart",
@@ -742,7 +770,7 @@
    "region": "서울",
    "address": "서울특별시 중랑구 망우로32길 23 1층 특1호",
    "phone": null,
-   "hours": null,
+   "hours": "매일 08:30~23:00",
    "parking": "가능 — 동부시장 공영주차장: 5만원 이상 구매 시 30분 지원(공개 웹 2026-04). 2022년 자료엔 면목2동 민영주차장 60분·삼보빌딩 30분 무료.",
    "lat": 37.59294,
    "lng": 127.077121,
@@ -783,8 +811,13 @@
     "t0": "재래시장·마트",
     "sjc": 3,
     "r0": "서울",
-    "sb": "중랑"
-   }
+    "sb": "중랑",
+    "placeId": 1121937511,
+    "placeUrl": "https://m.place.naver.com/place/1121937511/home",
+    "hr": "매일 08:30~23:00"
+   },
+   "place_id": 1121937511,
+   "naver_place_url": "https://m.place.naver.com/place/1121937511/home"
   },
   {
    "id": "seoul_joyang_mart",
@@ -794,7 +827,7 @@
    "region": "서울",
    "address": "서울특별시 광진구 아차산로30길 39",
    "phone": "02-466-4456",
-   "hours": "24시간 연중무휴",
+   "hours": "24시간 영업",
    "parking": "가능(유료) — 자양골목시장 공영주차장 이용(공개 웹)",
    "lat": 37.538997,
    "lng": 127.067489,
@@ -829,7 +862,7 @@
     "tc": 1,
     "ad": "서울특별시 광진구 아차산로30길 39",
     "ph": "02-466-4456",
-    "hr": "24시간 연중무휴",
+    "hr": "24시간 영업",
     "pk": "가능(유료) — 자양골목시장 공영주차장 이용(공개 웹)",
     "pks": "가능",
     "lat": 37.538997,
@@ -837,9 +870,13 @@
     "t0": "재래시장·마트",
     "sjc": 3,
     "r0": "서울",
-    "sb": "광진"
+    "sb": "광진",
+    "placeId": 21643072,
+    "placeUrl": "https://m.place.naver.com/place/21643072/home"
    },
-   "detail_store_id": "joyang-mart"
+   "detail_store_id": "joyang-mart",
+   "place_id": 21643072,
+   "naver_place_url": "https://m.place.naver.com/place/21643072/home"
   },
   {
    "id": "seoul_mapo_global_mart",
@@ -849,8 +886,8 @@
    "region": "서울",
    "address": "서울특별시 마포구 토정로31길 23 (용강동, 래미안마포리버웰 상가) 2층 201호",
    "phone": null,
-   "hours": null,
-   "parking": null,
+   "hours": "화~일 12:00~21:00, 월 정기휴무",
+   "parking": "주차 가능(무료)",
    "lat": 37.54164,
    "lng": 126.941469,
    "channel_group": "shop",
@@ -895,8 +932,17 @@
     "t0": "재래시장·마트",
     "sjc": 3,
     "r0": "서울",
-    "sb": "마포"
-   }
+    "sb": "마포",
+    "placeId": 2069441314,
+    "placeUrl": "https://m.place.naver.com/place/2069441314/home",
+    "hr": "화~일 12:00~21:00, 월 정기휴무",
+    "pk": "주차 가능(무료)",
+    "pks": "가능(무료)",
+    "cn": "매주 월요일 정기휴무"
+   },
+   "place_id": 2069441314,
+   "naver_place_url": "https://m.place.naver.com/place/2069441314/home",
+   "closed_note": "매주 월요일 정기휴무"
   },
   {
    "id": "seoul_pureune_eunpyeong",
@@ -906,8 +952,8 @@
    "region": "서울",
    "address": "서울특별시 은평구 응암로 165 1층, 2층",
    "phone": null,
-   "hours": null,
-   "parking": null,
+   "hours": "24시간 영업",
+   "parking": "주차 가능(무료)",
    "lat": 37.58699,
    "lng": 126.915917,
    "channel_group": "shop",
@@ -958,8 +1004,15 @@
     "t0": "재래시장·마트",
     "sjc": 2,
     "r0": "서울",
-    "sb": "은평"
-   }
+    "sb": "은평",
+    "placeId": 1448626662,
+    "placeUrl": "https://m.place.naver.com/place/1448626662/home",
+    "hr": "24시간 영업",
+    "pk": "주차 가능(무료)",
+    "pks": "가능(무료)"
+   },
+   "place_id": 1448626662,
+   "naver_place_url": "https://m.place.naver.com/place/1448626662/home"
   },
   {
    "id": "seoul_homemart_itaewon",
@@ -969,8 +1022,8 @@
    "region": "서울",
    "address": "서울특별시 용산구 보광로 127 지하1층 (이태원동)",
    "phone": null,
-   "hours": null,
-   "parking": null,
+   "hours": "금~토 08:00~24:00, 일~목 08:00~23:00",
+   "parking": "주차 가능(무료)",
    "lat": null,
    "lng": null,
    "channel_group": "shop",
@@ -991,8 +1044,15 @@
     "sjc": 3,
     "r0": "서울",
     "sb": "용산",
-    "ad": "서울특별시 용산구 보광로 127 지하1층 (이태원동)"
-   }
+    "ad": "서울특별시 용산구 보광로 127 지하1층 (이태원동)",
+    "placeId": 1891336989,
+    "placeUrl": "https://m.place.naver.com/place/1891336989/home",
+    "hr": "금~토 08:00~24:00, 일~목 08:00~23:00",
+    "pk": "주차 가능(무료)",
+    "pks": "가능(무료)"
+   },
+   "place_id": 1891336989,
+   "naver_place_url": "https://m.place.naver.com/place/1891336989/home"
   },
   {
    "id": "seoul_sobija_hongeun",
@@ -1002,8 +1062,8 @@
    "region": "서울",
    "address": "서울특별시 서대문구 연희로41다길 3 1층 (홍은동 190-42)",
    "phone": null,
-   "hours": null,
-   "parking": null,
+   "hours": "매일 06:00~24:00",
+   "parking": "주차 가능(무료)",
    "lat": null,
    "lng": null,
    "channel_group": "shop",
@@ -1032,8 +1092,15 @@
     "sjc": 3,
     "r0": "서울",
     "sb": "서대문",
-    "ad": "서울특별시 서대문구 연희로41다길 3 1층 (홍은동 190-42)"
-   }
+    "ad": "서울특별시 서대문구 연희로41다길 3 1층 (홍은동 190-42)",
+    "placeId": 30988803,
+    "placeUrl": "https://m.place.naver.com/place/30988803/home",
+    "hr": "매일 06:00~24:00",
+    "pk": "주차 가능(무료)",
+    "pks": "가능(무료)"
+   },
+   "place_id": 30988803,
+   "naver_place_url": "https://m.place.naver.com/place/30988803/home"
   },
   {
    "id": "seoul_namdaemun_liquor",
@@ -1084,8 +1151,8 @@
    "region": "경기",
    "address": "경기 용인시 기흥구 동백죽전대로527번길 108 (중동) B1층",
    "phone": null,
-   "hours": null,
-   "parking": null,
+   "hours": "매일 09:00~22:00",
+   "parking": "주차 가능(무료)",
    "lat": 37.280825,
    "lng": 127.143075,
    "channel_group": "shop",
@@ -1123,8 +1190,15 @@
     "t0": "재래시장·마트",
     "sjc": 3,
     "r0": "경기",
-    "sb": "용인"
-   }
+    "sb": "용인",
+    "placeId": 1021883806,
+    "placeUrl": "https://m.place.naver.com/place/1021883806/home",
+    "hr": "매일 09:00~22:00",
+    "pk": "주차 가능(무료)",
+    "pks": "가능(무료)"
+   },
+   "place_id": 1021883806,
+   "naver_place_url": "https://m.place.naver.com/place/1021883806/home"
   },
   {
    "id": "gyeonggi_ruwon_bestbuy",
@@ -1134,8 +1208,8 @@
    "region": "인천",
    "address": "인천광역시 서해구 봉오재3로 96 (가정동 618-1 새롬프라자)",
    "phone": null,
-   "hours": null,
-   "parking": null,
+   "hours": "매일 12:00~21:00",
+   "parking": "주차 가능(유료)",
    "lat": 37.527192,
    "lng": 126.670355,
    "channel_group": "shop",
@@ -1166,8 +1240,15 @@
     "t0": "재래시장·마트",
     "sjc": 3,
     "r0": "인천",
-    "sb": "인천"
-   }
+    "sb": "인천",
+    "placeId": 1470107243,
+    "placeUrl": "https://m.place.naver.com/place/1470107243/home",
+    "hr": "매일 12:00~21:00",
+    "pk": "주차 가능(유료)",
+    "pks": "가능(유료)"
+   },
+   "place_id": 1470107243,
+   "naver_place_url": "https://m.place.naver.com/place/1470107243/home"
   },
   {
    "id": "gyeonggi_ansan_mart_world",
@@ -1177,7 +1258,7 @@
    "region": "경기",
    "address": "경기 안산시 단원구 광덕3로 167-12 (고잔동, 그린타운)",
    "phone": null,
-   "hours": null,
+   "hours": "매일 12:00~21:00",
    "parking": null,
    "lat": null,
    "lng": null,
@@ -1207,8 +1288,13 @@
     "sjc": 3,
     "r0": "경기",
     "sb": "안산",
-    "ad": "경기 안산시 단원구 광덕3로 167-12 (고잔동, 그린타운)"
-   }
+    "ad": "경기 안산시 단원구 광덕3로 167-12 (고잔동, 그린타운)",
+    "placeId": 1278340254,
+    "placeUrl": "https://m.place.naver.com/place/1278340254/home",
+    "hr": "매일 12:00~21:00"
+   },
+   "place_id": 1278340254,
+   "naver_place_url": "https://m.place.naver.com/place/1278340254/home"
   },
   {
    "id": "gyeonggi_yeongjong_jinro",
@@ -1218,7 +1304,7 @@
    "region": "인천",
    "address": "인천광역시 영종구 하늘중앙로195번길 29 (중산동)",
    "phone": null,
-   "hours": null,
+   "hours": "매일 08:00~22:00",
    "parking": null,
    "lat": null,
    "lng": null,
@@ -1240,8 +1326,13 @@
     "sjc": 3,
     "r0": "인천",
     "sb": "영종도",
-    "ad": "인천광역시 영종구 하늘중앙로195번길 29 (중산동)"
-   }
+    "ad": "인천광역시 영종구 하늘중앙로195번길 29 (중산동)",
+    "placeId": 31341137,
+    "placeUrl": "https://m.place.naver.com/place/31341137/home",
+    "hr": "매일 08:00~22:00"
+   },
+   "place_id": 31341137,
+   "naver_place_url": "https://m.place.naver.com/place/31341137/home"
   },
   {
    "id": "chungcheong_byeongun_mart",
@@ -1251,7 +1342,7 @@
    "region": "충청",
    "address": "충북 청주시 서원구 사직대로265번길 16 1층 (사직동 265-9)",
    "phone": null,
-   "hours": null,
+   "hours": "매일 08:00~23:00",
    "parking": "가능 — 마트 주차장 1시간 무료",
    "lat": 36.636593,
    "lng": 127.477056,
@@ -1312,8 +1403,13 @@
     "t0": "재래시장·마트",
     "sjc": 3,
     "r0": "충북",
-    "sb": "청주"
-   }
+    "sb": "청주",
+    "placeId": 1270921642,
+    "placeUrl": "https://m.place.naver.com/place/1270921642/home",
+    "hr": "매일 08:00~23:00"
+   },
+   "place_id": 1270921642,
+   "naver_place_url": "https://m.place.naver.com/place/1270921642/home"
   },
   {
    "id": "chungcheong_taejeon_mart",
@@ -1323,7 +1419,7 @@
    "region": "대전",
    "address": "대전광역시 동구 대전천동로 534 (원동, 1층)",
    "phone": null,
-   "hours": null,
+   "hours": "매일 08:30~21:30",
    "parking": null,
    "lat": null,
    "lng": null,
@@ -1345,8 +1441,13 @@
     "sjc": 3,
     "r0": "대전",
     "sb": "대전",
-    "ad": "대전광역시 동구 대전천동로 534 (원동, 1층)"
-   }
+    "ad": "대전광역시 동구 대전천동로 534 (원동, 1층)",
+    "placeId": 15951409,
+    "placeUrl": "https://m.place.naver.com/place/15951409/home",
+    "hr": "매일 08:30~21:30"
+   },
+   "place_id": 15951409,
+   "naver_place_url": "https://m.place.naver.com/place/15951409/home"
   },
   {
    "id": "jibang_golcom_busan",
@@ -1356,8 +1457,8 @@
    "region": "부산",
    "address": "부산광역시 중구 대청로 60, 602호 (부평동2가, 월드밸리 수입상가 6층)",
    "phone": null,
-   "hours": null,
-   "parking": null,
+   "hours": "월~목 10:30~17:30, 금(성탄절) 휴무, 토 10:30~17:00, 일 정기휴무",
+   "parking": "주차 가능",
    "lat": 35.102804,
    "lng": 129.026358,
    "channel_group": "shop",
@@ -1410,8 +1511,17 @@
     "t0": "주류샵",
     "sjc": 2,
     "r0": "부산",
-    "sb": "부산"
-   }
+    "sb": "부산",
+    "placeId": 1401099128,
+    "placeUrl": "https://m.place.naver.com/place/1401099128/home",
+    "hr": "월~목 10:30~17:30, 금(성탄절) 휴무, 토 10:30~17:00, 일 정기휴무",
+    "pk": "주차 가능",
+    "pks": "가능",
+    "cn": "매주 일요일 정기휴무"
+   },
+   "place_id": 1401099128,
+   "naver_place_url": "https://m.place.naver.com/place/1401099128/home",
+   "closed_note": "매주 일요일 정기휴무"
   },
   {
    "id": "jibang_arom_daegu",
@@ -1421,7 +1531,7 @@
    "region": "대구",
    "address": "대구광역시 중구 서성로14길 104 지하1층",
    "phone": null,
-   "hours": null,
+   "hours": "매일 12:00~22:00",
    "parking": null,
    "lat": 35.873027,
    "lng": 128.593314,
@@ -1453,8 +1563,13 @@
     "t0": "주류샵",
     "sjc": 3,
     "r0": "대구",
-    "sb": "대구"
-   }
+    "sb": "대구",
+    "placeId": 1372256508,
+    "placeUrl": "https://m.place.naver.com/place/1372256508/home",
+    "hr": "매일 12:00~22:00"
+   },
+   "place_id": 1372256508,
+   "naver_place_url": "https://m.place.naver.com/place/1372256508/home"
   },
   {
    "id": "jibang_gumi_gs25",
@@ -1464,8 +1579,8 @@
    "region": "경상",
    "address": "경상북도 구미시 산동읍 강동로 758 1층",
    "phone": null,
-   "hours": null,
-   "parking": null,
+   "hours": "금(성탄절)~일 06:30~다음날 00:30, 월~목 06:00~다음날 00:30",
+   "parking": "주차 가능(무료)",
    "lat": 36.163146,
    "lng": 128.463676,
    "channel_group": "cvs",
@@ -1488,8 +1603,15 @@
     "t0": "편의점",
     "sjc": 1,
     "r0": "경북",
-    "sb": "구미"
-   }
+    "sb": "구미",
+    "placeId": 1835844124,
+    "placeUrl": "https://m.place.naver.com/place/1835844124/home",
+    "hr": "금(성탄절)~일 06:30~다음날 00:30, 월~목 06:00~다음날 00:30",
+    "pk": "주차 가능(무료)",
+    "pks": "가능(무료)"
+   },
+   "place_id": 1835844124,
+   "naver_place_url": "https://m.place.naver.com/place/1835844124/home"
   },
   {
    "id": "gyeonggi_gs25_songtan_swischen",
@@ -1499,8 +1621,8 @@
    "region": "경기",
    "address": "경기도 평택시 지산로 120, 1층",
    "phone": null,
-   "hours": null,
-   "parking": "가능 — 주차장 넓음(본문)",
+   "hours": "24시간 영업",
+   "parking": "주차 가능(무료)",
    "lat": 37.081174,
    "lng": 127.068094,
    "channel_group": "cvs",
@@ -1554,16 +1676,21 @@
     "dc": 145,
     "tc": 145,
     "ad": "경기도 평택시 지산로 120, 1층",
-    "pk": "가능 — 주차장 넓음(본문)",
-    "pks": "가능",
+    "pk": "주차 가능(무료)",
+    "pks": "가능(무료)",
     "lat": 37.081174,
     "lng": 127.068094,
     "t0": "편의점",
     "sjc": 1,
     "r0": "경기",
     "sb": "평택",
-    "localPay": true
-   }
+    "localPay": true,
+    "placeId": 1962618909,
+    "placeUrl": "https://m.place.naver.com/place/1962618909/home",
+    "hr": "24시간 영업"
+   },
+   "place_id": 1962618909,
+   "naver_place_url": "https://m.place.naver.com/place/1962618909/home"
   },
   {
    "id": "seoul_gs25_suyu_insu",
@@ -1607,8 +1734,12 @@
     "t0": "편의점",
     "sjc": 1,
     "r0": "서울",
-    "sb": "강북"
-   }
+    "sb": "강북",
+    "placeId": 31393236,
+    "placeUrl": "https://m.place.naver.com/place/31393236/home"
+   },
+   "place_id": 31393236,
+   "naver_place_url": "https://m.place.naver.com/place/31393236/home"
   },
   {
    "id": "chungcheong_gs25_tanbang_dosol",
@@ -1618,8 +1749,8 @@
    "region": "대전",
    "address": "대전 서구 도솔로 423 1층 (탄방동 56-3)",
    "phone": null,
-   "hours": null,
-   "parking": null,
+   "hours": "24시간 영업",
+   "parking": "주차 불가",
    "lat": 36.343431,
    "lng": 127.391243,
    "channel_group": "cvs",
@@ -1650,8 +1781,15 @@
     "t0": "편의점",
     "sjc": 1,
     "r0": "대전",
-    "sb": "대전"
-   }
+    "sb": "대전",
+    "placeId": 1444450930,
+    "placeUrl": "https://m.place.naver.com/place/1444450930/home",
+    "hr": "24시간 영업",
+    "pk": "주차 불가",
+    "pks": "불가"
+   },
+   "place_id": 1444450930,
+   "naver_place_url": "https://m.place.naver.com/place/1444450930/home"
   },
   {
    "id": "chungcheong_gs25_yongun_center",
@@ -1661,7 +1799,7 @@
    "region": "대전",
    "address": "대전광역시 새울로 103-1 (본문 표기)",
    "phone": null,
-   "hours": null,
+   "hours": "24시간 영업",
    "parking": "가능 — 용운동 공용주차장·용운시장 공영주차장(본문)",
    "lat": 36.327577,
    "lng": 127.461576,
@@ -1709,8 +1847,13 @@
     "t0": "편의점",
     "sjc": 1,
     "r0": "대전",
-    "sb": "대전"
-   }
+    "sb": "대전",
+    "placeId": 1716026446,
+    "placeUrl": "https://m.place.naver.com/place/1716026446/home",
+    "hr": "24시간 영업"
+   },
+   "place_id": 1716026446,
+   "naver_place_url": "https://m.place.naver.com/place/1716026446/home"
   },
   {
    "id": "chungcheong_cu_goejeong_choco",
@@ -1720,7 +1863,7 @@
    "region": "대전",
    "address": "대전광역시 서구 도솔로 349 1층 (괴정동)",
    "phone": null,
-   "hours": null,
+   "hours": "24시간 영업",
    "parking": null,
    "lat": 36.338725,
    "lng": 127.385375,
@@ -1752,8 +1895,13 @@
     "t0": "편의점",
     "sjc": 1,
     "r0": "대전",
-    "sb": "대전"
-   }
+    "sb": "대전",
+    "placeId": 19567594,
+    "placeUrl": "https://m.place.naver.com/place/19567594/home",
+    "hr": "24시간 영업"
+   },
+   "place_id": 19567594,
+   "naver_place_url": "https://m.place.naver.com/place/19567594/home"
   },
   {
    "id": "chungcheong_cu_cheongju_bokdae",
@@ -1819,8 +1967,12 @@
       "d": "청주페이 가맹점 확인(2026-12-24 뮤즈 자료)"
      }
     ],
-    "pnote": "청주페이 가맹점 확인 · 청주페이 + CU적립자동 뚜뚜가 적용 품목(발베니 더블우드 12년 82,550원 · 1792 싱글배럴 750ml 75,820원) · CU페이 자동적립·CU포인트 적립 조건부 할인 (2026-12-24 확인) · 12월 N-pay 할인 리스트 10종(N-pay + CU포인트 적립 뚜뚜가) 반영(2026-12-24 확인)"
-   }
+    "pnote": "청주페이 가맹점 확인 · 청주페이 + CU적립자동 뚜뚜가 적용 품목(발베니 더블우드 12년 82,550원 · 1792 싱글배럴 750ml 75,820원) · CU페이 자동적립·CU포인트 적립 조건부 할인 (2026-12-24 확인) · 12월 N-pay 할인 리스트 10종(N-pay + CU포인트 적립 뚜뚜가) 반영(2026-12-24 확인)",
+    "placeId": 1278964373,
+    "placeUrl": "https://m.place.naver.com/place/1278964373/home"
+   },
+   "place_id": 1278964373,
+   "naver_place_url": "https://m.place.naver.com/place/1278964373/home"
   },
   {
    "id": "gyeonggi_cu_maetan_unam",
@@ -1862,8 +2014,12 @@
     "t0": "편의점",
     "sjc": 1,
     "r0": "경기",
-    "sb": "수원"
-   }
+    "sb": "수원",
+    "placeId": 18234934,
+    "placeUrl": "https://m.place.naver.com/place/18234934/home"
+   },
+   "place_id": 18234934,
+   "naver_place_url": "https://m.place.naver.com/place/18234934/home"
   },
   {
    "id": "gyeonggi_cu_sangrok_lucky",
@@ -1905,8 +2061,12 @@
     "t0": "편의점",
     "sjc": 1,
     "r0": "경기",
-    "sb": "안산"
-   }
+    "sb": "안산",
+    "placeId": 1450781990,
+    "placeUrl": "https://m.place.naver.com/place/1450781990/home"
+   },
+   "place_id": 1450781990,
+   "naver_place_url": "https://m.place.naver.com/place/1450781990/home"
   },
   {
    "id": "gyeonggi_gs25_dasan_beobwon",
@@ -1948,8 +2108,12 @@
     "t0": "편의점",
     "sjc": 1,
     "r0": "경기",
-    "sb": "남양주"
-   }
+    "sb": "남양주",
+    "placeId": 1177804951,
+    "placeUrl": "https://m.place.naver.com/place/1177804951/home"
+   },
+   "place_id": 1177804951,
+   "naver_place_url": "https://m.place.naver.com/place/1177804951/home"
   },
   {
    "id": "gyeonggi_gs25_galmae_ireum",
@@ -1983,8 +2147,12 @@
     "t0": "편의점",
     "sjc": 1,
     "r0": "경기",
-    "sb": "구리"
-   }
+    "sb": "구리",
+    "placeId": 3001786961,
+    "placeUrl": "https://m.place.naver.com/place/3001786961/home"
+   },
+   "place_id": 3001786961,
+   "naver_place_url": "https://m.place.naver.com/place/3001786961/home"
   },
   {
    "id": "jibang_gs25_wolbae_ian",
@@ -2026,8 +2194,12 @@
     "t0": "편의점",
     "sjc": 1,
     "r0": "대구",
-    "sb": "대구"
-   }
+    "sb": "대구",
+    "placeId": 1272212154,
+    "placeUrl": "https://m.place.naver.com/place/1272212154/home"
+   },
+   "place_id": 1272212154,
+   "naver_place_url": "https://m.place.naver.com/place/1272212154/home"
   },
   {
    "id": "seoul_gs25_yeoksam2",
@@ -2063,8 +2235,12 @@
     "t0": "편의점",
     "sjc": 1,
     "r0": "서울",
-    "sb": "강남"
-   }
+    "sb": "강남",
+    "placeId": 12296275,
+    "placeUrl": "https://m.place.naver.com/place/12296275/home"
+   },
+   "place_id": 12296275,
+   "naver_place_url": "https://m.place.naver.com/place/12296275/home"
   },
   {
    "id": "seoul_gs25_surak_city",
@@ -2106,8 +2282,12 @@
     "t0": "편의점",
     "sjc": 1,
     "r0": "서울",
-    "sb": "노원"
-   }
+    "sb": "노원",
+    "placeId": 1440552311,
+    "placeUrl": "https://m.place.naver.com/place/1440552311/home"
+   },
+   "place_id": 1440552311,
+   "naver_place_url": "https://m.place.naver.com/place/1440552311/home"
   },
   {
    "id": "seoul_gs25_gwangjin_town",
@@ -2143,8 +2323,12 @@
     "t0": "편의점",
     "sjc": 1,
     "r0": "서울",
-    "sb": "광진"
-   }
+    "sb": "광진",
+    "placeId": 37620856,
+    "placeUrl": "https://m.place.naver.com/place/37620856/home"
+   },
+   "place_id": 37620856,
+   "naver_place_url": "https://m.place.naver.com/place/37620856/home"
   },
   {
    "id": "gyeonggi_gs25_pyeongchon",
@@ -2154,7 +2338,7 @@
    "region": "경기",
    "address": "경기 안양시 동안구 동안로 73 지하1호",
    "phone": null,
-   "hours": null,
+   "hours": "매일 07:00~24:00",
    "parking": "가능(조건부) — 편의점 픽업이라 검문소에 말하면 단지 내 잠시 주차 가능(본문)",
    "lat": 37.385549,
    "lng": 126.95369,
@@ -2188,8 +2372,13 @@
     "t0": "편의점",
     "sjc": 1,
     "r0": "경기",
-    "sb": "안양"
-   }
+    "sb": "안양",
+    "placeId": 1842608766,
+    "placeUrl": "https://m.place.naver.com/place/1842608766/home",
+    "hr": "매일 07:00~24:00"
+   },
+   "place_id": 1842608766,
+   "naver_place_url": "https://m.place.naver.com/place/1842608766/home"
   },
   {
    "id": "gyeonggi_cu_yongin_bojeong",
@@ -2200,7 +2389,7 @@
    "address": "용인시 기흥구 죽전로43번길 11-31",
    "phone": null,
    "hours": null,
-   "parking": "가능 — 건물 뒤편 주차 가능(본문)",
+   "parking": "주차 가능(무료)",
    "lat": 37.321712,
    "lng": 127.11166,
    "channel_group": "cvs",
@@ -2226,15 +2415,19 @@
     "dc": 9,
     "tc": 10,
     "ad": "용인시 기흥구 죽전로43번길 11-31",
-    "pk": "가능 — 건물 뒤편 주차 가능(본문)",
-    "pks": "가능",
+    "pk": "주차 가능(무료)",
+    "pks": "가능(무료)",
     "lat": 37.321712,
     "lng": 127.11166,
     "t0": "편의점",
     "sjc": 1,
     "r0": "경기",
-    "sb": "용인"
-   }
+    "sb": "용인",
+    "placeId": 1231698930,
+    "placeUrl": "https://m.place.naver.com/place/1231698930/home"
+   },
+   "place_id": 1231698930,
+   "naver_place_url": "https://m.place.naver.com/place/1231698930/home"
   },
   {
    "id": "gem_행복상회",
@@ -2244,7 +2437,7 @@
    "region": "부산",
    "address": "부산광역시 중구 부평2길 64",
    "phone": null,
-   "hours": null,
+   "hours": "매일 10:00~18:30",
    "parking": null,
    "lat": 35.102307,
    "lng": 129.026616,
@@ -2290,8 +2483,13 @@
     "t0": "재래시장·마트",
     "sjc": 2,
     "r0": "부산",
-    "sb": "부평동"
-   }
+    "sb": "부평동",
+    "placeId": 16907087,
+    "placeUrl": "https://m.place.naver.com/place/16907087/home",
+    "hr": "매일 10:00~18:30"
+   },
+   "place_id": 16907087,
+   "naver_place_url": "https://m.place.naver.com/place/16907087/home"
   },
   {
    "id": "gem_gs25동성로본점",
@@ -2301,7 +2499,7 @@
    "region": "대구",
    "address": "대구광역시 중구 동성로6길 52 1층",
    "phone": null,
-   "hours": null,
+   "hours": "24시간 영업",
    "parking": null,
    "lat": 35.868441,
    "lng": 128.59819,
@@ -2328,8 +2526,13 @@
     "t0": "편의점",
     "sjc": 1,
     "r0": "대구",
-    "sb": "동성로"
-   }
+    "sb": "동성로",
+    "placeId": 1567078885,
+    "placeUrl": "https://m.place.naver.com/place/1567078885/home",
+    "hr": "24시간 영업"
+   },
+   "place_id": 1567078885,
+   "naver_place_url": "https://m.place.naver.com/place/1567078885/home"
   },
   {
    "id": "gem_gs25삼각센터점",
@@ -2339,8 +2542,8 @@
    "region": "광주",
    "address": "광주광역시 북구 설죽로 390-7",
    "phone": null,
-   "hours": null,
-   "parking": null,
+   "hours": "24시간 영업",
+   "parking": "주차 가능(무료)",
    "lat": 35.194678,
    "lng": 126.901066,
    "channel_group": "cvs",
@@ -2368,8 +2571,15 @@
     "t0": "편의점",
     "sjc": 1,
     "r0": "광주",
-    "sb": "삼각동"
-   }
+    "sb": "삼각동",
+    "placeId": 1785775567,
+    "placeUrl": "https://m.place.naver.com/place/1785775567/home",
+    "hr": "24시간 영업",
+    "pk": "주차 가능(무료)",
+    "pks": "가능(무료)"
+   },
+   "place_id": 1785775567,
+   "naver_place_url": "https://m.place.naver.com/place/1785775567/home"
   },
   {
    "id": "gem_gs25전주본점",
@@ -2407,8 +2617,12 @@
     "t0": "편의점",
     "sjc": 1,
     "r0": "전북",
-    "sb": "전주"
-   }
+    "sb": "전주",
+    "placeId": 1145201069,
+    "placeUrl": "https://m.place.naver.com/place/1145201069/home"
+   },
+   "place_id": 1145201069,
+   "naver_place_url": "https://m.place.naver.com/place/1145201069/home"
   },
   {
    "id": "cu_daegok_gangsan",
@@ -2479,8 +2693,12 @@
     "t0": "편의점",
     "sjc": 1,
     "r0": "대구",
-    "sb": "대구"
-   }
+    "sb": "대구",
+    "placeId": 1565557730,
+    "placeUrl": "https://m.place.naver.com/place/1565557730/home"
+   },
+   "place_id": 1565557730,
+   "naver_place_url": "https://m.place.naver.com/place/1565557730/home"
   },
   {
    "id": "cu_pickup_national",
@@ -2723,8 +2941,12 @@
       "it": null
      }
     ],
-    "ad": "경상남도 창원시 성산구 외동반림로 8 (중앙동 46-10)"
-   }
+    "ad": "경상남도 창원시 성산구 외동반림로 8 (중앙동 46-10)",
+    "placeId": 1308316681,
+    "placeUrl": "https://m.place.naver.com/place/1308316681/home"
+   },
+   "place_id": 1308316681,
+   "naver_place_url": "https://m.place.naver.com/place/1308316681/home"
   },
   {
    "id": "incheon_whiskeypark_yeonsu",
@@ -2734,8 +2956,8 @@
    "region": "인천",
    "address": "인천광역시 연수구 샘말로21번길 18 1층",
    "phone": "0507-1494-9789",
-   "hours": "월–금 18:00–01:00 · 토 18:00–02:00 · 일 17:00–24:00",
-   "parking": "매장 앞 주차 2대 가능",
+   "hours": "금(성탄절) 18:00~다음날 01:00, 토 18:00~다음날 02:00, 일 17:00~24:00, 월~목 18:00~다음날 01:00",
+   "parking": "주차 가능(무료)",
    "lat": null,
    "lng": null,
    "channel_group": "shop",
@@ -2757,8 +2979,8 @@
     "sb": "연수",
     "ad": "인천광역시 연수구 샘말로21번길 18 1층",
     "ph": "0507-1494-9789",
-    "hr": "월–금 18:00–01:00 · 토 18:00–02:00 · 일 17:00–24:00",
-    "pk": "매장 앞 주차 2대 가능",
+    "hr": "금(성탄절) 18:00~다음날 01:00, 토 18:00~다음날 02:00, 일 17:00~24:00, 월~목 18:00~다음날 01:00",
+    "pk": "주차 가능(무료)",
     "ev": [
      {
       "t": "연수e음 카드 15% 캐시백 — 로얄살루트 21년·조니워커 블루 750ml",
@@ -2767,8 +2989,13 @@
       "c": "위스키파크 인천연수점 구입 후기 · 연수e음(연수이음) 카드 15% 캐시백(인천시 기본 적립 포함·연수구 추가 5%는 예산 종료까지·연 매출 30억 이하 가맹점) · 카드 발급·충전·한도는 연수e음 안내 확인",
       "it": null
      }
-    ]
-   }
+    ],
+    "placeId": 2063322606,
+    "placeUrl": "https://m.place.naver.com/place/2063322606/home",
+    "pks": "가능(무료)"
+   },
+   "place_id": 2063322606,
+   "naver_place_url": "https://m.place.naver.com/place/2063322606/home"
   },
   {
    "id": "gyeonggi_cu_hwajeong_eunbit",
@@ -2808,8 +3035,12 @@
     "t0": "편의점",
     "sjc": 1,
     "r0": "경기",
-    "sb": "고양"
-   }
+    "sb": "고양",
+    "placeId": 1524489633,
+    "placeUrl": "https://m.place.naver.com/place/1524489633/home"
+   },
+   "place_id": 1524489633,
+   "naver_place_url": "https://m.place.naver.com/place/1524489633/home"
   },
   {
    "id": "seoul_gana_dongdaemun",
@@ -2819,8 +3050,8 @@
    "region": "서울",
    "address": "서울특별시 동대문구 천호대로 9, 명일빌딩 1층",
    "phone": "02-924-9753",
-   "hours": "평일 10:00-21:00 · 토 10:00-20:00 · 일 휴무 · 공휴일 12:00-19:00",
-   "parking": "가능 (매장 앞 및 1층 주차장 승용차 12대)",
+   "hours": "월~목 10:00~21:00, 금(성탄절) 12:00~19:00, 토 10:00~20:00, 일 정기휴무",
+   "parking": "주차 가능(무료)",
    "lat": null,
    "lng": null,
    "channel_group": "shop",
@@ -2836,9 +3067,9 @@
     "t": "리쿼샵",
     "ad": "서울특별시 동대문구 천호대로 9, 명일빌딩 1층",
     "ph": "02-924-9753",
-    "hr": "평일 10:00-21:00 · 토 10:00-20:00 · 일 휴무 · 공휴일 12:00-19:00",
-    "pk": "가능 (매장 앞 및 1층 주차장 승용차 12대)",
-    "pks": "주차 가능",
+    "hr": "월~목 10:00~21:00, 금(성탄절) 12:00~19:00, 토 10:00~20:00, 일 정기휴무",
+    "pk": "주차 가능(무료)",
+    "pks": "가능(무료)",
     "sb": "동대문",
     "ev": [
      {
@@ -2849,8 +3080,14 @@
       "it": null
      }
     ],
-    "dc": 33
-   }
+    "dc": 33,
+    "placeId": 1599113112,
+    "placeUrl": "https://m.place.naver.com/place/1599113112/home",
+    "cn": "매주 일요일 정기휴무"
+   },
+   "place_id": 1599113112,
+   "naver_place_url": "https://m.place.naver.com/place/1599113112/home",
+   "closed_note": "매주 일요일 정기휴무"
   },
   {
    "id": "starbottle-olympic",
@@ -4858,8 +5095,12 @@
     "t0": "편의점",
     "sjc": 1,
     "r0": "세종",
-    "sb": "세종"
-   }
+    "sb": "세종",
+    "placeId": 2074243325,
+    "placeUrl": "https://m.place.naver.com/place/2074243325/home"
+   },
+   "place_id": 2074243325,
+   "naver_place_url": "https://m.place.naver.com/place/2074243325/home"
   },
   {
    "id": "incheon_wamate_cheongna",
@@ -4869,8 +5110,8 @@
    "region": "인천",
    "address": "인천 서구 청라에메랄드로76번길 21 (청라동)",
    "phone": null,
-   "hours": null,
-   "parking": null,
+   "hours": "24시간 영업",
+   "parking": "주차 가능",
    "lat": null,
    "lng": null,
    "channel_group": "shop",
@@ -4900,8 +5141,15 @@
     "sjc": 1,
     "r0": "인천",
     "sb": "청라",
-    "pnote": "이음포인트 사용 가능·적립 불가 · 온누리 불가 (2026-12-24 확인)"
-   }
+    "pnote": "이음포인트 사용 가능·적립 불가 · 온누리 불가 (2026-12-24 확인)",
+    "placeId": 1063319684,
+    "placeUrl": "https://m.place.naver.com/place/1063319684/home",
+    "hr": "24시간 영업",
+    "pk": "주차 가능",
+    "pks": "가능"
+   },
+   "place_id": 1063319684,
+   "naver_place_url": "https://m.place.naver.com/place/1063319684/home"
   },
   {
    "id": "seoul_galleria_apgujeong_vinno494",
@@ -4941,8 +5189,12 @@
     "t0": "백화점",
     "sjc": 1,
     "r0": "서울",
-    "sb": "압구정"
-   }
+    "sb": "압구정",
+    "placeId": 36711047,
+    "placeUrl": "https://m.place.naver.com/place/36711047/home"
+   },
+   "place_id": 36711047,
+   "naver_place_url": "https://m.place.naver.com/place/36711047/home"
   },
   {
    "id": "daejeon_oak_n_malt",
@@ -4952,8 +5204,8 @@
    "region": "대전",
    "address": "대전광역시 중구 동서대로 1317, 1층 (용두동)",
    "phone": "0507-1434-0440",
-   "hours": "화~금 15:00~19:50 · 토~일 13:00~18:50 (월 휴무)",
-   "parking": null,
+   "hours": "화~목 15:00~20:00, 금(성탄절) 15:00~20:00, 토~일 13:00~19:00, 월 정기휴무",
+   "parking": "주차 불가",
    "lat": null,
    "lng": null,
    "channel_group": "shop",
@@ -4983,8 +5235,17 @@
     "sjc": 1,
     "r0": "대전",
     "sb": "대전",
-    "pnote": "지역화폐(중구통·온통대전) 사용 시 약 139,000원(작성자 댓글) · 월 휴무 · 화~금 15:00~19:50 / 토~일 13:00~18:50(데일리샷 판매처 안내)"
-   }
+    "pnote": "지역화폐(중구통·온통대전) 사용 시 약 139,000원(작성자 댓글) · 월 휴무 · 화~금 15:00~19:50 / 토~일 13:00~18:50(데일리샷 판매처 안내)",
+    "placeId": 1095982161,
+    "placeUrl": "https://m.place.naver.com/place/1095982161/home",
+    "hr": "화~목 15:00~20:00, 금(성탄절) 15:00~20:00, 토~일 13:00~19:00, 월 정기휴무",
+    "pk": "주차 불가",
+    "pks": "불가",
+    "cn": "매주 월요일 정기휴무"
+   },
+   "place_id": 1095982161,
+   "naver_place_url": "https://m.place.naver.com/place/1095982161/home",
+   "closed_note": "매주 월요일 정기휴무"
   },
   {
    "id": "daegu_seveneleven_geukdong_star",
