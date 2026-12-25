@@ -1907,6 +1907,23 @@ footer, .legal, .ww-footer{
 .srow-subs[hidden]{display:none}
 
 </style>
+<style id="seongji-from-store-ctx-20261225">
+/* ══ SEONGJI-DETAIL-FROM-STORE-CONTEXT-20261225: 성지 매장 상세에서 들어온 상세 — 상단 가격 맥락 배너 · 판매처 행 강조 ══ */
+#fromStoreSec{padding:8px 16px 12px;background:#fff}
+#fromStoreSec .fsctx{border:1px solid #FED7AA;border-radius:14px;background:linear-gradient(160deg,#FFF8F1 0%,#FFFDFB 100%);padding:10px 12px 11px}
+#fromStoreSec .fsctx--best{border-color:#A7F3D0;background:linear-gradient(160deg,#F0FDF7 0%,#F8FFFC 100%)}
+#fromStoreSec .fsctx-top{display:flex;align-items:center;gap:6px}
+#fromStoreSec .fsctx-badge{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;background:#C2410C;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+#fromStoreSec .fsctx--best .fsctx-badge{background:#047857}
+#fromStoreSec .fsctx-date{margin-left:auto;font-size:10.5px;font-weight:600;color:#9CA3AF;letter-spacing:-.01em;white-space:nowrap}
+#fromStoreSec .fsctx-main{margin:7px 0 0;font-size:13px;font-weight:800;color:#111827;letter-spacing:-.02em;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+#fromStoreSec .fsctx--lower .fsctx-main{color:#9A3412}
+/* 판매처별 금액 비교 리스트 — 출발 매장(from_store) 행 강조 */
+.from-flag{flex:none;display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;background:#1D4ED8;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+#topSec .srow.from-store{background:#EFF6FF;border-radius:10px;margin-left:-6px;margin-right:-6px;padding-left:6px;padding-right:6px;box-shadow:inset 3px 0 0 #1D4ED8}
+#topSec .srow.from-store .seller,#topSec .srow.from-store .seller-sub{font-weight:800}
+.rows .srow.from-store{background:#EFF6FF;border-color:#BFDBFE;box-shadow:inset 3px 0 0 #1D4ED8}
+</style>
 </head>
 <body>
 <div class="app" id="app">
@@ -1932,6 +1949,9 @@ footer, .legal, .ww-footer{
       <div class="photo-frame" id="photoFrame"></div>
       <div class="top-name" id="topName"></div>
     </section>
+
+    <!-- SEONGJI-DETAIL-FROM-STORE-CONTEXT-20261225: 성지 매장 상세에서 들어온 경우에만 출발 매장 가격 맥락 배너 노출 -->
+    <section id="fromStoreSec" aria-label="출발 매장 가격 맥락" style="display:none"></section>
 
     <!-- 2. 메인 가격 영역 (최저가 + 결제 혜택 · 취소선 정상가·할인율 없이 최저가만) -->
     <section class="sec" id="priceSec"></section>
@@ -2047,6 +2067,8 @@ footer, .legal, .ww-footer{
   window.__WIWI_WISHED__ = %%WIWI_WISHED%%;
   window.__WIWI_SHARE_BASE__ = "%%WIWI_SHARE_BASE%%";
   window.__WIWI_SHARE_HASH__ = %%WIWI_SHARE_HASH%%;
+  /* SEONGJI-DETAIL-FROM-STORE-CONTEXT-20261225: 출발 매장(성지) 컨텍스트 — index.html detailSrcdoc 이 JSON 으로 치환, 없으면 "" */
+  window.__WIWI_FROM_STORE__ = "%%WIWI_FROM_STORE%%";
   var WIWI_FORCE_ID = window.__FORCE_ID__;
   var wishOn = (window.__WIWI_WISHED__ === true);
   function wiwiHostPost(msg){ try{ if(window.parent && window.parent !== window) window.parent.postMessage(msg, '*'); }catch(e){} }
@@ -3803,6 +3825,81 @@ function rowsFor(w) {
     }
     return best;
   }
+  /* ══ SEONGJI-DETAIL-FROM-STORE-CONTEXT-20261225: 성지 매장 상세에서 상품 클릭으로 들어온 경우의 출발 매장(from_store) 맥락 ══ */
+  function fromStoreCtx() {
+    try {
+      var raw = window.__WIWI_FROM_STORE__;
+      var obj = (raw && typeof raw === 'object') ? raw : null;
+      var id = obj ? String(obj.id || '') : String(raw || '');
+      if (!id || id.indexOf('%%') === 0) return null;
+      var info = null;
+      for (var i = 0; i < WW_SJ_LIST.length; i++) { if (WW_SJ_LIST[i].id === id) { info = WW_SJ_LIST[i]; break; } }
+      if (!info) {
+        if (!obj) return null;
+        info = { id: id, name: String(obj.name || id), short: String(obj.short || obj.name || id) };
+      }
+      return { id: info.id, name: info.name || info.short || info.id, short: info.short || info.name || info.id };
+    } catch (e) { return null; }
+  }
+  function isFromStoreRow(r, ctx) {
+    if (!r) return false;
+    var c = ctx || fromStoreCtx();
+    if (!c) return false;
+    try { return findWwSeongjiId(r) === c.id; } catch (e) { return false; }
+  }
+  function fromStoreRow(w, ctx) {
+    /* 출발 매장 행 = 최근 120일 유효 sale 행 중 그 매장의 최저 표시가(동률이면 최신 확인일) — 헤더 effectiveBestRow 와 같은 기준 */
+    var c = ctx || fromStoreCtx();
+    if (!w || !c) return null;
+    var cand = [];
+    try { cand = saleRows(w).filter(function (r) { return r && r.price != null && isFromStoreRow(r, c); }); } catch (e) { cand = []; }
+    if (!cand.length) return null;
+    var recent = cand.filter(function (r) { return daysSince(r.date) <= TOP_WINDOW; });
+    var pool = recent.length ? recent : cand;
+    pool.sort(function (a, b) {
+      if (a.price !== b.price) return a.price - b.price;
+      return String(b.date || '').localeCompare(String(a.date || ''));
+    });
+    return pool[0];
+  }
+  function fromStoreCtxHtml(w) {
+    var c = fromStoreCtx();
+    if (!c || !w) return '';
+    var fr = fromStoreRow(w, c);
+    if (!fr) return '';
+    var cb = effectiveBestRow(w) || {};
+    var bestPrice = (cb.price != null) ? cb.price : null;
+    var bestSeller = '';
+    try { bestSeller = cbSellerName(cb); } catch (e) { bestSeller = ''; }
+    if (!bestSeller) bestSeller = String(cb.channel || '').trim();
+    var fromPrice = fr.price;
+    var tone = 'lower';
+    var main = '';
+    if (bestPrice == null) {
+      main = c.short + ' ' + won(fromPrice);
+    } else if (fromPrice > bestPrice) {
+      main = c.short + ' ' + won(fromPrice) + ' → 전체 최저가 ' + bestSeller + ' ' + won(bestPrice) + ' (' + won(fromPrice - bestPrice) + ' 더 낮음)';
+    } else if (fromPrice === bestPrice) {
+      tone = 'best';
+      main = c.short + ' ' + won(fromPrice) + ' · 전체 최저가와 같은 가격 (이 매장이 최저가)';
+    } else {
+      tone = 'best';
+      main = c.short + ' ' + won(fromPrice) + ' · 이 매장이 전체 최저가보다 ' + won(bestPrice - fromPrice) + ' 더 낮음';
+    }
+    var dateTxt = fr.date ? fmtConfirmDate(fr.date) : '';
+    return '<div class="fsctx fsctx--' + tone + '" role="note">' +
+      '<div class="fsctx-top"><span class="fsctx-badge">매장에서 보던 가격</span>' + (dateTxt ? '<span class="fsctx-date">' + esc(dateTxt) + '</span>' : '') + '</div>' +
+      '<p class="fsctx-main">' + esc(main) + '</p>' +
+      '</div>';
+  }
+  function renderFromStoreSec(w) {
+    var el = document.getElementById('fromStoreSec');
+    if (!el) return;
+    var html = '';
+    try { html = fromStoreCtxHtml(w || cur()); } catch (e) { html = ''; }
+    el.innerHTML = html;
+    el.style.display = html ? '' : 'none';
+  }
   /* 2026-12-23: 대형마트 4곳(코스트코·이마트·트레이더스·롯데마트) 판매처 행 → 위스키월드 마트 상세페이지(#mart=) 연결 (이마트24·에브리데이·보틀벙커·편의점은 제외) */
   function martPageOfRow(r) {
     var ch = String((r && r.channel) || '').trim();
@@ -4246,10 +4343,12 @@ function rowsFor(w) {
   /* v18: 판매처 전체 비교 리스트 B안 — 주소 제거 · 화이트 카드 분리 · 1위 최저가 최저가 강조 + 최저가 배지 */
   function srowHtml(r, w, rank) {
     var isBest = isBestRow(r, w.current_best);
-    var html = '<article class="srow' + (isBest ? ' best' : '') + '">';
+    /* SEONGJI-DETAIL-FROM-STORE-CONTEXT-20261225: 출발 매장(from_store) 행 강조 */
+    var isFS = isFromStoreRow(r);
+    var html = '<article class="srow' + (isBest ? ' best' : '') + (isFS ? ' from-store' : '') + '"' + (isFS ? ' data-from-store="1"' : '') + '>';
     if (rank) html += '<span class="rank' + (rank === 1 ? ' r1' : '') + '">' + rank + '</span>';
     html += '<div class="srow-main">' +
-      '<div class="srow-l1">' + (isBest ? '<span class="best-flag">최저가</span>' : '') + sellerLinkHtml(r) + martBadgeHtml(r) + srcBadgeHtml(r, 's') + '</div>' +
+      '<div class="srow-l1">' + (isFS ? '<span class="from-flag">이 매장</span>' : '') + (isBest ? '<span class="best-flag">최저가</span>' : '') + sellerLinkHtml(r) + martBadgeHtml(r) + srcBadgeHtml(r, 's') + '</div>' +
       '<div class="srow-meta' + (isStaleCheck(r.date) ? ' stale' : '') + '">' + freshBadgeHtml(r.date, { soldOut: isSoldOutRow(r), eventEnded: isEventEndedRow(r) }) + ' ' + esc(srowMetaText(r)) + '</div>' +
     '</div>' +
     '<div class="srow-right"><span class="srow-price' + (r.origPrice != null ? ' bn' : '') + '">' + srowPriceHtml(r) + '</span></div></article>';
@@ -4261,15 +4360,17 @@ function rowsFor(w) {
     var sp = sellerParts(rep);
     var rank = i + 1;
     var isBest = isBestRow(rep, w.current_best);
+    /* SEONGJI-DETAIL-FROM-STORE-CONTEXT-20261225: 그룹 대표 행이 출발 매장(from_store)이면 강조 */
+    var repIsFS = isFromStoreRow(rep);
     var st = sp.chain ? null : findStoreForRow(rep);
     var addr = (st && st.address) ? String(st.address) : '';
-    var html = '<div class="srow-grp" data-grp-key="' + esc(g.key) + '"><article class="srow' + (isBest ? ' best' : '') + '">';
+    var html = '<div class="srow-grp" data-grp-key="' + esc(g.key) + '"><article class="srow' + (isBest ? ' best' : '') + (repIsFS ? ' from-store' : '') + '"' + (repIsFS ? ' data-from-store="1"' : '') + '>';
     html += '<span class="rank' + (rank === 1 ? ' r1' : '') + '">' + rank + '</span>';
     var distHtml = (state.topSort === 'nearby' && g.dist != null) ? '<span class="srow-dist">' + g.dist.toFixed(1) + 'km</span>' : '';
     /* v14 피드백 4: 판매처·확인일은 TOP 5 행에서 표시 — 지점 주소가 없는 판매처(온라인 등)는 확인일을 아래 줄에 표시 */
     var subLine = rep.date ? '<div class="srow-addr srow-date' + (isStaleCheck(rep.date) ? ' stale' : '') + '">' + freshBadgeHtml(rep.date, { soldOut: isSoldOutRow(rep), eventEnded: isEventEndedRow(rep) }) + ' ' + esc(fmtConfirmDate(rep.date)) + '</div>' : '';
     html += '<div class="srow-main">' +
-      '<div class="srow-l1">' + sellerLinkHtml(rep) + martBadgeHtml(rep) + srcBadgeHtml(rep, 's') + distHtml + '</div>' +
+      '<div class="srow-l1">' + (repIsFS ? '<span class="from-flag">이 매장</span>' : '') + sellerLinkHtml(rep) + martBadgeHtml(rep) + srcBadgeHtml(rep, 's') + distHtml + '</div>' +
       subLine +
     '</div>' +
     '<div class="srow-right"><span class="srow-price' + (rep.origPrice != null ? ' bn' : '') + '">' + srowPriceHtml(rep) + '</span></div></article>';
@@ -4348,6 +4449,22 @@ function rowsFor(w) {
     var allGroups = topRows(w, true);
     if (!allGroups.length) { if (_ts) { _ts.style.display = 'none'; var _tl0 = document.getElementById('topList'); if (_tl0) _tl0.innerHTML = ''; } return; }
     if (_ts) _ts.style.display = '';
+    /* SEONGJI-DETAIL-FROM-STORE-CONTEXT-20261225: 출발 매장 행이 같은 가격 묶음에 묻혀 있으면 그 묶음의 대표 행으로 올려 강조 (나머지는 '같은 가격 N건 전체보기') */
+    try {
+      if (fromStoreCtx()) allGroups.forEach(function (g) {
+        if (g.rows.length > 1 && !isFromStoreRow(g.rows[0])) {
+          for (var gi = 1; gi < g.rows.length; gi++) {
+            if (isFromStoreRow(g.rows[gi])) {
+              var _fr0 = g.rows.splice(gi, 1)[0];
+              g.rows.unshift(_fr0);
+              g.date = _fr0.date;
+              g.gprice = wwRowGeneralPrice(_fr0);
+              break;
+            }
+          }
+        }
+      });
+    } catch (e) {}
     var top5 = allGroups.slice(0, 5);
     var rest = allGroups.slice(5);
     var chk = document.getElementById('topGroupChk'); if (chk) chk.checked = !!state.topGroup;
@@ -4565,6 +4682,8 @@ function rowsFor(w) {
     renderInfo(w);
     renderPhoto(w);
     renderPrice(w);
+    /* SEONGJI-DETAIL-FROM-STORE-CONTEXT-20261225: 출발 매장 가격 맥락 배너(없으면 숨김 — 일반 진입 무변경) */
+    renderFromStoreSec(w);
     /* v15 추가 7: 접이식 판매처 박스 삭제 — 상단 판매처 배지 + 판매처별 금액 비교(TOP 5)와 중복 제거 */
     renderTop(w);
     renderOnnuri(w);
@@ -4837,7 +4956,7 @@ function rowsFor(w) {
       wiwiHostPost({ type: 'wiwi-recent-query' });
       wiwiHostPost({ type: 'wiwi-popular-query' });
     } else { v5LocalRecentInit(state.id); renderV5Recs(cur()); }
-    window.__WIWI__ = { data: DATA, state: state, selectWhisky: selectWhisky, buildPageUrl: buildPageUrl, rowsFor: rowsFor, topRows: topRows, sellerParts: sellerParts, condShort: condShort, wwSourceType: wwSourceType, resolveSellerAction: resolveSellerAction, sourceBadgeOf: sourceBadgeOf };
+    window.__WIWI__ = { data: DATA, state: state, selectWhisky: selectWhisky, buildPageUrl: buildPageUrl, rowsFor: rowsFor, topRows: topRows, sellerParts: sellerParts, condShort: condShort, wwSourceType: wwSourceType, resolveSellerAction: resolveSellerAction, sourceBadgeOf: sourceBadgeOf, fromStoreCtx: fromStoreCtx, fromStoreRow: fromStoreRow, isFromStoreRow: isFromStoreRow };
   }).catch(function (err) {
     console.error(err);
     document.body.insertAdjacentHTML('beforeend', '<div style="max-width:430px;margin:0 auto;padding:20px;font:14px sans-serif">데이터를 불러오지 못했습니다. 인터넷 연결 또는 JSON 파일을 확인해 주세요.</div>');
