@@ -8104,7 +8104,7 @@ function sjTblRowHtml(x, rich) {
   if (!pi.hasP || finalPrice == null) priceCell = '<span class="tbd">가격 미확인</span>';
   else {
     priceCell = (was != null ? '<s class="sj-tb-s">' + won(was) + '원</s>' : '')
-      + '<b class="' + (pi.effFin != null ? 'sj-tb-fin2' : 'sj-tb-won') + '">' + won(finalPrice) + '원</b>'
+      + '<b class="sj-tb-fin2">' + won(finalPrice) + '원</b>'
       + lblHtml;
   }
   const cells = '<td class="sj-tb-namec">' + sjTblNameCell(it) + '</td>'
