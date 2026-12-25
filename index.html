@@ -3586,10 +3586,6 @@ body.kakao-inapp .pwa-banner, body.kakao-inapp .pwa-hint{display:none !important
 #storePage .sj-search-inp::placeholder{color:#9CA3AF;font-weight:500}
 #storePage .sj-search-inp:focus{border-color:#111;box-shadow:0 0 0 2px rgba(17,17,17,.08)}
 #storePage .sj-search-inp::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
-#storePage .sj-tbl-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 0;margin-top:8px}
-#storePage .sj-tbl-chips::-webkit-scrollbar{display:none}
-/* 필터 칩 높이 29px 통일 (모바일 44px 터치 타깃 규칙보다 우선) */
-html body #storePage .sj-tbl-chips .chip,html body #storePage .sj-tbl-chips .chip:hover,html body #storePage .sj-tbl-chips .chip:focus-visible{height:29px !important;min-height:29px !important;padding:0 10.5px !important;font-size:11.3px !important}
 #storePage .sj-tools .archive-tools{margin:8px 0 6px}
 /* 흰 헤더 텍스트 가격표 (표 전용 · 사진 없음 · a4328eb 스타일 기반) */
 .sj-tbl-wrap{margin:2px 0 0;padding:0 0 112px;border-top:1px solid #EEF0F3}
@@ -3640,6 +3636,7 @@ html body #storePage .sj-tbl-chips .chip,html body #storePage .sj-tbl-chips .chi
 .sj-tb-won{display:block;font-size:15.5px;font-weight:800;color:#EA580C;letter-spacing:-.025em;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sj-tb-fin{display:block;margin-top:1px;font-size:12.5px;font-weight:800;color:#EA580C;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.2}
 .sj-tb-flbl{display:block;margin-top:2px;font-size:10.5px;font-weight:700;color:#B45309;white-space:nowrap;line-height:1.25;letter-spacing:-.01em}
+.sj-tb-flbl.is-wrap{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 .sj-tb-s{display:block;font-size:12.5px;font-weight:600;color:#9CA3AF;text-decoration:line-through;text-decoration-thickness:1.4px;text-decoration-color:#9CA3AF;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.25}
 .sj-tb-fin2{display:block;margin-top:1px;font-size:16px;font-weight:800;color:#EA580C;letter-spacing:-.025em;line-height:1.18;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sj-tb-condc{word-break:keep-all;overflow-wrap:anywhere}
@@ -7907,9 +7904,8 @@ function sjStoreTableStats(st) {
     if (sjQtyOf(it)) qtyN++;
   });
   const n = items.length;
-  /* TBL-DYNAMIC-COLS-390: 정상가(원가) 데이터가 충분하거나 수량/할인 데이터가 충분한 행사 매장만 5열, 나머지는 3열 컴팩트 */
-  const wide = origN >= 3 || (origN >= 2 && n > 0 && origN / n >= 0.5) || (qtyN >= 5 && n > 0 && qtyN / n >= 0.6);
-  return { n: n, origN: origN, discN: discN, qtyN: qtyN, maxRate: maxOrig != null ? maxOrig : maxFin, maxBase: maxOrig != null ? "orig" : (maxFin != null ? "fin" : null), wide: wide };
+  /* WW-FEEDBACK-20261225-1232: 전 매장 2열(상품명|참고가) 통일 — 5열 분기 비활성화 */
+  return { n: n, origN: origN, discN: discN, qtyN: qtyN, maxRate: maxOrig != null ? maxOrig : maxFin, maxBase: maxOrig != null ? "orig" : (maxFin != null ? "fin" : null), wide: false };
 }
 function sjTblPriceInfo(it, ev) {
   const pi = sjPayInfo(it);
@@ -8066,59 +8062,59 @@ function sjTblNameCell(it) {
   /* v4: 품절은 상품명 옆 작은 뱃지로 (조건 열 없이도 상태 정보 유지) */
   return it.soldout ? '<div class="sj-tb-nmrow">' + nm + '<span class="sj-tb-so">품절</span></div>' : nm;
 }
-function sjTblRowHtml(x, wide) {
+function sjTblLblHtml(txt) {
+  if (!txt) return "";
+  /* 짧은 라벨은 nowrap, 긴 문구(>12자)만 자연 줄바꿈 */
+  const wrap = String(txt).length > 12 ? " is-wrap" : "";
+  return '<span class="sj-tb-flbl' + wrap + '">' + esc(txt) + '</span>';
+}
+function sjTblRowHtml(x, rich) {
   const it = x.it || {}, ev = x.ev || {};
   const did = it.d || "";
   const pi = sjTblPriceInfo(it, ev);
-  /* v4: 컴팩트 표는 상품명|참고가 2열(조건 열 삭제) — 조건 셀은 5열 표에서만 만든다 */
-  const cond = wide ? sjTblCond(it, ev, true) : "";
-  const lblDup = !!cond && !!pi.label && (cond.indexOf(pi.label) >= 0 || pi.label.indexOf(cond) >= 0);
-  const flblHtml = (pi.effFin != null && pi.label && !lblDup) ? '<span class="sj-tb-flbl">' + esc(pi.label) + '</span>' : '';
-  /* 수량·5병·온누리 7% 같은 토큰은 단어 안에서 줄바꿈되지 않게 토큰별 nowrap (토큰 사이 공백에서만 줄바꿈) */
-  const condHtml = cond ? String(cond).split(/\s+/).map((w) => '<span class="sj-tb-condw' + (w.length > 7 ? ' is-long' : '') + '">' + esc(w) + '</span>').join(" ") : "-";
-  const condCell = wide ? '<td class="sj-tb-condc"><span class="sj-tb-cond"' + (cond ? ' title="' + esc(cond) + '"' : '') + '>' + condHtml + '</span></td>' : "";
-  let cells;
-  if (wide) {
-    const orig = sjOrigOf(it);
-    const rate = sjDiscRate(it);
-    const base = sjDiscBase(it);
-    const wasCell = orig != null ? '<span class="sj-tb-was">' + won(orig) + '</span>' : '<span class="sj-tb-dash" aria-hidden="true">-</span>';
-    const discCell = rate != null ? '<span class="sj-tb-pct' + (base === "fin" ? ' is-fin' : '') + '" title="' + (base === "fin" ? "체감가 기준 할인율" : "정상가 대비 할인율") + '">' + esc(sjPctTxt(rate)) + '</span>' : '<span class="sj-tb-dash" aria-hidden="true">-</span>';
-    let priceCell;
-    if (!pi.hasP) priceCell = '<span class="tbd">가격 미확인</span>';
-    else if (pi.effFin != null) {
-      /* CHECKED-PRICE-20261225: 5열 체감가 행도 취소선 원가(회색) → 체감가(굵은 주황) 스택. 정상가 열과 같은 값이면 취소선 생략 */
-      const orig5 = sjOrigOf(it);
-      priceCell = ((orig5 != null && orig5 > it.w) ? '<s class="sj-tb-s">' + won(it.w) + '원</s>' : '')
-        + '<b class="sj-tb-fin2">' + won(pi.effFin) + '원</b>' + flblHtml;
-    }
-    else priceCell = '<b class="sj-tb-won">' + won(it.w) + '원</b>';
-    cells = '<td class="sj-tb-namec">' + sjTblNameCell(it) + '</td>'
-      + '<td class="sj-tb-num sj-tb-wasc">' + wasCell + '</td>'
-      + '<td class="sj-tb-num sj-tb-discc">' + discCell + '</td>'
-      + '<td class="sj-tb-num sj-tb-pricec">' + priceCell + '</td>'
-      + condCell;
-  } else {
-    let priceCell;
-    if (!pi.hasP) priceCell = '<span class="tbd">가격 미확인</span>';
-    else if (pi.effFin != null) {
-      /* DRAFT 흰 헤더 표: 2열 참고가도 취소선 원가 + 체감가 스택 유지 (pill 없음) */
-      priceCell = '<s class="sj-tb-s">' + won(it.w) + '원</s>'
-        + '<b class="sj-tb-fin2">' + won(pi.effFin) + '원</b>' + flblHtml;
-    }
-    else priceCell = '<b class="sj-tb-won">' + won(it.w) + '원</b>';
-    cells = '<td class="sj-tb-namec">' + sjTblNameCell(it) + '</td>'
-      + '<td class="sj-tb-num sj-tb-pricec">' + priceCell + '</td>';
+  const orig = sjOrigOf(it);
+  const finalPrice = pi.hasP ? (pi.effFin != null ? pi.effFin : it.w) : null;
+  /* 원가(회색 취소선): 정상가가 있으면 정상가, 없으면 체감가가 더 낮을 때 표시가(it.w). 원가=체감가면 취소선 생략 */
+  let was = null;
+  if (finalPrice != null) {
+    if (orig != null) { if (orig > finalPrice) was = orig; }
+    else if (it.w != null && it.w > finalPrice) was = it.w;
   }
+  /* 조건 라벨(앰버 #B45309): 체감가 라벨 → 정상가 대비 할인율 → (정상가 데이터 매장) 수량/조건 토큰 */
+  const labels = [];
+  const addLbl = (s) => {
+    s = String(s || "").trim();
+    if (!s || s === "-") return;
+    for (let i = 0; i < labels.length; i++) {
+      if (labels[i].indexOf(s) >= 0 || s.indexOf(labels[i]) >= 0) return;
+    }
+    labels.push(s);
+  };
+  if (pi.effFin != null && pi.label) addLbl(pi.label);
+  if (orig != null && finalPrice != null && orig > finalPrice) {
+    const pct = Math.round((orig - finalPrice) / orig * 1000) / 10;
+    if (pct >= 1) addLbl("정상가 대비 " + sjPctTxt(pct) + "↓");
+  }
+  if (rich) {
+    const cond = sjTblCond(it, ev, true);
+    if (cond) String(cond).split(" · ").forEach(addLbl);
+  }
+  const lblHtml = labels.map(sjTblLblHtml).join("");
+  let priceCell;
+  if (!pi.hasP || finalPrice == null) priceCell = '<span class="tbd">가격 미확인</span>';
+  else {
+    priceCell = (was != null ? '<s class="sj-tb-s">' + won(was) + '원</s>' : '')
+      + '<b class="' + (pi.effFin != null ? 'sj-tb-fin2' : 'sj-tb-won') + '">' + won(finalPrice) + '원</b>'
+      + lblHtml;
+  }
+  const cells = '<td class="sj-tb-namec">' + sjTblNameCell(it) + '</td>'
+    + '<td class="sj-tb-num sj-tb-pricec">' + priceCell + '</td>';
   return '<tr class="sj-tb-row' + (did ? ' sj-tb-linkrow' : '') + (it.soldout ? ' is-soldout' : '') + '"' + (did ? ' data-did="' + esc(did) + '"' : '') + ' data-p="' + esc(it.p) + '">' + cells + '</tr>';
 }
 function sjTableHtml(st, list, stats) {
-  const wide = !!(stats && stats.wide);
-  const head = wide
-    ? '<tr><th scope="col" class="th-name">상품명</th><th scope="col" class="th-num">정상가</th><th scope="col" class="th-num">할인</th><th scope="col" class="th-num">할인가</th><th scope="col" class="th-cond">수량/조건</th></tr>'
-    : '<tr><th scope="col" class="th-name">상품명</th><th scope="col" class="th-num">참고가</th></tr>';
-  return '<div class="sj-tbl-wrap" role="region" aria-label="매장 가격표"><table class="sj-tbl ' + (wide ? 'sj-tbl-5' : 'sj-tbl-2') + '" id="storeTable"><thead>' + head + '</thead><tbody>'
-    + list.map((x) => sjTblRowHtml(x, wide)).join("") + '</tbody></table></div>';
+  /* WW-FEEDBACK-20261225-1232: 헤더 상품명 | 참고가 2열 고정 */
+  return '<div class="sj-tbl-wrap" role="region" aria-label="매장 가격표"><table class="sj-tbl sj-tbl-2" id="storeTable"><thead><tr><th scope="col" class="th-name">상품명</th><th scope="col" class="th-num">참고가</th></tr></thead><tbody>'
+    + list.map((x) => sjTblRowHtml(x, !!(stats && stats.origN > 0))).join("") + '</tbody></table></div>';
 }
 function sjStoreResultsHtml(st, list, stats) {
   if (!list.length) return '<div class="empty"><strong>조건에 맞는 품목이 없어요</strong>다른 가격대·검색어로 다시 찾아보세요.</div>';
@@ -8478,29 +8474,17 @@ function renderStorePage() {
     el.innerHTML = top + hero + card + '<div class="empty"><strong>확인된 품목이 없어요</strong>이 매장의 행사·가격은 아직 공개 기록에서 확인되지 않았습니다.</div>';
     return;
   }
-  /* ══ SEONGJI-POSTER-TABLE-20261225: 행사 요약 배너(조건부) + 툴바 + HTML 가격표(표 전용) ══ */
+  /* ══ WW-FEEDBACK-20261225-1231: 필터 칩·정렬 드롭다운 제거 — 검색창 + 건수 + 표만 유지 ══ */
   const stats = sjStoreTableStats(st);
-  const priceChips = ["전체"].concat(stats.discN ? ["할인 50%+"] : []).concat(["3만 이하", "3~10만", "10만 이상"]);
-  if (priceChips.indexOf(storePrice) < 0) storePrice = "전체";
-  storeCat = "전체"; storeTag = "전체"; /* 주종·취향 칩은 새 툴바로 대체(기존 상태 초기화) */
-  if (storeSort === "discDesc" && !stats.discN) storeSort = "reco";
-  if (["reco", "discDesc", "priceAsc", "nameAsc", "priceDesc"].indexOf(storeSort) < 0) storeSort = "reco";
+  storePrice = "전체"; storeCat = "전체"; storeTag = "전체"; storeSort = "reco"; /* 제거된 컨트롤 상태 고정 */
   const list = sjStoreSorted(sjStoreFiltered(st));
   const banner = sjBannerHtml(st, stats);
-  const chip = (attr, val, label, on) => '<button type="button" class="chip' + (on ? ' active' : '') + '" ' + attr + '="' + esc(val) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(label) + '</button>';
   const tools = '<div class="sj-tools" id="storeTools">'
     + '<div class="sj-tools-top">'
     + '<div class="sj-searchbox"><svg class="sj-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>'
     + '<input type="search" id="storeSearch" class="sj-search-inp" placeholder="품목명 검색" aria-label="품목명 검색" autocomplete="off" value="' + esc(storeSearch) + '"></div>'
     + '</div>'
-    + '<div class="chips sj-tbl-chips" role="tablist" aria-label="가격대 필터">' + priceChips.map((p) => chip("data-st-price", p, p, storePrice === p)).join("") + '</div>'
-    + '<div class="archive-tools"><div class="result-meta" id="storeCount"><b>' + list.length + '건</b> <small>/ 총 ' + all.length + '건</small></div>'
-    + '<div class="arch-tool-r"><select class="sort-select" id="storeSortSel" aria-label="매장 품목 정렬">'
-    + '<option value="reco"' + (storeSort === 'reco' ? ' selected' : '') + '>추천순</option>'
-    + (stats.discN ? '<option value="discDesc"' + (storeSort === 'discDesc' ? ' selected' : '') + '>할인율 높은순</option>' : '')
-    + '<option value="priceAsc"' + (storeSort === 'priceAsc' ? ' selected' : '') + '>가격 낮은순</option>'
-    + '<option value="nameAsc"' + (storeSort === 'nameAsc' ? ' selected' : '') + '>상품명 순</option>'
-    + '</select></div></div></div>';
+    + '<div class="archive-tools"><div class="result-meta" id="storeCount"><b>' + list.length + '건</b> <small>/ 총 ' + all.length + '건</small></div></div></div>';
   const results = '<div id="storeResults">' + sjStoreResultsHtml(st, list, stats) + '</div>';
   el.innerHTML = top + hero + card + banner + tools + results;
 }
@@ -8523,13 +8507,6 @@ function bindSeongji() {
     const stItem = t.closest("#storePage .sj-row[data-did], #storePage .lk-item-card[data-did], #storePage .sj-tb-row[data-did]");
     if (stItem && !t.closest(".lk-now-card")) { openDetailView(stItem.getAttribute("data-did")); return; }
     if (t.closest("#storeBack")) { storeBackNav(); return; }
-    /* v13 20: 매장 상세 필터 칩 */
-    const cBtn = t.closest("[data-st-cat]");
-    if (cBtn) { storeCat = cBtn.getAttribute("data-st-cat"); sjRerenderStore(); return; }
-    const prBtn = t.closest("[data-st-price]");
-    if (prBtn) { storePrice = prBtn.getAttribute("data-st-price"); sjRerenderStore(); return; }
-    const tgBtn = t.closest("[data-st-tag]");
-    if (tgBtn) { storeTag = tgBtn.getAttribute("data-st-tag"); sjRerenderStore(); return; }
   });
   /* SEONGJI-POSTER-TABLE-20261225: 품목명 검색 실시간 필터 — 결과 영역만 갱신해 입력 포커스 유지 */
   document.addEventListener("input", (e) => {
@@ -8538,10 +8515,6 @@ function bindSeongji() {
       storeSearch = t.value || "";
       if (storeCur >= 0 && SEONGJI.stores[storeCur]) sjUpdateStoreResults(SEONGJI.stores[storeCur]);
     }
-  });
-  document.addEventListener("change", (e) => {
-    const t = e.target;
-    if (t && t.id === "storeSortSel") { storeSort = t.value; sjRerenderStore(); }
   });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Enter" && e.key !== " ") return;
