@@ -3576,38 +3576,38 @@ body.kakao-inapp .pwa-banner, body.kakao-inapp .pwa-hint{display:none !important
 #storePage .sj-search-inp::placeholder{color:#9CA3AF;font-weight:500}
 #storePage .sj-search-inp:focus{border-color:#111;box-shadow:0 0 0 2px rgba(17,17,17,.08)}
 #storePage .sj-search-inp::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
-#storePage .sj-viewtoggle{flex:none;display:inline-flex;align-items:center;gap:2px;padding:2px;height:36px;box-sizing:border-box;border-radius:12px;background:#F3F4F6;border:1px solid #E5E7EB}
-#storePage .sj-vt-btn{height:30px;padding:0 10px;border:0;border-radius:9px;background:transparent;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:-.01em;color:#6B7280;cursor:pointer;white-space:nowrap}
-#storePage .sj-vt-btn.active{background:#111;color:#fff;font-weight:800}
-#storePage .sj-viewtoggle .sj-vt-btn:focus-visible{outline:2px solid #EA580C;outline-offset:1px}
 #storePage .sj-tbl-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 0;margin-top:8px}
 #storePage .sj-tbl-chips::-webkit-scrollbar{display:none}
 /* 필터 칩 높이 29px 통일 (모바일 44px 터치 타깃 규칙보다 우선) */
 html body #storePage .sj-tbl-chips .chip,html body #storePage .sj-tbl-chips .chip:hover,html body #storePage .sj-tbl-chips .chip:focus-visible{height:29px !important;min-height:29px !important;padding:0 10.5px !important;font-size:11.3px !important}
 #storePage .sj-tools .archive-tools{margin:8px 0 6px}
-/* 포스터형 HTML 가격표 */
-.sj-tbl-wrap{margin-top:2px;border-top:1px solid #EEF0F3;padding-bottom:112px}
-.sj-tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+/* 포스터형 HTML 가격표 (표 전용 · 사진 없음) */
+.sj-tbl-wrap{margin:10px 0 112px;border:1px solid #E5E7EB;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 12px 26px -22px rgba(17,17,17,.45)}
+.sj-tbl{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
 .sj-tbl th,.sj-tbl td{box-sizing:border-box}
-.sj-tbl th{padding:9px 4px 8px;font-size:10.5px;font-weight:700;color:#9CA3AF;letter-spacing:-.01em;text-align:left;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.sj-tbl thead th{background:#141417;color:#fff;padding:12px 4px 11px;font-size:10.5px;font-weight:700;letter-spacing:-.01em;line-height:1.2;text-align:left;white-space:nowrap;border-bottom:0}
 .sj-tbl th.th-num,.sj-tbl td.sj-tb-num{text-align:right}
 .sj-tbl th.th-cond{text-align:left}
-.sj-tbl td{padding:10px 4px;border-bottom:1px solid #F1F3F6;vertical-align:top;font-size:12px;line-height:1.35;color:#111}
+.sj-tbl td{padding:12px 4px;border-bottom:1px solid #F1F3F6;vertical-align:middle;font-size:12px;line-height:1.35;color:#111}
 .sj-tbl tbody tr:last-child td{border-bottom:0}
 .sj-tbl-5 th:nth-child(1){width:auto}
-.sj-tbl-5 th:nth-child(2){width:52px}
-.sj-tbl-5 th:nth-child(3){width:38px}
-.sj-tbl-5 th:nth-child(4){width:66px}
-.sj-tbl-5 th:nth-child(5){width:60px}
+.sj-tbl-5 th:nth-child(2){width:54px}
+.sj-tbl-5 th:nth-child(3){width:50px}
+.sj-tbl-5 th:nth-child(4){width:74px}
+.sj-tbl-5 th:nth-child(5){width:62px}
 .sj-tbl-5 th,.sj-tbl-5 td{padding-left:3px;padding-right:3px}
 .sj-tbl-5 th:nth-child(3),.sj-tbl-5 td.sj-tb-discc{padding-left:2px;padding-right:2px}
-.sj-tbl-5 th:nth-child(4),.sj-tbl-5 td.sj-tb-pricec{padding-right:5px}
-.sj-tbl-5 th:nth-child(5),.sj-tbl-5 td.sj-tb-condc{padding-left:6px}
-.sj-tbl-5 .sj-tb-was,.sj-tbl-5 .sj-tb-pct{font-size:10.5px}
-.sj-tbl-5 .sj-tb-won{font-size:11px}
-.sj-tbl-5 .sj-tb-fin{font-size:10px}
+.sj-tbl-5 th:nth-child(4),.sj-tbl-5 td.sj-tb-pricec{padding-right:6px}
+.sj-tbl-5 th:nth-child(5),.sj-tbl-5 td.sj-tb-condc{padding-left:7px}
+.sj-tbl-5 .sj-tb-namebtn,.sj-tbl-5 .sj-tb-nameplain{font-size:12px;line-height:1.32}
+.sj-tbl-5 .sj-tb-was{font-size:10.5px}
+.sj-tbl-5 .sj-tb-pct{font-size:10px;padding:3px 5px}
+.sj-tbl-5 .sj-tb-won{font-size:11.5px}
+.sj-tbl-5 .sj-tb-fin{font-size:9.5px}
+.sj-tbl-5 .sj-tb-flbl{font-size:9px}
+.sj-tbl-5 .sj-tb-cond{font-size:10px}
 .sj-tbl-3 th:nth-child(1){width:auto}
-.sj-tbl-3 th:nth-child(2){width:94px}
+.sj-tbl-3 th:nth-child(2){width:100px}
 .sj-tbl-3 th:nth-child(3){width:84px}
 .sj-tb-namec{word-break:keep-all;overflow-wrap:anywhere}
 .sj-tb-namebtn{display:block;width:100%;padding:0;border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;line-height:1.34;letter-spacing:-.02em;color:#111;text-align:left;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere}
@@ -3619,39 +3619,49 @@ html body #storePage .sj-tbl-chips .chip,html body #storePage .sj-tbl-chips .chi
 .sj-tb-row.is-soldout td{background:#FAFBFC}
 .sj-tb-row.is-soldout .sj-tb-namebtn,.sj-tb-row.is-soldout .sj-tb-nameplain{color:#9CA3AF}
 .sj-tb-num{white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.sj-tb-was{font-size:11.5px;font-weight:600;color:#6B7280}
+.sj-tb-was{font-size:11px;font-weight:600;color:#9CA3AF;text-decoration:line-through;text-decoration-thickness:1.2px;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .sj-tb-dash{color:#D1D5DB}
-.sj-tb-pct{font-size:11.5px;font-weight:800;color:#EA580C}
-.sj-tb-pct.is-fin{color:#D97706}
-.sj-tb-won{display:block;font-size:12.5px;font-weight:800;color:#EA580C;letter-spacing:-.02em}
-.sj-tb-fin{display:block;margin-top:2px;font-size:10.5px;font-weight:700;color:#D97706;white-space:normal;word-break:keep-all}
+.sj-tb-pct{display:inline-block;padding:3px 6px;border-radius:999px;background:#FFF1F2;color:#E11D48;font-size:10.5px;font-weight:700;line-height:1.15;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sj-tb-won{display:block;font-size:12.5px;font-weight:800;color:#D9480F;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sj-tb-fin{display:block;margin-top:2px;font-size:10px;font-weight:700;color:#D9480F;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .sj-tb-flbl{display:block;margin-top:1px;font-size:9.5px;font-weight:600;color:#9CA3AF;white-space:normal;word-break:keep-all;line-height:1.3}
-.sj-tb-s{display:block;font-size:11px;font-weight:600;color:#9CA3AF;text-decoration:line-through;text-decoration-thickness:1.2px}
-.sj-tb-fin2{display:block;font-size:12.5px;font-weight:800;color:#EA580C;letter-spacing:-.02em}
+.sj-tb-oldrow{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:2px 4px;white-space:nowrap}
+.sj-tb-s{font-size:10.5px;font-weight:600;color:#9CA3AF;text-decoration:line-through;text-decoration-thickness:1.2px;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.sj-tb-fin2{display:block;font-size:12.5px;font-weight:800;color:#D9480F;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sj-tb-condc{word-break:keep-all;overflow-wrap:anywhere}
 .sj-tb-cond{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:10.5px;font-weight:600;color:#6B7280;line-height:1.4;letter-spacing:-.01em}
+.sj-tb-condw{white-space:nowrap}
 .sj-tb-pricec .tbd{font-size:10.5px;font-weight:700;color:#9CA3AF;white-space:nowrap}
 /* PC(≥561px): 셸이 960px이므로 열 폭·글자 확대 */
 @media (min-width:561px){
-  .sj-tbl th{font-size:11.5px;padding:10px 6px 9px}
-  .sj-tbl td{padding:12px 6px;font-size:12.5px}
+  .sj-tbl thead th{font-size:12px;padding:14px 6px 13px}
+  .sj-tbl td{padding:13px 6px;font-size:12.5px}
   .sj-tbl-5 th:nth-child(2){width:84px}
-  .sj-tbl-5 th:nth-child(3){width:58px}
-  .sj-tbl-5 th:nth-child(4){width:110px}
-  .sj-tbl-5 th:nth-child(5){width:120px}
+  .sj-tbl-5 th:nth-child(3){width:64px}
+  .sj-tbl-5 th:nth-child(4){width:112px}
+  .sj-tbl-5 th:nth-child(5){width:118px}
+  .sj-tbl-5 .sj-tb-namebtn,.sj-tbl-5 .sj-tb-nameplain{font-size:13.5px}
+  .sj-tbl-5 .sj-tb-was{font-size:12.5px}
+  .sj-tbl-5 .sj-tb-pct{font-size:12px;padding:3px 8px}
+  .sj-tbl-5 .sj-tb-won{font-size:14px}
+  .sj-tbl-5 .sj-tb-fin{font-size:11px}
+  .sj-tbl-5 .sj-tb-flbl{font-size:10px}
+  .sj-tbl-5 .sj-tb-cond{font-size:11px;-webkit-line-clamp:2}
   .sj-tbl-3 th:nth-child(2){width:150px}
   .sj-tbl-3 th:nth-child(3){width:180px}
   .sj-tb-namebtn,.sj-tb-nameplain{font-size:14px}
   .sj-tb-won,.sj-tb-fin2{font-size:14.5px}
   .sj-tb-was{font-size:12.5px}
-  .sj-tb-pct{font-size:13px}
+  .sj-tb-pct{font-size:12px;padding:3px 8px}
+  .sj-tb-s{font-size:12.5px}
   .sj-tb-cond{font-size:11.5px;-webkit-line-clamp:2}
   .sj-tb-fin{font-size:11.5px}
+  .sj-tb-flbl{font-size:10.5px}
   .sj-ev-title{font-size:21px}
   .sj-ev-stat b{font-size:21px}
   .sj-ev-stat span{font-size:11px}
   .sj-ev-period{font-size:12.5px}
-  .sj-tbl-wrap{padding-bottom:40px}
+  .sj-tbl-wrap{margin-bottom:40px}
 }
 </style>
 </head>
@@ -4887,7 +4897,7 @@ function resetFiltersForSearch() {
   sortBy = "popular";
   bestCat = "전체";
   sjRegion = "전체"; sjArea = "전체"; sjPrice = "전체";
-  storeSort = "reco"; storeCat = "전체"; storePrice = "전체"; storeTag = "전체"; storeSearch = ""; storeView = "table";
+  storeSort = "reco"; storeCat = "전체"; storePrice = "전체"; storeTag = "전체"; storeSearch = "";
   var ss = $("sortSelect"); if (ss) ss.value = "popular";
   var fs = $("filterSheet"); if (fs) { fs.classList.remove("open"); fs.setAttribute("aria-hidden", "true"); }
   var fc = $("filterCount"); if (fc) { fc.hidden = true; fc.textContent = "0"; }
@@ -7253,8 +7263,8 @@ let sjRegion = "전체", sjArea = "전체", sjPrice = "전체";
 let storeCur = -1, storeReturn = "seongji", storeFocus = "", storePendingQuery = "";
 /* v13 19·20: 매장 상세 필터·정렬 상태 */
 let storeSort = "reco", storeCat = "전체", storePrice = "전체", storeTag = "전체";
-/* SEONGJI-POSTER-TABLE-20261225: 매장 상세 포스터형 가격표 상태 — 품목명 검색어 · 보기 방식(table 기본 | card) */
-let storeSearch = "", storeView = "table";
+/* SEONGJI-POSTER-TABLE-20261225: 매장 상세 포스터형 가격표 상태 — 품목명 검색어 (표 전용 · 카드 보기 없음) */
+let storeSearch = "";
 
 function sjPriceOk(w, key) {
   if (key === "전체") return true;
@@ -7694,7 +7704,7 @@ function showStoreLanding(idx, from, opts) {
   var _f = String(from || "");
   storeReturn = (_f === "detail" || _f === "home" || _f === "browse" || _f === "search") ? _f : "seongji";
   /* v13 19·20: 매장 상세 필터·정렬 초기화 (기본 추천순) */
-  storeSort = "reco"; storeCat = "전체"; storePrice = "전체"; storeTag = "전체"; storeSearch = ""; storeView = "table";
+  storeSort = "reco"; storeCat = "전체"; storePrice = "전체"; storeTag = "전체"; storeSearch = "";
   applyView("store");
   setTopTab("seongji");
   setBottomTab("");
@@ -7762,7 +7772,7 @@ function sjPayHtml(st) {
     + (st.pnote ? '<p class="sj-pnote">' + esc(st.pnote) + '</p>' : '');
 }
 /* ══ v13 피드백 20: 매장 상세 필터 3종 (주종·가격대·취향) + 카운트 / 19: 정렬 3종 ══ */
-/* ══ SEONGJI-POSTER-TABLE-20261225: 성지 매장 상세 — 포스터형 HTML 가격표(표 기본 ↔ 카드 토글) ══
+/* ══ SEONGJI-POSTER-TABLE-20261225: 성지 매장 상세 — 포스터형 HTML 가격표(표 전용 · 사진 없음) ══
    정상가(원가)는 아이템 bf(list)·n·line 텍스트의 '정가/정상가 N원'에서만 읽는다(데이터 원본 무변경).
    할인율 = 정상가→표시가(원가 대비) 우선, 없으면 표시가→체감가(fin) 기준. 품절 행은 자동 할인 미계산. */
 function sjOrigOf(it) {
@@ -7954,7 +7964,9 @@ function sjTblRowHtml(x, wide) {
   const cond = sjTblCond(it, ev, !!wide);
   const lblDup = !!pi.label && (cond.indexOf(pi.label) >= 0 || pi.label.indexOf(cond) >= 0);
   const flblHtml = (pi.effFin != null && pi.label && !lblDup) ? '<span class="sj-tb-flbl">' + esc(pi.label) + '</span>' : '';
-  const condCell = '<td class="sj-tb-condc"><span class="sj-tb-cond"' + (cond ? ' title="' + esc(cond) + '"' : '') + '>' + esc(cond || "-") + '</span></td>';
+  /* 수량·5병·온누리 7% 같은 토큰은 단어 안에서 줄바꿈되지 않게 토큰별 nowrap (토큰 사이 공백에서만 줄바꿈) */
+  const condHtml = cond ? String(cond).split(/\s+/).map((w) => '<span class="sj-tb-condw">' + esc(w) + '</span>').join(" ") : "-";
+  const condCell = '<td class="sj-tb-condc"><span class="sj-tb-cond"' + (cond ? ' title="' + esc(cond) + '"' : '') + '>' + condHtml + '</span></td>';
   let cells;
   if (wide) {
     const orig = sjOrigOf(it);
@@ -7974,7 +7986,13 @@ function sjTblRowHtml(x, wide) {
   } else {
     let priceCell;
     if (!pi.hasP) priceCell = '<span class="tbd">가격 미확인</span>';
-    else if (pi.effFin != null) priceCell = '<s class="sj-tb-s">' + won(it.w) + '원</s><b class="sj-tb-fin2">' + won(pi.effFin) + '원</b>' + flblHtml;
+    else if (pi.effFin != null) {
+      /* SEONGJI-BLACK-TABLE: 3열에도 할인율이 계산되는 행은 분홍 pill 보조 표시 (줄이 좁으면 pill만 다음 줄로) */
+      const rate3 = sjDiscRate(it);
+      const oldHtml = '<s class="sj-tb-s">' + won(it.w) + '원</s>' + (rate3 != null ? '<span class="sj-tb-pct">' + esc(sjPctTxt(rate3)) + '</span>' : '');
+      priceCell = (rate3 != null ? '<span class="sj-tb-oldrow">' + oldHtml + '</span>' : oldHtml)
+        + '<b class="sj-tb-fin2">' + won(pi.effFin) + '원</b>' + flblHtml;
+    }
     else priceCell = '<b class="sj-tb-won">' + won(it.w) + '원</b>';
     cells = '<td class="sj-tb-namec">' + sjTblNameCell(it) + '</td>'
       + '<td class="sj-tb-num sj-tb-pricec">' + priceCell + '</td>'
@@ -7992,7 +8010,7 @@ function sjTableHtml(st, list, stats) {
 }
 function sjStoreResultsHtml(st, list, stats) {
   if (!list.length) return '<div class="empty"><strong>조건에 맞는 품목이 없어요</strong>다른 가격대·검색어로 다시 찾아보세요.</div>';
-  if (storeView === "card") return '<div class="sj-list" id="storeList">' + list.map((x) => sjRowHtml(x.it, x.ev)).join("") + '</div>';
+  /* 표 전용 — 카드 뷰(.sj-list·사진)는 성지 매장 상세에서 쓰지 않는다 */
   return sjTableHtml(st, list, stats || sjStoreTableStats(st));
 }
 function sjUpdateStoreResults(st) {
@@ -8327,12 +8345,11 @@ function renderStorePage() {
     el.innerHTML = top + hero + card + '<div class="empty"><strong>확인된 품목이 없어요</strong>이 매장의 행사·가격은 아직 공개 기록에서 확인되지 않았습니다.</div>';
     return;
   }
-  /* ══ SEONGJI-POSTER-TABLE-20261225: 행사 요약 배너(조건부) + 툴바 + HTML 가격표(기본)/카드(토글) ══ */
+  /* ══ SEONGJI-POSTER-TABLE-20261225: 행사 요약 배너(조건부) + 툴바 + HTML 가격표(표 전용) ══ */
   const stats = sjStoreTableStats(st);
   const priceChips = ["전체"].concat(stats.discN ? ["할인 50%+"] : []).concat(["3만 이하", "3~10만", "10만 이상"]);
   if (priceChips.indexOf(storePrice) < 0) storePrice = "전체";
   storeCat = "전체"; storeTag = "전체"; /* 주종·취향 칩은 새 툴바로 대체(기존 상태 초기화) */
-  if (storeView !== "card") storeView = "table";
   if (storeSort === "discDesc" && !stats.discN) storeSort = "reco";
   if (["reco", "discDesc", "priceAsc", "nameAsc", "priceDesc"].indexOf(storeSort) < 0) storeSort = "reco";
   const list = sjStoreSorted(sjStoreFiltered(st));
@@ -8342,10 +8359,7 @@ function renderStorePage() {
     + '<div class="sj-tools-top">'
     + '<div class="sj-searchbox"><svg class="sj-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>'
     + '<input type="search" id="storeSearch" class="sj-search-inp" placeholder="품목명 검색" aria-label="품목명 검색" autocomplete="off" value="' + esc(storeSearch) + '"></div>'
-    + '<div class="sj-viewtoggle" role="tablist" aria-label="보기 방식">'
-    + '<button type="button" role="tab" class="sj-vt-btn' + (storeView === "table" ? ' active' : '') + '" data-st-view="table" aria-selected="' + (storeView === "table") + '">표 보기</button>'
-    + '<button type="button" role="tab" class="sj-vt-btn' + (storeView === "card" ? ' active' : '') + '" data-st-view="card" aria-selected="' + (storeView === "card") + '">카드</button>'
-    + '</div></div>'
+    + '</div>'
     + '<div class="chips sj-tbl-chips" role="tablist" aria-label="가격대 필터">' + priceChips.map((p) => chip("data-st-price", p, p, storePrice === p)).join("") + '</div>'
     + '<div class="archive-tools"><div class="result-meta" id="storeCount"><b>' + list.length + '건</b> <small>/ 총 ' + all.length + '건</small></div>'
     + '<div class="arch-tool-r"><select class="sort-select" id="storeSortSel" aria-label="매장 품목 정렬">'
@@ -8383,9 +8397,6 @@ function bindSeongji() {
     if (prBtn) { storePrice = prBtn.getAttribute("data-st-price"); sjRerenderStore(); return; }
     const tgBtn = t.closest("[data-st-tag]");
     if (tgBtn) { storeTag = tgBtn.getAttribute("data-st-tag"); sjRerenderStore(); return; }
-    /* SEONGJI-POSTER-TABLE-20261225: 표 보기 ↔ 카드 토글 */
-    const viewBtn = t.closest("[data-st-view]");
-    if (viewBtn) { const v = viewBtn.getAttribute("data-st-view"); if (v === "card" || v === "table") { storeView = v; sjRerenderStore(); } return; }
   });
   /* SEONGJI-POSTER-TABLE-20261225: 품목명 검색 실시간 필터 — 결과 영역만 갱신해 입력 포커스 유지 */
   document.addEventListener("input", (e) => {
