@@ -7958,15 +7958,20 @@ function sjEvPick(st) {
   return pick;
 }
 function sjParkShort(st) {
+  /* DETAIL-FAB-DAILYSHOT-OVERLAP-20261225: '주차 불편' 같은 주관 판정 칩을 만들지 않고
+     stores.json에 적힌 사실(무료/유료/가능/불가/인근 공영주차장)만 표기한다 */
   const pi = sjPlaceInfo(st) || {};
   const raw = String(pi.parking || "").trim() || String(st.pk || "").trim() || String(st.pks || "").trim();
   if (!raw || raw === "미확인") return "미확인";
   if (/무료/.test(raw)) return "무료";
   if (/유료|시간제/.test(raw)) return "유료";
-  if (/불가/.test(raw)) return "불가";
   if (/가능/.test(raw)) return "가능";
-  if (/불편|어려움/.test(raw)) return "불편";
-  return "확인 필요";
+  if (/주차장/.test(raw)) {
+    const lot = raw.match(/(공영|공용)\s*주차장/);
+    return lot ? "인근 " + lot[1] + "주차장" : "인근 주차장";
+  }
+  if (/불가/.test(raw)) return "불가";
+  return "미확인";
 }
 function sjBannerMeta(st, stats) {
   const items = sjStoreItems(st);
@@ -8066,7 +8071,8 @@ function sjBannerLiteHtml(st, m) {
   if (isOn) chips.push('<span class="sj-ev-lite-chip is-key">온누리 ' + esc(rt) + '%</span>');
   else if (isLoc) chips.push('<span class="sj-ev-lite-chip is-key">지역화폐 ' + esc(rt) + '%</span>');
   chips.push('<span class="sj-ev-lite-chip">품목 ' + m.n + '종</span>');
-  chips.push('<span class="sj-ev-lite-chip">주차 ' + esc(m.park) + '</span>');
+  /* DETAIL-FAB-DAILYSHOT-OVERLAP-20261225: 주차 값이 "인근 공영주차장"이면 칩을 그대로("인근 공영주차장"), 아니면 "주차 가능" 형태 */
+  chips.push('<span class="sj-ev-lite-chip">' + esc(/^인근/.test(m.park) ? m.park : "주차 " + m.park) + '</span>');
   if (m.qtyFlag) chips.push('<span class="sj-ev-lite-chip">' + esc(m.qtyFlag) + '</span>');
   return '<section class="sj-ev-lite" aria-label="' + esc(name + " · " + badge + " 가격표 안내") + '">'
     + '<div class="sj-ev-lite-top"><span class="sj-ev-lite-badge">' + esc(badge) + '</span>'

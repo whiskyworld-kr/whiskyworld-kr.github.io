@@ -1338,6 +1338,15 @@ header, .topbar, .app-bar, .detail-head{
     white-space:nowrap !important;
   }
 }
+/* ══ DETAIL-FAB-DAILYSHOT-OVERLAP-20261225: 모바일(<=480px) 데일리샷 배너 세로 스택
+   (상: 혜택 문구 / 하: 코드복사·가입 링크 → 가로 2버튼) + 배너가 우하단 FAB(#deShareBtn·#fabTop)와
+   겹치는 구간에서는 FAB 2개를 숨긴다(html.ds-banner-near, JS가 스크롤마다 판정) ══ */
+@media (max-width:480px){
+  .ds-ref-banner{flex-direction:column !important;align-items:stretch !important;gap:12px !important;padding:14px 16px 15px !important}
+  .ds-ref-actions{flex-direction:row !important;align-items:stretch !important;gap:8px !important;width:100% !important}
+  .ds-ref-copy, .ds-ref-link{flex:1 1 0 !important;min-width:0 !important;min-height:40px !important;padding:10px 12px !important;font-size:12.5px !important;font-weight:800 !important;border-radius:11px !important;text-align:center !important}
+}
+html.ds-banner-near #fabTop, html.ds-banner-near #deShareBtn{display:none !important}
 /* ══ 상세 하단 푸터 — 좌우 대칭 패딩(모바일 20px), padding-bottom만 유지 ══ */
 footer, .legal, .ww-footer{
   padding-bottom:136px !important;
@@ -5302,6 +5311,49 @@ img.ww-img-broken, img[data-broken="1"]{display:none !important;visibility:hidde
       if (el.complete && el.getAttribute('src') && el.naturalWidth === 0) wwHideBrokenImg(el);
     });
   } catch (e) {}
+})();
+</script>
+<script>
+/* DETAIL-FAB-DAILYSHOT-OVERLAP-20261225: 데일리샷 배너(#dsRefBanner)가 우하단 FAB(#deShareBtn·#fabTop)와
+   겹치는 스크롤 구간에서만 html.ds-banner-near 를 켜 FAB 2개를 숨긴다(배너를 벗어나면 자동 복귀).
+   display:none 중에는 FAB rect가 0이 되므로 마지막으로 측정한 고정 위치 rect를 보관해 판정한다. */
+(function () {
+  var banner = document.getElementById('dsRefBanner');
+  var fab = document.getElementById('fabTop');
+  var share = document.getElementById('deShareBtn');
+  if (!banner || (!fab && !share)) return;
+  var els = [fab, share].filter(Boolean);
+  var lastRects = [];
+  var ticking = false;
+  function measureVisible() {
+    var out = [];
+    els.forEach(function (el) {
+      if (getComputedStyle(el).display === 'none') return;
+      var r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) out.push({ l: r.left, t: r.top, r: r.right, b: r.bottom });
+    });
+    if (out.length) lastRects = out;
+    return out;
+  }
+  function check() {
+    ticking = false;
+    var rects = measureVisible();
+    if (!rects.length) rects = lastRects;
+    if (!rects.length) return;
+    var b = banner.getBoundingClientRect();
+    var near = rects.some(function (r) {
+      return b.left < r.r + 6 && b.right > r.l - 6 && b.top < r.b + 6 && b.bottom > r.t - 6;
+    });
+    document.documentElement.classList.toggle('ds-banner-near', near);
+  }
+  function schedule() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', function () {
+    document.documentElement.classList.remove('ds-banner-near');
+    lastRects = [];
+    schedule();
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule); else schedule();
 })();
 </script>
 </body>
