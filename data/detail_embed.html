@@ -5,6 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
+<script>
+/* WW-ADSENSE-ALCOHOL-POLICY-FIX-20261225 — 애드센스 주류 정책 심사 기간 안전모드 플래그.
+   true 동안 아래를 프론트에서 비노출(원본 HTML·데이터·로직은 그대로 보존):
+     · 1번: #dsRefBanner (데일리샷 첫 가입 3,000원 · 초대코드 K78QB 배너)
+     · 5번: '데일리샷 결제 혜택' 블록 (benefitsHtml 의 dsSeller 분기)
+   심사 통과 후 이 값을 false 로 바꾸면 즉시 복원됩니다. */
+window.WW_ADSENSE_SAFE_MODE = true;
+if (window.WW_ADSENSE_SAFE_MODE) {
+  document.documentElement.classList.add('ww-adsense-safe');
+  window.addEventListener('DOMContentLoaded', function () {
+    var b = document.getElementById('dsRefBanner');
+    if (b && b.parentNode) b.parentNode.removeChild(b);
+  });
+}
+</script>
+<style id="wwAdsenseSafeCss">
+/* WW-ADSENSE-ALCOHOL-POLICY-FIX-20261225: 안전모드(html.ww-adsense-safe)에서만 1번 배너 비노출 — 플래그 false 시 규칙 무효 */
+html.ww-adsense-safe #dsRefBanner{display:none !important}
+/* 4번: 만 19세 이상·비판매 한 줄 슬림 고지 (상시 노출) */
+.ww-age-slim{margin:10px 2px 0;padding:8px 11px;border-radius:9px;background:#F7F8F9;border:1px solid #EEF0F3;font-size:11px;line-height:1.5;font-weight:600;letter-spacing:-.01em;color:#4B5563;word-break:keep-all}
+</style>
 <title>위스키월드 — 상품 상세</title>
 <script>(function(){if(navigator.onLine!==false){var l=document.createElement("link");l.rel="stylesheet";l.href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css";document.head.appendChild(l);}})();</script>
 <style>
@@ -1986,7 +2007,7 @@ footer, .legal, .ww-footer{
       <button type="button" class="more-btn" id="moreBtn" aria-expanded="false"><span id="moreBtnTxt"></span><span class="chev">▾</span></button>
     </section>
 
-    <!-- 데일리샷 첫 가입 3,000원 할인 초대 배너 (A안) -->
+    <!-- 데일리샷 첫 가입 3,000원 할인 초대 배너 (A안) — WW-ADSENSE-ALCOHOL-POLICY-FIX-20261225 (1번): 원본 HTML 그대로 보존. WW_ADSENSE_SAFE_MODE=true 동안 CSS(html.ww-adsense-safe #dsRefBanner)와 DOMContentLoaded 제거 스크립트로 프론트 비노출, false 로 바꾸면 즉시 복원 -->
     <div class="ds-ref-banner" id="dsRefBanner">
       <div class="ds-ref-left">
         <div class="ds-ref-badge">DAILYSHOT 혜택</div>
@@ -2951,6 +2972,9 @@ function rowsFor(w) {
 
     /* ═══ v14: 데일리샷 판매 제품(현재 확인 최저가 판매처가 데일리샷) 결제 혜택 7종 — 2026-12-21 대표님 확정·실제 앱 화면 기준 ═══ */
     var dsSeller = /^데일리샷/.test(String(cb.channel || ''));
+    /* WW-ADSENSE-ALCOHOL-POLICY-FIX-20261225 (5번): 애드센스 주류 정책 심사 기간에는 '데일리샷 결제 혜택' 블록(결제수단별 즉시할인·적립 조건)을 프론트에 표시하지 않는다.
+       원본 로직(DS_IC·DS_ROWS·dsBox·dsList·dsNotes)은 바로 아래 if (dsSeller) 블록에 그대로 보존. 플래그 false 시 즉시 복원. */
+    if (dsSeller && window.WW_ADSENSE_SAFE_MODE) return '';
     if (dsSeller) {
       var dsP = (cb.price != null) ? cb.price : null;
       var instantOk = (dsP != null && dsP >= 50000);
@@ -3509,6 +3533,7 @@ function rowsFor(w) {
     if (!cb || cb.price == null) {
       $('#priceSec').innerHTML = '<div class="price-top"><span class="p-label">가격 확인 중</span></div>' +
         '<div class="p-main"><span class="p-num" style="font-size:26px">가격 확인 중</span></div>' +
+        '<p class="ww-age-slim">본 페이지는 만 19세 이상 대상 주류 가격 정보 아카이브이며, 직접 판매·중개하지 않습니다.</p>' +
         '<p class="price-foot">아직 공개 웹에서 확인된 판매 가격이 없습니다. 가격이 확인되는 대로 이 페이지에 반영됩니다.</p>';
       return;
     }
@@ -3579,6 +3604,8 @@ function rowsFor(w) {
     $('#priceSec').innerHTML = priceHead + evidenceHtml + reportHtml +
       (isOnnuriStore(cb.channel) ? '<p class="onnuri-ok">*온누리 적용 가능</p>' : '') +
       benefitsHtml(w) +
+      /* WW-ADSENSE-ALCOHOL-POLICY-FIX-20261225 (4번): 접힌 <details> 안에만 있던 비판매·만 19세 이상 고지를 기본 화면에 한 줄 슬림으로 상시 노출 */
+      '<p class="ww-age-slim">본 페이지는 만 19세 이상 대상 주류 가격 정보 아카이브이며, 직접 판매·중개하지 않습니다.</p>' +
       '<p class="price-foot">' + (reportHtml ? '<b>제보·체감가</b>는 카페 제보·지역화폐 캐시백 반영가로, 메인 최저가(공식 사이트·앱 확인·매장 실측)를 대신하지 않습니다. · ' : '') + (_cbOut ? (_outLabel + ' 상품입니다. 현재 재고·구매 가능 여부는 판매처에서 확인해 주세요. · ') : '') + '가격은 확인일 시점 스냅샷이며 매장 사정·행사 기간·결제 조건·재고에 따라 달라질 수 있습니다.</p>';
   }
 
