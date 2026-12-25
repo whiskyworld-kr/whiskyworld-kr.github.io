@@ -3337,8 +3337,14 @@ function rowsFor(w) {
       '<span class="r5-meta">' + meta + '</span>' +
     '</button>';
   }
+  /* SEONGJI-VISIBLE-7-20261225: 상세 하단 '위스키 성지' 블록은 노출 7곳 매장 카드만 남긴다(비노출 매장 카드 0건 · 남는 카드 2장 미만이면 블록 숨김) */
+  var BB_SJ_VISIBLE_STORES = { "CU 청주복대뚜뚜점": 1, "CU 대곡강산점": 1, "조양마트": 1, "동부마트": 1, "마포글로벌마트": 1, "모닝마트 일산점": 1, "푸르네마트 은평점": 1 };
+  function bbFilterSjPicks(list) {
+    var arr = (list || []).filter(function (x) { return !!(x && BB_SJ_VISIBLE_STORES[String(x.s || '').trim()]); });
+    return arr.length >= 2 ? arr : [];
+  }
   function bbBlocksHtml() {
-    var pk = bbPicks(), marts = pk.marts || [], sj = pk.seongji || [], out = '';
+    var pk = bbPicks(), marts = pk.marts || [], sj = bbFilterSjPicks(pk.seongji || []), out = '';
     if (marts.length) {
       out += '<div class="r5-block" id="martPickBlock">' +
         '<div class="r5-head"><h2>대형마트</h2></div>' +
