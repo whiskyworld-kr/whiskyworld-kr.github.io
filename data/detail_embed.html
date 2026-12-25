@@ -569,6 +569,12 @@ body.v7img-blend .r5-thumb img{mix-blend-mode:multiply}
 .r5-card[data-bb-did] .r5-meta{white-space:normal;line-height:1.35}
 .r5-card[data-bb-did] .r5-meta .bb-m{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .r5-card[data-bb-did] .r5-meta .bb-d{display:block;white-space:nowrap}
+/* SEONGJI-ADD-20261225: r5 레일 맨 끝 '더 보기' 카드 — index 홈 레일 .sj-more-card와 같은 모양 */
+.r5-card.sj-more-card{flex:0 0 136px;width:136px;align-items:center;justify-content:center;gap:7px;padding:14px 10px;border:1.5px dashed #CBD2DB;border-radius:18px;background:#FAFBFD;text-align:center;min-height:236px}
+.r5-card.sj-more-card:active{background:#F1F4F8}
+.r5-card.sj-more-card .sj-more-ic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#111;color:#fff;font-size:20px;font-weight:800;line-height:1}
+.r5-card.sj-more-card b{font-size:15.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;color:var(--text)}
+@media (min-width:1024px){.r5-card.sj-more-card{flex-basis:156px;width:156px;min-height:256px}}
 
 /* ===== v5.1 (2026-12-20): 데일리샷 실제 별점 표기 ===== */
 .ds-row .st-base{color:#E2E8F0}
@@ -3241,7 +3247,7 @@ function rowsFor(w) {
       out.push({ id: w.id, score: score, badge: bits[0], reason: bits.slice(0, 2).join(' · '), price: p.price });
     });
     out.sort(function (a, b) { return (b.score - a.score) || (wwEffPrice(a) - wwEffPrice(b)); });
-    return out.slice(0, 8);
+    return out.slice(0, 10); /* 2026-12-25: 레일 카드 10장 + 더 보기 카드 */
   }
   function v5PopularFallback() {
     var out = LIST.filter(function (w) { return w.current_best && w.current_best.price != null; }).map(function (w) {
@@ -3269,7 +3275,7 @@ function rowsFor(w) {
       if (_rk) seenKeys[_rk] = 1;
       out.push({ id: x.id, badge: x.tag || x.badge || '인기' });
     });
-    return out.slice(0, 8);
+    return out.slice(0, 10); /* 2026-12-25: 레일 카드 10장 + 더 보기 카드 */
   }
   function v5CardHtml(id, badge) {
     var w = BY_ID[id];
@@ -3337,8 +3343,8 @@ function rowsFor(w) {
       '<span class="r5-meta">' + meta + '</span>' +
     '</button>';
   }
-  /* SEONGJI-VISIBLE-7-20261225: 상세 하단 '위스키 성지' 블록은 노출 7곳 매장 카드만 남긴다(비노출 매장 카드 0건 · 남는 카드 2장 미만이면 블록 숨김) */
-  var BB_SJ_VISIBLE_STORES = { "CU 청주복대뚜뚜점": 1, "CU 대곡강산점": 1, "조양마트": 1, "동부마트": 1, "마포글로벌마트": 1, "모닝마트 일산점": 1, "푸르네마트 은평점": 1 };
+  /* SEONGJI-VISIBLE-9-20261225: 상세 하단 '위스키 성지' 블록은 노출 9곳 매장 카드만 남긴다(비노출 매장 카드 0건 · 남는 카드 2장 미만이면 블록 숨김) */
+  var BB_SJ_VISIBLE_STORES = { "CU 청주복대뚜뚜점": 1, "CU 대곡강산점": 1, "조양마트": 1, "동부마트": 1, "마포글로벌마트": 1, "모닝마트 일산점": 1, "푸르네마트 은평점": 1, "GS25 강동으뜸점": 1, "CU 성내센트럴점": 1 };
   function bbFilterSjPicks(list) {
     var arr = (list || []).filter(function (x) { return !!(x && BB_SJ_VISIBLE_STORES[String(x.s || '').trim()]); });
     return arr.length >= 2 ? arr : [];
@@ -3349,17 +3355,21 @@ function rowsFor(w) {
       out += '<div class="r5-block" id="martPickBlock">' +
         '<div class="r5-head"><h2>대형마트</h2></div>' +
         '<p class="r5-sub">코스트코 · 이마트 · 트레이더스 · 롯데마트 행사가 할인율 순</p>' +
-        '<div class="r5-row" id="martPickRow" role="list" aria-label="대형마트 특가 추천">' + marts.map(bbMartCardHtml).join('') + '</div>' +
+        '<div class="r5-row" id="martPickRow" role="list" aria-label="대형마트 특가 추천">' + marts.slice(0, 10).map(bbMartCardHtml).join('') + bbMoreCardHtml('marts', '대형마트') + '</div>' +
       '</div>';
     }
     if (sj.length) {
       out += '<div class="r5-block" id="seongjiPickBlock">' +
         '<div class="r5-head"><h2>위스키 성지</h2></div>' +
         '<p class="r5-sub">온누리 · 지역화폐 적용 성지 특가 인기순</p>' +
-        '<div class="r5-row" id="seongjiPickRow" role="list" aria-label="위스키 성지 특가 추천">' + sj.map(bbSjCardHtml).join('') + '</div>' +
+        '<div class="r5-row" id="seongjiPickRow" role="list" aria-label="위스키 성지 특가 추천">' + sj.slice(0, 10).map(bbSjCardHtml).join('') + bbMoreCardHtml('seongji', '위스키 성지') + '</div>' +
       '</div>';
     }
     return out;
+  }
+  /* SEONGJI-ADD-20261225: r5 레일 맨 끝 '더 보기' 카드 — 클릭 시 상위 창의 해당 뷰(#recommend/#best/#marts/#seongji)로 이동 */
+  function bbMoreCardHtml(view, label) {
+    return '<button type="button" class="r5-card sj-more-card" data-r5-more="' + esc(view) + '" aria-label="' + esc(label) + ' 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b></button>';
   }
   function bbOpenDetail(did) {
     if (!did) return;
@@ -3377,11 +3387,11 @@ function rowsFor(w) {
     el.innerHTML =
       '<div class="r5-block" id="tasteRecBlock">' +
         '<div class="r5-head"><h2>내 위스키 알고리즘</h2></div>' +
-        '<div class="r5-row" id="tasteRecRow" role="list" aria-label="내 위스키 알고리즘 추천">' + taste.map(function (x) { return v5CardHtml(x.id, x.badge); }).join('') + '</div>' +
+        '<div class="r5-row" id="tasteRecRow" role="list" aria-label="내 위스키 알고리즘 추천">' + taste.slice(0, 10).map(function (x) { return v5CardHtml(x.id, x.badge); }).join('') + bbMoreCardHtml('recommend', '내 위스키 알고리즘') + '</div>' +
       '</div>' +
       '<div class="r5-block" id="popularRecBlock">' +
         '<div class="r5-head"><h2>인기상품</h2></div>' +
-        '<div class="r5-row" id="popularRecRow" role="list" aria-label="인기상품 추천">' + pop.map(function (x) { return v5CardHtml(x.id, x.badge); }).join('') + '</div>' +
+        '<div class="r5-row" id="popularRecRow" role="list" aria-label="인기상품 추천">' + pop.slice(0, 10).map(function (x) { return v5CardHtml(x.id, x.badge); }).join('') + bbMoreCardHtml('best', '인기상품') + '</div>' +
       '</div>' +
       bbBlocksHtml();
   }
@@ -4888,6 +4898,14 @@ function rowsFor(w) {
       var t = e.target;
       if (!t || !t.closest) return;
       if (t.closest('#wiwiShareOpen')) { openShareSheet(); return; }
+      var r5more = t.closest('.r5-card.sj-more-card[data-r5-more]');
+      if (r5more) {
+        var mv = r5more.getAttribute('data-r5-more') || '';
+        if (!mv) return;
+        if (window.__WIWI_EMBED__) { wiwiHostPost({ type: 'wiwi-open-view', view: mv }); return; }
+        try { window.location.href = (CONFIG.mainUrl || 'index.html') + '#' + encodeURIComponent(mv); } catch (e) {}
+        return;
+      }
       var r5c = t.closest('.r5-card');
       if (r5c) {
         var bbdid = r5c.getAttribute('data-bb-did');

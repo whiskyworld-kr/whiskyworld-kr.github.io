@@ -1,7 +1,7 @@
 {
  "schema": "ww-ssot/stores/1",
  "ssot_version": "WW-SSOT-20261224/phase1",
- "generated_at": "2026-12-25T18:30:00+09:00",
+ "generated_at": "2026-12-25T22:53:24+09:00",
  "source_commit": "43c217a",
  "primary_key": "id",
  "hide_branch_brands": [
@@ -342,6 +342,14 @@
      "s": 1,
      "l": "압구정·강남",
      "r0": "서울"
+    },
+    {
+     "n": "강동",
+     "r": "서울",
+     "c": 30,
+     "s": 2,
+     "l": "강동·성내동",
+     "r0": "서울"
     }
    ]
   },
@@ -358,8 +366,8 @@
   ]
  },
  "counts": {
-  "stores_total": 136,
-  "seongji": 55,
+  "stores_total": 138,
+  "seongji": 57,
   "detail": 14,
   "brand": 67,
   "coords": 129,
@@ -421,7 +429,9 @@
    "incheon_wamate_cheongna",
    "seoul_galleria_apgujeong_vinno494",
    "daejeon_oak_n_malt",
-   "daegu_seveneleven_geukdong_star"
+   "daegu_seveneleven_geukdong_star",
+   "seoul_gs25_gangdong_eotteum",
+   "seoul_cu_seongnae_central"
   ],
   "detail": [
    "starbottle-olympic",
@@ -5272,6 +5282,100 @@
     "r0": "대구",
     "sb": "대구"
    }
+  },
+  {
+   "id": "seoul_gs25_gangdong_eotteum",
+   "brand": "GS25",
+   "name": "GS25 강동으뜸점",
+   "hide_branch": false,
+   "region": "서울",
+   "address": "서울 강동구 양재대로 1335 (성내동 429-3)",
+   "phone": null,
+   "hours": null,
+   "parking": null,
+   "lat": null,
+   "lng": null,
+   "channel_group": "cvs",
+   "source": "seongji",
+   "area": "강동",
+   "type": "편의점",
+   "seongji": {
+    "i": "seoul_gs25_gangdong_eotteum",
+    "n": "GS25 강동으뜸점",
+    "r": "서울",
+    "a": "강동",
+    "al": "강동·성내동",
+    "t": "편의점",
+    "ev": [
+     {
+      "t": "12월 위스키행사 — 위스키 17종",
+      "p": "2026-12-25 확인 (사용자 캡처 기준)",
+      "g": "12월 위스키행사",
+      "c": "GS25 강동으뜸점(서울 강동구 양재대로 1335 (성내동 429-3)) · 2026-12-25 확인(사용자 캡처 텍스트 변환·제보 참고가) · 네이버 PAY(머니/포인트) QR 결제로 위스키 17종 20% 현장할인 · GS25 점포 현장 결제 한정 1회 1개 단품 적용 · 네이버페이 삼성페이 방식, 네이버페이머니카드(실물 페이카드) 결제 시 적용 불가 · 포인트, 할인쿠폰 사용 및 모바일상품권, 현금 등 타 결제수단 복합결제 시 행사 적용 제외 · 정상가·행사가·최종 체감가 순 표기",
+      "it": null
+     }
+    ],
+    "dc": 17,
+    "tc": 17,
+    "ad": "서울 강동구 양재대로 1335 (성내동 429-3)",
+    "pk": null,
+    "pks": null,
+    "lat": null,
+    "lng": null,
+    "t0": "편의점",
+    "sjc": 1,
+    "r0": "서울",
+    "sb": "강동",
+    "mapUrl": "https://naver.me/G4d2ON9W"
+   },
+   "map_url": "https://naver.me/G4d2ON9W"
+  },
+  {
+   "id": "seoul_cu_seongnae_central",
+   "brand": "CU",
+   "name": "CU 성내센트럴점",
+   "hide_branch": false,
+   "region": "서울",
+   "address": "서울 강동구 양재대로101길 41 (성내동)",
+   "phone": null,
+   "hours": null,
+   "parking": null,
+   "lat": null,
+   "lng": null,
+   "channel_group": "cvs",
+   "source": "seongji",
+   "area": "강동",
+   "type": "편의점",
+   "seongji": {
+    "i": "seoul_cu_seongnae_central",
+    "n": "CU 성내센트럴점",
+    "r": "서울",
+    "a": "강동",
+    "al": "강동·성내동",
+    "t": "편의점",
+    "ev": [
+     {
+      "t": "12월 위스키행사 — 위스키 13종",
+      "p": "2026-12-25 확인 (사용자 캡처 기준)",
+      "g": "12월 위스키행사",
+      "c": "CU 성내센트럴점(서울 강동구 양재대로101길 41 (성내동)) · 2026-12-25 확인(사용자 캡처 텍스트 변환·제보 참고가) · N-Pay 결제 시 20% 할인 (20,000원 한도) · CU-PAY 카드/머니/계좌 결제 시 10~20% 할인 · 매가·행사가·최종 체감가 순 표기 · 닛카 요이치 싱글몰트 700ML(가격 미표기)은 등록 보류",
+      "it": null
+     }
+    ],
+    "dc": 13,
+    "tc": 13,
+    "ad": "서울 강동구 양재대로101길 41 (성내동)",
+    "pk": null,
+    "pks": null,
+    "lat": null,
+    "lng": null,
+    "t0": "편의점",
+    "sjc": 1,
+    "r0": "서울",
+    "sb": "강동",
+    "mapUrl": "https://naver.me/GprwpZ4A"
+   },
+   "map_url": "https://naver.me/GprwpZ4A"
   }
  ],
  "coords": [
