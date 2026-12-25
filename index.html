@@ -4732,29 +4732,26 @@ function pCard(it, rank, withGrp) {
     ? '<img src="' + imgSrc + '" alt="' + esc(it.name) + '" loading="lazy" decoding="async" />'
     : '<svg class="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5h4v3.2c0 .7.3 1.4.9 1.9l1 1c.7.6 1.1 1.5 1.1 2.5V19a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 19v-6.9c0-1 .4-1.9 1.1-2.5l1-1c.6-.5.9-1.2.9-1.9V3.5z"/></svg>';
   const b = cardBadgeForCard(it);
-  /* 2026-12-23 (Mong-i 376 LAYOUT-PRICE-Y): 할인·일반·미확인 카드 모두 가격 슬롯(44px)+혜택 슬롯(24px) 고정 — 가격 기준선 정렬 */
+  /* 2026-12-25 (LIST-CARD-BADGES-TO-DETAIL-ONLY): 목록 카드에서는 상태·조건·확인일 배지 행(p-tags·혜택 배지·판매처 혜택 배지)을 제거 —
+     카드에는 가격 + 병 사진(용량 배지) + 대표 판매처 · N곳 + 상품명만. 배지·확인일은 상세페이지에서만 노출(데이터 무변경).
+     2026-12-23 (Mong-i 376 LAYOUT-PRICE-Y): 가격 슬롯(44px)+혜택 슬롯(24px) 고정은 유지(빈 슬롯) — 가격 기준선 정렬 */
   const priceHtml = it.price == null
     ? '<div class="p-price"><span class="p-now tbd">가격 확인 중</span></div><div class="p-benefit"></div>'
     : (it.orig
       ? '<div class="p-price p-bn-price"><del class="p-orig">' + won(it.orig) + '원</del><span class="p-bnow"><em>최대혜택가</em><b class="p-now">' + won(it.price) + '원</b></span></div>'
-        + '<div class="p-benefit"><span class="p-btag' + btagClass(it.btag || "할인") + '">' + esc((it.btag || "할인") + (it.bpct ? " " + it.bpct + "%" : "")) + '</span></div>'
+        + '<div class="p-benefit"></div>'
       : '<div class="p-price"><span class="p-now">' + won(it.price) + '원</span></div><div class="p-benefit"></div>');
-  const tags = cardTags(it).map((t) => '<span class="tag' + (t.hot ? ' hot' : '') + '">' + esc(t.t) + '</span>').join('');
   /* v12 피드백 9: 01 → 1 · 1~3위 주황(#EA580C) · 4위 이후 블랙/그레이 · 10번 시안 화이트 스퀘어 10% 축소 */
   const rankBadge = (rank && rank > 0 && rank <= 10) ? '<span class="rank-badge' + (rank <= 3 ? ' top' : (rank <= 5 ? ' mid' : '')) + '" aria-hidden="true">' + String(rank) + '</span>' : '';
-  const periodHtml = periodBadgeHtml(it);
-  const _prFresh = parsePeriodRange(it.priceNote || it.period || "");
-  const freshHtml = freshBadgeHtml(it.date, { soldOut: !!it.soldOut, eventEnded: !!(_prFresh && _prFresh.ended) });
   const priceHtmlFinal = priceHtml;
   const volLabel = it.volLabel || (it.vol ? (it.vol >= 1000 ? (it.vol / 1000) + 'L' : it.vol + 'ml') : '');
   const volBadge = (hasImg && volLabel) ? '<span class="p-vol" aria-label="용량 ' + volLabel + '">' + volLabel + '</span>' : '';
   const ribbon = (hasImg && RIBBON_IDS[String(it.id)]) ? '<span class="p-ribbon" aria-label="역대 최저"><span>역대</span><span>최저</span></span>' : '';
   return '<article class="p-card" data-id="' + it.id + '" role="button" tabindex="0" aria-label="' + esc(it.name) + ' ' + (it.price != null ? won(it.price) + '원' : '가격 확인 중') + ' · 상세 보기">'
     + '<div class="p-thumb">' + rankBadge + thumb + (b ? '<span class="p-badge' + (b.set ? ' set' : (b.stale ? ' stale' : '')) + '">' + (b.set ? SET_GLASS_SVG : '') + b.t + '</span>' : '') + ribbon + volBadge + '</div>'
-    + '<div class="p-seller" style="color:' + sellerColor(wwSellerLabel(it)) + '">' + esc(wwSellerLabel(it)) + martBadgesItemHtml(it) + (withGrp && it._grpN > 1 ? ' <span class="p-multi">· ' + it._grpN + '곳</span>' : '') + '</div>'
+    + '<div class="p-seller" style="color:' + sellerColor(wwSellerLabel(it)) + '">' + esc(wwSellerLabel(it)) + (withGrp && it._grpN > 1 ? ' <span class="p-multi">· ' + it._grpN + '곳</span>' : '') + '</div>'
     + '<div class="p-name">' + esc(it.name) + '</div>'
     + priceHtmlFinal
-    + '<div class="p-tags">' + freshHtml + periodHtml + tags + '</div>'
     + '</article>';
 }
 
@@ -7582,31 +7579,20 @@ function sjCardHtml(st, i, it, ev, opts) {
     : '<svg class="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5h4v3.2c0 .7.3 1.4.9 1.9l1 1c.7.6 1.1 1.5 1.1 2.5V19a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 19v-6.9c0-1 .4-1.9 1.1-2.5l1-1c.6-.5.9-1.2.9-1.9V3.5z"/></svg>';
   const vol = sjVolText(it.v);
   const volBadge = vol ? '<span class="p-vol" aria-label="용량 ' + vol + '">' + vol + '</span>' : '';
-  /* v19.2: 배지(.sj-bdg)와 같은 혜택을 이벤트 알약(ev.g)으로 중복 표기하지 않는다 (공백·숫자·% 무시 비교) */
-  const _sjBnN = (it.bf || []).map((b) => sjBadgeText(b)).map((t) => String(t || "").replace(/[\s%0-9.,]+/g, "")).filter(Boolean);
-  const _sjEgTxt = String((ev && ev.g) || "");
-  const _sjEgN = _sjEgTxt.replace(/[\s%0-9.,]+/g, "");
-  const _sjTagDup = !_sjEgN || _sjBnN.some((t) => t === _sjEgN || t.indexOf(_sjEgN) >= 0 || _sjEgN.indexOf(t) >= 0);
-  const tag = (ev && ev.g && !_sjTagDup) ? '<span class="tag hot">' + esc(ev.g) + '</span>' : '';
   const hasP = it.w != null;
   const pi = sjPayInfo(it);
   const fin = pi.fin != null && it.w != null && pi.fin < it.w;
-  const _bfs = it.bf || [];
-  const _hasOn = pi.hasOn || _bfs.some((b) => b.c === "onnuri" || /온누리/.test(b.t || "")) || (ev && /온누리/.test(String(ev.g || "")));
-  const _hasLocal = _bfs.some((b) => b.c === "local" || /지역화폐|서울페이|동백전|대전사랑|청주페이|평택카드/.test(b.t || "")) || (ev && /지역화폐|평택카드/.test(String(ev.g || "")));
-  const _finLabel = fin ? (pi.fl || "") : ""; /* AUDIT3 C: 실제 할인명 라벨 */
+  /* 2026-12-25 (LIST-CARD-BADGES-TO-DETAIL-ONLY): 배지 행(.sj-row-badges)·조건 문구(.sj-cond)·확인일(.p-tags)·체감가 라벨 제거 —
+     카드에는 가격 + 병 사진(용량 배지) + 판매처(매장) + 상품명만. 배지·조건·확인일은 상세페이지에서만 노출(데이터 무변경) */
   const priceHtml = !hasP
     ? '<div class="p-price"><span class="p-now tbd">가격 미확인</span></div>'
-    : '<div class="p-price">' + (fin ? '<s class="p-orig">' + won(it.w) + '원</s><span class="p-now' + ' fin' + '">' + won(pi.fin) + '원</span>' + (_finLabel ? '<span class="p-finlbl ' + (_hasOn && !/^(지역화폐|N페이|이음|페이백)/.test(_finLabel) ? 'onnuri' : 'local') + '">' + esc(_finLabel) + '</span>' : '') : '<span class="p-now">' + won(it.w) + '원</span>') + '</div>';
+    : '<div class="p-price">' + (fin ? '<s class="p-orig">' + won(it.w) + '원</s><span class="p-now' + ' fin' + '">' + won(pi.fin) + '원</span>' : '<span class="p-now">' + won(it.w) + '원</span>') + '</div>';
   const attr = did ? ' role="button" tabindex="0" data-did="' + esc(did) + '"' : '';
   return '<article class="sj-card' + (did ? '' : ' no-link') + '"' + attr + ' aria-label="' + esc(it.p) + (hasP ? ' ' + won(fin ? pi.fin : it.w) + '원' : '') + (did ? ' · 상세 보기' : '') + '">'
     + '<div class="p-thumb">' + thumb + volBadge + '</div>'
     + '<div class="p-seller">' + esc(opts.seller || sjStoreShort(st)) + '</div>'
     + '<div class="p-name">' + esc(it.p) + '</div>'
     + priceHtml
-    + sjBadgesHtml(it)
-    + (it.n && !fin ? '<p class="sj-cond">' + esc(it.n) + '</p>' : '')
-    + '<div class="p-tags">' + sjFreshBadgeHtml(it, ev) + tag + '</div>'
     + '</article>';
 }
 
@@ -9146,27 +9132,20 @@ function martCondOf(it, mart) {
 function martCardHtml(it, rank) {
   var pid = it.pid || "";
   var img = (typeof BOTTLES !== "undefined" && BOTTLES[pid]) ? BOTTLES[pid] : ((typeof GEM_SET_IMG !== "undefined" && GEM_SET_IMG[pid]) ? GEM_SET_IMG[pid] : "");
-  var badge = it.badge || "";
-  var bcls = MART_BADGE_CLS[badge] || "etc";
-  var cat = it.cat || "";
-  var catHtml = (cat && cat !== badge) ? '<span class="mrt-cat">' + esc(cat) + '</span>' : "";
   var origHtml = (it.orig && it.orig > it.price) ? '<s>' + won(it.orig) + '원</s>' : "";
   var unit = (it.price != null && it.vol) ? Math.round(it.price / it.vol * 100) : null;
   var unitHtml = unit ? '<span class="mrt-punit">100ml당 ' + won(unit) + '원</span>' : "";
-  var cond = martCondOf(it, martCur);
-  var condHtml = cond ? '<div class="mrt-cond">' + esc(cond) + '</div>' : "";
   var did = (typeof DETAIL_IDS !== "undefined" && DETAIL_IDS[pid]) ? DETAIL_IDS[pid] : pid;
   var rankCls = "mrt-rank" + (rank <= 3 ? " top" : "");
   var thumb = img ? '<img src="' + img + '" alt="' + esc(it.name) + '" loading="lazy" />' : MART_PH_SVG;
+  /* 2026-12-25 (LIST-CARD-BADGES-TO-DETAIL-ONLY): 배지 행(.mrt-tags)·조건(.mrt-cond)·확인일(.dt) 제거 — 판매처(매장)·상품명·스펙·가격만 노출 */
   return '<article class="mrt-card" role="button" tabindex="0" data-mrt-pid="' + esc(pid) + '" data-mrt-did="' + esc(did) + '" aria-label="' + esc(it.name) + ' 상세 보기">'
     + '<div class="mrt-thumb">' + thumb + '<span class="' + rankCls + '">' + rank + '</span></div>'
     + '<div class="mrt-body">'
-    + '<div class="mrt-tags">' + (badge ? '<span class="mrt-bdg ' + bcls + '">' + esc(badge) + '</span>' : '') + catHtml + '</div>'
     + '<div class="mrt-name">' + esc(it.name) + '</div>'
     + '<div class="mrt-spec">' + esc(it.spec || "") + '</div>'
     + '<div class="mrt-price"><div class="mrt-pmain">' + origHtml + '<b>' + won(it.price) + '원</b></div>' + unitHtml + '</div>'
-    + condHtml
-    + '<div class="mrt-foot2"><span class="st">' + esc(it.store || "") + '</span><span class="dot"></span><span class="dt">' + esc(it.date || "") + ' 확인</span></div>'
+    + '<div class="mrt-foot2"><span class="st">' + esc(it.store || "") + '</span></div>'
     + '</div></article>';
 }
 function martSorted(list) {
@@ -9348,22 +9327,17 @@ function martHubDeals() {
 }
 function martHubDealHtml(x) {
   var it = x.it, pid = it.pid || "";
-  var key = MART_HUB_KEY[it.channel] || "etc";
   var img = (typeof BOTTLES !== "undefined" && BOTTLES[pid]) ? BOTTLES[pid] : "";
   var did = (typeof DETAIL_IDS !== "undefined" && DETAIL_IDS[pid]) ? DETAIL_IDS[pid] : pid;
   var unit = (it.vol && it.price != null) ? Math.round(it.price / it.vol * 100) : null;
-  var badge = it.badge || "행사가";
-  var bcls = (badge === "최저가") ? " best" : "";
-  var cond = it.bcond || "";
+  /* 2026-12-25 (LIST-CARD-BADGES-TO-DETAIL-ONLY): 배지 행(.mh-ptags)·조건(.mh-pcond)·확인일 제거 — 판매처(매장)·상품명·스펙·가격만 노출 */
   return '<article class="mh-pcard" role="button" tabindex="0" data-hub-did="' + esc(did) + '" aria-label="' + esc(it.name) + ' 상세 보기">'
     + '<div class="mh-pthumb"><img src="' + img + '" alt="' + esc(it.name) + '" decoding="async" /></div>'
     + '<div class="mh-pbody">'
-    + '<div class="mh-ptags"><span class="mh-mbdg ' + key + '">' + esc(it.channel) + '</span><span class="mh-dbdg' + bcls + '">' + esc(badge) + '</span>' + (x.pct ? '<span class="mh-pct">-' + x.pct + '%</span>' : '') + '</div>'
     + '<div class="mh-pname">' + esc(it.name) + '</div>'
     + '<div class="mh-pspec">' + esc(it.spec || "") + '</div>'
     + '<div class="mh-pprice"><div class="mh-pm"><s>' + won(it.orig) + '원</s><b>' + won(it.price) + '원</b></div>' + (unit ? '<span class="mh-punit">100ml당 ' + won(unit) + '원</span>' : '') + '</div>'
-    + (cond ? '<div class="mh-pcond">' + esc(cond) + '</div>' : '')
-    + '<div class="mh-pfoot"><span class="st">' + esc(it.store || "") + '</span><span class="dot"></span><span class="dt">' + esc(it.date || "") + ' 확인</span></div>'
+    + '<div class="mh-pfoot"><span class="st">' + esc(it.store || "") + '</span></div>'
     + '</div></article>';
 }
 function renderMartsHub() {
@@ -9551,23 +9525,18 @@ function liquorHubDeals() {
 }
 function liquorHubDealHtml(x) {
   var it = x.it, pid = it.pid || "";
-  var key = LIQUOR_META[x.shop].key;
   var img = (typeof BOTTLES !== "undefined" && BOTTLES[pid]) ? BOTTLES[pid] : "";
   var did = (typeof DETAIL_IDS !== "undefined" && DETAIL_IDS[pid]) ? DETAIL_IDS[pid] : pid;
   var unit = (it.vol && it.price != null) ? Math.round(it.price / it.vol * 100) : null;
-  var badge = it.badge || "행사가";
-  var bcls = (badge === "최저가") ? " best" : (badge === "픽업가" ? " pick" : "");
-  var cond = liqShortCond(it);
   var origHtml = (it.orig && it.orig > it.price) ? '<s>' + won(it.orig) + '원</s>' : "";
+  /* 2026-12-25 (LIST-CARD-BADGES-TO-DETAIL-ONLY): 배지 행(.mh-ptags)·조건(.mh-pcond)·확인일 제거 — 판매처(매장)·상품명·스펙·가격만 노출 */
   return '<article class="mh-pcard" role="button" tabindex="0" data-hub-did="' + esc(did) + '" aria-label="' + esc(it.name) + ' 상세 보기">'
     + '<div class="mh-pthumb"><img src="' + img + '" alt="' + esc(it.name) + '" decoding="async" /></div>'
     + '<div class="mh-pbody">'
-    + '<div class="mh-ptags"><span class="mh-mbdg ' + key + '">' + esc(x.shop) + '</span><span class="mh-dbdg' + bcls + '">' + esc(badge) + '</span>' + (x.pct ? '<span class="mh-pct">-' + x.pct + '%</span>' : '') + '</div>'
     + '<div class="mh-pname">' + esc(it.name) + '</div>'
     + '<div class="mh-pspec">' + esc(it.spec || "") + '</div>'
     + '<div class="mh-pprice"><div class="mh-pm">' + origHtml + '<b>' + won(it.price) + '원</b></div>' + (unit ? '<span class="mh-punit">100ml당 ' + won(unit) + '원</span>' : '') + '</div>'
-    + (cond ? '<div class="mh-pcond">' + esc(cond) + '</div>' : '')
-    + '<div class="mh-pfoot"><span class="st">' + esc(liqNormStore(it.store)) + '</span><span class="dot"></span><span class="dt">' + esc(it.date || "") + ' 확인</span></div>'
+    + '<div class="mh-pfoot"><span class="st">' + esc(liqNormStore(it.store)) + '</span></div>'
     + '</div></article>';
 }
 function renderLiquorsHub() {
@@ -9627,27 +9596,20 @@ function liqSorted(list) {
 function liqCardHtml(it, rank) {
   var pid = it.pid || "";
   var img = (typeof BOTTLES !== "undefined" && BOTTLES[pid]) ? BOTTLES[pid] : ((typeof GEM_SET_IMG !== "undefined" && GEM_SET_IMG[pid]) ? GEM_SET_IMG[pid] : "");
-  var badge = it.badge || "";
-  var bcls = LIQUOR_BADGE_CLS[badge] || "etc";
-  var cat = it.cat || "";
-  var catHtml = (cat && cat !== badge) ? '<span class="mrt-cat">' + esc(cat) + '</span>' : "";
   var origHtml = (it.orig && it.orig > it.price) ? '<s>' + won(it.orig) + '원</s>' : "";
   var unit = (it.price != null && it.vol) ? Math.round(it.price / it.vol * 100) : null;
   var unitHtml = unit ? '<span class="mrt-punit">100ml당 ' + won(unit) + '원</span>' : "";
-  var cond = liqShortCond(it);
-  var condHtml = cond ? '<div class="mrt-cond">' + esc(cond) + '</div>' : "";
   var did = (typeof DETAIL_IDS !== "undefined" && DETAIL_IDS[pid]) ? DETAIL_IDS[pid] : pid;
   var rankCls = "mrt-rank" + (rank <= 3 ? " top" : "");
   var thumb = img ? '<img src="' + img + '" alt="' + esc(it.name) + '" loading="lazy" />' : LIQUOR_PH_SVG;
+  /* 2026-12-25 (LIST-CARD-BADGES-TO-DETAIL-ONLY): 배지 행(.mrt-tags)·조건(.mrt-cond)·확인일(.dt) 제거 — 판매처(매장)·상품명·스펙·가격만 노출 */
   return '<article class="mrt-card" role="button" tabindex="0" data-liq-did="' + esc(did) + '" aria-label="' + esc(it.name) + ' 상세 보기">'
     + '<div class="mrt-thumb">' + thumb + '<span class="' + rankCls + '">' + rank + '</span></div>'
     + '<div class="mrt-body">'
-    + '<div class="mrt-tags">' + (badge ? '<span class="mrt-bdg ' + bcls + '">' + esc(badge) + '</span>' : '') + catHtml + '</div>'
     + '<div class="mrt-name">' + esc(it.name) + '</div>'
     + '<div class="mrt-spec">' + esc(it.spec || "") + '</div>'
     + '<div class="mrt-price"><div class="mrt-pmain">' + origHtml + '<b>' + won(it.price) + '원</b></div>' + unitHtml + '</div>'
-    + condHtml
-    + '<div class="mrt-foot2"><span class="st">' + esc(liqNormStore(it.store) || "") + '</span><span class="dot"></span><span class="dt">' + esc(it.date || "") + ' 확인</span></div>'
+    + '<div class="mrt-foot2"><span class="st">' + esc(liqNormStore(it.store) || "") + '</span></div>'
     + '</div></article>';
 }
 function renderLiquorPage() {
