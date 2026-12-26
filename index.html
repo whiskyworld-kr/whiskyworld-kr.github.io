@@ -10607,7 +10607,7 @@ initSubviews();
   function syncFabs(){
     var sub = document.querySelector('.subview.open, .subview[aria-hidden="false"]');
     var subY = sub ? (sub.scrollTop || 0) : 0;
-    var show = (window.scrollY || document.documentElement.scrollTop || 0) > 80 || subY > 80 || /seongji-store=|#seongji/.test(location.hash || '');
+    var show = (window.scrollY || document.documentElement.scrollTop || 0) > 80 || subY > 80 || /seongji-store=|#seongji|#store=|#mart=|#liquor=/.test(location.hash || '');
     var f = document.getElementById('fabTop');
     var s = document.getElementById('shareSiteBtn');
     if(f){ f.classList.toggle('show', show); }
