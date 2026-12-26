@@ -4775,7 +4775,7 @@ function pCard(it, rank, withGrp) {
   const discBadge = discBadgeHtml(it.orig, it.price);
   const priceHtml = it.price == null
     ? '<div class="p-price"><span class="p-now tbd">가격 확인 중</span></div><div class="p-benefit"></div>'
-    : (it.orig
+    : (it.orig && it.orig > it.price
       ? '<div class="p-price p-bn-price"><del class="p-orig">' + won(it.orig) + '원</del><span class="p-bnow"><em>최대혜택가</em><b class="p-now">' + won(it.price) + '원</b></span></div>'
         + '<div class="p-benefit">' + discBadge + '</div>'
       : '<div class="p-price"><span class="p-now">' + won(it.price) + '원</span></div><div class="p-benefit"></div>');
@@ -5278,7 +5278,7 @@ function isSunkCard(it) {
   return /^(품절|단종|오픈예정)/.test(String((it && it.badge) || ""));
 }
 function bestSorted() {
-  return ITEMS.slice().sort((a, b) => {
+  const sorted = ITEMS.slice().sort((a, b) => {
     const ae = isSunkCard(a), be = isSunkCard(b);
     if (ae !== be) return ae ? 1 : -1;
     const ap = a.price == null, bp = b.price == null;
@@ -5288,6 +5288,21 @@ function bestSorted() {
     if (!!a.chance !== !!b.chance) return a.chance ? -1 : 1;
     return b.date.localeCompare(a.date) || a.id - b.id;
   });
+  /* WW-FIX-HOME-POPULAR-PRICE-MISMATCH-20261226: pid별 최저가 행으로 대표 통일(상세 최저가와 일치), 중복 pid 제거 */
+  const cheapest = {};
+  ITEMS.forEach((i) => {
+    if (!i.pid || i.price == null || i.isSet || isSunkCard(i)) return;
+    if (!cheapest[i.pid] || i.price < cheapest[i.pid].price) cheapest[i.pid] = i;
+  });
+  const seen = new Set(); const out = [];
+  sorted.forEach((i) => {
+    if (i.pid && cheapest[i.pid]) {
+      if (seen.has(i.pid)) return;
+      seen.add(i.pid);
+      out.push(Object.assign({}, cheapest[i.pid], { best: i.best, chance: i.chance }));
+    } else out.push(i);
+  });
+  return out;
 }
 function renderBestPage() {
   const grid = $("bestGrid");
