@@ -1821,7 +1821,7 @@ details.nd-more .nd-body{padding:0 13px 4px}
 details.nd-more .nd-body p{margin:0 0 8px;font-size:12.5px;line-height:1.65;color:#4B5563;word-break:keep-all}
 .nd-src{margin:0;padding:0 13px 12px;font-size:11px;color:#9CA3AF;font-weight:600}
 /* #4 연말 선물 추천 안내 */
-body:not(.view-cat) #giftSection .sec-head .sh-l::after{content:"5만~30만 원대 · 대형마트·데일리샷 잔세트·기프트";display:block;margin-top:3px;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:-.01em}
+body:not(.view-cat) #giftSection .sec-head .sh-l::after{content:"5만~30만 원대 · 대형마트·리쿼샵 잔세트·기프트";display:block;margin-top:3px;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:-.01em}
 /* 몽이 14-1: 홈 「연말 선물 추천」 부제목 고아 텍스트 — 성지·마트·리쿼샵·조회 탭에서는 절대 표시하지 않는다 */
 body.view-cat #giftSection .sec-head .sh-l::after{content:none!important;display:none!important}
 
@@ -4417,7 +4417,7 @@ const CATS = [
 /* 2026-12-20 효원님 지시: 브랜디·꼬냑 카테고리 추가 — 15종 데이터셋에 품목이 없어 준비 중 안내만 표시(가짜 데이터 금지) */
 const COMING_SOON_CATS = ["브랜디/꼬냑"].filter((c) => !ITEMS.some((i) => i.cat === c)); /* v9: 수집된 품목이 있으면 준비 중 해제 */
 /* v12 피드백 6: 판매처 필터 B안 — 1단 7개 + 대형마트 2단(코스트코·트레이더스·이마트·롯데마트) */
-const CHANNELS = ["전체", "데일리샷", "대형마트", "주류샵", "재래시장", "기타"];
+const CHANNELS = ["전체", "대형마트", "주류샵", "재래시장", "기타"]; /* WW-HIDE-DAILYSHOT-20261226 */
 const CHANNEL_SUBS = ["전체", "코스트코", "트레이더스", "이마트", "롯데마트"];
 function sellerGroupOf(it) {
   const ch = it.channel || "", s = it.seller || "", st = it.store || "";
@@ -4837,7 +4837,7 @@ function renderCompare() {
   }).join("");
 }
 
-/* ── v19(#4): 연말 선물 추천 재구성 — 1천만 원 이상 제외 · 대형마트·데일리샷 잔세트·기프트 패키지(5만~30만 원대) 우선 ── */
+/* ── v19(#4): 연말 선물 추천 재구성 — 1천만 원 이상 제외 · 대형마트·리쿼샵 잔세트·기프트 패키지(5만~30만 원대) 우선 ── */
 function giftPackOf(it) { return !!(it && (it.isSet || /세트|기프트|패키지|전용잔/.test(String(it.name || "")))); }
 function giftScore(it) {
   const g = sellerGroupOf(it || {});
@@ -6379,7 +6379,7 @@ EVENTS = EVENTS.filter(function (ev) { return !ev.ended; });
 const SEC_LIST_META = {
   chance: { title: "주요 특가 확인", sub: "확인된 특가 전체 · 100ml당 단가 순" },
   set: { title: "전용잔 기획세트", sub: "잔세트·전용잔 패키지 전체" },
-  gift: { title: "연말 선물 추천", sub: "대형마트·데일리샷 잔세트·기프트 패키지 중심 (5만~30만 원대)" },
+  gift: { title: "연말 선물 추천", sub: "대형마트·리쿼샵 잔세트·기프트 패키지 중심 (5만~30만 원대)" },
   daily: { title: "10만 원 이하 데일리", sub: "매일 한 잔 가성비 전체" }
 };
 let secListKey = "chance";
