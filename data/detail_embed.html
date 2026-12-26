@@ -2041,7 +2041,6 @@ footer, .legal, .ww-footer{
       <span class="cta-k">최저가</span>
       <span class="cta-p" id="ctaPrice"></span>
     </div>
-    <button type="button" class="cta-wish" id="wiwiWishBtn" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3l-1.2-1.1C6.4 15.2 3.5 12.5 3.5 9.2 3.5 6.5 5.6 4.5 8.2 4.5c1.5 0 2.9.7 3.8 1.8.9-1.1 2.3-1.8 3.8-1.8 2.6 0 4.7 2 4.7 4.7 0 3.3-2.9 6-7.3 10l-1.2 1.1z"/></svg></button>
     <a class="cta-btn" id="ctaBtn" target="_blank" rel="noopener noreferrer">
       <span>구매처 바로가기</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
@@ -3528,6 +3527,8 @@ function rowsFor(w) {
     var nameEl = $('#topName');
     if (nameEl) nameEl.innerHTML = '<p class="w-en">' + esc(w.name_en) + '</p>' +
       '<div class="w-name-row"><h1 class="w-name">' + esc(wwDisplayTitle(w)) + '</h1>' +
+      /* WW-FIX-DETAIL-BOTTOM-NAV-DEFAULT-20261226: 하단 비활성 구매 바(#cta) 제거로 찜(♡) 버튼을 제품명 옆(공유 버튼 왼쪽)으로 이동 — 동일 id(#wiwiWishBtn) 유지, 클릭 위임 */
+      '<button type="button" class="w-share-btn w-wish-btn" id="wiwiWishBtn" aria-label="찜하기" aria-pressed="false" title="찜하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3l-1.2-1.1C6.4 15.2 3.5 12.5 3.5 9.2 3.5 6.5 5.6 4.5 8.2 4.5c1.5 0 2.9.7 3.8 1.8.9-1.1 2.3-1.8 3.8-1.8 2.6 0 4.7 2 4.7 4.7 0 3.3-2.9 6-7.3 10l-1.2 1.1z"/></svg></button>' +
       '<button type="button" class="w-share-btn" id="wiwiShareOpen" aria-label="공유하기" title="공유하기">' + SHARE_SVG + '</button></div>' +
       appealHtml(w);
     frame.className = 'photo-frame';
@@ -5096,8 +5097,10 @@ function rowsFor(w) {
     var scp = document.getElementById('shareCopy'); if (scp) scp.addEventListener('click', doShareCopy);
     var sn = document.getElementById('shareNative'); if (sn) sn.addEventListener('click', doShareNative);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeShareSheet(); });
-    var wb = document.getElementById('wiwiWishBtn');
-    if (wb) wb.addEventListener('click', function () {
+    /* WW-FIX-DETAIL-BOTTOM-NAV-DEFAULT-20261226: 찜 버튼은 제품명 옆 동적 렌더(#wiwiWishBtn) → 클릭 위임 처리 */
+    document.addEventListener('click', function (ev) {
+      var wb = ev.target && ev.target.closest ? ev.target.closest('#wiwiWishBtn') : null;
+      if (!wb) return;
       wishOn = !wishOn; syncWishBtn();
       wiwiHostPost({ type: 'wiwi-wish-toggle', id: state.id, on: wishOn });
       toast(wishOn ? '찜 목록에 담았습니다' : '찜을 해제했습니다');
@@ -5349,5 +5352,18 @@ img.ww-img-broken, img[data-broken="1"]{display:none !important;visibility:hidde
 </script>
 
 <script id="ww-ptr-js">(function(){var y0=null;document.addEventListener('touchstart',function(e){y0=e.touches[0].clientY;},{passive:true});document.addEventListener('touchmove',function(e){if(y0==null)return;var dy=e.touches[0].clientY-y0;var top=(window.scrollY||document.documentElement.scrollTop||0)<=0;if(top&&dy>90){y0=null;try{parent.location.reload();}catch(_){location.reload();}}},{passive:true});document.addEventListener('touchend',function(){y0=null;},{passive:true});})();</script>
+<style id="wwDetailBottomNavStyle">
+/* WW-FIX-DETAIL-BOTTOM-NAV-DEFAULT-20261226: 상세 하단 비활성 구매 바(#cta) 기본 미노출 — 부모 하단 4탭(홈·카테고리·검색·찜)으로 통일.
+   · #cta 숨김 + 그와 중복되던 하단 예약 여백(body 74px·.app 190px) 제거
+   · 상세 내 우측 FAB(#fabTop·#deShareBtn)는 #cta 높이만큼 띄우던 bottom 값을 하단으로 내림
+   · 찜(♡) 버튼은 제품명 옆(.w-wish-btn)으로 이동 — 활성 상태 색상 추가 */
+#cta{display:none !important}
+body{padding-bottom:0 !important}
+.app{padding-bottom:8px !important}
+#fabTop{bottom:calc(16px + env(safe-area-inset-bottom, 0px)) !important}
+#deShareBtn{bottom:calc(68px + env(safe-area-inset-bottom, 0px)) !important}
+.w-wish-btn.on{color:var(--accent) !important}
+.w-wish-btn.on svg{fill:currentColor}
+</style>
 </body>
 </html>
