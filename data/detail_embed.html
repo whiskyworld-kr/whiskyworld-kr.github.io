@@ -2689,7 +2689,7 @@ function rowsFor(w) {
       } else if (rRecent !== pRecent) {
         rBetter = rRecent;
       } else {
-        rBetter = (rp < pp) || (rp === pp && rd > pd) || (rp === pp && rd === pd && String(r.source_type || '') === 'A' && String(prev.source_type || '') !== 'A');
+        rBetter = (rd > pd) || (rd === pd && rp < pp) || (rd === pd && rp === pp && String(r.source_type || '') === 'A' && String(prev.source_type || '') !== 'A'); /* FINAL-QA P1-08: 동일 판매처 최신 확인가 우선 */
       }
       if (rBetter) {
         var pidx = _deduped.indexOf(prev);
@@ -2742,6 +2742,7 @@ function rowsFor(w) {
     if (!isFullDateStr(r.date)) return true;
     return daysSince(r.date) > FRESH_WINDOW;
   }
+  function wwPriceTier(r) { if (!isStalePriceRow(r)) return 0; if (!isPastKindRow(r) && isFullDateStr(r.date) && daysSince(r.date) <= TOP_WINDOW) return 1; return 2; }
   function effectiveBestRow(w) {
     /* SYNC-002: 최근 120일(TOP_WINDOW) 내 유효 sale 행을 먼저 비교 — 오래된 과거 기록이 '현재 확인 최저가'로 올라오지 않게.
        WW-AZ-AUDIT-FIX-20261226 F-02: 활성(30일 내·일 단위 확인일·과거 시세 아님) 행을 먼저 비교하고, 없으면 120일(과거 시세 제외) → 전체 → current_best 순으로 폴백 */
@@ -3553,8 +3554,7 @@ function rowsFor(w) {
     }
     img.addEventListener('load', function () { done(true); }, { once: true });
     img.addEventListener('error', function () { done(false); }, { once: true });
-    if (!p.url) { done(false); return; }
-    img.src = p.url;
+    img.src = p.url || ('./img/bottles/' + w.id + '.webp');
     if (img.complete) done(img.naturalWidth > 0);
 
   }
@@ -4142,8 +4142,8 @@ function rowsFor(w) {
     });
     /* WW-FULL-QA-20261226 P1-2: 헤더(effectiveBestRow, 30일 내 활성 풀)와 TOP5 기준 통일 — 과거 참고가(30일 초과 등)는 활성 행 뒤로 */
     cand.sort(generalSort
-      ? function (a, b) { return ((isStalePriceRow(a) ? 1 : 0) - (isStalePriceRow(b) ? 1 : 0)) || ((wwRowGeneralPrice(a) || huge()) - (wwRowGeneralPrice(b) || huge())) || (parseDate(b.date) - parseDate(a.date)); }
-      : function (a, b) { return ((isStalePriceRow(a) ? 1 : 0) - (isStalePriceRow(b) ? 1 : 0)) || ((a.price == null ? huge() : a.price) - (b.price == null ? huge() : b.price)) || (parseDate(b.date) - parseDate(a.date)); });
+      ? function (a, b) { return (wwPriceTier(a) - wwPriceTier(b)) || ((wwRowGeneralPrice(a) || huge()) - (wwRowGeneralPrice(b) || huge())) || (parseDate(b.date) - parseDate(a.date)); }
+      : function (a, b) { return (wwPriceTier(a) - wwPriceTier(b)) || ((a.price == null ? huge() : a.price) - (b.price == null ? huge() : b.price)) || (parseDate(b.date) - parseDate(a.date)); });
     for (var i = 0; i < cand.length; i++) {
       var k = brandKeyOf(cand[i]);
       if (usedSeller[k]) continue;
@@ -4277,12 +4277,12 @@ function rowsFor(w) {
     if (state.topSort === 'price') {
       /* SORT-001: 낮은 가격순 = 화면에 크게 보이는 표시가(r.price/체감가) 오름차순 — 메인 #browse와 기준 통일 */
       groups.sort(function (a, b) {
-        return ((isStalePriceRow(a.rows[0]) ? 1 : 0) - (isStalePriceRow(b.rows[0]) ? 1 : 0)) || ((a.price == null ? huge() : a.price) - (b.price == null ? huge() : b.price)) || (parseDate(b.date) - parseDate(a.date)) || ((a.gprice == null ? huge() : a.gprice) - (b.gprice == null ? huge() : b.gprice));
+        return (wwPriceTier(a.rows[0]) - wwPriceTier(b.rows[0])) || ((a.price == null ? huge() : a.price) - (b.price == null ? huge() : b.price)) || (parseDate(b.date) - parseDate(a.date)) || ((a.gprice == null ? huge() : a.gprice) - (b.gprice == null ? huge() : b.gprice));
       });
     } else if (state.topSort === 'general') {
       /* 일반가순(조건 제외) = LINK-003 일반 최저가(조건 없는 확인가) 기준 */
       groups.sort(function (a, b) {
-        return ((isStalePriceRow(a.rows[0]) ? 1 : 0) - (isStalePriceRow(b.rows[0]) ? 1 : 0)) || ((a.gprice == null ? huge() : a.gprice) - (b.gprice == null ? huge() : b.gprice)) || ((a.price == null ? huge() : a.price) - (b.price == null ? huge() : b.price)) || (parseDate(b.date) - parseDate(a.date));
+        return (wwPriceTier(a.rows[0]) - wwPriceTier(b.rows[0])) || ((a.gprice == null ? huge() : a.gprice) - (b.gprice == null ? huge() : b.gprice)) || ((a.price == null ? huge() : a.price) - (b.price == null ? huge() : b.price)) || (parseDate(b.date) - parseDate(a.date));
       });
     } else if (state.topSort === 'nearby') {
       groups.sort(function (a, b) {
@@ -4503,7 +4503,7 @@ function rowsFor(w) {
     /* WW-DETAIL-CLEANUP-20261225: 판매처 행 정리 — 확인일 줄(신선도 배지 '참고가'·확인 날짜)과 출처 배지(앱 확인 등) 비노출.
        행에는 순위 + 판매처명 + 가격만 남긴다(원본 데이터·판매처 필터·'이 매장' 강조·거리 표시는 그대로). */
     /* P1-2: 과거 참고가 행은 라벨+확인일 표시(헤더 최저가와 혼동 방지) */
-    var subLine = isStalePriceRow(rep) ? '<div class="srow-sub" style="font-size:11px;color:#9CA3AF;font-weight:600">과거 참고가 · ' + esc(fmtConfirmDate(rep.date)) + ' 확인</div>' : '';
+    var subLine = isStalePriceRow(rep) ? '<div class="srow-sub" style="font-size:11px;color:#9CA3AF;font-weight:600">과거 참고가 · ' + esc(fmtConfirmDate(rep.date)) + '</div>' : '';
     html += '<div class="srow-main">' +
       '<div class="srow-l1">' + (repIsFS ? '<span class="from-flag">이 매장</span>' : '') + sellerLinkHtml(rep) + martBadgeHtml(rep) + distHtml + '</div>' +
       subLine +
