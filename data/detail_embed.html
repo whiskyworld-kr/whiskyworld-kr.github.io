@@ -2344,7 +2344,8 @@ footer, .legal, .ww-footer{
   }
   function freshBadgeHtml(dateStr, opts) {
     var f = freshInfo(dateStr, opts);
-    if (!f) return '';
+    /* WW-FIX-SINGLE-PRICE-CONSISTENCY-20261226: 텍스트가 비는 배지(오늘 확인 등)는 빈 알약으로 그리지 않는다 */
+    if (!f || !f.label) return '';
     return '<span class="fresh-lbl f-' + f.k + '" title="' + f.tip + '">' + f.label + '</span>';
   }
   /* ══ FEAT-002: 가격 판정 근거 — 최근 120일·최소 5건 유효 이력. 면세·품절·행사종료·용량 불일치 제외 ══ */
@@ -2923,6 +2924,18 @@ function rowsFor(w) {
       .replace(/\s*·\s*$/g, '')
       .replace(/\s+/g, ' ').trim();
   }
+  /* WW-FIX-SINGLE-PRICE-CONSISTENCY-20261226: 행사 안내 고객용 한 줄 요약 — 내부 원천 로그(카페 글번호·닉네임·사진 장수·촬영일·앱 캡처) 제거 */
+  function wwCleanHint(s) {
+    s = String(s || '').trim();
+    if (!s) return '';
+    s = s.replace(/카페\s*\d+\s*\([^)]*\)/g, ' ');
+    s = s.replace(/\(?\s*(?:매대|가격표|진열대|매장|현장|앱)?\s*(?:·\s*(?:매대|가격표|진열대|매장))?\s*(?:사진|캡처)\s*\d*\s*장?\s*(?:\([^)]*\))?/g, ' ');
+    s = s.replace(/\(?\s*(?:촬영일|촬영)[^)]*\)?/g, ' ');
+    s = s.replace(/\(\s*\d{1,2}\/\d{1,2}(?:\s+\d{1,2}:\d{2})?\s*\)/g, ' ');
+    s = s.replace(/\(\s*\d{6,}\s*\)/g, ' ');
+    s = s.replace(/[\s·|,\-—]+$/, '').replace(/^[\s·|,\-—]+/, '').replace(/\s{2,}/g, ' ').trim();
+    return s;
+  }
   function isPeriodText(p) {
     var s = String(p || '');
     return /(?:~|∼)\s*\d{1,2}\/\d{1,2}/.test(s) || /\d{1,2}\/\d{1,2}\s*(?:~|∼|-)\s*\d{1,2}\/\d{1,2}/.test(s) || /\d{2,4}\.\d{1,2}\.\d{1,2}\s*~/.test(s) || /\d{4}-\d{2}-\d{2}\s*~/.test(s) || /^~\s*\d{1,2}\/\d{1,2}/.test(s) || /\d{1,2}\/\d{1,2}\s*까지/.test(s);
@@ -3052,8 +3065,13 @@ function rowsFor(w) {
       var martHint = [];
       var mSrc = [cleanInspectText(cb.benefitCond || ''), cleanInspectText(cb.note || '')].filter(Boolean).join(' · ');
       mSrc.split(/\s+·\s+/).forEach(function (s) {
-        s = String(s).trim();
-        if (s && /포인트|카드|잔세트|전용잔|각인|다다익선|2개 이상|2병 이상|3병|묶음|할인|적립|쿠폰/.test(s) && martHint.indexOf(s) < 0) martHint.push(s);
+        /* WW-FIX-SINGLE-PRICE-CONSISTENCY-20261226: 내부 원천 로그를 걸러낸 고객용 한 줄 요약만 남긴다 */
+        s = wwCleanHint(String(s).trim());
+        if (!s) return;
+        if (!/포인트|카드|잔세트|전용잔|각인|다다익선|2개 이상|2병 이상|3병|묶음|할인|적립|쿠폰|글라스|잔\s?동봉|선물세트/.test(s)) return;
+        if (martHint.indexOf(s) >= 0) return;
+        for (var hi = 0; hi < martHint.length; hi++) { if (martHint[hi].indexOf(s) >= 0) return; }
+        martHint.push(s);
       });
       martHint = martHint.slice(0, 4);
       if (!martHint.length) return '';
@@ -3644,12 +3662,15 @@ function rowsFor(w) {
        — 상단은 '현재 확인 최저가' 금액만, 판매처·확인일은 TOP 5 1위 행(및 판매처 아코디언)에만 표시 */
     /* LINK-003: 2단(연한 주황 박스) 제보·체감가 — 제보가가 더 낮아도 메인 최저가를 덮지 않는다 */
     var reportHtml = '';
+    var unifiedHtml = '';
     var rb = w._reportBest;
     if (rb && rb.price != null) {
       var rfin = wwEffPrice(rb);
       var rbase = (rb.origPrice != null && rb.origPrice > rfin) ? rb.origPrice : rb.price;
       var rsp = sellerParts(rb);
       var rseller = wwStripMartBranch(((rsp.brand || String(rb.channel || '')) + (rsp.branch ? ' ' + rsp.branch : '')).trim());
+      /* WW-FIX-SINGLE-PRICE-CONSISTENCY-20261226: 헤더는 기본가와 체감 최저가를 한 줄 단일 기준으로 명확히 표기 */
+      unifiedHtml = '<p class="p-unify" style="margin:8px 0 2px;font-size:13px;font-weight:700;color:#374151;line-height:1.45">기본 <b style="color:#111827">' + num(cb.price) + '원</b> · 체감 최저 <b style="color:#C2410C">' + num(rfin) + '원</b>(' + esc(rseller) + ')</p>';
       var rcond = String(rb.benefitCond || rb.bcond || '').trim();
       if (!rcond) { var _np = String(rb.note || '').split(' · '); rcond = _np.length > 1 ? _np[0] : String(rb.note || ''); }
       rcond = wwStripMartBranch(rcond);
@@ -3679,7 +3700,12 @@ function rowsFor(w) {
     /* WW-DETAIL-NOTICE-2LINE-20261225: 회색 안내(스냅샷 문구) 삭제 후 남는 안내만 조합 */
     var footLead = (reportHtml ? '<b>제보·체감가</b>는 카페 제보·지역화폐 캐시백 반영가로, 메인 최저가(공식 사이트·앱 확인·)를 대신하지 않습니다.' : '') +
       (_cbOut ? ((reportHtml ? ' · ' : '') + _outLabel + ' 상품입니다. 현재 재고·구매 가능 여부는 판매처에서 확인해 주세요.') : '');
-    $('#priceSec').innerHTML = priceHead + evidenceHtml + reportHtml +
+    var _priceHeadOut = priceHead;
+    if (unifiedHtml) {
+      var _jbtn = '<button type="button" class="p-seller-jump"';
+      _priceHeadOut = (priceHead.indexOf(_jbtn) >= 0) ? priceHead.replace(_jbtn, unifiedHtml + _jbtn) : (priceHead + unifiedHtml);
+    }
+    $('#priceSec').innerHTML = _priceHeadOut + evidenceHtml + reportHtml +
       (isOnnuriStore(cb.channel) ? '<p class="onnuri-ok">*온누리 적용 가능</p>' : '') +
       benefitsHtml(w) +
       /* WW-ADSENSE-ALCOHOL-POLICY-FIX-20261225 (4번): 접힌 <details> 안에만 있던 비판매·만 19세 이상 고지를 기본 화면에 한 줄 슬림으로 상시 노출 */
@@ -4256,7 +4282,10 @@ function rowsFor(w) {
       /* 같은 가격 묶어보기 ON: 같은 가격은 1행으로 묶고, 외 N곳 펼침 없이 가장 인기 있는 판매처 1개만 노출 */
       var byPrice = {};
       pool.forEach(function (r) {
-        var pk = r.price != null ? ('p' + r.price) : ('k' + r._key);
+        /* WW-FIX-SINGLE-PRICE-CONSISTENCY-20261226: 체감가(온누리 등)가 있어 표시가가 더 낮은 매장은 같은 가격 묶음에 숨기지 않고 단독 노출 */
+        var _eff = (typeof wwEffPrice === 'function') ? wwEffPrice(r) : null;
+        var _hasEff = (r.price != null && _eff != null && _eff < r.price);
+        var pk = _hasEff ? ('e' + r._key) : (r.price != null ? ('p' + r.price) : ('k' + r._key));
         if (!byPrice[pk]) { byPrice[pk] = { key: pk, price: r.price, rows: [] }; groups.push(byPrice[pk]); }
         byPrice[pk].rows.push(r);
       });
@@ -4399,6 +4428,7 @@ function rowsFor(w) {
     var b = sourceBadgeOf(r);
     /* UI-REMOVE-CAFE-REPORT-BADGE-20261225: '카페 제보' 배지 칩은 화면에서만 제거 — 출처 분류(wwSourceType)·외부 링크 차단 규칙·데이터는 그대로 */
     if (b.k === 'community') return '';
+    if (!b.label) return ''; /* WW-FIX-SINGLE-PRICE-CONSISTENCY-20261226: 텍스트 없으면 빈 연주황 알약 배지 렌더 금지 */
     return '<span class="src-badge sb-' + b.k + (cls ? ' ' + cls : '') + '" title="' + esc(b.label + ' — ' + b.note) + '">' + esc(b.label) + '</span>';
   }
   function wwExternalAllowed(r) { var t = wwSourceType(r); return t === 'official' || t === 'app'; }
@@ -4506,6 +4536,9 @@ function rowsFor(w) {
        행에는 순위 + 판매처명 + 가격만 남긴다(원본 데이터·판매처 필터·'이 매장' 강조·거리 표시는 그대로). */
     /* P1-2: 과거 참고가 행은 라벨+확인일 표시(헤더 최저가와 혼동 방지) */
     var subLine = isStalePriceRow(rep) ? '<div class="srow-sub" style="font-size:11px;color:#9CA3AF;font-weight:600">과거 참고가 · ' + esc(fmtConfirmDate(rep.date)) + '</div>' : '';
+    /* WW-FIX-SINGLE-PRICE-CONSISTENCY-20261226: 체감가(현장 혜택 반영) 행은 표시가 옆에 체감가를 한 줄로 병기 */
+    var _effRep = (rep.price != null && typeof wwEffPrice === 'function') ? wwEffPrice(rep) : null;
+    if (_effRep != null && _effRep < rep.price) subLine += '<div class="srow-sub" style="font-size:11px;color:#C2410C;font-weight:700">체감 ' + won(_effRep) + '</div>';
     html += '<div class="srow-main">' +
       '<div class="srow-l1">' + (repIsFS ? '<span class="from-flag">이 매장</span>' : '') + sellerLinkHtml(rep) + martBadgeHtml(rep) + distHtml + '</div>' +
       subLine +
