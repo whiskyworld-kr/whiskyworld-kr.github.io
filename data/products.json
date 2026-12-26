@@ -8,7 +8,7 @@
  "id_rule": "1병·1용량 = 1 고유 ID. detail_id는 index.html DETAIL_IDS[pid]로 상세 레코드(wiwi-data)와 연결.",
  "counts": {
   "products": 992,
-  "from_wiwi": 949,
+  "from_wiwi": 951,
   "in_bottles": 963,
   "with_detail_id": 943,
   "vol_missing": 26,
@@ -58,7 +58,7 @@
   "세븐일레븐"
  ],
  "wiwi_deals": [],
- "wiwi_whisky_count": 922,
+ "wiwi_whisky_count": 951,
  "index_orders": {
   "bottles": [
    "ardbeg-smoketrails",
@@ -2841,7 +2841,9 @@
    "boutique-y-bowmore-17",
    "paul-john-bold",
    "james-eadie-2015-laphroaig-10",
-   "russells-reserve-13-barrel-proof-2025"
+   "russells-reserve-13-barrel-proof-2025",
+   "glendronach-ode-to-the-embers",
+   "glendronach-ode-to-the-valley"
   ],
   "region_by_pid": [
    "glenallachie-10-cs",
@@ -93771,12 +93773,85 @@
    "aliases": [],
    "in_bottles": true,
    "detail_id": null,
-   "detail_channel_count": null,
+   "detail_channel_count": 1,
    "region_label": null,
    "sources": [
-    "bottles"
+    "bottles",
+    "wiwi"
    ],
-   "detail": null
+   "detail": {
+    "no": 973,
+    "id": "glendronach-ode-to-the-valley",
+    "name_ko": "글렌드로낙 오드 투 더 밸리",
+    "name_en": "Glendronach Ode to the Valley",
+    "photo": {
+     "thumb": "./img/bottles/glendronach-ode-to-the-valley.webp",
+     "main": "./img/bottles/glendronach-ode-to-the-valley.webp",
+     "url": "./img/bottles/glendronach-ode-to-the-valley.webp"
+    },
+    "coverage": {
+     "2026": "확인(1건)"
+    },
+    "observed_low": {
+     "date": "2026-12-25",
+     "year": 2026,
+     "price": 89800,
+     "channel": "트레이더스 의정부점",
+     "kind": "의정부점 매장 가격표 — 89,800원",
+     "product": "더 글렌드로낙 오드 투 더 밸리 700ml",
+     "source": "위스키 코냑 클럽 카페 · 12/25 09:01 정기 시세",
+     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/984589",
+     "verified_at": "2026-12-25",
+     "note": "트레이더스 의정부점 · 2026-12-25 확인 · 의정부점 매장 가격표 — 89,800원 · 700ml · 100ml당 12,829원 · 카페 984589 · 카페 984589(12-24 23:14 윤 감독 사진 2번째) — 의정부점 가격표 '더 글렌드로낙 오드 투 더 밸리 700ml 89,800원'(100ml당 12,829원). · 직전 대비: 신규 — 오드 투 더 밸리 첫 확인.",
+     "storeScope": "branch",
+     "vol": 700
+    },
+    "observed_high": {
+     "date": "2026-12-25",
+     "year": 2026,
+     "price": 89800,
+     "channel": "트레이더스 의정부점",
+     "kind": "의정부점 매장 가격표 — 89,800원",
+     "product": "더 글렌드로낙 오드 투 더 밸리 700ml",
+     "source": "위스키 코냑 클럽 카페 · 12/25 09:01 정기 시세",
+     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/984589",
+     "verified_at": "2026-12-25",
+     "note": "트레이더스 의정부점 · 2026-12-25 확인 · 의정부점 매장 가격표 — 89,800원 · 700ml · 100ml당 12,829원 · 카페 984589 · 카페 984589(12-24 23:14 윤 감독 사진 2번째) — 의정부점 가격표 '더 글렌드로낙 오드 투 더 밸리 700ml 89,800원'(100ml당 12,829원). · 직전 대비: 신규 — 오드 투 더 밸리 첫 확인.",
+     "storeScope": "branch",
+     "vol": 700
+    },
+    "current_best": {
+     "date": "2026-12-25",
+     "year": 2026,
+     "price": 89800,
+     "channel": "트레이더스 의정부점",
+     "kind": "의정부점 매장 가격표 — 89,800원",
+     "product": "더 글렌드로낙 오드 투 더 밸리 700ml",
+     "source": "위스키 코냑 클럽 카페 · 12/25 09:01 정기 시세",
+     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/984589",
+     "verified_at": "2026-12-25",
+     "note": "트레이더스 의정부점 · 2026-12-25 확인 · 의정부점 매장 가격표 — 89,800원 · 700ml · 100ml당 12,829원 · 카페 984589 · 카페 984589(12-24 23:14 윤 감독 사진 2번째) — 의정부점 가격표 '더 글렌드로낙 오드 투 더 밸리 700ml 89,800원'(100ml당 12,829원). · 직전 대비: 신규 — 오드 투 더 밸리 첫 확인.",
+     "storeScope": "branch",
+     "vol": 700
+    },
+    "judgment": "",
+    "judgment_detail": "",
+    "missing_years": [
+     "2024",
+     "2025"
+    ],
+    "region": "하이랜드",
+    "type": "싱글몰트 스카치 위스키",
+    "abv": "도수 미표기",
+    "abv_detail": "",
+    "abv_source": "",
+    "beginner": "",
+    "enthusiast": "",
+    "deals": {},
+    "country": "스코틀랜드",
+    "vol": 700,
+    "detail_added_by": "WW-AZ-AUDIT-FIX-20261226"
+   }
   },
   {
    "id": "glendronach-ode-to-the-embers",
@@ -93790,12 +93865,85 @@
    "aliases": [],
    "in_bottles": true,
    "detail_id": null,
-   "detail_channel_count": null,
+   "detail_channel_count": 1,
    "region_label": null,
    "sources": [
-    "bottles"
+    "bottles",
+    "wiwi"
    ],
-   "detail": null
+   "detail": {
+    "no": 972,
+    "id": "glendronach-ode-to-the-embers",
+    "name_ko": "글렌드로낙 오드 투 더 엠버스",
+    "name_en": "Glendronach Ode to the Embers",
+    "photo": {
+     "thumb": "./img/bottles/glendronach-ode-to-the-embers.webp",
+     "main": "./img/bottles/glendronach-ode-to-the-embers.webp",
+     "url": "./img/bottles/glendronach-ode-to-the-embers.webp"
+    },
+    "coverage": {
+     "2026": "확인(1건)"
+    },
+    "observed_low": {
+     "date": "2026-12-25",
+     "year": 2026,
+     "price": 99800,
+     "channel": "트레이더스 의정부점",
+     "kind": "의정부점 매장 가격표 — 99,800원",
+     "product": "더 글렌드로낙 오드 투 더 엠버스 700ml",
+     "source": "위스키 코냑 클럽 카페 · 12/25 09:01 정기 시세",
+     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/984589",
+     "verified_at": "2026-12-25",
+     "note": "트레이더스 의정부점 · 2026-12-25 확인 · 의정부점 매장 가격표 — 99,800원 · 700ml · 100ml당 14,257원 · 카페 984589 · 카페 984589(12-24 23:14 윤 감독 사진 2번째) — 의정부점 가격표 '더 글렌드로낙 오드 투 더 엠버스 700ml 99,800원'(100ml당 14,257원). · 직전 대비: 신규 — 오드 투 더 엠버스 첫 확인.",
+     "storeScope": "branch",
+     "vol": 700
+    },
+    "observed_high": {
+     "date": "2026-12-25",
+     "year": 2026,
+     "price": 99800,
+     "channel": "트레이더스 의정부점",
+     "kind": "의정부점 매장 가격표 — 99,800원",
+     "product": "더 글렌드로낙 오드 투 더 엠버스 700ml",
+     "source": "위스키 코냑 클럽 카페 · 12/25 09:01 정기 시세",
+     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/984589",
+     "verified_at": "2026-12-25",
+     "note": "트레이더스 의정부점 · 2026-12-25 확인 · 의정부점 매장 가격표 — 99,800원 · 700ml · 100ml당 14,257원 · 카페 984589 · 카페 984589(12-24 23:14 윤 감독 사진 2번째) — 의정부점 가격표 '더 글렌드로낙 오드 투 더 엠버스 700ml 99,800원'(100ml당 14,257원). · 직전 대비: 신규 — 오드 투 더 엠버스 첫 확인.",
+     "storeScope": "branch",
+     "vol": 700
+    },
+    "current_best": {
+     "date": "2026-12-25",
+     "year": 2026,
+     "price": 99800,
+     "channel": "트레이더스 의정부점",
+     "kind": "의정부점 매장 가격표 — 99,800원",
+     "product": "더 글렌드로낙 오드 투 더 엠버스 700ml",
+     "source": "위스키 코냑 클럽 카페 · 12/25 09:01 정기 시세",
+     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/984589",
+     "verified_at": "2026-12-25",
+     "note": "트레이더스 의정부점 · 2026-12-25 확인 · 의정부점 매장 가격표 — 99,800원 · 700ml · 100ml당 14,257원 · 카페 984589 · 카페 984589(12-24 23:14 윤 감독 사진 2번째) — 의정부점 가격표 '더 글렌드로낙 오드 투 더 엠버스 700ml 99,800원'(100ml당 14,257원). · 직전 대비: 신규 — 오드 투 더 엠버스 첫 확인.",
+     "storeScope": "branch",
+     "vol": 700
+    },
+    "judgment": "",
+    "judgment_detail": "",
+    "missing_years": [
+     "2024",
+     "2025"
+    ],
+    "region": "하이랜드",
+    "type": "싱글몰트 스카치 위스키",
+    "abv": "도수 미표기",
+    "abv_detail": "",
+    "abv_source": "",
+    "beginner": "",
+    "enthusiast": "",
+    "deals": {},
+    "country": "스코틀랜드",
+    "vol": 700,
+    "detail_added_by": "WW-AZ-AUDIT-FIX-20261226"
+   }
   },
   {
    "id": "benromach-unpeated-12",
