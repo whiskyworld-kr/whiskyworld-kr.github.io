@@ -42,7 +42,7 @@ window.WW_ADSENSE_SAFE_MODE = true;
   } catch (e) {}
 })();
 </script>
-<style id="wwSplashGate">html:not(.ww-splash-on) #wwSplash{display:none!important}</style>
+<style id="wwSplashGate">html:not(.ww-splash-on) #wwSplash{display:none!important}body.view-store .sj-row,body.view-store .store-row{padding-right:54px !important}</style>
 <link rel="manifest" href="/manifest.json?v=20261224_fullscreen" />
 
 <link rel="icon" type="image/png" href="./img/site/favicon.png" />
@@ -4461,7 +4461,7 @@ const TOP_TAB_LABELS = { home: "홈", lowest: "인기", all: "조회", marts: "�
 let DETAIL_EMBED = null;
 let _wwDetailEmbedPromise = null;
 function wwDetailEmbedUrl() {
-  try { return new URL("./data/detail_embed.html?v=20261225_consolidated", location.href).href; } catch (e) { return "./data/detail_embed.html?v=20261225_consolidated"; }
+  try { return new URL("./data/detail_embed.html?v=20261226_sellers", location.href).href; } catch (e) { return "./data/detail_embed.html?v=20261226_sellers"; }
 }
 function wwLoadDetailEmbed() {
   if (DETAIL_EMBED) return Promise.resolve(DETAIL_EMBED);
