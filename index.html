@@ -4990,8 +4990,8 @@ function renderCards() {
     if (ap !== bp) return ap ? 1 : -1;
     const ar = a.best > 0 ? a.best : 9999, br = b.best > 0 ? b.best : 9999;
     if (ar !== br) return ar - br;
-    if (!!a.chance !== !!b.chance) return a.chance ? -1 : 1;
-    return b.date.localeCompare(a.date) || a.id - b.id;
+    const daySeed=new Date().toISOString().slice(0,10); const hash=(x)=>{let h=0;for(const c of daySeed+x)h=(h*31+c.charCodeAt(0))%997;return h};
+    return hash(a.pid||a.name)-hash(b.pid||b.name);
   });
   if (viewMode === "category") { const cc = $("catCount"); if (cc) cc.textContent = COMING_SOON_CATS.includes(activeCat) ? "준비 중" : list.length + "건"; }
 
@@ -5287,8 +5287,8 @@ function bestSorted() {
     if (ap !== bp) return ap ? 1 : -1;
     const ar = a.best > 0 ? a.best : 9999, br = b.best > 0 ? b.best : 9999;
     if (ar !== br) return ar - br;
-    if (!!a.chance !== !!b.chance) return a.chance ? -1 : 1;
-    return b.date.localeCompare(a.date) || a.id - b.id;
+    const daySeed=new Date().toISOString().slice(0,10); const hash=(x)=>{let h=0;for(const c of daySeed+x)h=(h*31+c.charCodeAt(0))%997;return h};
+    return hash(a.pid||a.name)-hash(b.pid||b.name);
   });
   /* WW-FIX-HOME-POPULAR-PRICE-MISMATCH-20261226: pid별 최저가 행으로 대표 통일(상세 최저가와 일치), 중복 pid 제거 */
   const cheapest = {};
