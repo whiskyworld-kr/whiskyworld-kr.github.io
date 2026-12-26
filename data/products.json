@@ -1,9 +1,9 @@
 {
  "schema": "ww-ssot/products/1",
  "ssot_version": "WW-SSOT-20261224/phase1",
- "generated_at": "2026-12-25T18:30:00+09:00",
- "source_commit": "43c217a",
- "as_of": "2026-12-25",
+ "generated_at": "2026-12-26T10:54:36+0900",
+ "source_commit": "0be0cd2",
+ "as_of": "2026-12-26",
  "primary_key": "id",
  "id_rule": "1병·1용량 = 1 고유 ID. detail_id는 index.html DETAIL_IDS[pid]로 상세 레코드(wiwi-data)와 연결.",
  "counts": {
@@ -5257,16 +5257,17 @@
      "2026": "확인(11건)"
     },
     "observed_low": {
-     "date": "2026-12",
+     "date": "2026-12-14",
      "year": 2026,
-     "price": 55710,
+     "price": 61900,
      "channel": "병운할인마트",
-     "kind": "행사가",
-     "product": "와일드터키 레어브리드",
+     "kind": "매장 표시가",
+     "product": "와일드터키 레어브리드 750ml",
      "source": "위스키월드 성지 · 병운할인마트",
-     "verified_at": "2026-12-21",
-     "note": "온누리 후, 12/14 · 지역화폐 50,139원 · 온누리 할인",
-     "storeScope": "branch"
+     "verified_at": "2026-12-14",
+     "note": "병운할인마트 · 2026-12-14 확인 · 매장 표시가 61,900원 · 온누리 적용 체감가 55,800원 · 지역화폐 적용 체감가 55,710원",
+     "storeScope": "branch",
+     "vol": 750
     },
     "observed_high": {
      "date": "2026-12-22",
@@ -5282,16 +5283,18 @@
      "storeScope": "branch"
     },
     "current_best": {
-     "date": "2026-12",
+     "date": "2026-12-14",
      "year": 2026,
-     "price": 55710,
+     "price": 61900,
      "channel": "병운할인마트",
-     "kind": "최저가",
-     "product": "와일드터키 레어브리드",
+     "kind": "매장 표시가",
+     "product": "와일드터키 레어브리드 750ml",
      "source": "위스키월드 성지 · 병운할인마트",
-     "verified_at": "2026-12-21",
-     "note": "온누리 후, 12/14 · 지역화폐 50,139원 · 온누리 할인",
-     "storeScope": "branch"
+     "verified_at": "2026-12-14",
+     "note": "병운할인마트 · 2026-12-14 확인 · 매장 표시가 61,900원 · 온누리 적용 체감가 55,800원 · 지역화폐 적용 체감가 55,710원",
+     "storeScope": "branch",
+     "vol": 750,
+     "eff_price": 55710
     },
     "judgment": "저렴하다",
     "judgment_detail": "현재 최저 69,800원은 2024년 79,800~89,000원(시세 상단 105,000원)보다 12~33% 낮고, 2025년 68,000~79,800원 중 하단과 비슷한 수준이다. 2026년 11~12월 트레이더스·900~69,800원이 확인된다",
@@ -6100,7 +6103,8 @@
      "source_url": "",
      "verified_at": "2026-12-21",
      "note": "11월 · 지역화폐 143,100원 · 온누리 할인",
-     "storeScope": "branch"
+     "storeScope": "branch",
+     "eff_price": 143100
     },
     "judgment": "보류",
     "judgment_detail": "국내 판매 기록(2026-12-20 확인) 기준.",
@@ -12661,15 +12665,18 @@
     },
     "coverage": {},
     "observed_low": {
-     "price": 19980,
-     "date": "2026-12-20",
-     "channel": "트레이더스 전 매장",
-     "product": "짐빔 화이트",
-     "source": "트레이더스",
-     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/982236",
-     "verified_at": "2026-12-20",
-     "note": "트레이더스 고양점 12/20 매대 태그 실측 · 100ml당 2,664원",
-     "storeScope": "chain"
+     "date": "2026-12-26",
+     "year": 2026,
+     "price": 19400,
+     "channel": "데일리샷 슈어와인낫",
+     "kind": "최저가",
+     "product": "짐빔 화이트 750ml",
+     "source": "데일리샷 판매처 가격비교",
+     "source_url": "https://dailyshot.co/m/item/3254",
+     "verified_at": "2026-12-26",
+     "note": "데일리샷 슈어와인낫 · 2026-12-26 확인 · 750ml · 40%",
+     "storeScope": "branch",
+     "vol": 750
     },
     "observed_high": {
      "date": "2026-12-24",
@@ -12685,16 +12692,18 @@
      "storeScope": "branch"
     },
     "current_best": {
-     "price": 19980,
-     "date": "2026-12-21",
-     "channel": "트레이더스",
+     "date": "2026-12-26",
+     "year": 2026,
+     "price": 19400,
+     "channel": "데일리샷 슈어와인낫",
+     "kind": "최저가",
      "product": "짐빔 화이트 750ml",
-     "source": "유튜브 트레이더스 스타필드 안성점 매장 영상 · 4:20",
-     "source_url": "https://youtu.be/cS_wkmnz8kU",
-     "verified_at": "2026-12-21",
-     "note": "트레이더스 스타필드 안성점 매장 태그",
+     "source": "데일리샷 판매처 가격비교",
+     "source_url": "https://dailyshot.co/m/item/3254",
+     "verified_at": "2026-12-26",
+     "note": "데일리샷 슈어와인낫 · 2026-12-26 확인 · 750ml · 40%",
      "storeScope": "branch",
-     "year": 2026
+     "vol": 750
     },
     "judgment": "보류",
     "judgment_detail": "국내 판매 기록(2026-12-20 확인) 기준.",
@@ -95631,7 +95640,8 @@
      "verified_at": "2026-12-25",
      "note": "주류상회Be 이천하이닉스점 · 2026-12-25 확인 · 매장 판매 399,000원 → 지역화폐 적용 335,000원 · 750ml · 100ml당 44,667원 · 카페 984506 · 카페 984506(12-24 20:07 셰리사랑 '주류상회Be이천 : 러셀13(2025릴)') — 구입처 주류상회Be이천하이닉스점·구입가격 '399,000원(지역화폐혜택 335,000원)'·'45주년은 못구했으나 2025릴이라도 한병 업어갑니다. 사장님께 입고 요청드렸더니 구하자 마자 연락주셨네요'·사진 3장. · 직전 대비: 12/24 20:01 롯데온 러셀 13년 45주년 399,000원(984223)·푸르네마트 459,000원(추첨) 대비 — 2025릴 지역화폐 335,000원.",
      "storeScope": "branch",
-     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/984506"
+     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/984506",
+     "eff_price": 335000
     },
     "judgment": "보류",
     "judgment_detail": "신규 수집 — 국내 확인가만 있고 과거 가격 이력이 없어 추세 비교 표본 부족.",
@@ -95723,5 +95733,6 @@
    "merged_at": "2026-12-25",
    "task": "DISPATCH-2SELLERS-FIX-20261225"
   }
- ]
+ ],
+ "sync_note": "WW-ORIGIN-SYNC-20261226: detail_embed.html(wiwi-data)의 current_best·observed_low를 products.detail에 반영."
 }
