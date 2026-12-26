@@ -5049,7 +5049,7 @@ function wwAppendCards(n) {
   /* UI-002: '더 보기 (남은 N개)' 1개 버튼으로 통합 — 클릭 시 40개씩 추가 로드, 끝까지 열면 자동 숨김.
      홈에서 함께 붙던 중복 버튼('더보기 · 전체 N개 가격 조회', #archMoreBtn)은 제거 */
   if (remain > 0) {
-    grid.insertAdjacentHTML("beforeend", '<div class="arch-more" id="wwCardsMore"><button type="button" class="see-all-btn" id="wwCardMoreBtn" >더 보기 (남은 ' + remain + '개)</button></div>');
+    grid.insertAdjacentHTML("beforeend", '<div class="arch-more" id="wwCardsMore"><button type="button" class="see-all-btn" id="wwCardMoreBtn" >더 보기 (+' + remain + '개)</button></div>');
   }
 }
 function renderPriceChips() {
