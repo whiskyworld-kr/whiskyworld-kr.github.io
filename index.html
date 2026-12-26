@@ -4478,7 +4478,7 @@ function wwLoadDetailEmbed() {
   return _wwDetailEmbedPromise;
 }
 function wwDetailLoadingDoc() {
-  return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>html,body{margin:0;height:100%;background:#fff;color:#8A9099;font:600 14px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;display:flex;align-items:center;justify-content:center}</style></head><body><div>불러오는 중...</div></body></html>';
+  return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>html,body{margin:0;height:100%;background:#fff;color:#8A9099;font:600 14px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;display:flex;align-items:center;justify-content:center}</style></head><body><div>불러오는 중...</div><script id="wwScrollRestore">(function(){var stack=[];addEventListener("click",function(){stack.push(scrollY)},true);addEventListener("popstate",function(){var y=stack.pop();if(y!=null)setTimeout(function(){scrollTo(0,y)},80)})})();</script></body></html>';
 }
 function wwDetailErrorDoc() {
   return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>html,body{margin:0;height:100%;background:#fff;color:#4B5058;font:600 14px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}</style></head><body><div>상세 정보를 불러오지 못했어요.<br>잠시 후 다시 시도해 주세요.</div></body></html>';
