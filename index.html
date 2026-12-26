@@ -8685,7 +8685,6 @@ function sjFocusCardHtml(st, hit) {
     + (cond ? '<div class="lk-icond">' + esc(cond) + '</div>' : '')
     + '<div class="lk-ifoot">' + sjFreshBadgeHtml(it, ev) + esc(sjItemDateTxt(ev)) + ' · ' + esc(sjStoreShort(st)) + '</div>'
     + '</div></div>'
-    + '<div class="lk-now-lock">카페 제보 가격 · 외부 상품 페이지 링크 없음 (지점 정보만 제공)</div>'
     + '</section>';
 }
 function sjOtherItemHtml(st, x) {
@@ -9493,7 +9492,7 @@ function martFocusCardHtml(it) {
   var origHtml = (it.orig && it.orig > it.price) ? '<s>' + won(it.orig) + '원</s>' : "";
   var cond = martCondOf(it, martCur);
   return '<section class="lk-now-card" aria-label="방금 본 상품">'
-    + '<div class="lk-now-head"><span class="lk-now-badge">방금 본 상품</span>' + martSourceBadge(it) + (badge ? '<span class="mrt-bdg ' + bcls + '">' + esc(badge) + '</span>' : '') + '</div>'
+    + '<div class="lk-now-head"><span class="lk-now-badge">방금 본 상품</span></div>' /* WW-FIX-RECENT-CARD-CLEANUP-20261226: '출처 확인 중'·'창고형' 등 상태/출처 배지 제거(방금 본 상품 배지만 유지) */
     + '<div class="lk-now-body">'
     + (img ? '<div class="lk-thumb"><img src="' + img + '" alt="' + esc(it.name) + '" /></div>' : '<div class="lk-thumb" aria-hidden="true">' + MART_PH_SVG + '</div>')
     + '<div class="lk-now-main"><div class="lk-iname">' + esc(it.name) + '</div>'
@@ -9502,7 +9501,6 @@ function martFocusCardHtml(it) {
     + (cond ? '<div class="lk-icond">' + esc(cond) + '</div>' : '')
     + '<div class="lk-ifoot">' + esc(it.date || "") + ' 확인 · ' + esc(it.store || "") + '</div>'
     + '</div></div>'
-    + '<div class="lk-now-lock">' + esc(it.channel || martCur) + ' 매장 확인가 · 외부 상품 페이지 링크 없음</div>'
     + '</section>';
 }
 function martRecords(name) {
