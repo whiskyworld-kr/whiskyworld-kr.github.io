@@ -5283,7 +5283,7 @@ function isSunkCard(it) {
   return /^(품절|단종|오픈예정)/.test(String((it && it.badge) || ""));
 }
 function bestSorted() {
-  const sorted = ITEMS.filter(i=>(DETAIL_CHANNEL_COUNT[i.pid]||0)>=2).slice().sort((a, b) => {
+  const sorted = ITEMS.filter(i=>(DETAIL_CHANNEL_COUNT[i.pid]||0)>=2 && (i.price==null||i.price<300000)).slice().sort((a, b) => {
     const ae = isSunkCard(a), be = isSunkCard(b);
     if (ae !== be) return ae ? 1 : -1;
     const ap = a.price == null, bp = b.price == null;
