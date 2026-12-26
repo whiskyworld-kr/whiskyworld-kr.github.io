@@ -79703,7 +79703,7 @@
    "abv": null,
    "category": "독립병입",
    "region": "스코틀랜드",
-   "img": "./img/bottles/hapburns-choice-jura-11.webp?v=20261223",
+   "img": "",
    "aliases": [],
    "in_bottles": true,
    "detail_id": "hapburns-choice-jura-11",
@@ -79723,14 +79723,14 @@
     "name_ko": "햅번스 초이스 주라 11년",
     "name_en": "Hepburn's Choice Jura 11 Years",
     "photo": {
-     "thumb": "./img/bottles/hapburns-choice-jura-11.webp?v=20261223",
-     "main": "./img/bottles/hapburns-choice-jura-11.webp?v=20261223",
-     "url": "./img/bottles/hapburns-choice-jura-11.webp?v=20261223",
+     "thumb": "",
+     "main": "",
+     "url": "",
      "source_type": "판매처(데일리샷)",
      "source_name": "데일리샷 \"햅번스 초이스 주라 11년\" 상품 썸네일",
      "verified_at": "2026-12-23",
-     "match_status": "일치",
-     "note": "IMG-002: 누락 이미지 수급 반영",
+     "match_status": "확인 중",
+     "note": "WW-FIX-AUDIT-QUICKWINS-20261226 F2: 쿨일라 9년 사진(md5 5dae1a12…) 오매핑 해제 — 실사 확인 중",
      "source_page": "https://dailyshot.co/m/item/6762"
     },
     "coverage": {
