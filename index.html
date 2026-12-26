@@ -5415,7 +5415,7 @@ function initFabTop() {
   if (!fab) return;
   const onScroll = () => {
     const y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    const vis = y > 80;
+    const vis = y > 80 || /#store=|#mart=|#liquor=|seongji-store=/.test(location.hash || '');
     fab.classList.toggle("show", vis);
     if (shareFab) shareFab.classList.toggle("show", vis);
   };
