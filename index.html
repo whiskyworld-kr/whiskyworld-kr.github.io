@@ -31,7 +31,7 @@ window.WW_ADSENSE_SAFE_MODE = true;
     var isPC = !!(window.matchMedia && window.matchMedia("(min-width: 768px)").matches);
     var seen = false;
     try { seen = sessionStorage.getItem("ww_splash_seen") === "1"; } catch (e) {}
-    on = !isPC && !h && !seen;
+    on = !isPC;
     if (on) { try { sessionStorage.setItem("ww_splash_seen", "1"); } catch (e) {} }
     if (on) document.documentElement.className = (document.documentElement.className ? document.documentElement.className + " " : "") + "ww-splash-on";
   } catch (e) { on = false; }
