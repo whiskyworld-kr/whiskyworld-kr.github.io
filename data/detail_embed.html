@@ -2845,6 +2845,7 @@ function rowsFor(w) {
   var STAR_PATH = 'M8 1.1l2.12 4.3 4.75.69-3.44 3.35.81 4.73L8 11.93l-4.24 2.24.81-4.73L1.13 6.09l4.75-.69z';
   function starSvg() { return '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + STAR_PATH + '"/></svg>'; }
   function appealHtml(w) {
+    return ''; /* WW-HIDE-DAILYSHOT-20261226: 애드센스 승인 전 데일리샷 평점 비노출 */
     var r = DS_RATINGS[w && w.id];
     if (typeof r !== 'number') {
       return '<div class="appeal-row ds-row ds-none"><span class="appeal-none">데일리샷 평점 미확인</span></div>';
