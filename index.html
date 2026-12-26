@@ -8314,7 +8314,7 @@ function sjTblRowHtml(x, rich) {
   });
   const lblHtml = labels.map(sjTblLblHtml).join("");
   let priceCell;
-  if (!pi.hasP || finalPrice == null) priceCell = '<span class="tbd">가격 미확인</span>';
+  if (!pi.hasP || finalPrice == null) priceCell = '<span class="tbd">매장 문의</span>'; /* WW-FIX-UNKNOWN-PRICE-COLLAPSE-20261226: '가격 미확인' 문구 제거 */
   else {
     priceCell = (normPrice != null ? '<s class="sj-tb-s">' + won(normPrice) + '원</s>' : '')
       + (salePrice != null ? '<s class="sj-tb-s">' + won(salePrice) + '원</s>' : '')
@@ -8334,7 +8334,18 @@ function sjTableHtml(st, list, stats) {
 function sjStoreResultsHtml(st, list, stats) {
   if (!list.length) return '<div class="empty"><strong>조건에 맞는 품목이 없어요</strong>다른 가격대·검색어로 다시 찾아보세요.</div>';
   /* 표 전용 — 카드 뷰(.sj-list·사진)는 성지 매장 상세에서 쓰지 않는다 */
-  return sjTableHtml(st, list, stats || sjStoreTableStats(st));
+  /* WW-FIX-UNKNOWN-PRICE-COLLAPSE-20261226: 가격 확인 품목은 기본 상단, 가격 없는 항목은 하단 접힘(기본 닫힘) '입고 확인 · 매장 문의 (N건)'으로 분리 */
+  const _st = stats || sjStoreTableStats(st);
+  const _priced = list.filter((x) => !!(x && x.it && x.it.w != null));
+  const _unpriced = list.filter((x) => !(x && x.it && x.it.w != null));
+  let html = _priced.length ? sjTableHtml(st, _priced, _st)
+    : '<div class="empty"><strong>가격이 확인된 품목이 없어요</strong>입고 확인·매장 문의 항목만 있습니다.</div>';
+  if (_unpriced.length) {
+    html += '<details class="sj-unpriced" style="margin:12px 0 0">'
+      + '<summary style="cursor:pointer;list-style:none;padding:12px 14px;border:1px solid #E5E7EB;border-radius:12px;background:#F8F9FA;font-size:13.5px;font-weight:800;color:#374151">입고 확인 · 매장 문의 (' + _unpriced.length + '건)</summary>'
+      + '<div style="margin-top:8px">' + sjTableHtml(st, _unpriced, _st) + '</div></details>';
+  }
+  return html;
 }
 function sjUpdateStoreResults(st) {
   if (!st) return;
@@ -8581,7 +8592,7 @@ function sjItemSpecTxt(it) {
 }
 function sjItemPriceHtml(it) {
   const w = it && it.w;
-  if (w == null) return '<span class="tbd">가격 미확인</span>';
+  if (w == null) return '<span class="tbd">매장 문의</span>';
   const pi = sjPayInfo(it);
   const fin = (pi.fin != null && pi.fin < w) ? pi.fin : null;
   if (fin != null) return '<s>' + won(w) + '원</s> <b>' + won(fin) + '원</b>';
@@ -9155,7 +9166,7 @@ function cvsCardHtml(row, rank) {
   var evg = (row.ev && row.ev.g) || "";
   var bcls = cvsBadgeCls(evg);
   var origHtml = hasFin ? '<s>' + won(it.w) + '원</s>' : "";
-  var priceHtml = (main == null) ? '<b>가격 미확인</b>' : (origHtml + '<b>' + won(main) + '원</b>');
+  var priceHtml = (main == null) ? '<b>매장 문의</b>' : (origHtml + '<b>' + won(main) + '원</b>'); /* WW-FIX-UNKNOWN-PRICE-COLLAPSE-20261226 */
   var unitHtml = unit ? '<span class="mrt-punit">100ml당 ' + won(unit) + '원</span>' : "";
   var cond = cvsCondOf(it);
   var rankCls = "mrt-rank" + (rank <= 3 ? " top" : "");
@@ -9239,8 +9250,16 @@ function renderCvsPage() {
     + '</div><div class="mrt-cats" id="cvsCatChips" role="tablist" aria-label="카테고리">' + chips + '</div>'
     + '<div class="cvb-count-row"><span class="cvb-count">전체 <b>' + rows.length + '종</b></span></div></div>';
   var head = '<div class="mrt-head"><h3>' + esc(brand.name) + ' 대표 위스키</h3><p>' + sortLabel + ' · 전체 ' + rows.length + '종 중 <b>' + list.length + '종</b></p></div>';
-  var cards = list.length ? '<div class="mrt-list" id="cvsList">' + list.map(function (r, i) { return cvsCardHtml(r, i + 1); }).join("") + '</div>'
-    : '<div class="mrt-empty">조건에 맞는 품목이 없어요</div>';
+  /* WW-FIX-UNKNOWN-PRICE-COLLAPSE-20261226: 가격 확인 카드는 기본 상단, 가격 없는 카드는 하단 접힘(기본 닫힘) '입고 확인 · 매장 문의 (N건)'으로 분리 */
+  var cvsPriced = list.filter(function (r) { return cvsMainPrice(r.it) != null; });
+  var cvsUnpriced = list.filter(function (r) { return cvsMainPrice(r.it) == null; });
+  var cards = cvsPriced.length ? '<div class="mrt-list" id="cvsList">' + cvsPriced.map(function (r, i) { return cvsCardHtml(r, i + 1); }).join("") + '</div>'
+    : (cvsUnpriced.length ? '' : '<div class="mrt-empty">조건에 맞는 품목이 없어요</div>');
+  if (cvsUnpriced.length) {
+    cards += '<details class="sj-unpriced cvb-unpriced" style="margin:12px 0 0">'
+      + '<summary style="cursor:pointer;list-style:none;padding:12px 14px;border:1px solid #E5E7EB;border-radius:12px;background:#F8F9FA;font-size:13.5px;font-weight:800;color:#374151">입고 확인 · 매장 문의 (' + cvsUnpriced.length + '건)</summary>'
+      + '<div class="mrt-list" style="margin-top:8px">' + cvsUnpriced.map(function (r, i) { return cvsCardHtml(r, cvsPriced.length + i + 1); }).join("") + '</div></details>';
+  }
   var foot = '<footer class="mrt-foot"><p class="f1">가격은 매장별·시점별로 달라질 수 있어요</p><p class="f2">위스키월드 · ' + esc(AS_OF) + ' 기준 가격</p><p class="f3" style="margin:8px 0 0;font-size:10px;font-weight:500;color:#C4C9D0">브랜드 로고는 각 사 공식 로고(위키미디어 공용)</p></footer>';
   el.innerHTML = top + hero + cta + sum + tools + head + cards + foot;
 }
