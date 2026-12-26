@@ -278,11 +278,40 @@ def sale_rows(whisky, as_of=AS_OF):
     return out
 
 
+FRESH_WINDOW = 30  # WW-AZ-AUDIT-FIX-20261226 F-02: 30일 초과 경과 행은 대표 확인 최저가에서 분리
+
+
+def is_past_kind_row(r):
+    """과거 시세 kind/출처 행 여부(detail_embed.html isPastKindRow 이식)"""
+    if not r:
+        return False
+    if str(r.get("kind") or "").strip() == "과거 시세":
+        return True
+    return "과거 시세 히스토리" in str(r.get("source") or "")
+
+
+def is_full_date_str(d):
+    return bool(re.match(r"^\d{4}-\d{1,2}-\d{1,2}", str(d or "").strip()))
+
+
+def is_stale_price_row(r, as_of=AS_OF):
+    """WW-AZ-AUDIT-FIX-20261226 F-02: 과거 시세 · 월 단위 날짜 · 30일 초과 경과 → 대표 최저가 풀 제외"""
+    if not r:
+        return True
+    if is_past_kind_row(r):
+        return True
+    if not is_full_date_str(r.get("date")):
+        return True
+    return days_since(r.get("date"), as_of) > FRESH_WINDOW
+
+
 def effective_best_row(whisky, as_of=AS_OF):
-    """detail_embed.html effectiveBestRow(w) 이식 (SYNC-002 / c386910 120일 가드 포함)"""
+    """detail_embed.html effectiveBestRow(w) 이식 (SYNC-002 / c386910 120일 가드 + 20261226 F-02 활성 기준)"""
     allr = [r for r in sale_rows(whisky, as_of) if r.get("price") is not None]
-    recent = [r for r in allr if days_since(r.get("date"), as_of) <= TOP_WINDOW]
-    pool = recent if recent else allr
+    active = [r for r in allr if not is_stale_price_row(r, as_of)]
+    recent = [r for r in allr if days_since(r.get("date"), as_of) <= TOP_WINDOW
+              and not is_past_kind_row(r) and is_full_date_str(r.get("date"))]
+    pool = active if active else (recent if recent else allr)
     if pool:
         mp = min(r["price"] for r in pool)
         cands = [r for r in pool if r["price"] == mp]

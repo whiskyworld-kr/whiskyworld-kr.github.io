@@ -120,6 +120,7 @@ tr:last-child td,tr:last-child th{border-bottom:0}
 .sum-cta:hover{text-decoration:none;filter:brightness(.96)}
 .tbl-offers{min-width:480px}
 .tbl-offers td:nth-child(1),.tbl-offers td:nth-child(3),.tbl-offers td:nth-child(4){white-space:nowrap}
+@media (max-width:520px){.tbl-offers{min-width:0;width:100%}.tbl-offers th,.tbl-offers td{padding:8px 5px;font-size:12px}.tbl-offers th:nth-child(4),.tbl-offers td:nth-child(4){white-space:nowrap;font-size:11.5px;letter-spacing:-0.02em}.tbl-offers .badge{font-size:10.5px;padding:2px 6px}}
 .price-cell{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
 tr.best td{background:#FFF7ED}
 tr.best .price-cell{color:#C2410C}
@@ -186,7 +187,7 @@ tr.best .price-cell{color:#C2410C}
 
 <main id="main">
   <div class="wrap">
-        <nav class="breadcrumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/w/">인기 위스키 80종</a><span>›</span><span>싱글몰트</span></nav>
+                            <nav class="breadcrumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/w/">인기 위스키 80종</a><span>›</span><span>싱글몰트</span></nav>
     <article>
       <div class="pdp-hero">
         <div class="pdp-photo">
@@ -214,18 +215,18 @@ tr.best .price-cell{color:#C2410C}
       </section>
 
       <h2>판매처별 확인 가격</h2>
-      <p class="tbl-note">더 레이크 레스페베르의 최근 120일 확인 가격을 낮은 가격순으로 최대 5곳까지 정리했습니다. 1위가 위 요약의 확인 최저가와 같은 기준이며, 확인일이 오래된 과거 시세는 표 아래에 따로 표시합니다.</p>
+      <p class="tbl-note">더 레이크 레스페베르의 최근 30일 내 확인 가격을 낮은 가격순으로 최대 5곳까지 정리했습니다. 1위가 위 요약의 확인 최저가와 같은 기준이며, 확인일이 30일을 넘긴 기록·과거 시세는 표 아래 '과거 참고가'로 따로 표시합니다.</p>
       <div class="table-wrap">
         <table class="tbl-offers">
           <thead><tr><th>순위</th><th>판매처</th><th>가격</th><th>확인일</th><th>기준</th></tr></thead>
           <tbody>
-<tr class="best"><td><span class="rank-num">1</span></td><td>이마트</td><td class="price-cell">89,800원</td><td>2026-12-24</td><td><span class="badge ">제보·시세</span></td></tr>
-<tr class=""><td><span class="rank-num">2</span></td><td>데일리샷</td><td class="price-cell">162,800원</td><td>2026-12-18</td><td><span class="badge b-official">공식 확인가</span></td></tr>
+<tr class="best"><td><span class="rank-num">1</span></td><td>이마트</td><td class="price-cell">89,800원</td><td>12/24</td><td><span class="badge ">제보·시세</span></td></tr>
+<tr class=""><td><span class="rank-num">2</span></td><td>데일리샷</td><td class="price-cell">162,800원</td><td>12/18</td><td><span class="badge b-official">공식 확인가</span></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="tbl-note">120일 이전 과거 시세 기록(참고용, 대표 최저가·JSON-LD 가격 제외): GS25 와인25플러스 143,000원 (확인일 미상)</p>
-      <p class="legend">공식 확인가 = 판매처 공식 앱·페이지에서 확인 / 매장 실측가 = 매장 태그·영수증 확인 / 행사·특가 = 행사·픽업 등 조건부 가격 / 제보·시세 = 커뮤니티 제보·정기 시세 / 과거 시세 기록 = 120일 이전 확인 기록</p>
+      <p class="tbl-note">과거 참고가(확인일 30일 초과·월 단위·과거 시세 · 대표 최저가·JSON-LD 가격 제외): 이마트 89,800원 (2026-12-18), GS25 와인25플러스 143,000원 (확인일 미상)</p>
+      <p class="legend">공식 확인가 = 판매처 공식 앱·페이지에서 확인 / 매장 실측가 = 매장 태그·영수증 확인 / 제보·시세 = 커뮤니티 제보·정기 시세 / 제보·체감가 = 종료 이벤트·쿠폰·포인트·지역화폐 적용가 / 과거 참고가 = 확인일 30일 초과·월 단위·과거 시세 기록</p>
 
       <h2>제품 정보</h2>
       <div class="table-wrap">
@@ -260,7 +261,7 @@ tr.best .price-cell{color:#C2410C}
       <section class="related" aria-label="같은 카테고리 인기 위스키">
         <h2>싱글몰트 인기 위스키 더 보기</h2>
         <ul class="relw">
-          <li><a href="/w/macallan-12-110-proof.html"><img src="/img/bottles/macallan-12-110-proof.webp" alt="맥캘란 12년 110 프루프 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">싱글몰트</span><span>맥캘란 12년 110 프루프</span><span class="rw-price">확인 최저가 178,000원</span></a></li><li><a href="/w/glenlivet-15.html"><img src="/img/bottles/glenlivet-15.webp" alt="글렌리벳 15년 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">싱글몰트</span><span>글렌리벳 15년</span><span class="rw-price">확인 최저가 88,000원</span></a></li><li><a href="/w/balvenie-14-caribbean.html"><img src="/img/bottles/balvenie-14-caribbean.webp" alt="발베니 14년 캐리비안 캐스크 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">싱글몰트</span><span>발베니 14년 캐리비안 캐스크</span><span class="rw-price">확인 최저가 134,900원</span></a></li><li><a href="/w/glenallachie-21.html"><img src="/img/bottles/glenallachie-21.webp" alt="글렌알라키 21년 배치 5 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">싱글몰트</span><span>글렌알라키 21년 배치 5</span><span class="rw-price">확인 최저가 740,000원</span></a></li><li><a href="/w/russells-reserve-13-barrel-proof-45th.html"><img src="/img/bottles/russells-reserve-13-barrel-proof-45th.webp" alt="러셀 리저브 13년 배럴 프루프 45주년 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">버번·라이</span><span>러셀 리저브 13년 배럴 프루프 45주년</span><span class="rw-price">확인 최저가 399,000원</span></a></li><li><a href="/w/wild-turkey-101.html"><img src="/img/bottles/wild-turkey-101.webp" alt="와일드터키 101 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">버번·라이</span><span>와일드터키 101</span><span class="rw-price">확인 최저가 29,900원</span></a></li>
+          <li><a href="/w/macallan-12-110-proof.html"><img src="/img/bottles/macallan-12-110-proof.webp" alt="맥캘란 12년 110 프루프 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">싱글몰트</span><span>맥캘란 12년 110 프루프</span><span class="rw-price">확인 최저가 178,000원</span></a></li><li><a href="/w/glenlivet-15.html"><img src="/img/bottles/glenlivet-15.webp" alt="글렌리벳 15년 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">싱글몰트</span><span>글렌리벳 15년</span><span class="rw-price">확인 최저가 88,000원</span></a></li><li><a href="/w/balvenie-14-caribbean.html"><img src="/img/bottles/balvenie-14-caribbean.webp" alt="발베니 14년 캐리비안 캐스크 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">싱글몰트</span><span>발베니 14년 캐리비안 캐스크</span><span class="rw-price">확인 최저가 139,800원</span></a></li><li><a href="/w/glenallachie-21.html"><img src="/img/bottles/glenallachie-21.webp" alt="글렌알라키 21년 배치 5 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">싱글몰트</span><span>글렌알라키 21년 배치 5</span><span class="rw-price">확인 최저가 740,000원</span></a></li><li><a href="/w/russells-reserve-13-barrel-proof-45th.html"><img src="/img/bottles/russells-reserve-13-barrel-proof-45th.webp" alt="러셀 리저브 13년 배럴 프루프 45주년 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">버번·라이</span><span>러셀 리저브 13년 배럴 프루프 45주년</span><span class="rw-price">확인 최저가 399,000원</span></a></li><li><a href="/w/wild-turkey-101.html"><img src="/img/bottles/wild-turkey-101.webp" alt="와일드터키 101 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">버번·라이</span><span>와일드터키 101</span><span class="rw-price">확인 최저가 29,900원</span></a></li>
         </ul>
       </section>
 

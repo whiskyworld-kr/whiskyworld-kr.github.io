@@ -280,6 +280,11 @@ def active_offer_rules(offers, today, sby=None):
         if o.get("event_end") and str(o["event_end"]) < today:
             excluded["event_ended(event_end)"] += 1
             continue
+        # WW-AZ-AUDIT-FIX-20261226 F-02: 과거 시세 kind/출처 · 월 단위 날짜 · 30일 초과 경과 행은 대표 확인 최저가에서 분리(detail JS effectiveBestRow와 동일)
+        _ui = o.get("ui") or {}
+        if W.is_past_kind_row(_ui) or not W.is_full_date_str(o.get("checked_at")) or W.days_since(o.get("checked_at"), today) > W.FRESH_WINDOW:
+            excluded["stale_or_past(F-02)"] += 1
+            continue
         if o["source"] == "price_history":
             ch = (o.get("ui") or {}).get("channel")
             if W.group_of(ch) == "ref":
