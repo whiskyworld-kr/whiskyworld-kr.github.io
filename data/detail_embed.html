@@ -4074,12 +4074,12 @@ function rowsFor(w) {
     /* 2) 대형마트 허브 */
     var mp = martPageOfRow(r);
     if (mp) return { type: 'mart', mart: mp, href: '#mart=' + encodeURIComponent(mp) + fq, label: mp + ' 매장 상세 보기' };
-    /* 3) 미등록 오프라인 지점 → 지점 정보 준비 중 + 지도에서 검색 */
-    var branchName = wwOfflineBranchName(r);
-    if (branchName) return { type: 'store-pending', key: branchName, storeId: branchName, href: '#seongji-store=' + encodeURIComponent(branchName) + fq, label: '지점 정보' };
-    /* 4) 리쿼샵 브랜드(지점 미표기) → 브랜드 페이지 */
+    /* 3) 리쿼샵 브랜드(스타보틀 등, 지점 표기 포함) → 리쿼샵 브랜드 페이지 (성지 지점 페이지로 보내지 않음) */
     var lp = liquorPageOfRow(r);
     if (lp) return { type: 'liquor', liquor: lp, href: '#liquor=' + encodeURIComponent(lp), label: lp + ' 리쿼샵 보기' };
+    /* 4) 미등록 오프라인 지점 → 지점 정보 준비 중 + 지도에서 검색 */
+    var branchName = wwOfflineBranchName(r);
+    if (branchName) return { type: 'store-pending', key: branchName, storeId: branchName, href: '#seongji-store=' + encodeURIComponent(branchName) + fq, label: '지점 정보' };
     /* 5) 공식 사이트·앱 확인만 외부 상품 페이지 링크 허용 */
     var ok = onlineChannelKey(r);
     /* WW-ADSENSE-FINAL-POLICY-LOCK-20261225 (2번): 안전모드에서는 외부 주류 구매·주문 직링크(와인25+·GS SHOP·롯데온·이마트·CU·주류상회Be 등)를 external 로 반환하지 않는다 — 아래 noLink 분기로 판매처명 텍스트만 노출 */
