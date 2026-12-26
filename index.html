@@ -9400,7 +9400,7 @@ function renderMartPage() {
   var top = '<div class="mart-top">'
     + '<button type="button" class="cat-back lp-back" id="martBack" aria-label="뒤로가기">' + WIWI_BACK_SVG + '</button>'
     + '<span class="lp-title" id="martTitle">' + esc(m) + '</span>'
-    + '<button type="button" class="cat-home lp-share-btn" id="martShare" aria-label="공유" title="공유">' + MART_SHARE_SVG + '</button>'
+    + '<button type="button" class="cat-home lp-share-btn" id="martHome" data-go-home aria-label="홈으로" title="홈으로">' + CVS_HOME_SVG + '</button>'
     + '</div>';
   var hero = '<div class="mrt-hero ' + meta.key + '">'
     + '<div class="mrt-logo-wrap"><img class="mrt-logo mrt-logo-' + meta.key + '" src="' + meta.logo + '" alt="' + esc(m) + ' 로고" draggable="false" /></div>'
