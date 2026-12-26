@@ -90716,11 +90716,11 @@
    "abv": 50.5,
    "category": "버번·라이",
    "region": "켄터키",
-   "img": "./img/bottles/wild-turkey-8-year.webp?v=20261224",
+   "img": "./img/bottles/wild-turkey-8-year-clean.svg",
    "aliases": [],
    "in_bottles": true,
    "detail_id": "wild-turkey-8-year",
-   "detail_channel_count": 1,
+   "detail_channel_count": 2,
    "region_label": "미국",
    "sources": [
     "wiwi",
@@ -90738,9 +90738,9 @@
     "name_en": "Wild Turkey 8 Years Bourbon",
     "synthetic": true,
     "photo": {
-     "thumb": "./img/bottles/wild-turkey-8-year.webp?v=20261224",
-     "main": "./img/bottles/wild-turkey-8-year.webp?v=20261224",
-     "url": "./img/bottles/wild-turkey-8-year.webp?v=20261224",
+     "thumb": "./img/bottles/wild-turkey-8-year-clean.svg",
+     "main": "./img/bottles/wild-turkey-8-year-clean.svg",
+     "url": "./img/bottles/wild-turkey-8-year-clean.svg",
      "source_type": "판매처(데일리샷)",
      "source_name": "데일리샷 \"와일드 터키 8년(구형)\" 상품 썸네일",
      "verified_at": "2026-12-24",
@@ -90752,17 +90752,16 @@
      "2026": "확인(2건)"
     },
     "observed_low": {
-     "date": "2026-12-24",
+     "date": "2026-12-26",
      "year": 2026,
-     "price": 79000,
-     "channel": "조양마트",
-     "kind": "매장 매대 판매가 79,000원",
+     "price": 48900,
+     "channel": "온라인 최저가",
+     "kind": "실시간 판매가 48,900원",
      "product": "와일드터키 8년 버번 750ml",
-     "source": "위스키 코냑 클럽 카페 · 12/24 09:01 정기 시세",
-     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/984052",
-     "verified_at": "2026-12-24",
-     "note": "조양마트 · 2026-12-24 확인 · 매장 매대 판매가 79,000원 · 50.5% · 750ml · 100ml당 10,533원 · 카페 984052(12-23 22:17, 금주장수 '조양마트') 매장 진열대·가격표 사진 17장 · 조양마트 매대 'SALE' 행사 태그 실측(984052) — 정상가 태그 82,000원 별도",
-     "storeScope": "branch"
+     "source": "온라인 주류몰 앱 실시간 판매가 · 12/26 확인",
+     "source_url": "",
+     "verified_at": "2026-12-26",
+     "note": "온라인 최저가 · 2026-12-26 확인 · 750ml"
     },
     "observed_high": {
      "date": "2026-12-24",
@@ -90778,17 +90777,17 @@
      "storeScope": "branch"
     },
     "current_best": {
-     "date": "2026-12-24",
+     "date": "2026-12-26",
      "year": 2026,
-     "price": 79000,
-     "channel": "조양마트",
+     "price": 48900,
+     "channel": "온라인 최저가",
      "kind": "최저가",
      "product": "와일드터키 8년 버번 750ml",
-     "source": "위스키 코냑 클럽 카페 · 12/24 09:01 정기 시세",
-     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/984052",
-     "verified_at": "2026-12-24",
-     "note": "조양마트 · 2026-12-24 확인 · 매장 매대 판매가 79,000원 · 50.5% · 750ml · 100ml당 10,533원 · 카페 984052(12-23 22:17, 금주장수 '조양마트') 매장 진열대·가격표 사진 17장 · 조양마트 매대 'SALE' 행사 태그 실측(984052) — 정상가 태그 82,000원 별도",
-     "storeScope": "branch"
+     "source": "온라인 주류몰 앱 실시간 판매가 · 12/26 확인",
+     "source_url": "",
+     "verified_at": "2026-12-26",
+     "note": "온라인 최저가 · 2026-12-26 확인 · 앱 실시간 판매가 48,900원 · 50.5% · 750ml · 100ml당 6,520원",
+     "storeScope": "online"
     },
     "judgment": "보류",
     "judgment_detail": "신규 수집 — 국내 확인가만 있고 과거 2024~2025년 가격 이력이 없어 추세 비교 표본 부족.",
