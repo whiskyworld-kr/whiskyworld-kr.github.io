@@ -5368,5 +5368,7 @@ img.ww-img-broken, img[data-broken="1"]{display:none !important;visibility:hidde
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule); else schedule();
 })();
 </script>
+
+<script id="ww-ptr-js">(function(){var y0=null;document.addEventListener('touchstart',function(e){y0=e.touches[0].clientY;},{passive:true});document.addEventListener('touchmove',function(e){if(y0==null)return;var dy=e.touches[0].clientY-y0;var top=(window.scrollY||document.documentElement.scrollTop||0)<=0;if(top&&dy>90){y0=null;try{parent.location.reload();}catch(_){location.reload();}}},{passive:true});document.addEventListener('touchend',function(){y0=null;},{passive:true});})();</script>
 </body>
 </html>
