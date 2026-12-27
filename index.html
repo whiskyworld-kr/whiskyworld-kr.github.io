@@ -7878,15 +7878,13 @@ function renderSeongjiHome() {
     });
   });
   const valOf = (x) => { const f = sjDisplayFin(x.it); return (f != null && f < x.it.w) ? f : x.it.w; };
-  /* WW-PRICE-SORT-ASC-20261228: 홈 성지 레일 기본 정렬 = 표기 실결제가 오름차순(동가 → 인기 순위 → 체감가) */
+  /* WW-PRICE-SORT-ASC-20261228: 홈 성지 레일 기본 정렬 = 카드에 크게 표시되는 실결제가(valOf) 오름차순 (동가 → 인기 순위 → 매장 특가) */
   pool.sort((a, b) => {
-    const pa = (a.it.w == null ? 9e18 : a.it.w), pb = (b.it.w == null ? 9e18 : b.it.w);
+    const pa = (valOf(a) == null ? 9e18 : valOf(a)), pb = (valOf(b) == null ? 9e18 : valOf(b));
     if (pa !== pb) return pa - pb;
     const ra = sjPopularRank(a.it), rb = sjPopularRank(b.it);
     if ((ra == null) !== (rb == null)) return ra == null ? 1 : -1;
     if (ra != null && rb != null && ra !== rb) return ra - rb;
-    const va = valOf(a), vb = valOf(b);
-    if (va !== vb) return va - vb;
     return (b.st.dc - a.st.dc) || (a.i - b.i);
   });
   const seen = {}; const pick = [];
@@ -7928,7 +7926,9 @@ function renderSeongjiTab() {
     if (x.it.w == null && sjPrice !== "전체") return;
     deals.push({ st: h.st, i: h.i, it: x.it, ev: x.ev });
   }));
-  deals.sort((a, b) => ((a.it.soldout ? 1 : 0) - (b.it.soldout ? 1 : 0)) || ((b.it.w != null ? 1 : 0) - (a.it.w != null ? 1 : 0)) || ((a.it.w == null ? 9e9 : a.it.w) - (b.it.w == null ? 9e9 : b.it.w)) || ((b.it.d ? 1 : 0) - (a.it.d ? 1 : 0)));
+  /* WW-PRICE-SORT-ASC-20261228: 성지 대표 특가 리스트 기본 정렬 = 카드에 크게 표시되는 실결제가 오름차순 */
+  const _sjFinOf = (x) => { const f = sjDisplayFin(x.it); return (f != null && x.it.w != null && f < x.it.w) ? f : x.it.w; };
+  deals.sort((a, b) => ((a.it.soldout ? 1 : 0) - (b.it.soldout ? 1 : 0)) || ((b.it.w != null ? 1 : 0) - (a.it.w != null ? 1 : 0)) || ((_sjFinOf(a) == null ? 9e9 : _sjFinOf(a)) - (_sjFinOf(b) == null ? 9e9 : _sjFinOf(b))) || ((b.it.d ? 1 : 0) - (a.it.d ? 1 : 0)));
 
   const label = sjArea !== "전체" ? sjArea : (sjRegion !== "전체" ? sjRegion : "전체");
   $("sjMeta").innerHTML = '<span><b>' + esc(label) + '</b> 지역 특가 · <b>' + deals.length + '건</b> · 매장 <b>' + storeHits.length + '곳</b></span>';
