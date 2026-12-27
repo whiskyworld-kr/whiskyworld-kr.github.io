@@ -1,16 +1,16 @@
 {
  "schema": "ww-ssot/products/1",
  "ssot_version": "WW-SSOT-20261224/phase1",
- "generated_at": "2026-12-27T22:45:00+09:00",
+ "generated_at": "2026-12-28T00:30:00+09:00",
  "source_commit": "0be0cd2",
  "as_of": "2026-12-27",
  "primary_key": "id",
  "id_rule": "1병·1용량 = 1 고유 ID. detail_id는 index.html DETAIL_IDS[pid]로 상세 레코드(wiwi-data)와 연결.",
  "counts": {
-  "products": 994,
-  "from_wiwi": 953,
-  "in_bottles": 965,
-  "with_detail_id": 945,
+  "products": 996,
+  "from_wiwi": 955,
+  "in_bottles": 967,
+  "with_detail_id": 947,
   "vol_missing": 26,
   "img_missing": 30,
   "duplicate_groups": 11
@@ -58,7 +58,7 @@
   "세븐일레븐"
  ],
  "wiwi_deals": [],
- "wiwi_whisky_count": 953,
+ "wiwi_whisky_count": 955,
  "index_orders": {
   "bottles": [
    "ardbeg-smoketrails",
@@ -1025,7 +1025,9 @@
    "windsor-w-ice",
    "golden-blue-quartz",
    "glenturret-triple-wood-2025",
-   "glenturret-14-peatsmoked-2025"
+   "glenturret-14-peatsmoked-2025",
+   "macnairs-lum-reek-10-cs-batch3",
+   "macnairs-lum-reek-21"
   ],
   "detail_ids": [
    "glenallachie-10-cs",
@@ -1972,7 +1974,9 @@
    "james-eadie-2015-laphroaig-10",
    "russells-reserve-13-barrel-proof-2025",
    "glenturret-triple-wood-2025",
-   "glenturret-14-peatsmoked-2025"
+   "glenturret-14-peatsmoked-2025",
+   "macnairs-lum-reek-10-cs-batch3",
+   "macnairs-lum-reek-21"
   ],
   "detail_channel_count": [
    "glenallachie-10-cs",
@@ -2849,7 +2853,9 @@
    "glendronach-ode-to-the-embers",
    "glendronach-ode-to-the-valley",
    "glenturret-triple-wood-2025",
-   "glenturret-14-peatsmoked-2025"
+   "glenturret-14-peatsmoked-2025",
+   "macnairs-lum-reek-10-cs-batch3",
+   "macnairs-lum-reek-21"
   ],
   "region_by_pid": [
    "glenallachie-10-cs",
@@ -3464,7 +3470,9 @@
    "boutique-y-bowmore-17",
    "paul-john-bold",
    "james-eadie-2015-laphroaig-10",
-   "russells-reserve-13-barrel-proof-2025"
+   "russells-reserve-13-barrel-proof-2025",
+   "macnairs-lum-reek-10-cs-batch3",
+   "macnairs-lum-reek-21"
   ]
  },
  "duplicate_candidates": [
@@ -4758,7 +4766,7 @@
    "aliases": [],
    "in_bottles": true,
    "detail_id": "macnairs-lum-reek-10-cs",
-   "detail_channel_count": 3,
+   "detail_channel_count": 1,
    "region_label": "스코틀랜드",
    "sources": [
     "wiwi",
@@ -4784,45 +4792,53 @@
      "2026": "확인(4건)"
     },
     "observed_low": {
-     "date": "2026-12-23",
+     "date": "2026-12-27",
      "year": 2026,
-     "price": 89900,
-     "channel": "주류상회Be 위례점",
-     "kind": "연말 클리어런스 할인가 89,900원 (한정 1병)",
-     "product": "맥네어스 럼릭 10년 700ml",
-     "source": "주류상회Be 위례점 공식 계정 · 12/23 15:07",
-     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/983853",
-     "verified_at": "2026-12-23",
-     "note": "주류상회Be 위례점(경기 성남시 수정구 위례광장로 9-9 1층 116호) 12월 연말 클리어런스(12/23~27·위례점 단독·현장 구매·택배 불가) — 맥네어스 럼릭 10년 연말할인가 89,900원 · 포스터 표기 169,000원 · 한정 1병 · 700ml · 100ml당 12,843원 · 재고 소진 시 조기 종료 · 영업 12:00~21:00 · 주류 택배 불가",
-     "storeScope": "branch"
+     "price": 99800,
+     "origPrice": 169800,
+     "channel": "이마트",
+     "vol": 700,
+     "verified_at": "2026-12-27",
+     "source": "이마트 앱 (2026-12-27 확인)",
+     "source_url": null,
+     "kind": "이마트 앱 판매가(정가 169,800원 → 41% 할인 99,800원)",
+     "storeScope": "chain",
+     "product": "맥네어스 럼릭 10년 CS 배치 2 700ml",
+     "note": "이마트 앱 · 2026-12-27 확인 · 맥네어스 럼릭 10년 CS 배치 2 700ml — 정가 169,800원 → 41% 할인 99,800원 · 판매중 · 55.8% · 700ml · 100ml당 14,257원",
+     "benefitTag": "할인",
+     "benefitPct": 41
     },
     "observed_high": {
-     "date": "2026-12-19",
-     "year": 2026,
-     "price": 169000,
-     "channel": "롯데마트",
+     "date": "2025-02-24",
+     "year": 2025,
+     "price": 149000,
+     "channel": "안산마트",
      "kind": "매대가",
-     "product": "럼릭 10년 CS",
-     "source": "Alcoholic View·기존 조사",
-     "source_url": "https://www.alcoholicview.co.kr/products/%EB%A7%A5%EB%84%A4%EC%96%B4%EC%8A%A4%EB%9F%BC%EB%A6%AD%2010CS%20%EB%B0%B0%EC%B9%98%202%20700ml%20MACNAIR'S%20LUM%20REEK%2010CS%20%232",
+     "product": "배치 2 700ml(55.8%)",
+     "source": "술한잔 가격 기록",
+     "source_url": "https://soolhanjan.com/alcohol/1706/%EB%A7%A5%EB%84%A4%EC%96%B4%EC%8A%A4-%EB%9F%BC-%EB%A6%AD-10%EB%85%84-cs",
      "verified_at": "2026-12-20",
-     "note": "169,000원(가격 기록 2026-12-19 확인분). 아윈 172,000원(배치 3)."
-    },
-    "current_best": {
-     "date": "2026-12-23",
-     "year": 2026,
-     "price": 89900,
-     "channel": "주류상회Be 위례점",
-     "kind": "최저가",
-     "product": "맥네어스 럼릭 10년 700ml",
-     "source": "주류상회Be 위례점 공식 계정 · 12/23 15:07",
-     "source_url": "https://m.cafe.naver.com/ca-fe/web/cafes/14538121/articles/983853",
-     "verified_at": "2026-12-23",
-     "note": "주류상회Be 위례점(경기 성남시 수정구 위례광장로 9-9 1층 116호) 12월 연말 클리어런스(12/23~27·위례점 단독·현장 구매·택배 불가) — 맥네어스 럼릭 10년 연말할인가 89,900원 · 포스터 표기 169,000원 · 한정 1병 · 700ml · 100ml당 12,843원 · 재고 소진 시 조기 종료 · 영업 12:00~21:00 · 주류 택배 불가",
      "storeScope": "branch"
     },
+    "current_best": {
+     "date": "2026-12-27",
+     "year": 2026,
+     "price": 99800,
+     "origPrice": 169800,
+     "channel": "이마트",
+     "vol": 700,
+     "verified_at": "2026-12-27",
+     "source": "이마트 앱 (2026-12-27 확인)",
+     "source_url": null,
+     "kind": "최저가",
+     "storeScope": "chain",
+     "product": "맥네어스 럼릭 10년 CS 배치 2 700ml",
+     "note": "이마트 앱 · 2026-12-27 확인 · 맥네어스 럼릭 10년 CS 배치 2 700ml — 정가 169,800원 → 41% 할인 99,800원 · 판매중 · 55.8% · 700ml · 100ml당 14,257원",
+     "benefitTag": "할인",
+     "benefitPct": 41
+    },
     "judgment": "저렴하다",
-    "judgment_detail": "현재 최저 99,800원은 2024년 13만~20만 원, 2025년 149,000원, 2026년 10~12월 일반 채널 169,000~172,000원보다 크게 낮다. 다만 2026년 이마트 성남점 가격으로, 이마트 외 채널은 아직 169,000~172,000원대다.",
+    "judgment_detail": "현재 최저 99,800원은 2024년 13만~20만 원, 2025년 149,000원과 비교해 크게 낮다. 이마트 앱에서 정가 169,800원에서 41% 할인(99,800원) 판매 중이다. 주류상회Be 위례점 89,900원(단독 행사·한정 1병)과 롯데마트 169,000원(판매 목록 미확인)은 비교에서 제외했다.",
     "missing_years": [],
     "region": "블렌디드",
     "type": "블렌디드 몰트 스카치 위스키",
@@ -95871,6 +95887,220 @@
      "피트"
     ],
     "cat": "싱글몰트"
+   }
+  },
+  {
+   "id": "macnairs-lum-reek-10-cs-batch3",
+   "name_ko": "맥네어스 럼릭 10년 CS 배치 3",
+   "name_en": "MacNair's Lum Reek 10 Years Old Cask Strength Batch 3",
+   "vol_ml": 700,
+   "abv": 58.7,
+   "category": "블렌디드",
+   "region": "블렌디드",
+   "img": "./img/bottles/macnairs-lum-reek-10-cs-batch3.png",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": "macnairs-lum-reek-10-cs-batch3",
+   "detail_channel_count": 1,
+   "region_label": "스코틀랜드",
+   "sources": [
+    "wiwi",
+    "items",
+    "bottles",
+    "detail_ids",
+    "dcc",
+    "region"
+   ],
+   "detail": {
+    "no": 976,
+    "id": "macnairs-lum-reek-10-cs-batch3",
+    "name_ko": "맥네어스 럼릭 10년 CS 배치 3",
+    "name_en": "MacNair's Lum Reek 10 Years Old Cask Strength Batch 3",
+    "synthetic": true,
+    "photo": {
+     "thumb": "./img/bottles/macnairs-lum-reek-10-cs-batch3.png",
+     "main": "./img/bottles/macnairs-lum-reek-10-cs-batch3.png",
+     "url": "./img/bottles/macnairs-lum-reek-10-cs-batch3.png"
+    },
+    "coverage": {
+     "2026": "확인(1건)"
+    },
+    "observed_low": {
+     "date": "2026-12-27",
+     "year": 2026,
+     "price": 99800,
+     "channel": "이마트",
+     "vol": 700,
+     "verified_at": "2026-12-27",
+     "source": "이마트 앱 (2026-12-27 확인)",
+     "source_url": null,
+     "kind": "이마트 앱 판매가(정가 169,800원 → 41% 할인 99,800원)",
+     "storeScope": "chain",
+     "product": "맥네어스 럼릭 10년 CS 배치 3 700ml",
+     "note": "이마트 앱 · 2026-12-27 확인 · 맥네어스 럼릭 10년 CS 배치 3 700ml — 정가 169,800원 → 41% 할인 99,800원 · 판매중 · 58.7% · 700ml · 100ml당 14,257원",
+     "origPrice": 169800,
+     "benefitTag": "할인",
+     "benefitPct": 41
+    },
+    "observed_high": {
+     "date": "2026-12-27",
+     "year": 2026,
+     "price": 99800,
+     "channel": "이마트",
+     "vol": 700,
+     "verified_at": "2026-12-27",
+     "source": "이마트 앱 (2026-12-27 확인)",
+     "source_url": null,
+     "kind": "이마트 앱 판매가(정가 169,800원 → 41% 할인 99,800원)",
+     "storeScope": "chain",
+     "product": "맥네어스 럼릭 10년 CS 배치 3 700ml",
+     "note": "이마트 앱 · 2026-12-27 확인 · 맥네어스 럼릭 10년 CS 배치 3 700ml — 정가 169,800원 → 41% 할인 99,800원 · 판매중 · 58.7% · 700ml · 100ml당 14,257원",
+     "origPrice": 169800,
+     "benefitTag": "할인",
+     "benefitPct": 41
+    },
+    "current_best": {
+     "date": "2026-12-27",
+     "year": 2026,
+     "price": 99800,
+     "channel": "이마트",
+     "vol": 700,
+     "verified_at": "2026-12-27",
+     "source": "이마트 앱 (2026-12-27 확인)",
+     "source_url": null,
+     "kind": "최저가",
+     "storeScope": "chain",
+     "product": "맥네어스 럼릭 10년 CS 배치 3 700ml",
+     "note": "이마트 앱 · 2026-12-27 확인 · 맥네어스 럼릭 10년 CS 배치 3 700ml — 정가 169,800원 → 41% 할인 99,800원 · 판매중 · 58.7% · 700ml · 100ml당 14,257원",
+     "origPrice": 169800,
+     "benefitTag": "할인",
+     "benefitPct": 41
+    },
+    "judgment": "보류",
+    "judgment_detail": "신규 수집 — 이마트 앱 확인가 1건(2026-12-27).",
+    "missing_years": [
+     "2024",
+     "2025"
+    ],
+    "region": "블렌디드",
+    "type": "블렌디드 몰트 스카치 위스키",
+    "abv": "58.7%",
+    "abv_detail": "배치 3 58.7% · 700ml · 스페이사이드+아일라 블렌디드 몰트 · 셰리·와인·버진오크",
+    "abv_source": "제조사(The GlenAllachie) 공식 58.7% (2026-12-27 확인)",
+    "beginner": "",
+    "enthusiast": "",
+    "deals": {},
+    "country": "스코틀랜드",
+    "vol": 700,
+    "spec": "58.7% · 700ml · 블렌디드 몰트",
+    "tags": [
+     "피트",
+     "셰리",
+     "CS/고도수"
+    ],
+    "cat": "블렌디드"
+   }
+  },
+  {
+   "id": "macnairs-lum-reek-21",
+   "name_ko": "맥네어스 럼릭 21년",
+   "name_en": "MacNair's Lum Reek 21 Years Old Blended Malt Scotch Whisky",
+   "vol_ml": 700,
+   "abv": 48.0,
+   "category": "블렌디드",
+   "region": "블렌디드",
+   "img": "./img/bottles/macnairs-lum-reek-21.png",
+   "aliases": [],
+   "in_bottles": true,
+   "detail_id": "macnairs-lum-reek-21",
+   "detail_channel_count": 1,
+   "region_label": "스코틀랜드",
+   "sources": [
+    "wiwi",
+    "items",
+    "bottles",
+    "detail_ids",
+    "dcc",
+    "region"
+   ],
+   "detail": {
+    "no": 977,
+    "id": "macnairs-lum-reek-21",
+    "name_ko": "맥네어스 럼릭 21년",
+    "name_en": "MacNair's Lum Reek 21 Years Old Blended Malt Scotch Whisky",
+    "synthetic": true,
+    "photo": {
+     "thumb": "./img/bottles/macnairs-lum-reek-21.png",
+     "main": "./img/bottles/macnairs-lum-reek-21.png",
+     "url": "./img/bottles/macnairs-lum-reek-21.png"
+    },
+    "coverage": {
+     "2026": "확인(1건)"
+    },
+    "observed_low": {
+     "date": "2026-12-27",
+     "year": 2026,
+     "price": 378000,
+     "channel": "이마트",
+     "vol": 700,
+     "verified_at": "2026-12-27",
+     "source": "이마트 앱 (2026-12-27 확인)",
+     "source_url": null,
+     "kind": "이마트 앱 판매가",
+     "storeScope": "chain",
+     "product": "맥네어스 럼릭 21년 700ml",
+     "note": "이마트 앱 · 2026-12-27 확인 · 맥네어스 럼릭 21년 700ml(앱 표기 멕네어스럼릭 21년) 378,000원 · 판매중 · 48% · 700ml · 100ml당 54,000원"
+    },
+    "observed_high": {
+     "date": "2026-12-27",
+     "year": 2026,
+     "price": 378000,
+     "channel": "이마트",
+     "vol": 700,
+     "verified_at": "2026-12-27",
+     "source": "이마트 앱 (2026-12-27 확인)",
+     "source_url": null,
+     "kind": "이마트 앱 판매가",
+     "storeScope": "chain",
+     "product": "맥네어스 럼릭 21년 700ml",
+     "note": "이마트 앱 · 2026-12-27 확인 · 맥네어스 럼릭 21년 700ml(앱 표기 멕네어스럼릭 21년) 378,000원 · 판매중 · 48% · 700ml · 100ml당 54,000원"
+    },
+    "current_best": {
+     "date": "2026-12-27",
+     "year": 2026,
+     "price": 378000,
+     "channel": "이마트",
+     "vol": 700,
+     "verified_at": "2026-12-27",
+     "source": "이마트 앱 (2026-12-27 확인)",
+     "source_url": null,
+     "kind": "최저가",
+     "storeScope": "chain",
+     "product": "맥네어스 럼릭 21년 700ml",
+     "note": "이마트 앱 · 2026-12-27 확인 · 맥네어스 럼릭 21년 700ml(앱 표기 멕네어스럼릭 21년) 378,000원 · 판매중 · 48% · 700ml · 100ml당 54,000원"
+    },
+    "judgment": "보류",
+    "judgment_detail": "신규 수집 — 이마트 앱 확인가 1건(2026-12-27).",
+    "missing_years": [
+     "2024",
+     "2025"
+    ],
+    "region": "블렌디드",
+    "type": "블렌디드 몰트 스카치 위스키",
+    "abv": "48%",
+    "abv_detail": "48% · 700ml · 블렌디드 몰트 · 셰리·레드와인·버진오크",
+    "abv_source": "제조사·수입사 공개 표기 48% (2026-12-27 확인)",
+    "beginner": "",
+    "enthusiast": "",
+    "deals": {},
+    "country": "스코틀랜드",
+    "vol": 700,
+    "spec": "48% · 700ml · 블렌디드 몰트",
+    "tags": [
+     "피트",
+     "셰리"
+    ],
+    "cat": "블렌디드"
    }
   }
  ],
