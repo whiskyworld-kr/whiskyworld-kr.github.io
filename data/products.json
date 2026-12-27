@@ -1,7 +1,7 @@
 {
  "schema": "ww-ssot/products/1",
  "ssot_version": "WW-SSOT-20261224/phase1",
- "generated_at": "2026-12-27T22:30:00+09:00",
+ "generated_at": "2026-12-27T22:45:00+09:00",
  "source_commit": "0be0cd2",
  "as_of": "2026-12-27",
  "primary_key": "id",
