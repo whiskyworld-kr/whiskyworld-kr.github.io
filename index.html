@@ -5345,8 +5345,8 @@ function bestSorted() {
     const daySeed=new Date(Date.now()+9*60*60*1000).toISOString().slice(0,10); const hash=(x)=>{let h=0;for(const c of daySeed+x)h=(h*31+c.charCodeAt(0))%997;return h};
     return hash(a.pid||a.name)-hash(b.pid||b.name);
   });
-  /* WW-PRICE-SORT-ASC-20261228: pid별 대표 = 확인 시점 무관 최저가 행(동가일 때만 확인일 최신순 → 확인 상태 우선), 중복 pid 제거
-     기본 정렬 = 표기 실결제가 오름차순 (기존 인기 랭킹 배지·best 값은 유지) */
+  /* WW-FIX-HOME-POPULAR-PRICE-MISMATCH-20261226: pid별 최저가 행으로 대표 통일(상세 최저가와 일치), 중복 pid 제거
+     WW-BESTSORTED-POPULAR-RESTORE-20261228: 정렬은 인기순 큐레이션(best 랭킹 → 일일 시드) 그대로 유지 — 4782a4c의 낮은 가격순 강제 정렬 제거 */
   const cheapest = {};
   ITEMS.forEach((i) => {
     if (!i.pid || i.price == null || i.isSet || isSunkCard(i)) return;
@@ -5360,13 +5360,6 @@ function bestSorted() {
       seen.add(i.pid);
       out.push(Object.assign({}, cheapest[i.pid], { best: i.best, chance: i.chance }));
     } else out.push(i);
-  });
-  out.sort((a, b) => {
-    const ap = a.price == null ? Infinity : a.price, bp = b.price == null ? Infinity : b.price;
-    if (ap !== bp) return ap - bp;
-    const ad = String(a.date || ""), bd = String(b.date || "");
-    if (ad !== bd) return bd.localeCompare(ad);
-    return (wwItemStatusRank(a) - wwItemStatusRank(b)) || ((a.best || 9999) - (b.best || 9999));
   });
   return out;
 }
