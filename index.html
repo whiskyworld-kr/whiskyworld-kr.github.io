@@ -3061,6 +3061,7 @@ html body .sj-card .p-thumb{padding:0 !important}
 .store-page .lk-map-btn{display:flex;align-items:center;justify-content:center;gap:5px;height:46px;margin-top:12px;border-radius:12px;background:#111;color:#fff;font-size:14px;font-weight:800;letter-spacing:-.01em;text-decoration:none}
 .store-page .lk-sc-note{margin:10px 0 0;text-align:center;font-size:11.5px;font-weight:500;color:#6B7280;line-height:1.45;letter-spacing:-.01em}
 .store-page .lk-now-card{margin-top:20px;border:2px solid #EA580C;border-radius:20px;background:#FFFDFA;padding:12px 14px 13px;box-shadow:0 10px 24px -14px rgba(234,88,12,.45)}
+.store-page .lk-now-card.lk-now-link{cursor:pointer}
 .store-page .lk-now-head{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .store-page .lk-now-badge{display:inline-flex;align-items:center;gap:3px;height:22px;padding:0 8px;border-radius:7px;background:#EA580C;color:#fff;font-size:11px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
 .store-page .lk-now-body{display:flex;gap:12px;margin-top:10px}
@@ -8070,8 +8071,10 @@ function sjCardHtml(st, i, it, ev, opts) {
     : '<div class="p-price">' + (fin ? '<s class="p-orig">' + won(it.w) + '원</s><span class="p-now' + ' fin' + '">' + won(pi.fin) + '원</span>' : '<span class="p-now">' + won(it.w) + '원</span>') + '</div>';
   /* SEONGJI-HOME-RAIL-ROUTE-20261225: opts.linkStore=true → 카드 클릭 시 상품 상세가 아니라 이 카드의 매장(성지) 페이지로 이동 */
   const linkStore = !!opts.linkStore;
+  /* WW-FIX-CLICKED-PRODUCT-HIGHLIGHT-20261228: 매장 페이지로 이동할 때 클릭한 제품을 상단에 강조(focus) — 상품 상세 id 우선, 없으면 상품명 */
+  const focusKey = linkStore ? String(it.d || it.p || "").trim() : "";
   const attr = linkStore
-    ? ' role="button" tabindex="0" data-sj-store="' + i + '" data-sj-from="' + esc(opts.from || "seongji") + '"'
+    ? ' role="button" tabindex="0" data-sj-store="' + i + '" data-sj-from="' + esc(opts.from || "seongji") + '"' + (focusKey ? ' data-sj-focus="' + esc(focusKey) + '"' : '')
     : (did ? ' role="button" tabindex="0" data-did="' + esc(did) + '"' : '');
   const linkable = linkStore || !!did;
   return '<article class="sj-card' + (linkable ? '' : ' no-link') + '"' + attr + ' aria-label="' + esc(it.p) + (hasP ? ' ' + won(fin ? pi.fin : it.w) + '원' : '') + (linkStore ? (' · ' + esc(sjStoreShort(st)) + ' 매장 보기') : (did ? ' · 상세 보기' : '')) + '">'
@@ -8894,7 +8897,9 @@ function sjFocusCardHtml(st, hit) {
   const img = sjBottleFor(it);
   const spec = sjItemSpecTxt(it);
   const cond = sjItemCondTxt(it, ev);
-  return '<section class="lk-now-card" aria-label="방금 본 상품">'
+  /* WW-FIX-CLICKED-PRODUCT-HIGHLIGHT-20261228: 강조 카드 클릭 → 해당 제품 상세(#detail=)로 이동 */
+  const linkDid = it.d || "";
+  return '<section class="lk-now-card' + (linkDid ? ' lk-now-link' : '') + '" aria-label="' + (linkDid ? esc(it.p || '') + ' 상세 보기' : '방금 본 상품') + '"' + (linkDid ? ' role="button" tabindex="0" data-did="' + esc(linkDid) + '"' : '') + '>'
     + '<div class="lk-now-head"><span class="lk-now-badge">방금 본 상품</span></div>' /* UI-REMOVE-CAFE-REPORT-BADGE-20261225 */
     + '<div class="lk-now-body">'
     + (img ? '<div class="lk-thumb"><img src="' + img + '" alt="' + esc(it.p || '') + '" /></div>' : '<div class="lk-thumb" aria-hidden="true"></div>')
@@ -9165,7 +9170,8 @@ function bindSeongji() {
     const pBtn = t.closest("[data-sj-price]");
     if (pBtn) { sjPrice = pBtn.getAttribute("data-sj-price"); renderSeongjiTab(); return; }
     const sBtn = t.closest("[data-sj-store]");
-    if (sBtn) { showStoreLanding(Number(sBtn.getAttribute("data-sj-store")), sBtn.getAttribute("data-sj-from") || "seongji"); return; }
+    /* WW-FIX-CLICKED-PRODUCT-HIGHLIGHT-20261228: 제품 카드에서 넘어온 경우에만 focus(클릭한 제품) 전달 — 매장 목록·허브 등 직접 진입은 focus 없음(기존 정렬 유지) */
+    if (sBtn) { showStoreLanding(Number(sBtn.getAttribute("data-sj-store")), sBtn.getAttribute("data-sj-from") || "seongji", { focus: sBtn.getAttribute("data-sj-focus") || "" }); return; }
     const card = t.closest(".sj-card");
     if (card) {
       const did = card.getAttribute("data-did");
@@ -9176,11 +9182,12 @@ function bindSeongji() {
       }
       return;
     }
-    /* UX-NAV-204: 매장 상세 내 일반 상품(다른 제품 카드·하단 추천 카드) 클릭 → 상품 상세. '방금 본 상품' 강조 카드(.lk-now-card)는 이동 없음
+    /* UX-NAV-204: 매장 상세 내 일반 상품(다른 제품 카드·하단 추천 카드) 클릭 → 상품 상세.
+       WW-FIX-CLICKED-PRODUCT-HIGHLIGHT-20261228: 상단 강조 카드(.lk-now-card[data-did])도 클릭 시 해당 제품 상세로 이동
        SEONGJI-STORE-TABLE-READONLY-20261225: 가격표 행(.sj-tb-row)은 클릭 이동 없음 */
-    const stItem = t.closest("#storePage .sj-row[data-did], #storePage .lk-item-card[data-did]");
+    const stItem = t.closest("#storePage .sj-row[data-did], #storePage .lk-item-card[data-did], #storePage .lk-now-card[data-did]");
     /* SEONGJI-DETAIL-FROM-STORE-CONTEXT-20261225: 성지 매장 상세에서 상품 클릭 → 출발 매장(from_store) id 전달 */
-    if (stItem && !t.closest(".lk-now-card")) { openDetailView(stItem.getAttribute("data-did"), { fromStore: storeCur }); return; }
+    if (stItem) { openDetailView(stItem.getAttribute("data-did"), { fromStore: storeCur }); return; }
     if (t.closest("#storeBack")) { storeBackNav(); return; }
   });
   /* SEONGJI-POSTER-TABLE-20261225: 품목명 검색 실시간 필터 — 결과 영역만 갱신해 입력 포커스 유지 */
@@ -9195,14 +9202,14 @@ function bindSeongji() {
     if (e.key !== "Enter" && e.key !== " ") return;
     const t = e.target;
     if (t && t.classList && t.classList.contains("sj-card") && t.getAttribute("data-sj-store") != null) {
-      /* SEONGJI-HOME-RAIL-ROUTE-20261225: 홈 성지 레일 카드(키보드 Enter/Space) → 해당 매장 페이지 */
-      e.preventDefault(); showStoreLanding(Number(t.getAttribute("data-sj-store")), t.getAttribute("data-sj-from") || "seongji");
+      /* SEONGJI-HOME-RAIL-ROUTE-20261225: 홈 성지 레일 카드(키보드 Enter/Space) → 해당 매장 페이지 (클릭한 제품 focus 포함) */
+      e.preventDefault(); showStoreLanding(Number(t.getAttribute("data-sj-store")), t.getAttribute("data-sj-from") || "seongji", { focus: t.getAttribute("data-sj-focus") || "" });
     } else if (t && t.classList && t.classList.contains("sj-card") && t.getAttribute("data-did")) {
       e.preventDefault();
       /* WW-AZ-AUDIT-FIX-20261226 F-05: 키보드 진입도 매장 상세 안이면 from_store 전달 */
       const _azKInStore = !!(t.closest && t.closest("#storePage")) && typeof storeCur !== "undefined" && typeof SEONGJI !== "undefined" && SEONGJI.stores && SEONGJI.stores[storeCur];
       openDetailView(t.getAttribute("data-did"), _azKInStore ? { fromStore: storeCur } : undefined);
-    } else if (t && t.classList && (t.classList.contains("sj-row-link") || t.classList.contains("lk-item-link")) && t.closest && t.closest("#storePage") && t.getAttribute("data-did")) {
+    } else if (t && t.classList && (t.classList.contains("sj-row-link") || t.classList.contains("lk-item-link") || t.classList.contains("lk-now-link")) && t.closest && t.closest("#storePage") && t.getAttribute("data-did")) {
       e.preventDefault(); openDetailView(t.getAttribute("data-did"), { fromStore: storeCur });
     }
   });
@@ -10739,7 +10746,7 @@ renderSections();
 renderSeongjiHome();
 renderArchive();
 initSubviews();
-(function () { try { const raw = location.hash || ""; const h = raw.toLowerCase(); if (h === "#browse") showAll({ fromHistory: true }); else if (h === "#guide") showGuide(); else if (h === "#best") showBest(); else if (h === "#about") showAbout(); else if (h === "#news") location.replace("/news/"); else if (h.indexOf("#news=") === 0) location.replace("/news/" + encodeURIComponent(decodeURIComponent(raw.slice(6))) + ".html"); else if (h === "#marts") showMarts({ fromHistory: true }); else if (h === "#liquors") showLiquors({ fromHistory: true }); else if (h.indexOf("#liquor=") === 0) { const lq = parseLiquorHash(raw); if (lq) showLiquor(lq, { fromHistory: true }); else showLiquors({ fromHistory: true }); } else if (h === "#seongji") showSeongji({ fromHistory: true }); else if (h.indexOf("#cvs=") === 0) { const cvn = parseCvsHash(raw); if (cvn) showCvs(cvn, { fromHistory: true }); else showSeongji({ fromHistory: true }); } else if (h.indexOf("#seongji-store=") === 0) { const sg = parseSeongjiStoreHash(raw); if (sg && sg.idx >= 0) showStoreLanding(sg.idx, "seongji", { fromHistory: true }); else showSeongji({ fromHistory: true }); } else if (h.indexOf("#mart=") === 0) { const mm = parseMartHashInfo(raw); if (mm) showMart(mm.mart, { fromHistory: true, focus: mm.focus }); else showHome(); } else { const k = v4KeyFromHash(h); if (k) showV4(k); } } catch (e) {} })();
+(function () { try { const raw = location.hash || ""; const h = raw.toLowerCase(); if (h === "#browse") showAll({ fromHistory: true }); else if (h === "#guide") showGuide(); else if (h === "#best") showBest(); else if (h === "#about") showAbout(); else if (h === "#news") location.replace("/news/"); else if (h.indexOf("#news=") === 0) location.replace("/news/" + encodeURIComponent(decodeURIComponent(raw.slice(6))) + ".html"); else if (h === "#marts") showMarts({ fromHistory: true }); else if (h === "#liquors") showLiquors({ fromHistory: true }); else if (h.indexOf("#liquor=") === 0) { const lq = parseLiquorHash(raw); if (lq) showLiquor(lq, { fromHistory: true }); else showLiquors({ fromHistory: true }); } else if (h === "#seongji") showSeongji({ fromHistory: true }); else if (h.indexOf("#cvs=") === 0) { const cvn = parseCvsHash(raw); if (cvn) showCvs(cvn, { fromHistory: true }); else showSeongji({ fromHistory: true }); } else if (h.indexOf("#seongji-store=") === 0) { const sg = parseSeongjiStoreHash(raw); if (sg && sg.idx >= 0) showStoreLanding(sg.idx, "seongji", { fromHistory: true, focus: sg.focus || "" }); else showSeongji({ fromHistory: true }); } else if (h.indexOf("#mart=") === 0) { const mm = parseMartHashInfo(raw); if (mm) showMart(mm.mart, { fromHistory: true, focus: mm.focus }); else showHome(); } else { const k = v4KeyFromHash(h); if (k) showV4(k); } } catch (e) {} })();
 
 /* ══ 실시간 위스키 검색 자동완성 (전 품목 + 별칭/오타 + 초성 지원) ══ */
 (function initWhiskyAutocomplete() {
