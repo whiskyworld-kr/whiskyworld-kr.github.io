@@ -5311,7 +5311,7 @@ function renderArchiveCats() {
     const el = $(id); if (!el) return;
     el.innerHTML = html;
     el.querySelectorAll(".chip").forEach((b) => {
-      b.addEventListener("click", () => { activeCat = b.dataset.acat; renderArchive(); if (viewMode === "category") renderCatHead(); });
+      b.addEventListener("click", () => { activeCat = b.dataset.acat; renderArchive(); wwChipCenterSelected($("archiveCatChips"), ".chip.active"); if (viewMode === "category") renderCatHead(); }); /* WW-FIX-CATEGORY-CHIP-SCROLL-RESET-20261228 */
     });
   });
 }
@@ -5816,6 +5816,7 @@ function bindStatic() {
     bestCat = b.dataset.bcat || "전체";
     $("bestTabs").querySelectorAll(".bp-tab").forEach((x) => { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
     renderBestPage();
+    wwChipCenterSelected($("bestTabs"), ".bp-tab.active"); /* WW-FIX-CATEGORY-CHIP-SCROLL-RESET-20261228 */
   });
   $("btnLegal").addEventListener("click", () => openSheet("legalModal"));
   $("btnData").addEventListener("click", () => openSheet("dataModal"));
@@ -9471,11 +9472,48 @@ function parseCvsHash(h) {
   k = String(k).trim();
   return CVS_LIST.indexOf(k) >= 0 ? k : null;
 }
+function cvsModel() {
+  var brand = cvsBrandByName(cvsCur); if (!brand) return null;
+  var d = cvsBrandData(brand), st = d.stats, rows = d.rows;
+  var cats = [];
+  if (typeof SJ_CAT_ORDER !== "undefined") SJ_CAT_ORDER.forEach(function (k) { if (rows.some(function (r) { return (r.it.k || "") === k; })) cats.push(k); });
+  rows.forEach(function (r) { var k = r.it.k || ""; if (k && cats.indexOf(k) < 0) cats.push(k); });
+  if (cvsCat !== "전체" && cats.indexOf(cvsCat) < 0) cvsCat = "전체";
+  var list = rows.filter(function (r) { return cvsCat === "전체" || (r.it.k || "") === cvsCat; });
+  list = cvsSorted(list);
+  var sortLabel = cvsSort === "priceDesc" ? "높은 가격순" : (cvsSort === "priceAsc" ? "낮은 가격순" : "추천순");
+  return { brand: brand, stats: st, rows: rows, cats: cats, list: list, sortLabel: sortLabel };
+}
+function cvsHeadHtml(d) {
+  return '<div class="mrt-head"><h3>' + esc(d.brand.name) + ' 대표 위스키</h3><p>' + d.sortLabel + ' · 전체 ' + d.rows.length + '종 중 <b>' + d.list.length + '종</b></p></div>';
+}
+function cvsCardsHtml(d) {
+  var list = d.list;
+  /* WW-FIX-UNKNOWN-PRICE-COLLAPSE-20261226: 가격 확인 카드는 기본 상단, 가격 없는 카드는 하단 접힘(기본 닫힘) '입고 확인 · 매장 문의 (N건)'으로 분리 */
+  var cvsPriced = list.filter(function (r) { return cvsMainPrice(r.it) != null; });
+  var cvsUnpriced = list.filter(function (r) { return cvsMainPrice(r.it) == null; });
+  var cards = cvsPriced.length ? '<div class="mrt-list" id="cvsList">' + cvsPriced.map(function (r, i) { return cvsCardHtml(r, i + 1); }).join("") + '</div>'
+    : (cvsUnpriced.length ? '' : '<div class="mrt-empty">조건에 맞는 품목이 없어요</div>');
+  if (cvsUnpriced.length) {
+    cards += '<details class="sj-unpriced cvb-unpriced" style="margin:12px 0 0">'
+      + '<summary style="cursor:pointer;list-style:none;padding:12px 14px;border:1px solid #E5E7EB;border-radius:12px;background:#F8F9FA;font-size:13.5px;font-weight:800;color:#374151">입고 확인 · 매장 문의 (' + cvsUnpriced.length + '건)</summary>'
+      + '<div class="mrt-list" style="margin-top:8px">' + cvsUnpriced.map(function (r, i) { return cvsCardHtml(r, cvsPriced.length + i + 1); }).join("") + '</div></details>';
+  }
+  return cards;
+}
+/* WW-FIX-CATEGORY-CHIP-SCROLL-RESET-20261228: 카테고리 클릭 시 칩 DOM은 그대로 두고 결과(제목+목록)만 교체 */
+function cvsUpdateResults() {
+  var el = $("cvsPage"); if (!el) return;
+  var d = cvsModel(); if (!d) return;
+  var box = el.querySelector("#cvsResults");
+  if (!box) { renderCvsPage(); return; }
+  box.innerHTML = cvsHeadHtml(d) + cvsCardsHtml(d);
+}
 function renderCvsPage() {
   var el = $("cvsPage"); if (!el) return;
-  var brand = cvsBrandByName(cvsCur); if (!brand) return;
+  var d = cvsModel(); if (!d) return;
+  var brand = d.brand, st = d.stats, rows = d.rows;
   var meta = CVS_META[brand.name] || {};
-  var d = cvsBrandData(brand), st = d.stats, rows = d.rows;
   var top = '<div class="mart-top">'
     + '<button type="button" class="cat-back lp-back" id="cvsBack" aria-label="뒤로가기">' + WIWI_BACK_SVG + '</button>'
     + '<span class="lp-title" id="cvsTitle">' + esc(brand.name) + '</span>'
@@ -9509,42 +9547,25 @@ function renderCvsPage() {
     + '<div class="mrt-sum-foot"><span>최근 업데이트 ' + esc(SEONGJI.asOf || "") + '</span><span><i>확인 지점</i> ' + st.stores + '곳</span></div>'
     + '<p class="cvb-sum-note">' + esc(scope) + ' · 가격은 매장 표시·행사가 기준, 카드·앱 할인 체감가는 카드에 표시 · 안내·이미지 행 제외 · 중복 상품은 대표 1건으로 합산 · 비위스키 주류 제외</p>'
     + '</div>';
-
-  var cats = [];
-  if (typeof SJ_CAT_ORDER !== "undefined") SJ_CAT_ORDER.forEach(function (k) { if (rows.some(function (r) { return (r.it.k || "") === k; })) cats.push(k); });
-  rows.forEach(function (r) { var k = r.it.k || ""; if (k && cats.indexOf(k) < 0) cats.push(k); });
-  if (cvsCat !== "전체" && cats.indexOf(cvsCat) < 0) cvsCat = "전체";
-  var list = rows.filter(function (r) { return cvsCat === "전체" || (r.it.k || "") === cvsCat; });
-  list = cvsSorted(list);
-  var sortLabel = cvsSort === "priceDesc" ? "높은 가격순" : (cvsSort === "priceAsc" ? "낮은 가격순" : "추천순");
   var sBtn = function (k, label) {
     return '<button type="button" class="mrt-sbtn' + (cvsSort === k ? " active" : "") + '" data-cvb-sort="' + k + '" aria-pressed="' + (cvsSort === k ? "true" : "false") + '">' + label + '</button>';
   };
   var chips = '<button type="button" class="chip' + (cvsCat === "전체" ? " active" : "") + '" data-cvb-cat="전체" aria-pressed="' + (cvsCat === "전체" ? "true" : "false") + '">전체</button>'
-    + cats.map(function (k) {
+    + d.cats.map(function (k) {
       return '<button type="button" class="chip' + (cvsCat === k ? " active" : "") + '" data-cvb-cat="' + esc(k) + '" aria-pressed="' + (cvsCat === k ? "true" : "false") + '">' + esc(k) + '</button>';
     }).join("");
   var tools = '<div class="mrt-tools"><div class="mrt-sort" role="tablist" aria-label="정렬">'
     + sBtn("priceAsc", "낮은 가격순") + sBtn("reco", "추천순") + sBtn("priceDesc", "높은 가격순")
     + '</div><div class="mrt-cats" id="cvsCatChips" role="tablist" aria-label="카테고리">' + chips + '</div>'
     + '<div class="cvb-count-row"><span class="cvb-count">전체 <b>' + rows.length + '종</b></span></div></div>';
-  var head = '<div class="mrt-head"><h3>' + esc(brand.name) + ' 대표 위스키</h3><p>' + sortLabel + ' · 전체 ' + rows.length + '종 중 <b>' + list.length + '종</b></p></div>';
-  /* WW-FIX-UNKNOWN-PRICE-COLLAPSE-20261226: 가격 확인 카드는 기본 상단, 가격 없는 카드는 하단 접힘(기본 닫힘) '입고 확인 · 매장 문의 (N건)'으로 분리 */
-  var cvsPriced = list.filter(function (r) { return cvsMainPrice(r.it) != null; });
-  var cvsUnpriced = list.filter(function (r) { return cvsMainPrice(r.it) == null; });
-  var cards = cvsPriced.length ? '<div class="mrt-list" id="cvsList">' + cvsPriced.map(function (r, i) { return cvsCardHtml(r, i + 1); }).join("") + '</div>'
-    : (cvsUnpriced.length ? '' : '<div class="mrt-empty">조건에 맞는 품목이 없어요</div>');
-  if (cvsUnpriced.length) {
-    cards += '<details class="sj-unpriced cvb-unpriced" style="margin:12px 0 0">'
-      + '<summary style="cursor:pointer;list-style:none;padding:12px 14px;border:1px solid #E5E7EB;border-radius:12px;background:#F8F9FA;font-size:13.5px;font-weight:800;color:#374151">입고 확인 · 매장 문의 (' + cvsUnpriced.length + '건)</summary>'
-      + '<div class="mrt-list" style="margin-top:8px">' + cvsUnpriced.map(function (r, i) { return cvsCardHtml(r, cvsPriced.length + i + 1); }).join("") + '</div></details>';
-  }
   var foot = '<footer class="mrt-foot"><p class="f1">가격은 매장별·시점별로 달라질 수 있어요</p><p class="f2">위스키월드 · ' + esc(AS_OF) + ' 기준 가격</p><p class="f3" style="margin:8px 0 0;font-size:10px;font-weight:500;color:#C4C9D0">브랜드 로고는 각 사 공식 로고(위키미디어 공용)</p></footer>';
-  el.innerHTML = top + hero + cta + sum + tools + head + cards + foot;
+  el.innerHTML = top + hero + cta + sum + tools + '<div id="cvsResults">' + cvsHeadHtml(d) + cvsCardsHtml(d) + '</div>' + foot;
 }
 function cvsRerender() {
   var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+  var sl = wwChipScrollSave($("cvsPage"), "#cvsCatChips"); /* WW-FIX-CATEGORY-CHIP-SCROLL-RESET-20261228 */
   renderCvsPage();
+  wwChipScrollRestore("#cvsCatChips", sl);
   try { window.scrollTo(0, y); } catch (e) {}
 }
 function showCvs(name, opts) {
@@ -9624,7 +9645,15 @@ function bindCvsHub() {
     var sb = t.closest("[data-cvb-sort]");
     if (sb) { cvsSort = sb.getAttribute("data-cvb-sort") || "priceAsc"; cvsRerender(); return; }
     var cb = t.closest("[data-cvb-cat]");
-    if (cb) { cvsCat = cb.getAttribute("data-cvb-cat") || "전체"; cvsRerender(); return; }
+    if (cb) {
+      /* WW-FIX-CATEGORY-CHIP-SCROLL-RESET-20261228: 칩 DOM 유지 + active만 토글 → 결과만 교체 → 선택 칩이 화면 밖이면 중앙으로 */
+      cvsCat = cb.getAttribute("data-cvb-cat") || "전체";
+      var cbox = cb.closest(".mrt-cats");
+      wwChipSetActive(cbox, "data-cvb-cat", cvsCat);
+      cvsUpdateResults();
+      wwChipCenterSelected(cbox, ".chip.active");
+      return;
+    }
     var card = t.closest("#cvsPage .cvb-card[data-cvb-did]");
     if (card) { var did = card.getAttribute("data-cvb-did"); if (did) openDetailView(did); return; }
   });
@@ -9758,11 +9787,42 @@ function martSorted(list) {
   else arr.sort(function (a, b) { return (a.price - b.price) || String(b.date || "").localeCompare(String(a.date || "")); });
   return arr;
 }
-function renderMartPage() {
-  var el = $("martPage"); if (!el) return;
-  var m = martCur, meta = MART_META[m]; if (!meta) return;
+/* WW-FIX-CATEGORY-CHIP-SCROLL-RESET-20261228: 카테고리 칩 가로 스크롤 초기화 수정 공용 헬퍼
+   - 카테고리 클릭: 칩 DOM 재생성 없이 active/aria-pressed만 토글하고 결과 영역만 교체
+   - 정렬 등 전체 재렌더: 렌더 전 scrollLeft 저장 → 렌더 후 복원
+   - 선택한 칩이 칩 줄 화면 밖이면 scrollIntoView(inline:center, smooth)로 보이게 이동 */
+function wwChipSetActive(box, attr, value) {
+  if (!box) return;
+  var nodes = box.querySelectorAll("[" + attr + "]");
+  for (var i = 0; i < nodes.length; i++) {
+    var b = nodes[i], on = b.getAttribute(attr) === value;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+}
+function wwChipCenterSelected(box, selector) {
+  try {
+    if (!box) return;
+    var sel = box.querySelector(selector || ".chip.active");
+    if (!sel) return;
+    var r = sel.getBoundingClientRect(), br = box.getBoundingClientRect();
+    if (!r.width && !r.height) return;
+    if (r.left < br.left || r.right > br.right) {
+      try { sel.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); }
+      catch (e) { box.scrollLeft += (r.left - br.left) - (br.width - r.width) / 2; }
+    }
+  } catch (e) {}
+}
+function wwChipScrollSave(el, sel) {
+  try { var box = el ? el.querySelector(sel) : null; return box ? box.scrollLeft : 0; } catch (e) { return 0; }
+}
+function wwChipScrollRestore(sel, left) {
+  try { if (left > 0) { var box = document.querySelector(sel); if (box) box.scrollLeft = left; } } catch (e) {}
+}
+function martModel() {
+  var m = martCur, meta = MART_META[m]; if (!meta) return null;
   var all = martRecords(m), reps = martReps(m);
-  if (!reps.length) { el.innerHTML = '<div class="mrt-empty">확인된 품목이 없어요</div>'; return; }
+  if (!reps.length) return { m: m, meta: meta, all: all, reps: reps, empty: true };
   var prices = reps.map(function (x) { return x.price; });
   var minP = Math.min.apply(null, prices), maxP = Math.max.apply(null, prices);
   var sumP = prices.reduce(function (a, b) { return a + b; }, 0);
@@ -9780,6 +9840,28 @@ function renderMartPage() {
   var list = repsBase.filter(function (x) { return martCat === "전체" || (x.cat || "") === martCat; });
   list = martSorted(list);
   var sortLabel = martSort === "priceDesc" ? "높은 가격 순" : (martSort === "latest" ? "최신순" : "낮은 가격 순");
+  return { m: m, meta: meta, all: all, reps: reps, cats: cats, focusHit: focusHit, focusMiss: focusMiss, list: list, sortLabel: sortLabel, minP: minP, maxP: maxP, avgP: avgP, storeN: storeN };
+}
+function martHeadHtml(d) {
+  return '<div class="mrt-head"><h3>' + (d.focusHit ? '이 매장에서 확인된 다른 제품' : '이 매장에서 파는 위스키') + '</h3><p>' + d.sortLabel + ' · <b>' + d.list.length + '종</b> · 전체 <b>' + d.reps.length + '종</b></p></div>';
+}
+function martCardsHtml(d) {
+  return d.list.length ? '<div class="mrt-list" id="martList">' + d.list.map(function (it, i) { return martCardHtml(it, i + 1); }).join("") + '</div>'
+    : '<div class="mrt-empty">조건에 맞는 품목이 없어요</div>';
+}
+/* WW-FIX-CATEGORY-CHIP-SCROLL-RESET-20261228: 카테고리 클릭 시 칩 DOM은 그대로 두고 결과(제목+목록)만 교체 */
+function martUpdateResults() {
+  var el = $("martPage"); if (!el) return;
+  var d = martModel(); if (!d) return;
+  var box = el.querySelector("#martResults");
+  if (d.empty || !box) { renderMartPage(); return; }
+  box.innerHTML = martHeadHtml(d) + martCardsHtml(d);
+}
+function renderMartPage() {
+  var el = $("martPage"); if (!el) return;
+  var d = martModel(); if (!d) return;
+  var m = d.m, meta = d.meta;
+  if (d.empty) { el.innerHTML = '<div class="mrt-empty">확인된 품목이 없어요</div>'; return; }
   var top = '<div class="mart-top">'
     + '<button type="button" class="cat-back lp-back" id="martBack" aria-label="뒤로가기">' + WIWI_BACK_SVG + '</button>'
     + '<span class="lp-title" id="martTitle">' + esc(m) + '</span>'
@@ -9790,38 +9872,37 @@ function renderMartPage() {
     + '<p class="mrt-desc">' + esc(meta.desc) + '</p>'
     + '</div>';
   var sum = '<div class="mrt-sum">'
-    + '<div class="mrt-sum-top"><div class="mrt-sum-k">매장에서 파는 위스키</div><div class="mrt-sum-n">' + reps.length + '<span>종</span></div></div>'
+    + '<div class="mrt-sum-top"><div class="mrt-sum-k">매장에서 파는 위스키</div><div class="mrt-sum-n">' + d.reps.length + '<span>종</span></div></div>'
     + '<div class="mrt-sum-stats">'
-    + '<div><span>최저가</span><b>' + won(minP) + '원</b></div>'
-    + '<div><span>평균가</span><b>' + won(avgP) + '원</b></div>'
-    + '<div><span>최고가</span><b>' + won(maxP) + '원</b></div>'
+    + '<div><span>최저가</span><b>' + won(d.minP) + '원</b></div>'
+    + '<div><span>평균가</span><b>' + won(d.avgP) + '원</b></div>'
+    + '<div><span>최고가</span><b>' + won(d.maxP) + '원</b></div>'
     + '</div>'
-    + '<div class="mrt-sum-foot"><span>최근 업데이트 ' + esc(AS_OF) + '</span><span><i>확인 매장</i> ' + storeN + '곳</span></div>'
+    + '<div class="mrt-sum-foot"><span>최근 업데이트 ' + esc(AS_OF) + '</span><span><i>확인 매장</i> ' + d.storeN + '곳</span></div>'
     + '</div>';
   var sBtn = function (k, label) {
     return '<button type="button" class="mrt-sbtn' + (martSort === k ? " active" : "") + '" data-mrt-sort="' + k + '" aria-pressed="' + (martSort === k ? "true" : "false") + '">' + label + '</button>';
   };
   var chips = '<button type="button" class="chip' + (martCat === "전체" ? " active" : "") + '" data-mrt-cat="전체" aria-pressed="' + (martCat === "전체" ? "true" : "false") + '">전체</button>'
-    + cats.map(function (k) {
+    + d.cats.map(function (k) {
       var lbl = k; if (typeof SJ_CAT_LABEL !== "undefined" && SJ_CAT_LABEL[k]) lbl = SJ_CAT_LABEL[k];
       return '<button type="button" class="chip' + (martCat === k ? " active" : "") + '" data-mrt-cat="' + esc(k) + '" aria-pressed="' + (martCat === k ? "true" : "false") + '">' + esc(lbl) + '</button>';
     }).join("");
   var tools = '<div class="mrt-tools"><div class="mrt-sort" role="tablist" aria-label="정렬">'
     + sBtn("priceAsc", "낮은 가격 순") + sBtn("priceDesc", "높은 가격 순") + sBtn("latest", "최신순")
     + '</div><div class="mrt-cats" id="martCatChips" role="tablist" aria-label="카테고리">' + chips + '</div></div>';
-  var head = '<div class="mrt-head"><h3>' + (focusHit ? '이 매장에서 확인된 다른 제품' : '이 매장에서 파는 위스키') + '</h3><p>' + sortLabel + ' · <b>' + list.length + '종</b> · 전체 <b>' + reps.length + '종</b></p></div>';
-  var cards = list.length ? '<div class="mrt-list" id="martList">' + list.map(function (it, i) { return martCardHtml(it, i + 1); }).join("") + '</div>'
-    : '<div class="mrt-empty">조건에 맞는 품목이 없어요</div>';
   var foot = '<footer class="mrt-foot"><p class="f1">가격은 매장별·시점별로 달라질 수 있어요</p><p class="f2">위스키월드 · ' + esc(AS_OF) + ' 기준 가격</p></footer>';
   /* UX-002: #mart=<마트>&focus=<pid> — 방금 본 상품 주황 강조 카드(클릭 이동 없음 = 루프 방지) · 없으면 안내 후 전체 목록 */
   /* 2026-12-23: 블록 순서 — 상단 바 → 마트 로고 배너 → 요약 통계 → 방금 본 상품 강조 카드 → 나머지 목록 */
-  var focusHtml = focusHit ? martFocusCardHtml(focusHit) : "";
-  var missHtml = focusMiss ? '<div class="lk-now-missing" role="note"><b>확인된 정보 없음</b> — 방금 본 상품의 확인된 가격이 이 마트에 아직 없습니다. 아래 ' + esc(m) + ' 전체 품목을 보여드립니다.</div>' : "";
-  el.innerHTML = top + hero + sum + focusHtml + missHtml + tools + head + cards + foot;
+  var focusHtml = d.focusHit ? martFocusCardHtml(d.focusHit) : "";
+  var missHtml = d.focusMiss ? '<div class="lk-now-missing" role="note"><b>확인된 정보 없음</b> — 방금 본 상품의 확인된 가격이 이 마트에 아직 없습니다. 아래 ' + esc(m) + ' 전체 품목을 보여드립니다.</div>' : "";
+  el.innerHTML = top + hero + sum + focusHtml + missHtml + tools + '<div id="martResults">' + martHeadHtml(d) + martCardsHtml(d) + '</div>' + foot;
 }
 function martRerender() {
   var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+  var sl = wwChipScrollSave($("martPage"), "#martCatChips"); /* WW-FIX-CATEGORY-CHIP-SCROLL-RESET-20261228 */
   renderMartPage();
+  wwChipScrollRestore("#martCatChips", sl);
   try { window.scrollTo(0, y); } catch (e) {}
 }
 function showMart(name, opts) {
@@ -9887,7 +9968,15 @@ function bindMart() {
     var sb = t.closest("[data-mrt-sort]");
     if (sb) { martSort = sb.getAttribute("data-mrt-sort") || "priceAsc"; martRerender(); return; }
     var cb = t.closest("[data-mrt-cat]");
-    if (cb) { martCat = cb.getAttribute("data-mrt-cat") || "전체"; martRerender(); return; }
+    if (cb) {
+      /* WW-FIX-CATEGORY-CHIP-SCROLL-RESET-20261228: 칩 DOM 유지 + active만 토글 → 결과만 교체 → 선택 칩이 화면 밖이면 중앙으로 */
+      martCat = cb.getAttribute("data-mrt-cat") || "전체";
+      var cbox = cb.closest(".mrt-cats");
+      wwChipSetActive(cbox, "data-mrt-cat", martCat);
+      martUpdateResults();
+      wwChipCenterSelected(cbox, ".chip.active");
+      return;
+    }
     var card = t.closest(".mrt-card");
     if (card) { var did = card.getAttribute("data-mrt-did"); if (did) openDetailView(did); return; }
   });
@@ -10210,10 +10299,39 @@ function liqCardHtml(it, rank) {
     + '<div class="mrt-foot2"><span class="st">' + esc(liqNormStore(it.store) || "") + '</span></div>'
     + '</div></article>';
 }
+function liqModel() {
+  var m = liquorCur, meta = LIQUOR_META[m]; if (!meta) return null;
+  var all = liqRecords(m), reps = liqReps(m);
+  if (!reps.length) return { m: m, meta: meta, all: all, reps: reps, empty: true };
+  var st = liquorHubStats(m);
+  var cats = [];
+  if (typeof SJ_CAT_ORDER !== "undefined") SJ_CAT_ORDER.forEach(function (k) { if (reps.some(function (x) { return (x.cat || "") === k; })) cats.push(k); });
+  reps.forEach(function (x) { var k = x.cat || ""; if (k && cats.indexOf(k) < 0) cats.push(k); });
+  if (liquorCat !== "전체" && cats.indexOf(liquorCat) < 0) liquorCat = "전체";
+  var list = reps.filter(function (x) { return liquorCat === "전체" || (x.cat || "") === liquorCat; });
+  list = liqSorted(list);
+  var sortLabel = liquorSort === "priceDesc" ? "가격이 높은 순으로" : (liquorSort === "discount" ? "할인율이 높은 순으로" : "가격이 낮은 순으로");
+  return { m: m, meta: meta, all: all, reps: reps, st: st, cats: cats, list: list, sortLabel: sortLabel };
+}
+function liqHeadHtml(d) {
+  return '<div class="mrt-head"><h3>이 매장에서 파는 위스키</h3><p>' + d.sortLabel + ' <b>' + d.list.length + '종</b> · 전체 <b>' + d.reps.length + '종</b></p></div>';
+}
+function liqCardsHtml(d) {
+  return d.list.length ? '<div class="mrt-list" id="liquorList">' + d.list.map(function (it, i) { return liqCardHtml(it, i + 1); }).join("") + '</div>'
+    : '<div class="mrt-empty">조건에 맞는 품목이 없어요</div>';
+}
+/* WW-FIX-CATEGORY-CHIP-SCROLL-RESET-20261228: 카테고리 클릭 시 칩 DOM은 그대로 두고 결과(제목+목록)만 교체 */
+function liqUpdateResults() {
+  var el = $("liquorPage"); if (!el) return;
+  var d = liqModel(); if (!d) return;
+  var box = el.querySelector("#liquorResults");
+  if (d.empty || !box) { renderLiquorPage(); return; }
+  box.innerHTML = liqHeadHtml(d) + liqCardsHtml(d);
+}
 function renderLiquorPage() {
   var el = $("liquorPage"); if (!el) return;
-  var m = liquorCur, meta = LIQUOR_META[m]; if (!meta) return;
-  var all = liqRecords(m), reps = liqReps(m);
+  var d = liqModel(); if (!d) return;
+  var m = d.m, meta = d.meta;
   var top = '<div class="mart-top">'
     + '<button type="button" class="cat-back lp-back" id="liquorBack" aria-label="뒤로가기">' + WIWI_BACK_SVG + '</button>'
     + '<span class="lp-title" id="liquorTitle">' + esc(m) + '</span>'
@@ -10224,13 +10342,13 @@ function renderLiquorPage() {
     + '<p class="mrt-desc">' + esc(meta.desc) + '</p>'
     + '</div>';
   var foot = '<footer class="mrt-foot"><p class="f1">가격은 매장별·시점별로 달라질 수 있어요</p><p class="f2">위스키월드 · ' + esc(AS_OF) + ' 기준 가격</p></footer>';
-  if (!reps.length) {
+  if (d.empty) {
     el.innerHTML = top + hero
       + '<div class="liq-empty"><strong>가격 데이터 준비 중</strong><p>곧 업데이트 예정</p><button type="button" class="liq-empty-btn" id="liquorAllBtn">전체 리쿼샵 보기</button></div>'
       + foot;
     return;
   }
-  var st = liquorHubStats(m);
+  var st = d.st;
   var sum = '<div class="mrt-sum">'
     + '<div class="mrt-sum-top"><div class="mrt-sum-k">매장에서 파는 위스키</div><div class="mrt-sum-n">' + st.count + '<span>종</span></div></div>'
     + '<div class="mrt-sum-stats">'
@@ -10240,32 +10358,24 @@ function renderLiquorPage() {
     + '</div>'
     + '<div class="mrt-sum-foot"><span>최근 업데이트 ' + esc(st.latest || AS_OF) + '</span><span><i>확인 지점</i> ' + st.stores + '곳</span></div>'
     + '</div>';
-  var cats = [];
-  if (typeof SJ_CAT_ORDER !== "undefined") SJ_CAT_ORDER.forEach(function (k) { if (reps.some(function (x) { return (x.cat || "") === k; })) cats.push(k); });
-  reps.forEach(function (x) { var k = x.cat || ""; if (k && cats.indexOf(k) < 0) cats.push(k); });
-  if (liquorCat !== "전체" && cats.indexOf(liquorCat) < 0) liquorCat = "전체";
-  var list = reps.filter(function (x) { return liquorCat === "전체" || (x.cat || "") === liquorCat; });
-  list = liqSorted(list);
-  var sortLabel = liquorSort === "priceDesc" ? "가격이 높은 순으로" : (liquorSort === "discount" ? "할인율이 높은 순으로" : "가격이 낮은 순으로");
   var sBtn = function (k, label) {
     return '<button type="button" class="mrt-sbtn' + (liquorSort === k ? " active" : "") + '" data-liq-sort="' + k + '" aria-pressed="' + (liquorSort === k ? "true" : "false") + '">' + label + '</button>';
   };
   var chips = '<button type="button" class="chip' + (liquorCat === "전체" ? " active" : "") + '" data-liq-cat="전체" aria-pressed="' + (liquorCat === "전체" ? "true" : "false") + '">전체</button>'
-    + cats.map(function (k) {
+    + d.cats.map(function (k) {
       var lbl = (typeof SJ_CAT_LABEL !== "undefined" && SJ_CAT_LABEL[k]) ? SJ_CAT_LABEL[k] : k;
       return '<button type="button" class="chip' + (liquorCat === k ? " active" : "") + '" data-liq-cat="' + esc(k) + '" aria-pressed="' + (liquorCat === k ? "true" : "false") + '">' + esc(lbl) + '</button>';
     }).join("");
   var tools = '<div class="mrt-tools"><div class="mrt-sort" role="tablist" aria-label="정렬">'
     + sBtn("priceAsc", "낮은 가격 순") + sBtn("priceDesc", "높은 가격 순") + sBtn("discount", "할인율 순")
     + '</div><div class="mrt-cats" id="liquorCatChips" role="tablist" aria-label="카테고리">' + chips + '</div></div>';
-  var head = '<div class="mrt-head"><h3>이 매장에서 파는 위스키</h3><p>' + sortLabel + ' <b>' + list.length + '종</b> · 전체 <b>' + reps.length + '종</b></p></div>';
-  var cards = list.length ? '<div class="mrt-list" id="liquorList">' + list.map(function (it, i) { return liqCardHtml(it, i + 1); }).join("") + '</div>'
-    : '<div class="mrt-empty">조건에 맞는 품목이 없어요</div>';
-  el.innerHTML = top + hero + sum + tools + head + cards + foot;
+  el.innerHTML = top + hero + sum + tools + '<div id="liquorResults">' + liqHeadHtml(d) + liqCardsHtml(d) + '</div>' + foot;
 }
 function liqRerender() {
   var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+  var sl = wwChipScrollSave($("liquorPage"), "#liquorCatChips"); /* WW-FIX-CATEGORY-CHIP-SCROLL-RESET-20261228 */
   renderLiquorPage();
+  wwChipScrollRestore("#liquorCatChips", sl);
   try { window.scrollTo(0, y); } catch (e) {}
 }
 function showLiquor(name, opts) {
@@ -10328,7 +10438,15 @@ function bindLiquor() {
     var sb = t.closest("[data-liq-sort]");
     if (sb) { liquorSort = sb.getAttribute("data-liq-sort") || "priceAsc"; liqRerender(); return; }
     var cb = t.closest("[data-liq-cat]");
-    if (cb) { liquorCat = cb.getAttribute("data-liq-cat") || "전체"; liqRerender(); return; }
+    if (cb) {
+      /* WW-FIX-CATEGORY-CHIP-SCROLL-RESET-20261228: 칩 DOM 유지 + active만 토글 → 결과만 교체 → 선택 칩이 화면 밖이면 중앙으로 */
+      liquorCat = cb.getAttribute("data-liq-cat") || "전체";
+      var cbox = cb.closest(".mrt-cats");
+      wwChipSetActive(cbox, "data-liq-cat", liquorCat);
+      liqUpdateResults();
+      wwChipCenterSelected(cbox, ".chip.active");
+      return;
+    }
     var card = t.closest("#liquorPage .mrt-card");
     if (card) { var did = card.getAttribute("data-liq-did"); if (did) openDetailView(did); return; }
   });
