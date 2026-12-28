@@ -50,8 +50,9 @@
    "candidate_name": "우드포드 리저브",
    "candidate_volume": "700",
    "reason": "용량 불일치 임시 연결",
-   "note": "실제 용량과 사진 라벨 용량이 다름 — 동일 용량 실사 확보 시 교체",
-   "task": "WW-IMG-RECONNECT-20261228"
+   "note": "우드포드 리저브 버번 (ww-961d814f-750ml): 750ml 상품이나 라벨 1.0L 사진 임시 연결됨, 750ml 실사 확보 시 교체",
+   "task": "WW-IMG-RECONNECT-20261228",
+   "temporary_label_volume": "1.0L"
   },
   {
    "pid": "ww-a5a8da2c-700ml",
@@ -62,8 +63,9 @@
    "candidate_name": "우드포드 리저브",
    "candidate_volume": "700",
    "reason": "용량 불일치 임시 연결",
-   "note": "실제 용량과 사진 라벨 용량이 다름 — 동일 용량 실사 확보 시 교체",
-   "task": "WW-IMG-RECONNECT-20261228"
+   "note": "우드포드 리저브 버번 (ww-a5a8da2c-700ml): 700ml 상품이나 라벨 1.0L 사진 임시 연결됨, 700ml 실사 확보 시 교체",
+   "task": "WW-IMG-RECONNECT-20261228",
+   "temporary_label_volume": "1.0L"
   },
   {
    "pid": "ww-541b2258-700ml",
@@ -134,8 +136,9 @@
    "candidate_name": "우드포드 리저브",
    "candidate_volume": "700",
    "reason": "용량 불일치 임시 연결",
-   "note": "실제 용량과 사진 라벨 용량이 다름 — 동일 용량 실사 확보 시 교체",
-   "task": "WW-IMG-RECONNECT-20261228"
+   "note": "우드포드 리져브 (ww-ded8b316): 용량 미표기 상품이나 라벨 1.0L 사진 임시 연결됨, 동일 용량 실사 확보 시 교체",
+   "task": "WW-IMG-RECONNECT-20261228",
+   "temporary_label_volume": "1.0L"
   },
   {
    "pid": "ww-f22f4e0f-750ml",
@@ -146,8 +149,9 @@
    "candidate_name": "우드포드 리저브",
    "candidate_volume": "700",
    "reason": "용량 불일치 임시 연결",
-   "note": "실제 용량과 사진 라벨 용량이 다름 — 동일 용량 실사 확보 시 교체",
-   "task": "WW-IMG-RECONNECT-20261228"
+   "note": "우드포드 리저브 (ww-f22f4e0f-750ml): 750ml 상품이나 라벨 1.0L 사진 임시 연결됨, 750ml 실사 확보 시 교체",
+   "task": "WW-IMG-RECONNECT-20261228",
+   "temporary_label_volume": "1.0L"
   },
   {
    "pid": "ww-a95933ea-1000ml",
@@ -185,5 +189,6 @@
    "note": "기획세트, 캐노니컬 후보 데이터 용량 350ml 표기(700ml 실사 확보 시 교체)",
    "task": "WW-IMG-RECONNECT-20261228"
   }
- ]
+ ],
+ "woodford_note": "우드포드 리저브 버번 (ww-961d814f-750ml): 750ml 상품이나 라벨 1.0L 사진 임시 연결됨, 750ml 실사 확보 시 교체"
 }
