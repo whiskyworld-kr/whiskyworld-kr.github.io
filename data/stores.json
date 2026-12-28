@@ -1,7 +1,7 @@
 {
  "schema": "ww-ssot/stores/1",
  "ssot_version": "WW-SSOT-20261224/phase1",
- "generated_at": "2026-12-28T09:50:00+09:00",
+ "generated_at": "2026-12-28T10:20:00+09:00",
  "source_commit": "43c217a",
  "primary_key": "id",
  "hide_branch_brands": [
@@ -366,13 +366,12 @@
   ]
  },
  "counts": {
-  "stores_total": 138,
-  "seongji": 57,
+  "stores_total": 133,
+  "seongji": 54,
   "detail": 14,
-  "brand": 67,
-  "coords": 129,
-  "hide_branch": 15,
-  "stores": 133
+  "brand": 65,
+  "coords": 127,
+  "hide_branch": 15
  },
  "store_order": {
   "seongji": [
