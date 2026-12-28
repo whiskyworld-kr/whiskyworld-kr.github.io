@@ -5315,8 +5315,8 @@ body{padding-bottom:0 !important}
 /* WW-AUDIT-AND-FIX-TEXT-OVERLAP-20261228: 판매처별 금액 비교 행(TOP 5·전체 리스트) 텍스트 겹침 원천 차단
    1) 판매처명: 줄바꿈 허용(min-width:0·flex:1·overflow-wrap:anywhere) — 가격 영역과 최소 12px 간격
    2) 가격 영역: flex-shrink:0 세로 2줄 — 취소선 정가(작은 회색)를 할인가 바로 위 줄에 배치(가로 3중 충돌 차단)
-   3) 모바일: 우측 고정 FAB(#fabTop·#deShareBtn, right 12px·40px → 가로밴드 W-52~W-12) 아래로 가격 숫자가 지나가지 않게
-      #priceSec·#topSec 우측 44px 여백 + 하단 여백(padding-bottom)으로 마지막 내용이 FAB 위로 올라오게 */
+   3) 모바일: 하단 여백(padding-bottom)으로 마지막 내용이 FAB 위로 올라오게
+   (WW-FIX-DETAIL-CENTER-20261228: 우측 44px/60px 비대칭 여백 제거 — 좌우 16px 대칭) */
 #topSec .srow, .srow, .srow.sub{gap:12px}
 .srow-main{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
 .srow-l1{flex-wrap:wrap;min-width:0}
@@ -5327,20 +5327,17 @@ body{padding-bottom:0 !important}
 .srow-price .srow-orig{margin-right:0;line-height:1.2}
 .srow-price .srow-now{display:block;max-width:100%}
 @media (max-width:560px){
-  #priceSec, #topSec{padding-right:60px}
   .app{padding-bottom:calc(128px + env(safe-area-inset-bottom, 0px)) !important}
 }
 </style>
 
 <style id="ww-mongi-audit10-20261228">
 /* WW-MONGI-LIVE-AUDIT-10-20261228 (2026-12-28) */
-:root{--ww-fab-safe:52px;--ww-tap:44px}
-/* 01 — 모바일: FAB(44px·right 12px) 아래로 본문이 지나가지 않게 #main 우측 안전 여백 44px(섹션 자체 16px + 44 = 60px) */
+:root{--ww-tap:44px}
+/* 01 — 모바일 FAB 44px 컴팩트 + 스크롤 정지 2.5초 후 자동 숨김 (WW-FIX-DETAIL-CENTER-20261228: #main 우측 44px·#priceSec/#topSec 60px 비대칭 여백 제거 → 좌우 16px 대칭) */
 @media (max-width:560px){
   .fab-top,#fabTop,#deShareBtn{width:var(--ww-tap) !important;height:var(--ww-tap) !important;right:12px !important}
   #fabTop svg,#deShareBtn svg{width:19px !important;height:19px !important}
-  #main{padding-right:44px !important}
-  #priceSec,#topSec{padding-right:16px !important}
 }
 /* 01 — 스크롤·터치 정지 2.5초 후 FAB 자동 숨김 */
 html.ww-fab-idle #fabTop,html.ww-fab-idle #deShareBtn,body.ww-fab-idle #fabTop,body.ww-fab-idle #deShareBtn{opacity:0 !important;pointer-events:none !important;transform:translateY(8px) !important}
