@@ -3206,7 +3206,21 @@ function rowsFor(w) {
     return BB_PICKS;
   }
   function bbVol(v) { return v ? (v >= 1000 ? (v / 1000) + 'L' : v + 'ml') : ''; }
-  function bbPrice(orig, now) { return ((orig && orig > now) ? '<s>' + num(orig) + '</s>' : '') + num(now) + '<small>원</small>'; }
+  /* WW-FIX-RECOMMEND-ZERO-PRICE-P1-20261228: 할인 전/후 가격이 0·null·undefined·NaN·음수·빈값이면 가짜 가격(0원·NaN·음수)을 그리지 않는다 */
+  function bbValidPrice(v) {
+    if (v === null || v === undefined || v === '' || typeof v === 'boolean') return NaN;
+    var n = Number(v);
+    return (isFinite(n) && n > 0) ? Math.round(n) : NaN;
+  }
+  function bbPrice(orig, now) {
+    var o = bbValidPrice(orig), n = bbValidPrice(now);
+    if (isFinite(o)) {
+      if (isFinite(n) && n < o) return '<s>' + num(o) + '</s>' + num(n) + '<small>원</small>';
+      return num(o) + '<small>원</small>';
+    }
+    if (isFinite(n)) return num(n) + '<small>원</small>';
+    return '';
+  }
   function bbThumb(img, name, v) {
     var vol = bbVol(v);
     return '<span class="r5-thumb"><img src="' + esc(img) + '" alt="' + esc(name) + '" loading="lazy" />' + (img && vol ? '<span class="r5-vol">' + vol + '</span>' : '') + '</span>';
@@ -3235,11 +3249,12 @@ function rowsFor(w) {
   /* SEONGJI-VISIBLE-9-20261225: 상세 하단 '위스키 성지' 블록은 노출 9곳 매장 카드만 남긴다(비노출 매장 카드 0건 · 남는 카드 2장 미만이면 블록 숨김) */
   var BB_SJ_VISIBLE_STORES = {"CU 청주복대뚜뚜점":1,"GS25 강동으뜸점":1,"CU 성내센트럴점":1};
   function bbFilterSjPicks(list) {
-    var arr = (list || []).filter(function (x) { return !!(x && BB_SJ_VISIBLE_STORES[String(x.s || '').trim()]); });
+    var arr = (list || []).filter(function (x) { return !!(x && BB_SJ_VISIBLE_STORES[String(x.s || '').trim()] && bbPrice(x.w, x.f)); });
     return arr.length >= 2 ? arr : [];
   }
   function bbBlocksHtml() {
-    var pk = bbPicks(), marts = pk.marts || [], sj = bbFilterSjPicks(pk.seongji || []), out = '';
+    var pk = bbPicks(), sj = bbFilterSjPicks(pk.seongji || []), out = '';
+    var marts = (pk.marts || []).filter(function (x) { return !!(x && bbPrice(x.o, x.p)); });
     if (marts.length) {
       out += '<div class="r5-block" id="martPickBlock">' +
         '<div class="r5-head"><h2>대형마트</h2></div>' +
