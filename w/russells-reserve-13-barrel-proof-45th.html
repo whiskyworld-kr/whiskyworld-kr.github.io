@@ -162,6 +162,21 @@ tr.best .price-cell{color:#C2410C}
 /* 2026-12-23 UX-002·6탭: 모바일(≤1023px) 상단 탭 '조회' 숨김 → 6탭(홈·인기·마트·리쿼샵·성지·소식) 균등 / PC 7탭 유지 */
 @media (max-width:1023px){.site-head .top-nav a[href="/#archive"]{display:none !important}.site-head .top-nav{justify-content:space-between}}
 </style>
+<style id="ww-tap-20261228">
+/* WW-MONGI-04-20261228: 정적 헤더 5탭 44px 규격 통일(뉴스 페이지와 동일) + 브레드크럼·푸터·버튼 터치 영역 */
+:root{--ww-tap:44px}
+.site-head .top-nav{gap:0 2px;justify-content:space-between}
+.site-head .top-nav a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:var(--ww-tap);min-width:var(--ww-tap);padding:0 8px;flex:1 1 auto;text-align:center}
+.top-nav a{min-height:44px;display:inline-flex;align-items:center}
+.hm-btn{min-width:var(--ww-tap);min-height:var(--ww-tap);display:inline-flex;align-items:center;justify-content:center}
+.site-head .brand,a.brand{min-height:var(--ww-tap);display:inline-flex;align-items:center}
+a.skip{min-height:var(--ww-tap);display:inline-flex;align-items:center;padding:0 8px}
+.breadcrumb a,.breadcrumb button{display:inline-flex;align-items:center;justify-content:center;min-height:var(--ww-tap);min-width:var(--ww-tap);padding:0 4px}
+.foot-nav a,.foot-nav button{display:inline-flex;align-items:center;justify-content:center;min-height:var(--ww-tap);min-width:24px;padding:0 4px}
+article p a,.wrap p a,article li a{display:inline-block;padding:4px 0;line-height:1.5}
+a.back,.back,.cta-btn,.btn{min-height:var(--ww-tap);display:inline-flex;align-items:center;justify-content:center}
+@media (max-width:1023px){.site-head .top-nav a{flex:1 1 0;padding:0 4px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -218,7 +233,7 @@ tr.best .price-cell{color:#C2410C}
         <p>러셀 리저브 13년 배럴 프루프 45주년(Russell's Reserve 13 Years Old Barrel Proof 45th Anniversary)은 미국 켄터키의 버번 위스키입니다. 750ml 병에 도수 배치별 상이 (57.4~61.9%)로 병입됐고, 위스키월드는 '버번·라이' 계열로 분류합니다. 데이터상 키워드는 CS/고도수입니다.</p>
         <p>와일드 터키 마스터 디스틸러 에디 러셀의 근속 45주년을 기념한 2026년 봄 한정 릴리스로, 에디가 직접 선별한 고숙성 배럴을 포함해 배럴 프루프로 병입했다.</p>
         <p>노즈는 바닐라와 오크에서 흑설탕, 커피, 오렌지 껍질 향으로 이어진다. 팔레트는 체리와 시트러스의 밝은 과일 풍미 뒤에 육두구, 올스파이스, 달콤한 콜라 노트가 나타난다. 피니시는 캐러멜과 토피, 오크 탄닌의 힌트가 남는 중간-긴 여운이다. 도수 배치별 상이 (57.4~61.9%)로 높은 편이라 니트 그대로보다 물을 몇 방울 더하는 방식이 향을 여는 데 도움이 됩니다.</p>
-        <p>최근 120일 확인 기록이 4건뿐이라 평소 시세 대신 확인된 가격 범위(399,000원~459,000원)만 제시합니다. 확인 최저가 399,000원입니다. 100ml당으로는 53,200원입니다. 위스키월드 인기 버번·라이 12종을 확인 최저가 기준으로 줄 세우면 12번째로 낮고, 높은 편에 속합니다. 가격이 가장 가까운 제품은 블랜튼 골드 에디션(279,000원)입니다.</p>
+        <p>최근 120일 확인 기록이 4건뿐이라 평소 시세 대신 확인된 가격 범위(399,000원~459,000원)만 제시합니다. 확인 최저가 399,000원입니다. 100ml당으로는 53,200원입니다. 위스키월드 인기 버번·라이 12종을 확인 최저가 기준으로 줄 세우면 12번째로 낮고, 높은 편에 속합니다. 가격이 가장 가까운 제품은 블랜튼 골드 에디션(299,800원)입니다.</p>
         <p>도수 61.9%·750ml 구성으로, 도수가 높은 편이라 물을 더해 마시는 방식이 향을 여는 데 도움이 됩니다. 같은 버번·라이 가운데 키워드가 겹치는 와일드터키 101(29,900원), 헤븐힐 바틀드 인 본드 7년(69,800원), 잭다니엘 싱글배럴 배럴 스트렝스 125프루프(144,800원) 등을 함께 비교해 보기 좋습니다. 고르는 기준이 더 필요하면 <a href="/guide/cask-strength-watering-guide.html">캐스크 스트렝스(CS)·배럴프루프 마시는 법과 물 타기 팁</a> 가이드에서 자세히 다룹니다.</p>
         </div>
       </section>
@@ -271,7 +286,7 @@ tr.best .price-cell{color:#C2410C}
       <section class="related" aria-label="같은 카테고리 인기 위스키">
         <h2>버번·라이 인기 위스키 더 보기</h2>
         <ul class="relw">
-          <li><a href="/w/wild-turkey-101.html"><img src="/img/bottles/wild-turkey-101.webp" alt="와일드터키 101 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">버번·라이</span><span>와일드터키 101</span><span class="rw-price">확인 최저가 29,900원</span></a></li><li><a href="/w/wild-turkey-rare-breed.html"><img src="/img/bottles/wild-turkey-rare-breed.webp?v=20261223" alt="와일드터키 레어브리드 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">버번·라이</span><span>와일드터키 레어브리드</span><span class="rw-price">확인 최저가 61,900원</span></a></li><li><a href="/w/angels-envy.html"><img src="/img/bottles/angels-envy.webp" alt="앤젤스 엔비 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">버번·라이</span><span>앤젤스 엔비</span><span class="rw-price">확인 최저가 59,900원</span></a></li><li><a href="/w/heaven-hill-bib-7.html"><img src="/img/bottles/heaven-hill-bib-7.webp" alt="헤븐힐 바틀드 인 본드 7년 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">버번·라이</span><span>헤븐힐 바틀드 인 본드 7년</span><span class="rw-price">확인 최저가 69,800원</span></a></li><li><a href="/w/blantons-gold.html"><img src="/img/bottles/blantons-gold.webp" alt="블랜튼 골드 에디션 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">버번·라이</span><span>블랜튼 골드 에디션</span><span class="rw-price">확인 최저가 279,000원</span></a></li><li><a href="/w/russells-reserve-single-barrel.html"><img src="/img/detail/russells-reserve-single-barrel.webp" alt="러셀 리저브 싱글배럴 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">버번·라이</span><span>러셀 리저브 싱글배럴</span><span class="rw-price">확인 최저가 79,800원</span></a></li>
+          <li><a href="/w/wild-turkey-101.html"><img src="/img/bottles/wild-turkey-101.webp" alt="와일드터키 101 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">버번·라이</span><span>와일드터키 101</span><span class="rw-price">확인 최저가 29,900원</span></a></li><li><a href="/w/wild-turkey-rare-breed.html"><img src="/img/bottles/wild-turkey-rare-breed.webp?v=20261223" alt="와일드터키 레어브리드 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">버번·라이</span><span>와일드터키 레어브리드</span><span class="rw-price">확인 최저가 61,900원</span></a></li><li><a href="/w/angels-envy.html"><img src="/img/bottles/angels-envy.webp" alt="앤젤스 엔비 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">버번·라이</span><span>앤젤스 엔비</span><span class="rw-price">확인 최저가 59,900원</span></a></li><li><a href="/w/heaven-hill-bib-7.html"><img src="/img/bottles/heaven-hill-bib-7.webp" alt="헤븐힐 바틀드 인 본드 7년 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">버번·라이</span><span>헤븐힐 바틀드 인 본드 7년</span><span class="rw-price">확인 최저가 69,800원</span></a></li><li><a href="/w/blantons-gold.html"><img src="/img/bottles/blantons-gold.webp" alt="블랜튼 골드 에디션 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">버번·라이</span><span>블랜튼 골드 에디션</span><span class="rw-price">확인 최저가 299,800원</span></a></li><li><a href="/w/russells-reserve-single-barrel.html"><img src="/img/detail/russells-reserve-single-barrel.webp" alt="러셀 리저브 싱글배럴 병 이미지" loading="lazy" width="120" height="92" /><span class="rw-cat">버번·라이</span><span>러셀 리저브 싱글배럴</span><span class="rw-price">확인 최저가 79,800원</span></a></li>
         </ul>
       </section>
 

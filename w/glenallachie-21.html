@@ -162,6 +162,21 @@ tr.best .price-cell{color:#C2410C}
 /* 2026-12-23 UX-002·6탭: 모바일(≤1023px) 상단 탭 '조회' 숨김 → 6탭(홈·인기·마트·리쿼샵·성지·소식) 균등 / PC 7탭 유지 */
 @media (max-width:1023px){.site-head .top-nav a[href="/#archive"]{display:none !important}.site-head .top-nav{justify-content:space-between}}
 </style>
+<style id="ww-tap-20261228">
+/* WW-MONGI-04-20261228: 정적 헤더 5탭 44px 규격 통일(뉴스 페이지와 동일) + 브레드크럼·푸터·버튼 터치 영역 */
+:root{--ww-tap:44px}
+.site-head .top-nav{gap:0 2px;justify-content:space-between}
+.site-head .top-nav a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:var(--ww-tap);min-width:var(--ww-tap);padding:0 8px;flex:1 1 auto;text-align:center}
+.top-nav a{min-height:44px;display:inline-flex;align-items:center}
+.hm-btn{min-width:var(--ww-tap);min-height:var(--ww-tap);display:inline-flex;align-items:center;justify-content:center}
+.site-head .brand,a.brand{min-height:var(--ww-tap);display:inline-flex;align-items:center}
+a.skip{min-height:var(--ww-tap);display:inline-flex;align-items:center;padding:0 8px}
+.breadcrumb a,.breadcrumb button{display:inline-flex;align-items:center;justify-content:center;min-height:var(--ww-tap);min-width:var(--ww-tap);padding:0 4px}
+.foot-nav a,.foot-nav button{display:inline-flex;align-items:center;justify-content:center;min-height:var(--ww-tap);min-width:24px;padding:0 4px}
+article p a,.wrap p a,article li a{display:inline-block;padding:4px 0;line-height:1.5}
+a.back,.back,.cta-btn,.btn{min-height:var(--ww-tap);display:inline-flex;align-items:center;justify-content:center}
+@media (max-width:1023px){.site-head .top-nav a{flex:1 1 0;padding:0 4px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -218,8 +233,8 @@ tr.best .price-cell{color:#C2410C}
         <p>글렌알라키 21년 배치 5는 스코틀랜드 스페이사이드 증류소의 원액만 사용한 싱글몰트 스카치 위스키입니다. 700ml 병에 도수 49.2%로 병입됐고, 위스키월드는 '싱글몰트' 계열로 분류합니다. 데이터상 키워드는 셰리 · CS/고도수입니다.</p>
         <p>캐스크·숙성은 '페드로 히메네스·올로로소 셰리 캐스크(펀천·호그스헤드 5개)' 구성입니다. 마스터 디스틸러 빌리 워커가 스페인산 페드로 히메네스·올로로소 셰리 펀천과 호그스헤드 5개를 조합한 배치 5로, 프루트케이크·따뜻한 모카·잘 익은 체리 노트를 지향하며 착색과 냉각 여과 없이 캐스크 스트렝스 49.2%로 병입됐다.</p>
         <p>향에서는 브랜디에 절인 벌집, 당밀 타르트, 향신료를 더한 블러드 오렌지에 코코아, 블랙 윈터 트러플, 캐러멜라이즈드 브라운 슈거가 올라오고, 입에서는 진한 초콜릿, 따뜻한 베이킹 향신료, 클레멘타인 제스트에 이어 당밀, 과수원 과일, 크리스털라이즈드 진저, 여운은 블랙 체리와 건포도 버터로 이어집니다. 셰리 캐스크에서 오는 말린 과일·견과·초콜릿 계열의 단맛이 중심을 잡습니다. 도수 49.2%로 높은 편이라 니트 그대로보다 물을 몇 방울 더하는 방식이 향을 여는 데 도움이 됩니다.</p>
-        <p>최근 120일 확인 기록이 1건뿐이라 평소 시세 대신 확인된 가격 범위(740,000원~740,000원)만 제시합니다. 확인 최저가 740,000원입니다. 100ml당으로는 105,714원입니다. 위스키월드 인기 싱글몰트 39종을 확인 최저가 기준으로 줄 세우면 39번째로 낮고, 높은 편에 속합니다. 가격이 가장 가까운 제품은 글렌피딕 23년 그랑크루(499,800원)입니다.</p>
-        <p>도수 49.2%·700ml 구성으로, 무난한 도수대입니다. 같은 싱글몰트 가운데 키워드가 겹치는 글렌고인 12년(49,900원), 보모어 12년(69,000원), 모틀락 13년 2021 스페셜 릴리즈(78,400원) 등을 함께 비교해 보기 좋습니다. 고르는 기준이 더 필요하면 <a href="/guide/sherry-under-100k.html">10만 원 이하 셰리 캐스크 위스키 비교 가이드</a> 가이드에서 자세히 다룹니다.</p>
+        <p>최근 120일 확인 기록이 1건뿐이라 평소 시세 대신 확인된 가격(740,000원)만 제시합니다. 확인 최저가 740,000원입니다. 100ml당으로는 105,714원입니다. 위스키월드 인기 싱글몰트 39종을 확인 최저가 기준으로 줄 세우면 39번째로 낮고, 높은 편에 속합니다. 가격이 가장 가까운 제품은 글렌피딕 23년 그랑크루(499,800원)입니다.</p>
+        <p>도수 49.2%·700ml 구성으로, 무난한 도수대입니다. 같은 싱글몰트 가운데 키워드가 겹치는 보모어 12년(69,000원), 글렌고인 12년(74,900원), 모틀락 13년 2021 스페셜 릴리즈(78,400원) 등을 함께 비교해 보기 좋습니다. 고르는 기준이 더 필요하면 <a href="/guide/sherry-under-100k.html">10만 원 이하 셰리 캐스크 위스키 비교</a> 가이드에서 자세히 다룹니다.</p>
         </div>
       </section>
 
@@ -255,7 +270,7 @@ tr.best .price-cell{color:#C2410C}
       <div class="prose"><p>마스터 디스틸러 빌리 워커가 스페인산 페드로 히메네스·올로로소 셰리 펀천과 호그스헤드 5개를 조합한 배치 5로, 프루트케이크·따뜻한 모카·잘 익은 체리 노트를 지향하며 착색과 냉각 여과 없이 캐스크 스트렝스 49.2%로 병입됐다.</p></div>
 
       <h2>가격 시세 요약</h2>
-      <p><strong>가격 판정: 보류</strong> — 최근 120일 확인 기록이 1건뿐이라 평소 시세 대신 확인된 가격 범위(740,000원~740,000원)만 제시합니다. 확인 최저가 740,000원입니다.</p>
+      <p><strong>가격 판정: 보류</strong> — 최근 120일 확인 기록이 1건뿐이라 평소 시세 대신 확인된 가격(740,000원)만 제시합니다. 확인 최저가 740,000원입니다.</p>
       <ul class="facts"><li>확인 최저가: 740,000원 · 블루하우스 · 2026-12-20 확인</li><li>최근 120일 확인 가격: 최저 740,000원 ~ 최고 740,000원 (1건)</li><li>확인된 최저 기록: 740,000원 (2026-12-20, 블루하우스)</li><li>확인된 최고 기록: 1,200,000원 (2025-02-24, 안산마트)</li><li>가격 기록 범위: 2025년 3건 · 2026년 1건</li></ul>
 
       <section class="related" aria-label="관련 위스키 가이드">

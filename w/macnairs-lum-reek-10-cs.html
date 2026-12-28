@@ -163,6 +163,21 @@ tr.best .price-cell{color:#C2410C}
 /* 2026-12-23 UX-002·6탭: 모바일(≤1023px) 상단 탭 '조회' 숨김 → 6탭(홈·인기·마트·리쿼샵·성지·소식) 균등 / PC 7탭 유지 */
 @media (max-width:1023px){.site-head .top-nav a[href="/#archive"]{display:none !important}.site-head .top-nav{justify-content:space-between}}
 </style>
+<style id="ww-tap-20261228">
+/* WW-MONGI-04-20261228: 정적 헤더 5탭 44px 규격 통일(뉴스 페이지와 동일) + 브레드크럼·푸터·버튼 터치 영역 */
+:root{--ww-tap:44px}
+.site-head .top-nav{gap:0 2px;justify-content:space-between}
+.site-head .top-nav a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:var(--ww-tap);min-width:var(--ww-tap);padding:0 8px;flex:1 1 auto;text-align:center}
+.top-nav a{min-height:44px;display:inline-flex;align-items:center}
+.hm-btn{min-width:var(--ww-tap);min-height:var(--ww-tap);display:inline-flex;align-items:center;justify-content:center}
+.site-head .brand,a.brand{min-height:var(--ww-tap);display:inline-flex;align-items:center}
+a.skip{min-height:var(--ww-tap);display:inline-flex;align-items:center;padding:0 8px}
+.breadcrumb a,.breadcrumb button{display:inline-flex;align-items:center;justify-content:center;min-height:var(--ww-tap);min-width:var(--ww-tap);padding:0 4px}
+.foot-nav a,.foot-nav button{display:inline-flex;align-items:center;justify-content:center;min-height:var(--ww-tap);min-width:24px;padding:0 4px}
+article p a,.wrap p a,article li a{display:inline-block;padding:4px 0;line-height:1.5}
+a.back,.back,.cta-btn,.btn{min-height:var(--ww-tap);display:inline-flex;align-items:center;justify-content:center}
+@media (max-width:1023px){.site-head .top-nav a{flex:1 1 0;padding:0 4px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -245,7 +260,7 @@ tr.best .price-cell{color:#C2410C}
       <div class="taste-views"><div class="tv"><span class="tv-k">입문자에게는</span><p>훈연 향과 토피·건포도의 달콤함이 반반, 피트가 부담스러우면 이걸로 시작해 보세요</p></div><div class="tv"><span class="tv-k">애호가에게는</span><p>빌리 워커의 스페이사이드×아일라 블렌디드 몰트, 셰리+레드와인+버진오크, 배치별 55~59% CS의 커피·진저·모카</p></div></div>
 
       <h2>가격 시세 요약</h2>
-      <p><strong>가격 판정: 저렴하다</strong> — 최근 120일 확인 기록이 2건뿐이라 평소 시세 대신 확인된 가격 범위(99,800원~99,800원)만 제시합니다. 확인 최저가 99,800원입니다.</p>
+      <p><strong>가격 판정: 저렴하다</strong> — 최근 120일 확인 기록이 2건뿐이라 평소 시세 대신 확인된 가격(99,800원)만 제시합니다. 확인 최저가 99,800원입니다.</p>
       <ul class="facts"><li>확인 최저가: 99,800원 · 이마트 · 2026-12-27 확인</li><li>최근 120일 확인 가격: 최저 99,800원 ~ 최고 99,800원 (2건)</li><li>확인된 최저 기록: 99,800원 (2026-12-27, 이마트)</li><li>확인된 최고 기록: 149,000원 (2025-02-24, 안산마트)</li><li>가격 기록 범위: 2024년 1건 · 2025년 1건 · 2026년 2건</li></ul>
 
       <section class="related" aria-label="관련 위스키 가이드">

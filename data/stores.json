@@ -1,7 +1,7 @@
 {
  "schema": "ww-ssot/stores/1",
  "ssot_version": "WW-SSOT-20261224/phase1",
- "generated_at": "2026-12-25T22:53:24+09:00",
+ "generated_at": "2026-12-28T09:50:00+09:00",
  "source_commit": "43c217a",
  "primary_key": "id",
  "hide_branch_brands": [
@@ -371,15 +371,13 @@
   "detail": 14,
   "brand": 67,
   "coords": 129,
-  "hide_branch": 15
+  "hide_branch": 15,
+  "stores": 133
  },
  "store_order": {
   "seongji": [
    "seoul_useong_green_sinwol",
    "seoul_useong_jaega_gyeyang",
-   "seoul_morning_eunpyeong",
-   "seoul_morning_ilsan",
-   "seoul_morning_seongnam",
    "seoul_jiomart_bongcheon",
    "seoul_dongbu_mart",
    "seoul_joyang_mart",
@@ -553,162 +551,6 @@
     "r0": "인천",
     "sb": "계양"
    }
-  },
-  {
-   "id": "seoul_morning_eunpyeong",
-   "brand": "모닝마트",
-   "name": "모닝마트 은평점",
-   "hide_branch": false,
-   "region": "서울",
-   "address": "서울특별시 은평구 응암로4길 20, 양지시장 지하1~지상1층 (응암동)",
-   "phone": null,
-   "hours": "24시간 영업",
-   "parking": "주차 불가",
-   "lat": 37.586515,
-   "lng": 126.917622,
-   "channel_group": "shop",
-   "source": "seongji",
-   "area": "은평",
-   "type": "재래시장 주류점",
-   "seongji": {
-    "i": "seoul_morning_eunpyeong",
-    "n": "모닝마트 은평점",
-    "r": "서울",
-    "a": "은평",
-    "al": "은평·응암",
-    "t": "재래시장 주류점",
-    "ev": [
-     {
-      "t": "12월 연말 세일(품목별 20% 할인 + 온누리)",
-      "p": "~2026-12-13 20:00(확인분)",
-      "g": "온누리",
-      "it": null,
-      "c": "온누리 충전 10% 할인 병행. 세일 20% + 온누리 적용가 제보."
-     }
-    ],
-    "dc": 10,
-    "tc": 10,
-    "ad": "서울특별시 은평구 응암로4길 20, 양지시장 지하1~지상1층 (응암동)",
-    "pk": "주차 불가",
-    "pks": "불가",
-    "lat": 37.586515,
-    "lng": 126.917622,
-    "t0": "재래시장·마트",
-    "sjc": 3,
-    "r0": "서울",
-    "sb": "은평",
-    "placeId": 1958876860,
-    "placeUrl": "https://m.place.naver.com/place/1958876860/home",
-    "hr": "24시간 영업"
-   },
-   "place_id": 1958876860,
-   "naver_place_url": "https://m.place.naver.com/place/1958876860/home"
-  },
-  {
-   "id": "seoul_morning_ilsan",
-   "brand": "모닝마트",
-   "name": "모닝마트 일산점 (스마일마트)",
-   "hide_branch": false,
-   "region": "경기",
-   "address": "경기 고양시 일산동구 일산로 74-23",
-   "phone": "070-8856-8830",
-   "hours": "24시간 영업",
-   "parking": "주차 가능(무료)",
-   "lat": null,
-   "lng": null,
-   "channel_group": "shop",
-   "source": "seongji",
-   "area": "일산",
-   "type": "재래시장 주류점",
-   "seongji": {
-    "i": "seoul_morning_ilsan",
-    "n": "모닝마트 일산점 (스마일마트)",
-    "r": "경기",
-    "a": "일산",
-    "al": "일산",
-    "t": "재래시장 주류점",
-    "ad": "경기 고양시 일산동구 일산로 74-23",
-    "ph": "070-8856-8830",
-    "ev": [
-     {
-      "t": "모닝 또 쓸어담기 앙코르(모모쓸2) — 4개점 공통 행사 가격표",
-      "p": "2026-12-22 16:00~2027-01-03 20:00",
-      "g": "모모쓸 앙코르",
-      "it": null,
-      "c": "모닝마트 4개점(일산·은평·성남·탄현) 공통 가격표 · 예약 불가·현장 구매만 · 특가 상품은 전체 20% 할인 제외 · 빈티지 변경 가능 · 재고 소진 시 조기 종료 · 주류 담당 직원 11~20시 · 모닝마트 12월 가격표(일산 114,000·은평 119,000) 대비 낮음"
-     },
-     {
-      "t": "가격택 20% 자동 할인 — 라프로익 15년·라프로익 10년 셰리·맥캘란 15년·JW XR 21년 말띠·글렌터렛 10년·12년",
-      "p": "2026-12-25 01:35 확인 (가격택에서 20% 자동 할인·온누리 불가)",
-      "g": "가격택 20%",
-      "it": null,
-      "c": "모닝마트 일산점(스마일마트·경기 고양시 일산동구 일산로 74-23) · 카페 984642(12-25 01:35, ceremony '일산 모닝마트 라프로익15년 , 10년셰리 구입 및 재고현황' 사진 7장) — 매대 표지판 '가격택에서 20% 자동 할인' · 작성자 '온누리는 안됩니다' · '일산점은 라프로익 가격이 가장 좋은 것 같습니다' · 노란 태그('오.또.불' 12/22~1/3 8시까지·추가 20% 제외) 품목은 할인 제외(맥캘란 12년 셰리 109,000·맥캘란 18년 셰리오크 369,000·JW XR 21년 159,000·부나하벤 18년 279,000·토마틴 12년 39,900)"
-     }
-    ],
-    "dc": 10,
-    "tc": 10,
-    "t0": "재래시장·마트",
-    "sjc": 3,
-    "r0": "경기",
-    "sb": "일산",
-    "placeId": 1539785054,
-    "placeUrl": "https://m.place.naver.com/place/1539785054/home",
-    "hr": "24시간 영업",
-    "pk": "주차 가능(무료)",
-    "pks": "가능(무료)"
-   },
-   "place_id": 1539785054,
-   "naver_place_url": "https://m.place.naver.com/place/1539785054/home"
-  },
-  {
-   "id": "seoul_morning_seongnam",
-   "brand": "모닝마트",
-   "name": "모닝마트 성남점",
-   "hide_branch": false,
-   "region": "경기",
-   "address": "경기도 성남시 수정구 희망로 520 1층",
-   "phone": null,
-   "hours": "24시간 영업",
-   "parking": "주차 가능(무료)",
-   "lat": 37.4503,
-   "lng": 127.152485,
-   "channel_group": "shop",
-   "source": "seongji",
-   "area": "성남",
-   "type": "재래시장 주류점",
-   "seongji": {
-    "i": "seoul_morning_seongnam",
-    "n": "모닝마트 성남점",
-    "r": "경기",
-    "a": "성남",
-    "al": "성남·수정구",
-    "t": "재래시장 주류점",
-    "ev": [
-     {
-      "t": "행사 가격(일부)",
-      "p": "2026-12 확인",
-      "g": "12월 성지특가",
-      "it": null,
-      "c": "지역화폐·온누리 불가(제보)"
-     }
-    ],
-    "dc": 1,
-    "tc": 2,
-    "ad": "경기도 성남시 수정구 희망로 520 1층",
-    "lat": 37.4503,
-    "lng": 127.152485,
-    "t0": "재래시장·마트",
-    "sjc": 3,
-    "r0": "경기",
-    "sb": "성남",
-    "placeId": 1245329377,
-    "placeUrl": "https://m.place.naver.com/place/1245329377/home",
-    "hr": "24시간 영업",
-    "pk": "주차 가능(무료)",
-    "pks": "가능(무료)"
-   },
-   "place_id": 1245329377,
-   "naver_place_url": "https://m.place.naver.com/place/1245329377/home"
   },
   {
    "id": "seoul_jiomart_bongcheon",
@@ -4611,36 +4453,6 @@
    "source": "brand"
   },
   {
-   "id": "brand__모닝마트",
-   "brand": "모닝마트",
-   "name": "모닝마트",
-   "hide_branch": false,
-   "region": null,
-   "address": null,
-   "phone": null,
-   "hours": null,
-   "parking": null,
-   "lat": null,
-   "lng": null,
-   "channel_group": "shop",
-   "source": "brand"
-  },
-  {
-   "id": "brand__모닝와인",
-   "brand": "모닝와인",
-   "name": "모닝와인",
-   "hide_branch": false,
-   "region": null,
-   "address": null,
-   "phone": null,
-   "hours": null,
-   "parking": null,
-   "lat": null,
-   "lng": null,
-   "channel_group": "shop",
-   "source": "brand"
-  },
-  {
    "id": "brand__지오마트",
    "brand": "지오마트",
    "name": "지오마트",
@@ -5499,22 +5311,6 @@
    "lng": 126.729715,
    "ad": "인천광역시 계양구 계산로 156",
    "store_id": "seoul_useong_jaega_gyeyang"
-  },
-  {
-   "n": "모닝마트 은평점",
-   "k": "모닝마트은평점",
-   "lat": 37.586515,
-   "lng": 126.917622,
-   "ad": "서울특별시 은평구 응암로4길 20, 양지시장 지하1~지상1층 (응암동)",
-   "store_id": "seoul_morning_eunpyeong"
-  },
-  {
-   "n": "모닝마트 성남점",
-   "k": "모닝마트성남점",
-   "lat": 37.4503,
-   "lng": 127.152485,
-   "ad": "경기도 성남시 수정구 희망로 520 1층",
-   "store_id": "seoul_morning_seongnam"
   },
   {
    "n": "지오마트",

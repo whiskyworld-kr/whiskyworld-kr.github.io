@@ -163,6 +163,21 @@ tr.best .price-cell{color:#C2410C}
 /* 2026-12-23 UX-002·6탭: 모바일(≤1023px) 상단 탭 '조회' 숨김 → 6탭(홈·인기·마트·리쿼샵·성지·소식) 균등 / PC 7탭 유지 */
 @media (max-width:1023px){.site-head .top-nav a[href="/#archive"]{display:none !important}.site-head .top-nav{justify-content:space-between}}
 </style>
+<style id="ww-tap-20261228">
+/* WW-MONGI-04-20261228: 정적 헤더 5탭 44px 규격 통일(뉴스 페이지와 동일) + 브레드크럼·푸터·버튼 터치 영역 */
+:root{--ww-tap:44px}
+.site-head .top-nav{gap:0 2px;justify-content:space-between}
+.site-head .top-nav a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:var(--ww-tap);min-width:var(--ww-tap);padding:0 8px;flex:1 1 auto;text-align:center}
+.top-nav a{min-height:44px;display:inline-flex;align-items:center}
+.hm-btn{min-width:var(--ww-tap);min-height:var(--ww-tap);display:inline-flex;align-items:center;justify-content:center}
+.site-head .brand,a.brand{min-height:var(--ww-tap);display:inline-flex;align-items:center}
+a.skip{min-height:var(--ww-tap);display:inline-flex;align-items:center;padding:0 8px}
+.breadcrumb a,.breadcrumb button{display:inline-flex;align-items:center;justify-content:center;min-height:var(--ww-tap);min-width:var(--ww-tap);padding:0 4px}
+.foot-nav a,.foot-nav button{display:inline-flex;align-items:center;justify-content:center;min-height:var(--ww-tap);min-width:24px;padding:0 4px}
+article p a,.wrap p a,article li a{display:inline-block;padding:4px 0;line-height:1.5}
+a.back,.back,.cta-btn,.btn{min-height:var(--ww-tap);display:inline-flex;align-items:center;justify-content:center}
+@media (max-width:1023px){.site-head .top-nav a{flex:1 1 0;padding:0 4px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -247,7 +262,7 @@ tr.best .price-cell{color:#C2410C}
       <p class="src-note">테이스팅 노트 출처: 증류소·브랜드 공개 자료</p>
 
       <h2>가격 시세 요약</h2>
-      <p><strong>가격 판정: 보류</strong> — 최근 120일 확인 기록이 3건뿐이라 평소 시세 대신 확인된 가격 범위(89,800원~89,800원)만 제시합니다. 확인 최저가 89,800원입니다.</p>
+      <p><strong>가격 판정: 보류</strong> — 최근 120일 확인 기록이 3건뿐이라 평소 시세 대신 확인된 가격(89,800원)만 제시합니다. 확인 최저가 89,800원입니다.</p>
       <ul class="facts"><li>확인 최저가: 89,800원 · 이마트 · 2026-12-24 확인</li><li>최근 120일 확인 가격: 최저 89,800원 ~ 최고 89,800원 (3건)</li><li>확인된 최저 기록: 89,800원 (2026-12-24, 이마트)</li><li>가격 기록 범위: 2026년 3건</li></ul>
 
       <section class="related" aria-label="관련 위스키 가이드">
