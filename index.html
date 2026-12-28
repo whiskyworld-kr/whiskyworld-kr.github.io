@@ -8671,10 +8671,16 @@ function sjStoreSorted(list) {
   const arr = list.slice();
   /* AUDIT3-022·050·074·096: 품절 항목은 정렬 기준과 무관하게 활성 항목 아래로 분리 (품절 배지 유지) */
   const sunk = (x) => (x.it && x.it.soldout) ? 1 : 0;
+  /* WW-FIX-SEONGJI-STORE-SORT-DISPLAY-PRICE-20261228: 매장 표 '낮은 가격순'은 표에 크게 표시되는 실제 표시가(체감가 effFin ?? 행사가 w) 기준 — 이전엔 행사가(w)만 비교해 체감가가 더 낮은 행이 아래에 남는 역전 발생 */
+  const tblFin = (x) => {
+    const it = x && x.it;
+    if (!it || it.w == null) return null;
+    try { const pi = (typeof sjTblPriceInfo === "function") ? sjTblPriceInfo(it, x.ev) : null; return (pi && pi.effFin != null) ? pi.effFin : it.w; } catch (e) { return it.w; }
+  };
   if (storeSort === "priceAsc") {
-    arr.sort((a, b) => (sunk(a) - sunk(b)) || ((a.it.w == null) - (b.it.w == null)) || ((a.it.w == null ? 0 : a.it.w) - (b.it.w == null ? 0 : b.it.w)));
+    arr.sort((a, b) => { const fa = tblFin(a), fb = tblFin(b); return (sunk(a) - sunk(b)) || ((fa == null) - (fb == null)) || ((fa == null ? 0 : fa) - (fb == null ? 0 : fb)) || String(a.it.p || "").localeCompare(String(b.it.p || ""), "ko"); });
   } else if (storeSort === "priceDesc") {
-    arr.sort((a, b) => (sunk(a) - sunk(b)) || ((a.it.w == null) - (b.it.w == null)) || ((b.it.w == null ? 0 : b.it.w) - (a.it.w == null ? 0 : a.it.w)));
+    arr.sort((a, b) => { const fa = tblFin(a), fb = tblFin(b); return (sunk(a) - sunk(b)) || ((fa == null) - (fb == null)) || ((fb == null ? 0 : fb) - (fa == null ? 0 : fa)) || String(a.it.p || "").localeCompare(String(b.it.p || ""), "ko"); });
   } else if (storeSort === "discDesc") {
     /* SEONGJI-POSTER-TABLE-20261225: 할인율 높은순 (할인율 없는 행은 뒤로) */
     const rv = (x) => { const r = sjDiscRate(x.it); return r == null ? -1 : r; };
