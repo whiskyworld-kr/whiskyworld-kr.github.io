@@ -190,5 +190,104 @@
    "task": "WW-IMG-RECONNECT-20261228"
   }
  ],
- "woodford_note": "우드포드 리저브 버번 (ww-961d814f-750ml): 750ml 상품이나 라벨 1.0L 사진 임시 연결됨, 750ml 실사 확보 시 교체"
+ "woodford_note": "우드포드 리저브 버번 (ww-961d814f-750ml): 750ml 상품이나 라벨 1.0L 사진 임시 연결됨, 750ml 실사 확보 시 교체",
+ "redeploy_20261228": {
+  "task": "WW-IMG-REDEPLOY-20261228",
+  "cache_version": "20261228_img1168",
+  "resolved_with_new_real_photo": [
+   {
+    "pid": "ww-fbabe850-700ml",
+    "name": "글렌모렌지 디 오리지널 12년",
+    "new_image": "./images/glenmorangie-the-original-12-years-old-700ml.webp?v=20261228_img1168"
+   },
+   {
+    "pid": "ww-c22dab34-700ml",
+    "name": "커티 삭 프로히비션",
+    "new_image": "./images/cutty-sark-prohibition-edition-700ml.webp?v=20261228_img1168"
+   },
+   {
+    "pid": "ww-bfa5de7d-1000ml",
+    "name": "카발란 솔리스트 비노 바리끄 싱글 캐스크 CS",
+    "new_image": "./images/kavalan-solist-vinho-barrique-single-cask-strength-1l.webp?v=20261228_img1168"
+   },
+   {
+    "pid": "ww-541b2258-700ml",
+    "name": "사가모어 스피릿 시그니처 라이",
+    "new_image": "./images/sagamore-spirit-signature-straight-rye-whiskey-700ml.webp?v=20261228_img1168"
+   },
+   {
+    "pid": "ww-2fc44957-750ml",
+    "name": "조니워커 레드",
+    "new_image": "./images/johnnie-walker-red-label-200ml-700ml-750ml.webp?v=20261228_img1168"
+   },
+   {
+    "pid": "ww-ded8b316",
+    "name": "우드포드 리져브",
+    "new_image": "./images/woodford-reserve-kentucky-straight-bourbon-whiskey-750ml.webp?v=20261228_img1168"
+   },
+   {
+    "pid": "ww-a95933ea-1000ml",
+    "name": "베이즐 헤이든",
+    "new_image": "./images/basil-hayden-kentucky-straight-bourbon-whiskey-1l.webp?v=20261228_img1168"
+   },
+   {
+    "pid": "ww-f45180ef-gift",
+    "name": "글렌모렌지 디 오리지널 12년",
+    "new_image": "./images/glenmorangie-the-original-12-years-old-gift-set-with-2-glasses-700ml.webp?v=20261228_img1168"
+   }
+  ],
+  "disconnected_to_placeholder": [
+   {
+    "pid": "ww-961d814f-750ml",
+    "name": "우드포드 리저브 버번",
+    "volume": "750ml",
+    "note": "이번 재배포 패키지에 750ml 실사 없음(NOT_FOUND) — 1.0L 등 임시 연결 해제, placeholder 복귀"
+   },
+   {
+    "pid": "ww-a5a8da2c-700ml",
+    "name": "우드포드 리저브 버번",
+    "volume": "700ml",
+    "note": "이번 재배포 패키지에 700ml 실사 없음(NOT_FOUND) — 1.0L 등 임시 연결 해제, placeholder 복귀"
+   },
+   {
+    "pid": "ww-cab2c798-700ml",
+    "name": "잭 다니엘스 테네시",
+    "volume": "700ml",
+    "note": "이번 재배포 패키지에 700ml 실사 없음(UNMAPPED) — 1.0L 등 임시 연결 해제, placeholder 복귀"
+   },
+   {
+    "pid": "jack-daniels-apple-1000",
+    "name": "잭다니엘 애플",
+    "volume": "1L",
+    "note": "이번 재배포 패키지에 1L 실사 없음(NOT_FOUND) — 1.0L 등 임시 연결 해제, placeholder 복귀"
+   },
+   {
+    "pid": "ww-7508eda8-1000ml",
+    "name": "더 글렌리벳 12년",
+    "volume": "1L",
+    "note": "이번 재배포 패키지에 1L 실사 없음(UNMAPPED) — 1.0L 등 임시 연결 해제, placeholder 복귀"
+   },
+   {
+    "pid": "ww-f22f4e0f-750ml",
+    "name": "우드포드 리저브",
+    "volume": "750ml",
+    "note": "이번 재배포 패키지에 750ml 실사 없음(UNMAPPED) — 1.0L 등 임시 연결 해제, placeholder 복귀"
+   },
+   {
+    "pid": "ww-a9481237-700ml",
+    "name": "사가모어 캐스크 스트렝스 라이",
+    "volume": "700ml",
+    "note": "이번 재배포 패키지에 700ml 실사 없음(UNMAPPED) — 1.0L 등 임시 연결 해제, placeholder 복귀"
+   }
+  ],
+  "still_open": [],
+  "woodford_750ml": {
+   "pid": "ww-961d814f-750ml",
+   "name": "우드포드 리저브 버번",
+   "volume": "750ml",
+   "package_status": "NOT_FOUND",
+   "new_750ml_photo": false,
+   "result": "신규 750ml 실사 없음 — 기존 1.0L(woodford-reserve-1l.webp) 임시 연결 해제, placeholder(ph-etc.svg) 복귀. 기존 메모 유지."
+  }
+ }
 }
