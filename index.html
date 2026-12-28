@@ -107,7 +107,7 @@
   </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" id="wwThemeColor" content="#857565" />
+<meta name="theme-color" id="wwThemeColor" content="#FFFFFF" />
 <meta name="google-adsense-account" content="ca-pub-1575974561365559" />
 <script>
 /* WW-ADSENSE-FINAL-POLICY-LOCK-20261225 — 애드센스 주류 정책 심사 기간 안전모드 플래그(index).
@@ -140,7 +140,7 @@ window.WW_ADSENSE_SAFE_MODE = true;
   } catch (e) {}
 })();
 </script>
-<style id="wwSplashGate">html:not(.ww-splash-on) #wwSplash{display:none!important}@media (min-width:768px){#wwSplash{display:none!important}}body.view-store .sj-row,body.view-store .store-row{padding-right:54px !important}</style>
+<style id="wwSplashGate">html:not(.ww-splash-on) #wwSplash{display:none!important}@media (min-width:768px){#wwSplash{display:none!important}}</style>
 <style id="wwSplashStyle">
 #wwSplash{position:fixed;inset:0;width:100%;height:100%;z-index:999999;background:#FFFFFF;color:#111;display:flex;align-items:center;justify-content:center;overflow:hidden;opacity:1;transition:none;pointer-events:auto;-webkit-user-select:none;user-select:none}
 #wwSplash .ww-sp-in{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:24px}
@@ -4507,7 +4507,8 @@ body.view-store #storeRecs .sec{display:block !important}
 </div>
 <!-- WW-FIX-DETAIL-TRANSITION-SPLASH-20261226: 제품 상세 전환 오버레이(모바일 전용) — 초기 로드에 이미 캐시된 홈 스플래시 이미지를 재사용 -->
 <style id="wwDetailSplashStyle">
-#wwDetailSplash{position:fixed;left:0;right:0;top:0;bottom:0;z-index:9990;background:linear-gradient(to bottom,#857565 0%,#857565 50%,#351F11 50%,#351F11 100%);opacity:0;visibility:hidden;pointer-events:none;overflow:hidden;transition:opacity .24s ease,visibility 0s linear .24s}
+/* WW-FIX-SPLASH-BLANK-SCREEN-20261228-FOLLOWUP-PC: 50/50 베이지·갈색 그라디언트 제거 → 흰 배경 */
+#wwDetailSplash{position:fixed;left:0;right:0;top:0;bottom:0;z-index:9990;background:#FFFFFF;opacity:0;visibility:hidden;pointer-events:none;overflow:hidden;transition:opacity .24s ease,visibility 0s linear .24s}
 #wwDetailSplash.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .01s linear,visibility 0s linear 0s}
 #wwDetailSplash img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 @media (min-width:768px){#wwDetailSplash{display:none!important}}
@@ -11774,7 +11775,7 @@ document.addEventListener('keydown', function(e){
 })();
 </script>
 <style id="wwQaHaru20261226">/* WW-FIX-DETAIL-TRANSITION-SPLASH-20261226: 99da41f P2-08 복원 — 상세 배경 그라디언트 · 스크롤/성지 상세 FAB 숨김 · PWA 하단 여백 */
-#detailView{background:linear-gradient(to bottom,#857565 0%,#857565 50%,#351F11 50%,#351F11 100%)!important}
+#detailView{background:#FFFFFF !important} /* WW-FIX-SPLASH-BLANK-SCREEN-20261228-FOLLOWUP-PC: 베이지·갈색 그라디언트 제거 */
 @media (max-width:560px){body.ww-scrolling #fabTop,body.ww-scrolling #shareSiteBtn{opacity:0!important;pointer-events:none!important;transform:translateY(8px)!important}}
 body.pwa-open{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 body.view-store #fabTop,body.view-store #shareSiteBtn{display:none!important}
