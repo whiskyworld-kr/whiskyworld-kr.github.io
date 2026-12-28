@@ -1,18 +1,18 @@
 {
  "schema": "ww-ssot/products/1",
  "ssot_version": "WW-SSOT-20261224/phase1",
- "generated_at": "2026-12-28T09:30:00+09:00",
+ "generated_at": "2026-12-28T11:30:00+09:00",
  "source_commit": "0be0cd2",
- "as_of": "2026-12-27",
+ "as_of": "2026-12-28",
  "primary_key": "id",
  "id_rule": "1병·1용량 = 1 고유 ID. detail_id는 index.html DETAIL_IDS[pid]로 상세 레코드(wiwi-data)와 연결.",
  "counts": {
-  "products": 1004,
-  "from_wiwi": 964,
+  "products": 1009,
+  "from_wiwi": 969,
   "in_bottles": 967,
-  "with_detail_id": 956,
+  "with_detail_id": 961,
   "vol_missing": 26,
-  "img_missing": 38,
+  "img_missing": 43,
   "duplicate_groups": 11
  },
  "wiwi_meta": {
@@ -58,7 +58,7 @@
   "세븐일레븐"
  ],
  "wiwi_deals": [],
- "wiwi_whisky_count": 964,
+ "wiwi_whisky_count": 969,
  "index_orders": {
   "bottles": [
    "ardbeg-smoketrails",
@@ -1985,7 +1985,12 @@
    "johnnie-walker-double-black-1000",
    "johnnie-walker-15-sherry",
    "johnnie-walker-xr21-750",
-   "johnnie-walker-xr21-snake"
+   "johnnie-walker-xr21-snake",
+   "ballantines-17-gift-lehmann",
+   "glengarnt-12-gift-color2",
+   "glengarnt-15-gift-stem2",
+   "jack-daniels-apple-1000",
+   "makers-mark-1000"
   ],
   "detail_channel_count": [
    "glenallachie-10-cs",
@@ -2873,7 +2878,12 @@
    "johnnie-walker-double-black-1000",
    "johnnie-walker-15-sherry",
    "johnnie-walker-xr21-750",
-   "johnnie-walker-xr21-snake"
+   "johnnie-walker-xr21-snake",
+   "ballantines-17-gift-lehmann",
+   "glengarnt-12-gift-color2",
+   "glengarnt-15-gift-stem2",
+   "jack-daniels-apple-1000",
+   "makers-mark-1000"
   ],
   "region_by_pid": [
    "glenallachie-10-cs",
@@ -3499,7 +3509,12 @@
    "johnnie-walker-double-black-1000",
    "johnnie-walker-15-sherry",
    "johnnie-walker-xr21-750",
-   "johnnie-walker-xr21-snake"
+   "johnnie-walker-xr21-snake",
+   "ballantines-17-gift-lehmann",
+   "glengarnt-12-gift-color2",
+   "glengarnt-15-gift-stem2",
+   "jack-daniels-apple-1000",
+   "makers-mark-1000"
   ]
  },
  "duplicate_candidates": [
@@ -82995,14 +83010,16 @@
   },
   {
    "id": "windsor-nova-21",
-   "name_ko": "윈저 노바 21년",
+   "name_ko": "윈저 21년 노바 (노징 글라스 2개 패키지)",
    "name_en": "Windsor Nova 21 Years",
    "vol_ml": 700,
-   "abv": 46.0,
+   "abv": 40.0,
    "category": "블렌디드",
    "region": "스코틀랜드",
    "img": "./img/bottles/windsor-nova-21.webp?v=20261224",
-   "aliases": [],
+   "aliases": [
+    "windsor-21-nova-gift"
+   ],
    "in_bottles": true,
    "detail_id": "windsor-nova-21",
    "detail_channel_count": 1,
@@ -83018,8 +83035,8 @@
    "detail": {
     "no": 855,
     "id": "windsor-nova-21",
-    "name_ko": "윈저 노바 21년",
-    "name_en": "Windsor Nova 21 Years",
+    "name_ko": "윈저 21년 노바 (노징 글라스 2개 패키지)",
+    "name_en": "Windsor 21 Nova Gift Set",
     "photo": {},
     "coverage": {
      "2026": "확인(1건)"
@@ -83071,15 +83088,17 @@
     ],
     "region": "스코틀랜드",
     "type": "블렌디드 스카치 위스키",
-    "abv": "46%",
+    "abv": "40%",
     "abv_detail": "",
-    "abv_source": "",
+    "abv_source": "WW_PRICE_MASTER 01_제품마스터 도수 40% (2026-12-28 정정 — 기존 46% 오류)",
     "beginner": "",
     "enthusiast": "",
     "deals": {},
     "country": "스코틀랜드",
     "vol": 700,
-    "synthetic": true
+    "synthetic": true,
+    "spec": "40% · 700ml · 블렌디드 · 노징 글라스 2개 패키지(독일)",
+    "tags": []
    }
   },
   {
@@ -96759,6 +96778,276 @@
     ],
     "cat": "블렌디드"
    }
+  },
+  {
+   "id": "ballantines-17-gift-lehmann",
+   "name_ko": "발렌타인 17년 (레만 글라스 2개 패키지)",
+   "name_en": "Ballantine's 17 Year Old Gift Set",
+   "vol_ml": 700,
+   "abv": 40.0,
+   "category": "기획세트",
+   "region": "블렌디드",
+   "img": null,
+   "aliases": [],
+   "in_bottles": false,
+   "detail_id": "ballantines-17-gift-lehmann",
+   "detail_channel_count": 1,
+   "region_label": "스코틀랜드",
+   "sources": [
+    "wiwi",
+    "items",
+    "detail_ids",
+    "dcc"
+   ],
+   "detail": {
+    "no": 987,
+    "id": "ballantines-17-gift-lehmann",
+    "name_ko": "발렌타인 17년 (레만 글라스 2개 패키지)",
+    "name_en": "Ballantine's 17 Year Old Gift Set",
+    "synthetic": true,
+    "photo": {},
+    "coverage": {
+     "2026": "확인(1건)"
+    },
+    "observed_low": null,
+    "observed_high": null,
+    "current_best": null,
+    "judgment": "보류",
+    "judgment_detail": "신규 수집 — WW_PRICE_MASTER 2026-12-25 코스트코 확인가 1건(추가 이력 없음).",
+    "missing_years": [
+     "2024",
+     "2025"
+    ],
+    "region": "블렌디드",
+    "type": "블렌디드 스카치 위스키",
+    "abv": "40%",
+    "abv_detail": "",
+    "abv_source": "동일 원액 단품(발렌타인 17년 40%) 확인값 — 시트 01_제품마스터 도수 공란",
+    "beginner": "",
+    "enthusiast": "",
+    "deals": {},
+    "country": "스코틀랜드",
+    "vol": 700,
+    "spec": "40% · 700ml · 블렌디드 · 레만 글라스 2개 패키지(슬로바키아)",
+    "tags": [],
+    "cat": "기획세트"
+   }
+  },
+  {
+   "id": "glengarnt-12-gift-color2",
+   "name_ko": "글렌그란트 12년 (컬러 글라스 2개 패키지)",
+   "name_en": "The Glen Grant 12 Year Old Gift Set",
+   "vol_ml": 700,
+   "abv": 40.0,
+   "category": "기획세트",
+   "region": "스페이사이드",
+   "img": null,
+   "aliases": [],
+   "in_bottles": false,
+   "detail_id": "glengarnt-12-gift-color2",
+   "detail_channel_count": 1,
+   "region_label": "스코틀랜드",
+   "sources": [
+    "wiwi",
+    "items",
+    "detail_ids",
+    "dcc"
+   ],
+   "detail": {
+    "no": 988,
+    "id": "glengarnt-12-gift-color2",
+    "name_ko": "글렌그란트 12년 (컬러 글라스 2개 패키지)",
+    "name_en": "The Glen Grant 12 Year Old Gift Set",
+    "synthetic": true,
+    "photo": {},
+    "coverage": {
+     "2026": "확인(1건)"
+    },
+    "observed_low": null,
+    "observed_high": null,
+    "current_best": null,
+    "judgment": "보류",
+    "judgment_detail": "신규 수집 — WW_PRICE_MASTER 2026-12-25 코스트코 확인가 1건(추가 이력 없음).",
+    "missing_years": [
+     "2024",
+     "2025"
+    ],
+    "region": "스페이사이드",
+    "type": "싱글몰트 스카치 위스키",
+    "abv": "40%",
+    "abv_detail": "",
+    "abv_source": "동일 원액 단품(글렌그란트 12년 40%) 확인값 — 시트 01_제품마스터 도수 공란",
+    "beginner": "",
+    "enthusiast": "",
+    "deals": {},
+    "country": "스코틀랜드",
+    "vol": 700,
+    "spec": "40% · 700ml · 싱글몰트 · 컬러 글라스 2개 패키지(태국)",
+    "tags": [],
+    "cat": "기획세트"
+   }
+  },
+  {
+   "id": "glengarnt-15-gift-stem2",
+   "name_ko": "글렌그란트 15년 (스템 글라스 2개 패키지)",
+   "name_en": "The Glen Grant 15 Year Old Gift Set",
+   "vol_ml": 700,
+   "abv": 50.0,
+   "category": "기획세트",
+   "region": "스페이사이드",
+   "img": null,
+   "aliases": [],
+   "in_bottles": false,
+   "detail_id": "glengarnt-15-gift-stem2",
+   "detail_channel_count": 1,
+   "region_label": "스코틀랜드",
+   "sources": [
+    "wiwi",
+    "items",
+    "detail_ids",
+    "dcc"
+   ],
+   "detail": {
+    "no": 989,
+    "id": "glengarnt-15-gift-stem2",
+    "name_ko": "글렌그란트 15년 (스템 글라스 2개 패키지)",
+    "name_en": "The Glen Grant 15 Year Old Gift Set",
+    "synthetic": true,
+    "photo": {},
+    "coverage": {
+     "2026": "확인(1건)"
+    },
+    "observed_low": null,
+    "observed_high": null,
+    "current_best": null,
+    "judgment": "보류",
+    "judgment_detail": "신규 수집 — WW_PRICE_MASTER 2026-12-25 코스트코 확인가 1건(추가 이력 없음).",
+    "missing_years": [
+     "2024",
+     "2025"
+    ],
+    "region": "스페이사이드",
+    "type": "싱글몰트 스카치 위스키",
+    "abv": "50%",
+    "abv_detail": "",
+    "abv_source": "동일 원액(더 글렌그란트 15년 배치 스트렝스 50%) 확인값 — 시트 01_제품마스터 도수 공란",
+    "beginner": "",
+    "enthusiast": "",
+    "deals": {},
+    "country": "스코틀랜드",
+    "vol": 700,
+    "spec": "50% · 700ml · 싱글몰트 · 스템 글라스 2개 패키지(독일)",
+    "tags": [],
+    "cat": "기획세트"
+   }
+  },
+  {
+   "id": "jack-daniels-apple-1000",
+   "name_ko": "잭다니엘 애플 1L",
+   "name_en": "Jack Daniel's Tennessee Apple 1L",
+   "vol_ml": 1000,
+   "abv": null,
+   "category": "버번·라이",
+   "region": "테네시",
+   "img": null,
+   "aliases": [],
+   "in_bottles": false,
+   "detail_id": "jack-daniels-apple-1000",
+   "detail_channel_count": 1,
+   "region_label": null,
+   "sources": [
+    "wiwi",
+    "items",
+    "detail_ids",
+    "dcc"
+   ],
+   "detail": {
+    "no": 990,
+    "id": "jack-daniels-apple-1000",
+    "name_ko": "잭다니엘 애플 1L",
+    "name_en": "Jack Daniel's Tennessee Apple 1L",
+    "synthetic": true,
+    "photo": {},
+    "coverage": {
+     "2026": "확인(1건)"
+    },
+    "observed_low": null,
+    "observed_high": null,
+    "current_best": null,
+    "judgment": "보류",
+    "judgment_detail": "신규 수집 — WW_PRICE_MASTER 2026-12-25 코스트코 확인가 1건(추가 이력 없음).",
+    "missing_years": [
+     "2024",
+     "2025"
+    ],
+    "region": "테네시",
+    "type": "테네시 위스키",
+    "abv": "",
+    "abv_detail": "",
+    "abv_source": "도수 미확인 — 시트 01_제품마스터 공란(가격·용량만 확인)",
+    "beginner": "",
+    "enthusiast": "",
+    "deals": {},
+    "country": "미국",
+    "vol": 1000,
+    "spec": "1L · 테네시/플레이버",
+    "tags": [],
+    "cat": "버번·라이"
+   }
+  },
+  {
+   "id": "makers-mark-1000",
+   "name_ko": "메이커스 마크 1L",
+   "name_en": "Maker's Mark 1L",
+   "vol_ml": 1000,
+   "abv": 45.0,
+   "category": "버번·라이",
+   "region": "켄터키",
+   "img": null,
+   "aliases": [],
+   "in_bottles": false,
+   "detail_id": "makers-mark-1000",
+   "detail_channel_count": 1,
+   "region_label": null,
+   "sources": [
+    "wiwi",
+    "items",
+    "detail_ids",
+    "dcc"
+   ],
+   "detail": {
+    "no": 991,
+    "id": "makers-mark-1000",
+    "name_ko": "메이커스 마크 1L",
+    "name_en": "Maker's Mark 1L",
+    "synthetic": true,
+    "photo": {},
+    "coverage": {
+     "2026": "확인(1건)"
+    },
+    "observed_low": null,
+    "observed_high": null,
+    "current_best": null,
+    "judgment": "보류",
+    "judgment_detail": "신규 수집 — WW_PRICE_MASTER 2026-12-25 코스트코 확인가 1건(추가 이력 없음).",
+    "missing_years": [
+     "2024",
+     "2025"
+    ],
+    "region": "켄터키",
+    "type": "버번 위스키",
+    "abv": "45%",
+    "abv_detail": "",
+    "abv_source": "기존 1L 확인 행(트레이더스·코스트코 1L 45%)과 동일 — 시트 01_제품마스터 도수 공란",
+    "beginner": "",
+    "enthusiast": "",
+    "deals": {},
+    "country": "미국",
+    "vol": 1000,
+    "spec": "45% · 1L · 버번",
+    "tags": [],
+    "cat": "버번·라이"
+   }
   }
  ],
  "alias_merges": [
@@ -96827,5 +97116,5 @@
    "task": "DISPATCH-2SELLERS-FIX-20261225"
   }
  ],
- "sync_note": "WW-ORIGIN-SYNC-20261226: detail_embed.html(wiwi-data)의 current_best·observed_low를 products.detail에 반영."
+ "sync_note": "WW-ORIGIN-SYNC-20261226: detail_embed.html(wiwi-data)의 current_best·observed_low를 products.detail에 반영. · WW-SSOT-UNIFIED-SHEET-MASTER-20261228: WW_PRICE_MASTER(spreadsheet 1GjtraYp3JBxOAc36d6uO2ChSHJYF5xRsrFQN2A09frE) 01_제품마스터·02_가격로그 조인 35행(2026-12-25 코스트코, 노출여부 TRUE 35) 반영 · 구 v1/v2/v3 개별 시트 참조 0건"
 }
