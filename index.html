@@ -11825,14 +11825,13 @@ body.view-store #fabTop,body.view-store #shareSiteBtn{display:none!important}
 <style id="ww-mongi-audit10-20261228">
 /* WW-MONGI-LIVE-AUDIT-10-20261228 (2026-12-28) */
 :root{--ww-tap:44px}
-/* WW-FIX-HOME-LEFT-SHIFT-20261228: .wrap 우측 52px 안전 여백(padding-right) 제거 — 홈 좌측 쏠림(오른쪽 18% 빈 여백) 원인. 좌우 대칭 16px 여백 복구. FAB는 44px 컴팩트 + 스크롤 정지 2.5초 후 자동 숨김으로 유지 */
+/* WW-FIX-HOME-LEFT-SHIFT-20261228: .wrap 우측 52px 안전 여백(padding-right) 제거 — 홈 좌측 쏠림(오른쪽 18% 빈 여백) 원인. 좌우 대칭 16px 여백 복구. FAB는 44px 컴팩트 유지 */
+/* WW-FIX-FAB-TOP-MISSING-20261229: WW-MONGI-01 '스크롤 정지 2.5초 후 FAB 자동 숨김'(body.ww-fab-idle) 제거 — 스크롤 후 2.5초 만에 opacity:0 되어 맨위로 버튼이 사라지던 원인. y<=80 숨김·모달/연락창·서브뷰·매장 숨김 규칙은 그대로 유지 */
 /* 04 — 모바일 FAB 44px 터치 타겟 */
 @media (max-width:560px){
   #fabTop,#shareSiteBtn{width:var(--ww-tap) !important;height:var(--ww-tap) !important;right:8px !important}
   #fabTop svg,#shareSiteBtn svg{width:20px !important;height:20px !important}
 }
-/* 01 — 스크롤 정지 2.5초 후 FAB 자동 숨김 (스크롤·터치 시 즉시 복귀) */
-body.ww-fab-idle #fabTop,body.ww-fab-idle #shareSiteBtn{opacity:0 !important;pointer-events:none !important;transform:translateY(8px) !important}
 /* 09 — 변형 N종 칩 */
 .p-name .p-var{display:inline-block;margin-left:4px;padding:1px 5px;border-radius:6px;background:#F1F5F9;color:#475569;font-size:10px;font-weight:700;letter-spacing:-.01em;vertical-align:middle;white-space:nowrap}
 /* 04 — 상단 탭·하단 탭·칩 44px 터치 타겟(홈) */
@@ -11842,16 +11841,6 @@ body.ww-fab-idle #fabTop,body.ww-fab-idle #shareSiteBtn{opacity:0 !important;poi
 /* 05 — 가이드 성지 문구는 SEONGJI 데이터로 주입(하드코딩 숫자 제거) */
 </style>
 <script id="ww-mongi-audit10-js-20261228">
-/* WW-MONGI-01: 스크롤·터치가 멈추고 2.5초 뒤 우측 FAB 자동 숨김 → 다시 스크롤/터치하면 표시 */
-(function(){
-  var t=null;
-  function idle(){ document.body.classList.add('ww-fab-idle'); }
-  function wake(){ document.body.classList.remove('ww-fab-idle'); clearTimeout(t); t=setTimeout(idle, 2500); }
-  window.addEventListener('scroll', wake, {passive:true});
-  window.addEventListener('touchstart', wake, {passive:true});
-  window.addEventListener('pointerdown', wake, {passive:true});
-  t=setTimeout(idle, 2500);
-})();
 /* WW-MONGI-05: 가이드 '전국 N곳 위스키 성지' 문구 — SEONGJI 데이터 산출 값 주입 */
 (function(){
   try{
