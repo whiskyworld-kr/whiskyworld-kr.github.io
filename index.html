@@ -118,16 +118,17 @@
 window.WW_ADSENSE_SAFE_MODE = true;
 </script>
 <script>
-/* SPLASH-PC-001·002 (2026-12-24, 2026-12-26 주석 정정): 스플래시는 해시 없는 모바일 진입마다 노출한다(새로고침·재진입 포함, 1c653b8 의도).
-   PC(≥768px)·해시 딥링크(#store=·#detail=·#seongji-store=·#liquor=·#browse 등)에서는 띄우지 않는다. ww_splash_seen은 기록용이며 노출 판단에 쓰지 않는다.
-   깜빡임 없이 막기 위해 head의 아주 이른 시점에 결정하고, html.ww-splash-on 클래스로만 스플래시를 켠다. */
+/* WW-FIX-SPLASH-BLANK-SCREEN-20261228: 스플래시는 해시 없는 모바일(<768px) 진입에서만 켠다.
+   PC(>=768px)는 ①head CSS 미디어쿼리 ②이 스크립트의 2중 가드(matchMedia+innerWidth) ③런타임 resize 가드로 절대 표시하지 않는다.
+   스플래시 내용은 외부 이미지 없이 인라인 SVG/텍스트만 사용하고(빈 배경색 화면 금지),
+   노출 시간은 첫 실제 페인트(rAF×2) 기준 최소 400ms·최대 1500ms, 페이드아웃 300ms 로 제한한다. */
 (function () {
   var on = false;
   try {
     var h = location.hash || "";
-    var isPC = !!(window.matchMedia && window.matchMedia("(min-width: 768px)").matches);
-    var seen = false;
-    try { seen = sessionStorage.getItem("ww_splash_seen") === "1"; } catch (e) {}
+    var w = window.innerWidth || (document.documentElement && document.documentElement.clientWidth) || 0;
+    var mm = !!(window.matchMedia && window.matchMedia("(min-width: 768px)").matches);
+    var isPC = mm || w >= 768;
     on = !isPC && !h;
     if (on) { try { sessionStorage.setItem("ww_splash_seen", "1"); } catch (e) {} }
     if (on) document.documentElement.className = (document.documentElement.className ? document.documentElement.className + " " : "") + "ww-splash-on";
@@ -135,11 +136,22 @@ window.WW_ADSENSE_SAFE_MODE = true;
   window.__wwSplashOn = on;
   try {
     var tc = document.querySelector('meta[name="theme-color"]');
-    if (tc) tc.setAttribute("content", on ? "#857565" : "#FFFFFF");
+    if (tc) tc.setAttribute("content", "#FFFFFF");
   } catch (e) {}
 })();
 </script>
-<style id="wwSplashGate">html:not(.ww-splash-on) #wwSplash{display:none!important}body.view-store .sj-row,body.view-store .store-row{padding-right:54px !important}</style>
+<style id="wwSplashGate">html:not(.ww-splash-on) #wwSplash{display:none!important}@media (min-width:768px){#wwSplash{display:none!important}}body.view-store .sj-row,body.view-store .store-row{padding-right:54px !important}</style>
+<style id="wwSplashStyle">
+#wwSplash{position:fixed;inset:0;width:100%;height:100%;z-index:999999;background:#FFFFFF;color:#111;display:flex;align-items:center;justify-content:center;overflow:hidden;opacity:1;transition:none;pointer-events:auto;-webkit-user-select:none;user-select:none}
+#wwSplash .ww-sp-in{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:24px}
+#wwSplash .ww-sp-mark{display:block;width:68px;height:68px;border-radius:19px}
+#wwSplash .ww-sp-name{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:20px;font-weight:800;letter-spacing:-.02em;color:#111;line-height:1.2}
+#wwSplash .ww-sp-sub{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:#6B7280;line-height:1.4}
+#wwSplash .ww-sp-bar{width:104px;height:3px;border-radius:99px;background:#ECEDEF;overflow:hidden;margin-top:4px}
+#wwSplash .ww-sp-bar i{display:block;width:42%;height:100%;border-radius:99px;background:#111;animation:wwSpBar .9s ease-in-out infinite alternate}
+@keyframes wwSpBar{from{transform:translateX(-12%)}to{transform:translateX(155%)}}
+@media (prefers-reduced-motion:reduce){#wwSplash .ww-sp-bar i{animation:none;width:100%}}
+</style>
 <link rel="manifest" href="/manifest.json?v=20261224_fullscreen" />
 
 <link rel="icon" type="image/png" href="./img/site/favicon.png" />
@@ -3786,6 +3798,71 @@ body.view-store #storeRecs .sec{display:block !important}
 </style>
 </head>
 <body>
+<!-- WW-FIX-SPLASH-BLANK-SCREEN-20261228: 모바일 전용 인라인 스플래시(외부 이미지 0) — 배경은 홈과 동일한 #FFFFFF, 로고·문구는 인라인 SVG/텍스트로 즉시 표시. PC(>=768px)는 CSS로 완전히 숨긴다. -->
+<style id="wwSplashBgStyle">html.ww-splash-on, html.ww-splash-on body{background:#FFFFFF!important;overflow:hidden!important}</style>
+<div id="wwSplash" aria-hidden="true">
+  <div class="ww-sp-in">
+    <svg class="ww-sp-mark" viewBox="0 0 68 68" role="img" aria-label="위스키월드 로고" xmlns="http://www.w3.org/2000/svg">
+      <rect width="68" height="68" rx="19" fill="#000000"/>
+      <text x="34" y="42.5" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'Pretendard Variable',sans-serif" font-weight="900" font-size="23" letter-spacing="-1.4" fill="#FFFFFF">WW</text>
+    </svg>
+    <div class="ww-sp-name">위스키월드</div>
+    <div class="ww-sp-sub">오늘의 위스키 최저가, 한눈에</div>
+    <div class="ww-sp-bar"><i></i></div>
+  </div>
+</div>
+<script>
+/* WW-FIX-SPLASH-BLANK-SCREEN-20261228: 첫 실제 페인트(rAF×2) 기준 최소 400ms·최대 1500ms, 페이드아웃 300ms. 외부 이미지 로딩을 기다리지 않는다. */
+(function(){
+  var el = document.getElementById('wwSplash');
+  var tc = document.querySelector('meta[name="theme-color"]');
+  var bgSt = document.getElementById('wwSplashBgStyle');
+  var MIN_MS = 400;      /* 첫 실제 페인트 기준 최소 노출 */
+  var MAX_MS = 1500;     /* 첫 실제 페인트 기준 하드 상한 */
+  var FADE = 300;        /* 페이드아웃 250~350ms */
+  var done = false, armed = false, minT = null, maxT = null, hardT = null, fadeT = null;
+  function isDesktop() {
+    try {
+      if (window.matchMedia && window.matchMedia('(min-width: 768px)').matches) return true;
+      return (window.innerWidth || (document.documentElement && document.documentElement.clientWidth) || 0) >= 768;
+    } catch (e) { return false; }
+  }
+  function restore() {
+    try { document.documentElement.style.overflow = ''; } catch (e) {}
+    try { document.documentElement.classList.remove('ww-splash-on'); } catch (e) {}
+    try { if (bgSt && bgSt.parentNode) bgSt.parentNode.removeChild(bgSt); } catch (e) {}
+    try { if (tc) tc.setAttribute('content', '#FFFFFF'); } catch (e) {}
+  }
+  function cleanup() { try { if (el && el.parentNode) el.parentNode.removeChild(el); } catch (e) {} restore(); }
+  function finish() {
+    if (done || !el) return; done = true;
+    clearTimeout(minT); clearTimeout(maxT); clearTimeout(hardT);
+    el.style.pointerEvents = 'none';           /* 종료 시작 즉시 클릭·스크롤 차단 해제 */
+    el.style.opacity = '0';
+    el.style.transition = 'opacity ' + FADE + 'ms ease';
+    try { document.documentElement.style.overflow = ''; } catch (e) {}
+    try { if (tc) tc.setAttribute('content', '#FFFFFF'); } catch (e) {}
+    fadeT = setTimeout(cleanup, FADE + 40);
+  }
+  /* PC(>=768px)·딥링크·세션 가드: 즉시 걷어내고 흔적 없이 정리(깜빡임 0) */
+  if (!window.__wwSplashOn || !el || isDesktop()) { cleanup(); return; }
+  try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
+  function arm() {  /* 첫 실제 페인트 이후에만 타이머 시작 */
+    if (armed) return; armed = true;
+    minT = setTimeout(finish, MIN_MS + 20);
+    maxT = setTimeout(finish, MAX_MS);
+  }
+  try {
+    if (window.requestAnimationFrame) requestAnimationFrame(function(){ requestAnimationFrame(arm); });
+    else setTimeout(arm, 16);
+  } catch (e) { setTimeout(arm, 0); }
+  /* rAF 가 오지 않는 환경(백그라운드 탭 등) 전용 dead-man — 정상 동작에서는 maxT(1,500ms)가 먼저 종료 */
+  hardT = setTimeout(function(){ if (!done) finish(); }, 3000);
+  window.addEventListener('resize', function(){ if (isDesktop() && !done) { finish(); cleanup(); } });
+  window.addEventListener('orientationchange', function(){ if (isDesktop() && !done) { finish(); cleanup(); } });
+  window.addEventListener('hashchange', function(){ if (!done) finish(); });
+})();
+</script>
 <!-- UX-002: 카카오톡 인앱 브라우저 탈출 안내 배너 (KAKAOTALK UA에서만 표시 · 닫힘 sessionStorage) -->
 <div class="kakao-esc" id="kakaoEscBanner" role="region" aria-label="카카오톡 인앱 브라우저 안내">
   <div class="kakao-esc-in">
@@ -3828,56 +3905,6 @@ body.view-store #storeRecs .sec{display:block !important}
   document.addEventListener('error', function (e) { wwHideBrokenImg(e.target); }, true);
 })();
 </script>
-<!-- 2026-12-25 수정: 모바일 스플래시 시안 A(우물형 천장) — 상단 천장 톤(#857565) 일치 + 하단 #351F11 배경·2.3s 후 원복 -->
-<style id="wwSplashBgStyle">html.ww-splash-on, html.ww-splash-on body{background:#FFFFFF!important;overflow:hidden!important}</style>
-<div id="wwSplash" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:999999;background:linear-gradient(to bottom,#857565 0%,#857565 50%,#351F11 50%,#351F11 100%);overflow:hidden;transition:none;">
-  <img id="wwSplashPhoto" src="./img/site/ww-splash-9x19-6.webp?v=20261225_coffered" alt="위스키월드" width="1080" height="2340" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;min-height:100lvh;object-fit:cover;object-position:center;display:block;" />
-</div>
-<script>
-(function(){
-  var el = document.getElementById('wwSplash');
-  var tc = document.getElementById('wwThemeColor') || document.querySelector('meta[name="theme-color"]');
-  var bgSt = document.getElementById('wwSplashBgStyle');
-  var END_AT = 1200;     /* 사진 스플래시 2.3초 */
-  var FADE = 300;        /* opacity .28s + 여유 */
-  function restore() {
-    try { document.documentElement.style.overflow = ''; } catch (e) {}
-    try { document.documentElement.classList.remove('ww-splash-on'); } catch (e) {}
-    if (bgSt && bgSt.parentNode) bgSt.parentNode.removeChild(bgSt);
-    if (tc) tc.setAttribute('content', '#FFFFFF');
-  }
-  /* SPLASH-PC-001·002 (2026-12-24): PC(≥768px)·해시 딥링크·세션 재진입은 스플래시를 띄우지 않고 흔적 없이 정리 */
-  if (!window.__wwSplashOn || !el) {
-    if (el && el.parentNode) el.parentNode.removeChild(el);
-    restore();
-    return;
-  }
-  var photo = document.getElementById('wwSplashPhoto');
-  var done = false;
-  try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
-  function finish() {
-    if (done) return; done = true;
-    el.style.opacity = '0';
-    el.style.pointerEvents = 'none';
-    try { document.documentElement.style.overflow = ''; } catch (e) {}
-    try { if (tc) tc.setAttribute('content', '#FFFFFF'); } catch (e) {}
-    /* 페이드가 끝나는 시점에 배경 스타일·스플래시 클래스를 원복하고 요소를 제거한다 */
-    setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); restore(); }, FADE);
-  }
-  var started = false;
-  function start() { if (started) return; started = true; setTimeout(finish, END_AT); }
-  /* 스플래시가 떠 있는 동안 해시가 생기면(딥링크 이동·뒤로가기 등) 즉시 걷어낸다 */
-  window.addEventListener('hashchange', function(){ if (!done) finish(); });
-  if (photo && !(photo.complete && photo.naturalWidth > 0)) {
-    photo.addEventListener('load', start, { once: true });
-    photo.addEventListener('error', start, { once: true });
-    setTimeout(start, 2500);
-  } else {
-    start();
-  }
-})();
-</script>
-
 <div class="topbar">
   <div class="topbar-in">
     <div class="brand-row">
@@ -6067,7 +6094,7 @@ let _wwDSp = { id: null, start: 0, timer: null, fadeT: null };
 function wwDetailSplashClearTimers() { clearTimeout(_wwDSp.timer); clearTimeout(_wwDSp.fadeT); _wwDSp.timer = null; _wwDSp.fadeT = null; }
 function wwDetailSplashShow(id) {
   const el = document.getElementById('wwDetailSplash'); if (!el) return;
-  if (window.matchMedia && window.matchMedia('(min-width: 768px)').matches) return; /* PC 제외 */
+  if ((window.innerWidth || 0) >= 768 || (window.matchMedia && window.matchMedia('(min-width: 768px)').matches)) return; /* PC 제외 (WW-FIX-SPLASH-BLANK-SCREEN-20261228) */
   wwDetailSplashClearTimers();
   _wwDSp.id = id; _wwDSp.start = Date.now();
   el.classList.add('on');
