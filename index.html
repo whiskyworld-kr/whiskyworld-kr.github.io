@@ -5111,14 +5111,16 @@ function renderSections() {
   const chance = ITEMS.filter((i) => i.chance).sort(wwChanceOrder); /* WW-HOME-DEALS-IMAGE-POLISH-20261228: 실사 우선 → placeholder 후순위 */
   $("chanceRow").innerHTML = railPick(chance, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="chance" aria-label="주요 특가 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b></button>';
 
-  const sets = ITEMS.filter((i) => i.isSet).sort((a, b) => {
+  /* WW-HOME-PLACEHOLDER-RESOLVE-20261228: 홈 '전용잔 기획세트' 레일 — 실사 사진(placeholder·svg 아님) 보유 제품만 노출. 기존 정렬(가격 오름차순→date 내림차순)·조건(isSet) 유지, '더 보기'(secListData)는 무변경. */
+  const sets = ITEMS.filter((i) => i.isSet && wwHasRealImg(i)).sort((a, b) => {
     const pa = a.price == null ? Infinity : a.price, pb = b.price == null ? Infinity : b.price;
     if (pa !== pb) return pa - pb;
     return b.date.localeCompare(a.date);
   });
   $("setRow").innerHTML = railPick(sets, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="set" aria-label="전용잔 기획세트 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b></button>';
 
-  const gift = giftList();
+  /* WW-HOME-PLACEHOLDER-RESOLVE-20261228: 홈 '연말 선물 추천' 레일 — 실사 사진(placeholder·svg 아님) 보유 제품만 노출. giftList 조건·정렬 유지, '더 보기'(secListData)는 무변경. */
+  const gift = giftList().filter((i) => wwHasRealImg(i));
   $("giftRow").innerHTML = railPick(gift, 10).map((it) => pCard(it)).join("") + '<button type="button" class="pcard sj-more-card" data-more="gift" aria-label="연말 선물 추천 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b></button>';
 
   const daily = wwDailyTop10(); /* WW-DAILY-UNDER50K-TOP10-20261228: 5만원 미만 데일리 TOP 10 — 1~10위 고정 순서·순위 배지 */
