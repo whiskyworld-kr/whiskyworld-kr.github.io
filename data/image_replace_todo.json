@@ -52,7 +52,13 @@
    "reason": "용량 불일치 임시 연결",
    "note": "우드포드 리저브 버번 (ww-961d814f-750ml): 750ml 상품이나 라벨 1.0L 사진 임시 연결됨, 750ml 실사 확보 시 교체",
    "task": "WW-IMG-RECONNECT-20261228",
-   "temporary_label_volume": "1.0L"
+   "temporary_label_volume": "1.0L",
+   "temporary_restore": {
+    "task": "WW-HOME-DEALS-IMAGE-POLISH-20261228",
+    "at": "2026-12-28",
+    "status": "임시 복원(1.0L 라벨 이미지 유지 중)",
+    "note": "임시 복원 상태 반영 — 기존 1.0L 라벨 사진 재연결(화면 배지 없음), 750ml 실사 확보 시 교체"
+   }
   },
   {
    "pid": "ww-a5a8da2c-700ml",
@@ -65,7 +71,13 @@
    "reason": "용량 불일치 임시 연결",
    "note": "우드포드 리저브 버번 (ww-a5a8da2c-700ml): 700ml 상품이나 라벨 1.0L 사진 임시 연결됨, 700ml 실사 확보 시 교체",
    "task": "WW-IMG-RECONNECT-20261228",
-   "temporary_label_volume": "1.0L"
+   "temporary_label_volume": "1.0L",
+   "temporary_restore": {
+    "task": "WW-HOME-DEALS-IMAGE-POLISH-20261228",
+    "at": "2026-12-28",
+    "status": "임시 복원(1.0L 라벨 이미지 유지 중)",
+    "note": "임시 복원 상태 반영 — 9위(750ml) 별칭으로 동일 1.0L 라벨 사진 재연결(화면 배지 없음), 700ml 실사 확보 시 교체"
+   }
   },
   {
    "pid": "ww-541b2258-700ml",
@@ -190,7 +202,7 @@
    "task": "WW-IMG-RECONNECT-20261228"
   }
  ],
- "woodford_note": "우드포드 리저브 버번 (ww-961d814f-750ml): 750ml 상품이나 라벨 1.0L 사진 임시 연결됨, 750ml 실사 확보 시 교체",
+ "woodford_note": "우드포드 리저브 버번 (ww-961d814f-750ml): 750ml 상품이나 라벨 1.0L 사진 임시 연결됨, 750ml 실사 확보 시 교체 — 2026-12-28 WW-HOME-DEALS-IMAGE-POLISH-20261228로 1.0L 사진 임시 복원(750ml 실사 확보 전까지 유지, 화면 배지 없음), 9위 별칭 ww-a5a8da2c-700ml도 동일 1.0L 사진 임시 복원",
  "redeploy_20261228": {
   "task": "WW-IMG-REDEPLOY-20261228",
   "cache_version": "20261228_img1168",
@@ -287,7 +299,17 @@
    "volume": "750ml",
    "package_status": "NOT_FOUND",
    "new_750ml_photo": false,
-   "result": "신규 750ml 실사 없음 — 기존 1.0L(woodford-reserve-1l.webp) 임시 연결 해제, placeholder(ph-etc.svg) 복귀. 기존 메모 유지."
+   "result": "신규 750ml 실사 없음 — 기존 1.0L(woodford-reserve-1l.webp) 임시 연결 해제, placeholder(ph-etc.svg) 복귀. 기존 메모 유지.",
+   "temporary_restored": {
+    "task": "WW-HOME-DEALS-IMAGE-POLISH-20261228",
+    "at": "2026-12-28",
+    "image": "img/bottles/woodford-reserve-1l.webp",
+    "pids": [
+     "ww-961d814f-750ml",
+     "ww-a5a8da2c-700ml"
+    ],
+    "note": "750ml 실사 확보 전까지 기존 1.0L 라벨 사진 임시 유지(화면 배지 없음). 교체 대상 메모는 유지."
+   }
   }
  }
 }
