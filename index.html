@@ -143,22 +143,17 @@ window.WW_ADSENSE_SAFE_MODE = true;
 <style id="wwSplashGate">html:not(.ww-splash-on) #wwSplash{display:none!important}@media (min-width:768px){#wwSplash{display:none!important}}</style>
 <style id="wwSplashStyle">
 #wwSplash{position:fixed;inset:0;width:100%;height:100%;z-index:999999;background:#FFFFFF;color:#111;display:flex;align-items:center;justify-content:center;overflow:hidden;opacity:1;transition:none;pointer-events:auto;-webkit-user-select:none;user-select:none}
-#wwSplash .ww-sp-in{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:24px}
-#wwSplash .ww-sp-mark{display:block;width:68px;height:68px;border-radius:19px}
-#wwSplash .ww-sp-name{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:20px;font-weight:800;letter-spacing:-.02em;color:#111;line-height:1.2}
-#wwSplash .ww-sp-sub{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:#6B7280;line-height:1.4}
-#wwSplash .ww-sp-bar{width:104px;height:3px;border-radius:99px;background:#ECEDEF;overflow:hidden;margin-top:4px}
-#wwSplash .ww-sp-bar i{display:block;width:42%;height:100%;border-radius:99px;background:#111;animation:wwSpBar .9s ease-in-out infinite alternate}
-@keyframes wwSpBar{from{transform:translateX(-12%)}to{transform:translateX(155%)}}
-@media (prefers-reduced-motion:reduce){#wwSplash .ww-sp-bar i{animation:none;width:100%}}
+#wwSplash .ww-sp-in,#wwDetailSplash .ww-sp-in{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:24px}
+#wwSplash .ww-sp-mark,#wwDetailSplash .ww-sp-mark{display:block;width:68px;height:68px;border-radius:19px;animation:none!important;transition:none!important;transform:none!important}
+#wwSplash .ww-sp-name,#wwDetailSplash .ww-sp-name{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:20px;font-weight:800;letter-spacing:-.02em;color:#111;line-height:1.2}
+#wwSplash .ww-sp-sub,#wwDetailSplash .ww-sp-sub{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:#6B7280;line-height:1.4}
 </style>
 <link rel="manifest" href="/manifest.json?v=20261224_fullscreen" />
 
 <link rel="icon" type="image/png" href="./img/site/favicon.png" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
-<link rel="preload" as="image" href="./img/site/ww-splash-9x19-6.webp?v=20261225_coffered" type="image/webp" media="(max-width: 767px)" fetchpriority="high" />
 <link rel="apple-touch-icon" href="https://whiskyworld.kr/apple-touch-icon.png?v=20261222_wwonly" />
-<title>위스키월드</title>
+<title>위스키월드 · 위스키, 이제 비싸게 사지 마세요</title>
 <meta name="description" content="오늘 뜬 마트·편의점·바틀샵 위스키 최저가를 한눈에 보는 위스키월드 가격 조회." />
 <link rel="canonical" href="https://whiskyworld.kr/" />
 <link rel="alternate" type="application/rss+xml" title="위스키월드 RSS" href="https://whiskyworld.kr/rss.xml" />
@@ -174,12 +169,12 @@ window.WW_ADSENSE_SAFE_MODE = true;
 </script>
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="위스키월드" />
-<meta property="og:title" content="위스키월드 - 위스키, 이제 비싸게 사지마세요" />
+<meta property="og:title" content="위스키월드 · 위스키, 이제 비싸게 사지 마세요" />
 <meta property="og:description" content="오늘 뜬 마트·편의점·바틀샵 위스키 최저가를 한눈에 보는 위스키월드 가격 조회." />
 <meta property="og:url" content="https://whiskyworld.kr/" />
   <meta property="og:image" content="https://whiskyworld.kr/og-image.png" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="위스키월드 - 위스키, 이제 비싸게 사지마세요" />
+<meta name="twitter:title" content="위스키월드 · 위스키, 이제 비싸게 사지 마세요" />
 <meta name="twitter:description" content="오늘 뜬 마트·편의점·바틀샵 위스키 최저가를 한눈에 보는 위스키월드 가격 조회." />
 <meta name="twitter:image" content="https://whiskyworld.kr/og-image.png" />
 <script>(function(){if(navigator.onLine!==false){var l=document.createElement("link");l.rel="stylesheet";l.href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css";document.head.appendChild(l);}})();</script>
@@ -3818,7 +3813,6 @@ body.view-store #storeRecs .sec{display:block !important}
     </svg>
     <div class="ww-sp-name">위스키월드</div>
     <div class="ww-sp-sub">위스키 이제 비싸게 사지마세요</div>
-    <div class="ww-sp-bar"><i></i></div>
   </div>
 </div>
 <script>
@@ -4513,15 +4507,23 @@ body.view-store #storeRecs .sec{display:block !important}
 <div class="subview" id="detailView" aria-hidden="true">
   <iframe id="detailFrame" title="위스키 상세" allow="clipboard-write; web-share"></iframe>
 </div>
-<!-- WW-FIX-DETAIL-TRANSITION-SPLASH-20261226: 제품 상세 전환 오버레이(모바일 전용) — 초기 로드에 이미 캐시된 홈 스플래시 이미지를 재사용 -->
+<!-- WW-FIX-DETAIL-TRANSITION-SPLASH-20261226 → WW-FIX-TITLE-SPLASH-20261229: 제품 상세 전환 오버레이(모바일 전용) — 홈 스플래시와 동일한 흰 배경 + WW 로고(정지) -->
 <style id="wwDetailSplashStyle">
-/* WW-FIX-SPLASH-BLANK-SCREEN-20261228-FOLLOWUP-PC: 50/50 베이지·갈색 그라디언트 제거 → 흰 배경 */
-#wwDetailSplash{position:fixed;left:0;right:0;top:0;bottom:0;z-index:9990;background:#FFFFFF;opacity:0;visibility:hidden;pointer-events:none;overflow:hidden;transition:opacity .24s ease,visibility 0s linear .24s}
+/* WW-FIX-TITLE-SPLASH-20261229: 상세 전환 스플래시도 흰 배경 + WW 로고(정지)로 통일 — 바 사진 스플래시 참조 제거 */
+#wwDetailSplash{position:fixed;left:0;right:0;top:0;bottom:0;z-index:9990;background:#FFFFFF;color:#111;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;overflow:hidden;transition:opacity .24s ease,visibility 0s linear .24s}
 #wwDetailSplash.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .01s linear,visibility 0s linear 0s}
-#wwDetailSplash img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 @media (min-width:768px){#wwDetailSplash{display:none!important}}
 </style>
-<div id="wwDetailSplash" aria-hidden="true"><img src="./img/site/ww-splash-9x19-6.webp?v=20261225_coffered" alt="" width="1080" height="2340" decoding="async" /></div>
+<div id="wwDetailSplash" aria-hidden="true">
+  <div class="ww-sp-in">
+    <svg class="ww-sp-mark" viewBox="0 0 68 68" role="img" aria-label="위스키월드 로고" xmlns="http://www.w3.org/2000/svg">
+      <rect width="68" height="68" rx="19" fill="#000000"/>
+      <text x="34" y="42.5" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'Pretendard Variable',sans-serif" font-weight="900" font-size="23" letter-spacing="-1.4" fill="#FFFFFF">WW</text>
+    </svg>
+    <div class="ww-sp-name">위스키월드</div>
+    <div class="ww-sp-sub">위스키 이제 비싸게 사지마세요</div>
+  </div>
+</div>
 
 <style id="wwDetailBottomNavStyle">
 /* WW-FIX-DETAIL-BOTTOM-NAV-DEFAULT-20261226: 상세 서브뷰(#detailView/#detailFrame)에서도 모바일 기본 하단 4탭(홈·카테고리·검색·찜)을 항상 노출하고
@@ -6693,7 +6695,7 @@ function initGuideDecor() {
   wrap.setAttribute("data-ready", "1");
 }
 function initSubviews() {
-  document.title = APP_NAME + " · 오늘의 위스키 최저가";
+  document.title = APP_NAME + " · 위스키, 이제 비싸게 사지 마세요";
   document.querySelectorAll("[data-app-name]").forEach((el) => { el.textContent = APP_NAME; });
   initPwaBanner();
   initGuideDecor();
