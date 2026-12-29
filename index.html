@@ -3717,6 +3717,9 @@ body.kakao-inapp .pwa-banner, body.kakao-inapp .pwa-hint{display:none !important
 .sj-tb-so{display:inline-flex;align-items:center;height:18px;margin-top:4px;padding:0 5px;border-radius:5px;background:#F1F3F6;color:#6B7280;font-size:10px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
 .sj-tb-row.is-soldout td{background:#FAFBFC}
 .sj-tb-row.is-soldout .sj-tb-namebtn,.sj-tb-row.is-soldout .sj-tb-nameplain{color:#9CA3AF}
+/* SEONGJI-ROW-CLICK-20261229: 상세 연결(d) 있는 행만 클릭 커서·hover 강조(연결 없는 행은 강조 없음) */
+.sj-tb-row.sj-tb-linkrow{cursor:pointer}
+.sj-tb-row.sj-tb-linkrow:hover td{background:#FFF7ED}
 .sj-tb-num{white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .sj-tb-was{font-size:11px;font-weight:600;color:#9CA3AF;text-decoration:line-through;text-decoration-thickness:1.3px;text-decoration-color:#9CA3AF;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .sj-tb-dash{color:#D1D5DB}
@@ -8582,6 +8585,7 @@ function sjTblNameParts(p) {
   return { name: name, sub: uniq.length ? uniq.map(function (s) { return "(" + s + ")"; }).join(" ") : "" };
 }
 function sjTblNameCell(it, extraSub) {
+  const did = it.d || "";
   const vol = sjVolText(it.v);
   const nmf = sjTblNameParts(it.p); /* SEONGJI-TEXT-002: 괄호 내용은 두 번째 줄 라벨 */
   /* SEONGJI-FIX2-002 (2026-12-25): (+사은품)은 가격 아래 라벨이 아니라 제품명 밑 2번째 줄 라벨로 — 기존 괄호 라벨 패턴과 통일 */
@@ -8590,9 +8594,13 @@ function sjTblNameCell(it, extraSub) {
   String(extraSub || "").split(" · ").forEach((s) => { const _s = String(s || "").trim(); if (_s && subParts.indexOf(_s) < 0) subParts.push(_s); });
   const subTxt = subParts.join(" ");
   const volHtml = (vol && nmf.name.toLowerCase().indexOf(vol.toLowerCase()) < 0) ? ' <span class="sj-tb-vol">' + esc(vol) + '</span>' : "";
-  /* SEONGJI-STORE-TABLE-READONLY-20261225: 매장 상세 가격표(상품명 | 판매가격)는 보여주기만 — 버튼·커서·› 표시 제거 */
-  const nm = '<span class="sj-tb-nameplain"><span class="sj-tb-nm">' + esc(nmf.name) + volHtml + '</span>'
-    + (subTxt ? '<span class="sj-tb-sub">' + esc(subTxt) + '</span>' : "") + '</span>';
+  /* SEONGJI-ROW-CLICK-20261229: 상세 연결(it.d) 있는 행만 제품명을 버튼으로 감싸 클릭·키보드 이동 복원 — 없는 행은 클릭 불가 span 유지 */
+  const inner = '<span class="sj-tb-nm">' + esc(nmf.name) + volHtml + '</span>'
+    + (did ? '<i class="sj-tb-arr" aria-hidden="true">›</i>' : "")
+    + (subTxt ? '<span class="sj-tb-sub">' + esc(subTxt) + '</span>' : "");
+  const nm = did
+    ? '<button type="button" class="sj-tb-namebtn" data-did="' + esc(did) + '" aria-label="' + esc(nmf.name) + ' 상세 보기">' + inner + '</button>'
+    : '<span class="sj-tb-nameplain">' + inner + '</span>';
   /* v4: 품절은 상품명 옆 작은 뱃지로 (조건 열 없이도 상태 정보 유지) */
   return it.soldout ? '<div class="sj-tb-nmrow">' + nm + '<span class="sj-tb-so">품절</span></div>' : nm;
 }
@@ -8604,6 +8612,7 @@ function sjTblLblHtml(txt) {
 }
 function sjTblRowHtml(x, rich) {
   const it = x.it || {}, ev = x.ev || {};
+  const did = it.d || "";
   const pi = sjTblPriceInfo(it, ev);
   const orig = sjOrigOf(it);
   const finalPrice = pi.hasP ? (pi.effFin != null ? pi.effFin : it.w) : null;
@@ -8649,8 +8658,8 @@ function sjTblRowHtml(x, rich) {
   }
   const cells = '<td class="sj-tb-namec">' + sjTblNameCell(it, giftSubs.join(" · ")) + '</td>'
     + '<td class="sj-tb-num sj-tb-pricec">' + priceCell + '</td>';
-  /* SEONGJI-STORE-TABLE-READONLY-20261225: 행 클릭 이동 없음(data-did·sj-tb-linkrow 제거) — 보여주기만 */
-  return '<tr class="sj-tb-row' + (it.soldout ? ' is-soldout' : '') + '" data-p="' + esc(it.p) + '">' + cells + '</tr>';
+  /* SEONGJI-ROW-CLICK-20261229: 상세 연결(it.d) 있는 행만 클릭 이동 복원(data-did·sj-tb-linkrow) — 없는 행은 클릭 불가 유지 */
+  return '<tr class="sj-tb-row' + (did ? ' sj-tb-linkrow' : '') + (it.soldout ? ' is-soldout' : '') + '"' + (did ? ' data-did="' + esc(did) + '"' : '') + ' data-p="' + esc(it.p) + '">' + cells + '</tr>';
 }
 function sjTableHtml(st, list, stats) {
   /* WW-FEEDBACK-20261225-1232: 헤더 상품명 | 판매가격 2열 고정 (SEONGJI-SELL-PRICE-HEADER-20261225: 참고가→판매가격) */
@@ -9248,8 +9257,8 @@ function bindSeongji() {
     }
     /* UX-NAV-204: 매장 상세 내 일반 상품(다른 제품 카드·하단 추천 카드) 클릭 → 상품 상세.
        WW-FIX-CLICKED-PRODUCT-HIGHLIGHT-20261228: 상단 강조 카드(.lk-now-card[data-did])도 클릭 시 해당 제품 상세로 이동
-       SEONGJI-STORE-TABLE-READONLY-20261225: 가격표 행(.sj-tb-row)은 클릭 이동 없음 */
-    const stItem = t.closest("#storePage .sj-row[data-did], #storePage .lk-item-card[data-did], #storePage .lk-now-card[data-did]");
+       SEONGJI-ROW-CLICK-20261229: 가격표에서 상세 연결이 있는 행(.sj-tb-row[data-did]) 클릭도 상품 상세로 이동 복원 */
+    const stItem = t.closest("#storePage .sj-row[data-did], #storePage .lk-item-card[data-did], #storePage .lk-now-card[data-did], #storePage .sj-tb-row[data-did]");
     /* SEONGJI-DETAIL-FROM-STORE-CONTEXT-20261225: 성지 매장 상세에서 상품 클릭 → 출발 매장(from_store) id 전달 */
     if (stItem) { openDetailView(stItem.getAttribute("data-did"), { fromStore: storeCur }); return; }
     if (t.closest("#storeBack")) { storeBackNav(); return; }
