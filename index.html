@@ -8928,16 +8928,24 @@ function sjItemPriceHtml(it) {
   if (fin != null) return '<s>' + won(w) + '원</s> <b>' + won(fin) + '원</b>';
   return '<b>' + won(w) + '원</b>';
 }
+/* ══ WW-SEONGJI-TEXT-FOCUS-FINAL-20261229: 성지 매장 상세 보기 플래그 ══
+   false = 상단 성지 요약 + 사진 없는 '방금 본 상품' 텍스트 박스 + 하단 텍스트 표 (기본 · 성지 3곳 통일)
+   true  = 기존 사진 카드형(방금 본 상품 사진 카드 + 다른 제품 카드 목록) 원복
+   기존 사진 카드형 컴포넌트·코드(sjOtherItemHtml · sjFocusCardHtml 사진 분기 등)는 삭제하지 않고 보존한다. */
+const SEONGJI_CARD_VIEW_ENABLED = false;
 function sjFocusCardHtml(st, hit) {
   const it = hit.it || {}, ev = hit.ev || {};
   const spec = sjItemSpecTxt(it);
   const cond = sjItemCondTxt(it, ev);
   /* WW-FIX-CLICKED-PRODUCT-HIGHLIGHT-20261228: 강조 카드 클릭 → 해당 제품 상세(#detail=)로 이동 */
   const linkDid = it.d || "";
-  /* WW-SEONGJI-NO-THUMBNAIL-20261229: 성지 매장 상세는 썸네일 열 없이 제품명·금액만 (빈 박스·왼쪽 빈 열 없음) */
+  /* WW-SEONGJI-TEXT-FOCUS-FINAL-20261229: SEONGJI_CARD_VIEW_ENABLED=false일 때는 사진/썸네일 열 없이 텍스트 박스만 */
+  const showThumb = (typeof SEONGJI_CARD_VIEW_ENABLED === "undefined" || SEONGJI_CARD_VIEW_ENABLED !== false);
+  const img = showThumb ? sjBottleFor(it) : "";
   return '<section class="lk-now-card' + (linkDid ? ' lk-now-link' : '') + '" aria-label="' + (linkDid ? esc(it.p || '') + ' 상세 보기' : '방금 본 상품') + '"' + (linkDid ? ' role="button" tabindex="0" data-did="' + esc(linkDid) + '"' : '') + '>'
     + '<div class="lk-now-head"><span class="lk-now-badge">방금 본 상품</span></div>' /* UI-REMOVE-CAFE-REPORT-BADGE-20261225 */
     + '<div class="lk-now-body">'
+    + (showThumb ? (img ? '<div class="lk-thumb"><img src="' + img + '" alt="' + esc(it.p || '') + '" /></div>' : '<div class="lk-thumb" aria-hidden="true"></div>') : '')
     + '<div class="lk-now-main"><div class="lk-iname">' + esc(it.p || '') + '</div>'
     + (spec ? '<div class="lk-ispec">' + esc(spec) + '</div>' : '')
     + '<div class="lk-iprice">' + sjItemPriceHtml(it) + '</div>'
@@ -8948,10 +8956,12 @@ function sjFocusCardHtml(st, hit) {
 }
 function sjOtherItemHtml(st, x) {
   const it = x.it || {}, ev = x.ev || {};
+  const img = sjBottleFor(it);
   const spec = sjItemSpecTxt(it);
   const cond = sjItemCondTxt(it, ev);
-  /* WW-SEONGJI-NO-THUMBNAIL-20261229: 성지 매장 상세는 썸네일 열 없이 제품명·금액만 (빈 박스·왼쪽 빈 열 없음) */
+  /* WW-SEONGJI-TEXT-FOCUS-FINAL-20261229: 기존 사진 카드형 코드 보존 — SEONGJI_CARD_VIEW_ENABLED === true일 때만 사용 */
   return '<article class="lk-item-card' + (it.d ? ' lk-item-link' : '') + '"' + (it.d ? ' role="button" tabindex="0" data-did="' + esc(it.d) + '" aria-label="' + esc(it.p || '') + ' 상세 보기"' : '') + '>'
+    + (img ? '<div class="lk-thumb"><img src="' + img + '" alt="' + esc(it.p || '') + '" /></div>' : '<div class="lk-thumb" aria-hidden="true"></div>')
     + '<div class="lk-now-main"><div class="lk-itags">'
     + (it.k ? '<span class="lk-icat">' + esc(it.k) + '</span>' : '') + '</div>'
     + '<div class="lk-iname" style="margin-top:5px;font-size:15px">' + esc(it.p || '') + '</div>'
@@ -9158,8 +9168,31 @@ function renderStorePage() {
   const hit = focus ? sjFocusItem(st, focus) : null;
   let recs = "";
   try { recs = sjStoreRecsHtml(st); } catch (e) { recs = ""; } /* SEONGJI-STORE-BOTTOM-4-HOMERAIL-20261225: 하단 4개 묶음(실패해도 본문은 그대로) */
+  /* WW-SEONGJI-TEXT-FOCUS-FINAL-20261229: SEONGJI_CARD_VIEW_ENABLED === false면 사진 카드형 대신 하단 텍스트 표(검색창+건수+표)로 통일 */
+  const sjCardView = (typeof SEONGJI_CARD_VIEW_ENABLED !== "undefined" && SEONGJI_CARD_VIEW_ENABLED === true);
+  const sjTableParts = () => {
+    /* ══ WW-FEEDBACK-20261225-1231: 필터 칩·정렬 드롭다운 제거 — 검색창 + 건수 + 표만 유지 ══ */
+    storePrice = "전체"; storeCat = "전체"; storeTag = "전체"; storeSort = "priceAsc"; /* WW-PRICE-SORT-ASC-20261228: 기본 정렬 = 낮은 가격순 */
+    const list = sjStoreSorted(sjStoreFiltered(st));
+    const tools = '<div class="sj-tools" id="storeTools">'
+      + '<div class="sj-tools-top">'
+      + '<div class="sj-searchbox"><svg class="sj-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>'
+      + '<input type="search" id="storeSearch" class="sj-search-inp" placeholder="품목명 검색" aria-label="품목명 검색" autocomplete="off" value="' + esc(storeSearch) + '"></div>'
+      + '</div>'
+      + '<div class="archive-tools"><div class="result-meta" id="storeCount"><b>' + list.length + '건</b> <small>/ 총 ' + all.length + '건</small></div></div></div>';
+    const results = '<div id="storeResults">' + sjStoreResultsHtml(st, list, stats) + '</div>';
+    return { tools: tools, results: results };
+  };
   if (focus) {
     if (hit) {
+      if (!sjCardView) {
+        /* WW-SEONGJI-TEXT-FOCUS-FINAL-20261229: 상단 성지 요약 + 사진 없는 '방금 본 상품' 텍스트 박스 + 하단 텍스트 표 */
+        const tp = sjTableParts();
+        el.innerHTML = top + banner + cta + note
+          + sjFocusCardHtml(st, hit)
+          + tp.tools + tp.results + recs;
+        return;
+      }
       const others = all.filter((x) => x.it !== hit.it);
       const othersHtml = others.length ? others.map((x) => sjOtherItemHtml(st, x)).join("") : '<div class="empty"><strong>확인된 다른 제품이 없어요</strong>이 지점의 다른 확인 품목은 아직 없습니다.</div>';
       el.innerHTML = top + banner + cta + note
@@ -9171,6 +9204,12 @@ function renderStorePage() {
     /* 해당 지점에 focus 상품 정보가 없으면 안내 후 지점 전체 목록 fallback */
     const miss = '<div class="lk-now-missing" role="note"><b>확인된 정보 없음</b> — 방금 본 상품의 확인된 가격이 이 지점에 아직 없습니다. 아래 지점 전체 품목을 보여드립니다.</div>';
     if (!all.length) { el.innerHTML = top + banner + cta + note + miss + '<div class="empty"><strong>확인된 품목이 없어요</strong>이 매장의 행사·가격은 아직 공개 기록에서 확인되지 않았습니다.</div>' + recs; return; }
+    if (!sjCardView) {
+      /* WW-SEONGJI-TEXT-FOCUS-FINAL-20261229: focus 미매칭 시에도 사진 카드 목록 대신 하단 텍스트 표로 통일 */
+      const tp = sjTableParts();
+      el.innerHTML = top + banner + cta + note + miss + tp.tools + tp.results + recs;
+      return;
+    }
     const full = all.map((x) => sjOtherItemHtml(st, x)).join("");
     el.innerHTML = top + banner + cta + note + miss + '<div class="lk-sec-head"><h3>이 지점에서 확인된 제품</h3><span>확인 품목 총 ' + all.length + '종</span></div>' + full + recs;
     return;
@@ -9179,18 +9218,9 @@ function renderStorePage() {
     el.innerHTML = top + banner + cta + note + '<div class="empty"><strong>확인된 품목이 없어요</strong>이 매장의 행사·가격은 아직 공개 기록에서 확인되지 않았습니다.</div>' + recs;
     return;
   }
-  /* ══ WW-FEEDBACK-20261225-1231: 필터 칩·정렬 드롭다운 제거 — 검색창 + 건수 + 표만 유지 ══ */
-  storePrice = "전체"; storeCat = "전체"; storeTag = "전체"; storeSort = "priceAsc"; /* WW-PRICE-SORT-ASC-20261228: 기본 정렬 = 낮은 가격순 */
-  const list = sjStoreSorted(sjStoreFiltered(st));
-  const tools = '<div class="sj-tools" id="storeTools">'
-    + '<div class="sj-tools-top">'
-    + '<div class="sj-searchbox"><svg class="sj-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>'
-    + '<input type="search" id="storeSearch" class="sj-search-inp" placeholder="품목명 검색" aria-label="품목명 검색" autocomplete="off" value="' + esc(storeSearch) + '"></div>'
-    + '</div>'
-    + '<div class="archive-tools"><div class="result-meta" id="storeCount"><b>' + list.length + '건</b> <small>/ 총 ' + all.length + '건</small></div></div></div>';
-  const results = '<div id="storeResults">' + sjStoreResultsHtml(st, list, stats) + '</div>';
+  const tp0 = sjTableParts();
   /* SEONGJI-DETAIL-ULTRA-CLEAN-20261225: 배너 → CTA → 안내 → 검색·건수 → 표 → 하단 4개 묶음(SEONGJI-STORE-BOTTOM-4-20261225) */
-  el.innerHTML = top + banner + cta + note + tools + results + recs;
+  el.innerHTML = top + banner + cta + note + tp0.tools + tp0.results + recs;
 }
 function bindSeongji() {
   document.addEventListener("click", (e) => {
