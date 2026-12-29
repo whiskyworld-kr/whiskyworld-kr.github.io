@@ -8930,15 +8930,14 @@ function sjItemPriceHtml(it) {
 }
 function sjFocusCardHtml(st, hit) {
   const it = hit.it || {}, ev = hit.ev || {};
-  const img = sjBottleFor(it);
   const spec = sjItemSpecTxt(it);
   const cond = sjItemCondTxt(it, ev);
   /* WW-FIX-CLICKED-PRODUCT-HIGHLIGHT-20261228: 강조 카드 클릭 → 해당 제품 상세(#detail=)로 이동 */
   const linkDid = it.d || "";
+  /* WW-SEONGJI-NO-THUMBNAIL-20261229: 성지 매장 상세는 썸네일 열 없이 제품명·금액만 (빈 박스·왼쪽 빈 열 없음) */
   return '<section class="lk-now-card' + (linkDid ? ' lk-now-link' : '') + '" aria-label="' + (linkDid ? esc(it.p || '') + ' 상세 보기' : '방금 본 상품') + '"' + (linkDid ? ' role="button" tabindex="0" data-did="' + esc(linkDid) + '"' : '') + '>'
     + '<div class="lk-now-head"><span class="lk-now-badge">방금 본 상품</span></div>' /* UI-REMOVE-CAFE-REPORT-BADGE-20261225 */
     + '<div class="lk-now-body">'
-    + (img ? '<div class="lk-thumb"><img src="' + img + '" alt="' + esc(it.p || '') + '" /></div>' : '<div class="lk-thumb" aria-hidden="true"></div>')
     + '<div class="lk-now-main"><div class="lk-iname">' + esc(it.p || '') + '</div>'
     + (spec ? '<div class="lk-ispec">' + esc(spec) + '</div>' : '')
     + '<div class="lk-iprice">' + sjItemPriceHtml(it) + '</div>'
@@ -8949,11 +8948,10 @@ function sjFocusCardHtml(st, hit) {
 }
 function sjOtherItemHtml(st, x) {
   const it = x.it || {}, ev = x.ev || {};
-  const img = sjBottleFor(it);
   const spec = sjItemSpecTxt(it);
   const cond = sjItemCondTxt(it, ev);
+  /* WW-SEONGJI-NO-THUMBNAIL-20261229: 성지 매장 상세는 썸네일 열 없이 제품명·금액만 (빈 박스·왼쪽 빈 열 없음) */
   return '<article class="lk-item-card' + (it.d ? ' lk-item-link' : '') + '"' + (it.d ? ' role="button" tabindex="0" data-did="' + esc(it.d) + '" aria-label="' + esc(it.p || '') + ' 상세 보기"' : '') + '>'
-    + (img ? '<div class="lk-thumb"><img src="' + img + '" alt="' + esc(it.p || '') + '" /></div>' : '<div class="lk-thumb" aria-hidden="true"></div>')
     + '<div class="lk-now-main"><div class="lk-itags">'
     + (it.k ? '<span class="lk-icat">' + esc(it.k) + '</span>' : '') + '</div>'
     + '<div class="lk-iname" style="margin-top:5px;font-size:15px">' + esc(it.p || '') + '</div>'
