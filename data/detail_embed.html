@@ -3639,6 +3639,21 @@ function rowsFor(w) {
     var abv = (w.abv && w.abv !== '도수 확인 필요') ? String(w.abv).replace(/\s*\([^()]*\)\s*/g, ' ').trim() : '';
     var country = v8Country(w);
     var region = v8Region(w, country);
+    /* WW-76D-F01: V6 스펙(spec_v3)의 국가·지역·분류가 상위 필드(w.country·w.region·w.type/w.cat)에 비어 있거나 '기타 위스키'/'기타'일 때만 표에 표시 — 기존 정상 값은 덮어쓰지 않음 */
+    var _v3s = w.spec_v3 || null;
+    if (_v3s) {
+      var _v3sVal = function (v) {
+        var s = (v == null) ? '' : String(v).trim();
+        return (s && s !== '미상' && s.toLowerCase() !== 'unknown') ? s : '';
+      };
+      var _k0 = String(kind || '').trim();
+      if (!_k0 || _k0 === '기타' || _k0 === '기타 위스키' || _k0 === '미상' || _k0.toLowerCase() === 'unknown') {
+        var _kc = _v3sVal(_v3s.category);
+        if (_kc && _kc !== '기타' && _kc !== '기타 위스키') kind = _kc;
+      }
+      if (!_v3sVal(country)) { var _cc = _v3sVal(_v3s.country); if (_cc) country = _cc; }
+      if (!_v3sVal(region)) { var _rr = _v3sVal(_v3s.region); if (_rr) region = _rr; }
+    }
     if (region && country && region === country) region = '';
     var rows = [];
     if (kind) rows.push(['종류', kind]);
@@ -3653,7 +3668,6 @@ function rowsFor(w) {
     if (_sp && _sp.importer) rows.push(['수입사', _sp.importer]);
     if (_sp && _sp.release) rows.push(['출시', _sp.release]);
     /* WW-REDEPLOY-V3-P0-SPECS-AND-RECUT-20261228: V3 제품 스펙 P0 — 캐스크·숙성·증류소·브랜드 행 보강 */
-    var _v3s = w.spec_v3 || null;
     if (_v3s) {
       if (!(_sp && _sp.cask) && _v3s.cask_type) rows.push(['캐스크', _v3s.cask_type]);
       if (_v3s.age_statement) rows.push(['숙성', _v3s.age_statement]);
