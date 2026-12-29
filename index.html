@@ -3853,6 +3853,7 @@ body.pwa-open{padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)) !imp
 }
 @media (max-width:340px){ .pwa-banner{padding:0 6px 0 10px !important;gap:6px} .pwa-banner .pwa-oneliner{font-size:11px} }
 </style>
+<style id="wwTimeSemantic">time{font:inherit;color:inherit;letter-spacing:inherit}</style>
 </head>
 <body>
 <!-- WW-FIX-SPLASH-BLANK-SCREEN-20261228: 모바일 전용 인라인 스플래시(외부 이미지 0) — 배경은 홈과 동일한 #FFFFFF, 로고·문구는 인라인 SVG/텍스트로 즉시 표시. PC(>=768px)는 CSS로 완전히 숨긴다. -->
@@ -4167,7 +4168,7 @@ body.pwa-open{padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)) !imp
   <!-- v3: 진행 중 이벤트 전체보기 전용 뷰 -->
   <section class="events-page" id="eventsPage" aria-label="진행 중인 이벤트">
     <div class="lp-top"><button type="button" class="cat-back lp-back" id="eventsBack" aria-label="뒤로가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="lp-title">진행 중인 이벤트</span><button type="button" class="cat-home" data-go-home aria-label="홈으로 이동" title="홈으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4V14h-5v6.5h-4A1.5 1.5 0 0 1 4 19v-8.5z"/></svg></button></div>
-    <p class="lp-sub">2026-12-26 기준 진행 중인 행사만 수록했습니다.</p>
+    <p class="lp-sub"><time datetime="2026-12-26">2026-12-26</time> 기준 진행 중인 행사만 수록했습니다.</p>
     <div class="events-list" id="eventsList"></div>
   </section>
 
@@ -4184,7 +4185,7 @@ body.pwa-open{padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)) !imp
   <!-- v4: 주간 위스키 캘린더 -->
   <section class="v4-page" id="calendarPage" aria-label="주간 위스키 캘린더">
     <div class="lp-top"><button type="button" class="cat-back lp-back" id="calendarBack" aria-label="뒤로가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="lp-title">주간 위스키 캘린더</span><button type="button" class="cat-home" data-go-home aria-label="홈으로 이동" title="홈으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4V14h-5v6.5h-4A1.5 1.5 0 0 1 4 19v-8.5z"/></svg></button></div>
-    <p class="lp-sub">한정판·신제품·행사·시음회 일정 · 2026-12-26 기준 확인된 사실만 수록</p>
+    <p class="lp-sub">한정판·신제품·행사·시음회 일정 · <time datetime="2026-12-26">2026-12-26</time> 기준 확인된 사실만 수록</p>
     <div class="cal-hero">
       <div><div class="ch-t">오늘 기준 · 지난 일정은 자동 종료 처리</div><div class="ch-d" id="calToday"></div></div>
       <div class="ch-c" id="calCounts"></div>
@@ -4509,7 +4510,7 @@ body.pwa-open{padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)) !imp
       </div>
       <div class="g-sec">
         <h4>확인일 · 7일+ 기준</h4>
-        <p>기준일 2026-12-22보다 확인일이 7일 이상 지난 값은 <b>7일+ 경과 · 변동 가능</b>으로 봅니다. 카드에는 별도 뱃지나 흐림 처리를 하지 않으며, 상세 화면에서 경과 일수를 확인할 수 있습니다.</p>
+        <p>기준일 <time datetime="2026-12-22">2026-12-22</time>보다 확인일이 7일 이상 지난 값은 <b>7일+ 경과 · 변동 가능</b>으로 봅니다. 카드에는 별도 뱃지나 흐림 처리를 하지 않으며, 상세 화면에서 경과 일수를 확인할 수 있습니다.</p>
       </div>
       <div class="g-sec">
         <h4>용량 표기</h4>
@@ -4519,7 +4520,7 @@ body.pwa-open{padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)) !imp
         <h4>바틀 이미지</h4>
         <p>공식 도수·캐스크 정보는 각 브랜드 공식 페이지 기준으로 정리했고, 바틀 실사는 각 브랜드 공식·판매처 상품 이미지에서 확인한 실제 제품 사진만 사용했습니다.</p>
       </div>
-      <p class="g-foot">마지막 업데이트 · 2026-12-22 (KST)</p>
+      <p class="g-foot">마지막 업데이트 · <time datetime="2026-12-22">2026-12-22</time> (KST)</p>
     </div>
   </div>
 </div>
@@ -4770,6 +4771,14 @@ function regionMatch(i, key) { return key === "전체" || (REGION_BY_PID[i.pid] 
 const $ = (id) => document.getElementById(id);
 const won = (n) => String(Math.round(Number(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/* WW-PRICE-DATE-BOT-READABLE-20261229: 실제 가격 확인일을 시맨틱 <time datetime="YYYY-MM-DD"> 태그로 감싼다(표시 텍스트·레이아웃은 그대로). */
+function wwTimeTag(d, txt) {
+  var s = String(d == null ? "" : d).trim();
+  var m = s.match(/^(\d{4})[-.](\d{1,2})[-.](\d{1,2})/);
+  if (!m) return esc(txt == null ? s : txt);
+  var iso = m[1] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[3]).slice(-2);
+  return '<time datetime="' + iso + '">' + esc(txt == null ? iso : txt) + '</time>';
+}
 
 /* SEONGJI-DATE-BADGE-ACCURACY-20261225: 확인일 판정은 데이터 기준일(AS_OF)이 아니라 실제 오늘(KST) 날짜와 확인일(YYYY-MM-DD)을 비교한다.
    원인: AS_OF가 2026-12-24로 고정돼 있어 12-24 확인 건이 12-25에도 daysAgo=0 → 당일 확인으로 오표기.
@@ -7772,7 +7781,7 @@ function renderRecResult(saved) {
       '<div class="rec-info">' +
         '<span class="rec-rank">' + (i + 1) + '순위 추천</span>' +
         '<div class="rec-name">' + v4Esc(p.name) + '</div>' +
-        '<div class="rec-price">' + won(p.price) + '원<small>' + v4Esc(p.channel) + ' · ' + v4Esc(p.date) + ' 확인</small></div>' +
+        '<div class="rec-price">' + won(p.price) + '원<small>' + v4Esc(p.channel) + ' · ' + wwTimeTag(p.date) + ' 확인</small></div>' +
         '<span class="rec-match">나와 ' + r.match + '% 일치</span>' +
         '<p class="rec-reason">' + v4Esc(r.reason) + '</p>' +
         '<button type="button" class="rec-go" data-did="' + v4Esc(r.id) + '">상세 페이지 보기 →</button>' +
@@ -8636,24 +8645,25 @@ function sjBannerHtml(st, stats) {
   const card = (cls, icon, label, val) => '<div class="sj-ev-card' + (cls ? ' ' + cls : '') + '"><span class="sj-ev-ck">' + icon + label + '</span><b>' + val + '</b></div>';
   const rt = m.rate != null ? sjRateTxt(m.rate) : "";
   const ck = sjCkDot(m.ckRaw || m.ckShort) || String(m.ckShort || "");
+  const ckHtml = /^\d{4}-\d{2}-\d{2}/.test(String(m.ckRaw || "")) ? '<time datetime="' + esc(String(m.ckRaw).slice(0, 10)) + '">' + esc(ck) + '</time>' : esc(ck); /* WW-PRICE-DATE-BOT-READABLE-20261229 */
   let badge = "성지 정보", cards = "";
   if (m.mode === "onnuri" || m.mode === "local") {
     const isOn = m.mode === "onnuri";
     badge = isOn ? "온누리 가맹 성지" : "지역화폐 가맹 성지";
     cards = card("is-key", icTicket, isOn ? "온누리 할인" : "지역화폐 할인", esc(rt) + "%")
       + card("", icList, "확인 품목", m.n + "종")
-      + card("", icClock, "업데이트", esc(ck)); /* SEONGJI-TEXT-004: 업데이트 라벨 */
+      + card("", icClock, "업데이트", ckHtml); /* SEONGJI-TEXT-004: 업데이트 라벨 */
   } else if (m.mode === "deal") {
     const best = m.best || {};
     cards = card("is-key", icTag, best.base === "orig" ? "최대 할인" : "체감 할인", esc(rt) + "%")
       + card("", icList, "확인 품목", m.n + "종")
-      + card("", icClock, "업데이트", esc(ck)); /* SEONGJI-TEXT-004: 업데이트 라벨 */
+      + card("", icClock, "업데이트", ckHtml); /* SEONGJI-TEXT-004: 업데이트 라벨 */
   } else {
     let park = String(m.park || "");
     if (/^인근/.test(park)) park = /공영/.test(park) ? "공영주차장" : "주차장";
     cards = (park && park !== "미확인" ? card("", icPark, "주차", esc(park)) : card("", icTag, "가격 기준", "공개가"))
       + card("", icList, "확인 품목", m.n + "종")
-      + card("", icClock, "업데이트", esc(ck)); /* SEONGJI-TEXT-004: 업데이트 라벨 */
+      + card("", icClock, "업데이트", ckHtml); /* SEONGJI-TEXT-004: 업데이트 라벨 */
   }
   return '<section class="sj-ev-banner sj-ev-b3 sj-ev-b3--' + m.mode + '" aria-label="' + esc(name + " · " + badge) + '">'
     + '<div class="sj-ev-top"><span class="sj-ev-badge">' + esc(badge) + '</span></div>'
@@ -8930,7 +8940,7 @@ function sjPayInfoHtml(st) {
     const notes = localPay.filter((b) => b.d).map((b) => '<li>매장 안내: ' + esc(b.t + (b.d ? " — " + b.d : "")) + '</li>').join("");
     det += '<div class="sj-pg-row"><span class="sj-pg-k">지역화폐</span><ul>' + loc + notes + '</ul></div>';
   }
-  det += '<p class="sj-pg-src">출처: 온누리상품권 누리집 공지 · 중소벤처기업부 보도자료 · 지자체 안내 · 2026-12-21 확인 기준</p>';
+  det += '<p class="sj-pg-src">출처: 온누리상품권 누리집 공지 · 중소벤처기업부 보도자료 · 지자체 안내 · <time datetime="2026-12-21">2026-12-21</time> 확인 기준</p>';
   html += '<details class="sj-paymore"><summary>결제 혜택 상세 안내 · 출처 보기</summary><div class="sj-paymore-body">' + det + '</div></details></div>';
   return html;
 }
@@ -9006,6 +9016,10 @@ function sjItemDateTxt(ev) {
   const m = String((ev && ev.p) || "").match(/20\d\d-\d\d-\d\d/);
   return m ? (m[0] + " 확인") : "확인일 미표기";
 }
+function sjItemDateHtml(ev) {
+  const m = String((ev && ev.p) || "").match(/20\d\d-\d\d-\d\d/);
+  return m ? (wwTimeTag(m[0]) + " 확인") : "확인일 미표기";
+}
 function sjItemCondTxt(it, ev) {
   const bf = (it && it.bf) || [];
   const pay = bf.filter((b) => b && b.c !== "sale" && b.t).map((b) => String(b.t));
@@ -9049,7 +9063,7 @@ function sjFocusCardHtml(st, hit) {
     + (spec ? '<div class="lk-ispec">' + esc(spec) + '</div>' : '')
     + '<div class="lk-iprice">' + sjItemPriceHtml(it) + '</div>'
     + (cond ? '<div class="lk-icond">' + esc(cond) + '</div>' : '')
-    + '<div class="lk-ifoot">' + sjFreshBadgeHtml(it, ev) + esc(sjItemDateTxt(ev)) + ' · ' + esc(sjStoreShort(st)) + '</div>'
+    + '<div class="lk-ifoot">' + sjFreshBadgeHtml(it, ev) + sjItemDateHtml(ev) + ' · ' + esc(sjStoreShort(st)) + '</div>'
     + '</div></div>'
     + '</section>';
 }
@@ -9067,7 +9081,7 @@ function sjOtherItemHtml(st, x) {
     + (spec ? '<div class="lk-ispec">' + esc(spec) + '</div>' : '')
     + '<div class="lk-iprice">' + sjItemPriceHtml(it).replace('<b>', '<b style="font-size:18.5px">') + '</div>'
     + (cond ? '<div class="lk-icond">' + esc(cond) + '</div>' : '')
-    + '<div class="lk-ifoot">' + sjFreshBadgeHtml(it, ev) + esc(sjItemDateTxt(ev)) + ' · ' + esc(sjStoreShort(st)) + '</div>'
+    + '<div class="lk-ifoot">' + sjFreshBadgeHtml(it, ev) + sjItemDateHtml(ev) + ' · ' + esc(sjStoreShort(st)) + '</div>'
     + '</div></article>';
 }
 function sjPendingMapUrl(q) {
@@ -9561,7 +9575,7 @@ function renderSeongjiHub() {
       ? '<button type="button" class="cvh-note" id="cvhNote" aria-expanded="false" data-under-n="' + under.length + '"><span class="cvh-note-t">품목 5종 미만 ' + under.length + '곳 보기</span><span class="chev" aria-hidden="true">▾</span></button>'
         + '<div class="cvh-list cvh-under" id="cvhUnder" hidden aria-label="품목 5종 미만 매장">' + urows + '</div>'
       : '') /* SEONGJI-PRUNE-FINAL-20261225: 5종 미만 유지 매장이 0곳이면 섹션 자체를 렌더하지 않는다 */
-    + '<footer class="cvh-foot"><p class="f1">가격은 매장별·시점별로 달라질 수 있어요</p><p class="f2">위스키월드 · ' + esc(asOf) + ' 기준 가격 · 최저가는 매장 표시·행사가 기준</p><p class="f3">브랜드 로고는 각 사 공식 로고(위키미디어 공용)</p></footer>';
+    + '<footer class="cvh-foot"><p class="f1">가격은 매장별·시점별로 달라질 수 있어요</p><p class="f2">위스키월드 · ' + wwTimeTag(asOf) + ' 기준 가격 · 최저가는 매장 표시·행사가 기준</p><p class="f3">브랜드 로고는 각 사 공식 로고(위키미디어 공용)</p></footer>';
 }
 
 var CVS_BADGE_RULES = [
@@ -9637,7 +9651,7 @@ function cvsCardHtml(row, rank) {
     + '<div class="mrt-spec">' + esc(spec) + '</div>'
     + '<div class="mrt-price"><div class="mrt-pmain">' + priceHtml + '</div>' + '</div>'
     + (cond ? '<div class="mrt-cond">' + esc(cond) + '</div>' : '')
-    + '<div class="mrt-foot2"><span class="st">' + esc(cvsShortStore(row.st.n)) + '</span><span class="dot"></span><span class="dt">' + esc(SEONGJI.asOf || "") + ' 확인</span></div>'
+    + '<div class="mrt-foot2"><span class="st">' + esc(cvsShortStore(row.st.n)) + '</span><span class="dot"></span><span class="dt">' + wwTimeTag(SEONGJI.asOf || "") + ' 확인</span></div>'
     + '<span class="cvb-stock">' + CVS_INFO_SVG + '지점별 재고 상이</span>'
     + '</div></article>';
 }
@@ -9722,7 +9736,7 @@ function renderCvsPage() {
     + '<div><span>평균가</span><b>' + (st.avg != null ? won(st.avg) + '원' : '미확인') + '</b></div>'
     + '<div><span>최고가</span><b>' + (st.max != null ? won(st.max) + '원' : '미확인') + '</b></div>'
     + '</div>'
-    + '<div class="mrt-sum-foot"><span>최근 업데이트 ' + esc(SEONGJI.asOf || "") + '</span><span><i>확인 지점</i> ' + st.stores + '곳</span></div>'
+    + '<div class="mrt-sum-foot"><span>최근 업데이트 ' + wwTimeTag(SEONGJI.asOf || "") + '</span><span><i>확인 지점</i> ' + st.stores + '곳</span></div>'
     + '<p class="cvb-sum-note">' + esc(scope) + ' · 가격은 매장 표시·행사가 기준, 카드·앱 할인 체감가는 카드에 표시 · 안내·이미지 행 제외 · 중복 상품은 대표 1건으로 합산 · 비위스키 주류 제외</p>'
     + '</div>';
   var sBtn = function (k, label) {
@@ -9736,7 +9750,7 @@ function renderCvsPage() {
     + sBtn("priceAsc", "낮은 가격순") + sBtn("reco", "추천순") + sBtn("priceDesc", "높은 가격순")
     + '</div><div class="mrt-cats" id="cvsCatChips" role="tablist" aria-label="카테고리">' + chips + '</div>'
     + '<div class="cvb-count-row"><span class="cvb-count">전체 <b>' + rows.length + '종</b></span></div></div>';
-  var foot = '<footer class="mrt-foot"><p class="f1">가격은 매장별·시점별로 달라질 수 있어요</p><p class="f2">위스키월드 · ' + esc(AS_OF) + ' 기준 가격</p><p class="f3" style="margin:8px 0 0;font-size:10px;font-weight:500;color:#C4C9D0">브랜드 로고는 각 사 공식 로고(위키미디어 공용)</p></footer>';
+  var foot = '<footer class="mrt-foot"><p class="f1">가격은 매장별·시점별로 달라질 수 있어요</p><p class="f2">위스키월드 · ' + wwTimeTag(AS_OF) + ' 기준 가격</p><p class="f3" style="margin:8px 0 0;font-size:10px;font-weight:500;color:#C4C9D0">브랜드 로고는 각 사 공식 로고(위키미디어 공용)</p></footer>';
   el.innerHTML = top + hero + cta + sum + tools + '<div id="cvsResults">' + cvsHeadHtml(d) + cvsCardsHtml(d) + '</div>' + foot;
 }
 function cvsRerender() {
@@ -9907,7 +9921,7 @@ function martFocusCardHtml(it) {
     + (wwSpecNoVol(it.spec) ? '<div class="lk-ispec">' + esc(wwSpecNoVol(it.spec)) + '</div>' : '')
     + '<div class="lk-iprice">' + origHtml + '<b>' + won(it.price) + '원</b></div>'
     + (cond ? '<div class="lk-icond">' + esc(cond) + '</div>' : '')
-    + '<div class="lk-ifoot">' + esc(it.date || "") + ' 확인 · ' + esc(it.store || "") + '</div>'
+    + '<div class="lk-ifoot">' + wwTimeTag(it.date || "") + ' 확인 · ' + esc(it.store || "") + '</div>'
     + '</div></div>'
     + '</section>';
 }
@@ -10056,7 +10070,7 @@ function renderMartPage() {
     + '<div><span>평균가</span><b>' + won(d.avgP) + '원</b></div>'
     + '<div><span>최고가</span><b>' + won(d.maxP) + '원</b></div>'
     + '</div>'
-    + '<div class="mrt-sum-foot"><span>최근 업데이트 ' + esc(AS_OF) + '</span><span><i>확인 매장</i> ' + d.storeN + '곳</span></div>'
+    + '<div class="mrt-sum-foot"><span>최근 업데이트 ' + wwTimeTag(AS_OF) + '</span><span><i>확인 매장</i> ' + d.storeN + '곳</span></div>'
     + '</div>';
   var sBtn = function (k, label) {
     return '<button type="button" class="mrt-sbtn' + (martSort === k ? " active" : "") + '" data-mrt-sort="' + k + '" aria-pressed="' + (martSort === k ? "true" : "false") + '">' + label + '</button>';
@@ -10069,7 +10083,7 @@ function renderMartPage() {
   var tools = '<div class="mrt-tools"><div class="mrt-sort" role="tablist" aria-label="정렬">'
     + sBtn("priceAsc", "낮은 가격 순") + sBtn("priceDesc", "높은 가격 순") + sBtn("latest", "최신순")
     + '</div><div class="mrt-cats" id="martCatChips" role="tablist" aria-label="카테고리">' + chips + '</div></div>';
-  var foot = '<footer class="mrt-foot"><p class="f1">가격은 매장별·시점별로 달라질 수 있어요</p><p class="f2">위스키월드 · ' + esc(AS_OF) + ' 기준 가격</p></footer>';
+  var foot = '<footer class="mrt-foot"><p class="f1">가격은 매장별·시점별로 달라질 수 있어요</p><p class="f2">위스키월드 · ' + wwTimeTag(AS_OF) + ' 기준 가격</p></footer>';
   /* UX-002: #mart=<마트>&focus=<pid> — 방금 본 상품 주황 강조 카드(클릭 이동 없음 = 루프 방지) · 없으면 안내 후 전체 목록 */
   /* 2026-12-23: 블록 순서 — 상단 바 → 마트 로고 배너 → 요약 통계 → 방금 본 상품 강조 카드 → 나머지 목록 */
   var focusHtml = d.focusHit ? martFocusCardHtml(d.focusHit) : "";
@@ -10228,7 +10242,7 @@ function renderMartsHub() {
     + '<section class="mh-grid" aria-label="대형마트 목록">' + cards + '</section>'
     + '<div class="mh-sec"><h3>지금 대형마트 최저가·행사가</h3><span class="mh-sub">4곳 전체 · 할인율 높은 순</span></div>'
     + '<section class="mh-list" aria-label="지금 대형마트 최저가 행사가">' + deals + '</section>'
-    + '<footer class="mh-foot"><p class="f1">가격은 매장별·시점별로 달라질 수 있어요</p><p class="f2">위스키월드 · ' + esc(AS_OF) + ' 기준 가격</p></footer>';
+    + '<footer class="mh-foot"><p class="f1">가격은 매장별·시점별로 달라질 수 있어요</p><p class="f2">위스키월드 · ' + wwTimeTag(AS_OF) + ' 기준 가격</p></footer>';
 }
 function showMarts(opts) {
   opts = opts || {};
@@ -10428,7 +10442,7 @@ function renderLiquorsHub() {
     + '<section class="mh-grid" aria-label="리쿼샵 목록">' + cards + '</section>'
     + (deals ? '<div class="mh-sec"><h3>지금 리쿼샵 최저가·행사가</h3><span class="mh-sub">리쿼샵 전체 · 할인·행사 우선</span></div>' : '')
     + (deals ? '<section class="mh-list" aria-label="지금 리쿼샵 최저가 행사가">' + deals + '</section>' : '')
-    + '<footer class="mh-foot"><p class="f1">가격은 매장별·시점별로 달라질 수 있어요</p><p class="f2">위스키월드 · ' + esc(AS_OF) + ' 기준 가격</p><p class="f3">리쿼샵 로고는 각 브랜드 공식 채널 자료입니다</p></footer>';
+    + '<footer class="mh-foot"><p class="f1">가격은 매장별·시점별로 달라질 수 있어요</p><p class="f2">위스키월드 · ' + wwTimeTag(AS_OF) + ' 기준 가격</p><p class="f3">리쿼샵 로고는 각 브랜드 공식 채널 자료입니다</p></footer>';
 }
 function showLiquors(opts) {
   opts = opts || {};
@@ -10521,7 +10535,7 @@ function liqFocusCardHtml(it) {
     + (spec ? '<div class="lk-ispec">' + esc(spec) + '</div>' : '')
     + '<div class="lk-iprice">' + origHtml + '<b>' + won(it.price) + '원</b></div>'
     + (cond ? '<div class="lk-icond">' + esc(cond) + '</div>' : '')
-    + '<div class="lk-ifoot">' + esc(it.date || "") + ' 확인 · ' + esc(liqNormStore(it.store) || liquorCur) + '</div>'
+    + '<div class="lk-ifoot">' + wwTimeTag(it.date || "") + ' 확인 · ' + esc(liqNormStore(it.store) || liquorCur) + '</div>'
     + '</div></div></section>';
 }
 function liqModel() {
@@ -10568,7 +10582,7 @@ function renderLiquorPage() {
     + '<div class="mrt-logo-wrap"><img class="mrt-logo liq-logo liq-logo-' + meta.key + '" src="' + meta.logo + '" alt="' + esc(m) + ' 로고" draggable="false" /></div>'
     + '<p class="mrt-desc">' + esc(meta.desc) + '</p>'
     + '</div>';
-  var foot = '<footer class="mrt-foot"><p class="f1">가격은 매장별·시점별로 달라질 수 있어요</p><p class="f2">위스키월드 · ' + esc(AS_OF) + ' 기준 가격</p></footer>';
+  var foot = '<footer class="mrt-foot"><p class="f1">가격은 매장별·시점별로 달라질 수 있어요</p><p class="f2">위스키월드 · ' + wwTimeTag(AS_OF) + ' 기준 가격</p></footer>';
   if (d.empty) {
     el.innerHTML = top + hero
       + '<div class="liq-empty"><strong>가격 데이터 준비 중</strong><p>곧 업데이트 예정</p><button type="button" class="liq-empty-btn" id="liquorAllBtn">전체 리쿼샵 보기</button></div>'
@@ -10583,7 +10597,7 @@ function renderLiquorPage() {
     + '<div><span>평균가</span><b>' + won(st.avg) + '원</b></div>'
     + '<div><span>최고가</span><b>' + won(st.max) + '원</b></div>'
     + '</div>'
-    + '<div class="mrt-sum-foot"><span>최근 업데이트 ' + esc(st.latest || AS_OF) + '</span><span><i>확인 지점</i> ' + st.stores + '곳</span></div>'
+    + '<div class="mrt-sum-foot"><span>최근 업데이트 ' + wwTimeTag(st.latest || AS_OF) + '</span><span><i>확인 지점</i> ' + st.stores + '곳</span></div>'
     + '</div>';
   var sBtn = function (k, label) {
     return '<button type="button" class="mrt-sbtn' + (liquorSort === k ? " active" : "") + '" data-liq-sort="' + k + '" aria-pressed="' + (liquorSort === k ? "true" : "false") + '">' + label + '</button>';

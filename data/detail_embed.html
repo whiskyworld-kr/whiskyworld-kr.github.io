@@ -1958,6 +1958,7 @@ footer, .legal, .ww-footer{
 .w-name .p-vol.inl{margin-left:8px;height:24px;padding:0 9px;font-size:12px;font-weight:700;vertical-align:middle}
 .r5-name .p-vol.inl{display:inline-block;height:auto;margin-left:4px;padding:1px 5px;border-radius:6px;background:#F1F5F9;border:0;color:#475569;font-size:10px;font-weight:700;vertical-align:middle}
 </style>
+<style id="wwTimeSemantic">time{font:inherit;color:inherit;letter-spacing:inherit}</style>
 </head>
 <body>
 <div class="app" id="app">
@@ -2187,6 +2188,25 @@ footer, .legal, .ww-footer{
     m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
     if (m) return m[1] + '-' + (m[2].length < 2 ? '0' + m[2] : m[2]) + '-' + (m[3].length < 2 ? '0' + m[3] : m[3]) + ' 확인';
     return s + ' 확인';
+  }
+
+  /* WW-PRICE-DATE-BOT-READABLE-20261229: 실제 가격 확인일을 시맨틱 <time datetime="YYYY-MM-DD"> 태그로 감싼다(표시 문구는 그대로 유지). */
+  function timeTagHtml(d, txt) {
+    var s = String(d == null ? '' : d).trim();
+    var m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (!m) return esc(txt == null ? s : txt);
+    var iso = m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
+    return '<time datetime="' + iso + '">' + esc(txt == null ? iso : txt) + '</time>';
+  }
+  function fmtConfirmDateHtml(d) {
+    var s = String(d || '').trim();
+    if (!s) return '';
+    var m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (m) return timeTagHtml(s) + ' 확인';
+    var t = fmtConfirmDate(s);
+    var mm = String(t).match(/^(\d{4})-(\d{2})-(\d{2}) 확인$/);
+    if (mm) return timeTagHtml(mm[1] + '-' + mm[2] + '-' + mm[3]) + ' 확인';
+    return esc(t);
   }
 
   function parseDate(d) {
@@ -3209,7 +3229,7 @@ function rowsFor(w) {
     if (!w) return '';
     var cb = effectiveBestRow(w) || {};
     var img = (w.photo && w.photo.url) ? '<img src="' + w.photo.url + '" alt="' + esc(w.name_ko) + '" />' : '';
-    var meta = [cb.channel || '', cb.date ? fmtConfirmDate(cb.date) : ''].filter(Boolean).join(' · ');
+    var meta = [esc(cb.channel || ''), cb.date ? fmtConfirmDateHtml(cb.date) : ''].filter(Boolean).join(' · ');
     var rv = (VOLUME_ML[w.id] || w.vol || 0);
     var rvLabel = (/\(5개\)/.test(String(w.name_ko || '')) && rv === 50) ? '50ml×5' : (rv ? (rv >= 1000 ? (rv / 1000) + 'L' : rv + 'ml') : '');
     var priceTxt = (cb.price != null) ? (num(cb.price) + '<small>원</small>') : '가격 확인 중';
@@ -3218,7 +3238,7 @@ function rowsFor(w) {
       '<span class="r5-badge">' + esc(badge || '') + '</span>' +
       '<span class="r5-name">' + esc(w.name_ko) + (rvLabel ? '<span class="p-vol inl" aria-label="용량 ' + esc(rvLabel) + '">' + esc(rvLabel) + '</span>' : '') + '</span>' +
       '<span class="r5-price">' + priceTxt + '</span>' +
-      '<span class="r5-meta">' + esc(meta) + '</span>' +
+      '<span class="r5-meta">' + meta + '</span>' +
     '</button>';
   }
   function v5LocalRecentInit(id) {
@@ -3265,17 +3285,17 @@ function rowsFor(w) {
   }
   function bbMartCardHtml(x) {
     var badge = (x.c || '') + (x.pct ? ' ' + x.pct + '%' : '');
-    var meta = [x.b || '', x.dt ? fmtConfirmDate(x.dt) : ''].filter(Boolean).join(' · ');
+    var meta = [esc(x.b || ''), x.dt ? fmtConfirmDateHtml(x.dt) : ''].filter(Boolean).join(' · ');
     return '<button type="button" class="r5-card" data-bb-did="' + esc(x.d) + '" aria-label="' + esc(x.n) + ' 상세 보기">' +
       bbThumb(x.img, x.n, x.v) +
       '<span class="r5-badge">' + esc(badge) + '</span>' +
       '<span class="r5-name">' + esc(x.n) + '</span>' +
       '<span class="r5-price">' + bbPrice(x.o, x.p) + '</span>' +
-      '<span class="r5-meta">' + esc(meta) + '</span>' +
+      '<span class="r5-meta">' + meta + '</span>' +
     '</button>';
   }
   function bbSjCardHtml(x) {
-    var meta = '<span class="bb-m">' + esc(x.s || '') + '</span>' + (x.dt ? '<span class="bb-d">' + esc(fmtConfirmDate(x.dt)) + '</span>' : '');
+    var meta = '<span class="bb-m">' + esc(x.s || '') + '</span>' + (x.dt ? '<span class="bb-d">' + fmtConfirmDateHtml(x.dt) + '</span>' : '');
     return '<button type="button" class="r5-card" data-bb-did="' + esc(x.d) + '" aria-label="' + esc(x.n) + ' 상세 보기">' +
       bbThumb(x.img, x.n, x.v) +
       '<span class="r5-badge' + (/온누리/.test(String(x.b || '')) ? ' onnuri' : '') + '">' + esc(x.b || '성지 할인') + '</span>' +
@@ -3502,7 +3522,7 @@ function rowsFor(w) {
     /* 대표가 보조 메타 — 과거 참고가(확인일 30일 초과·과거 시세)면 확인일을 하단 보조 줄에 명시해 오인 방지 */
     var metaBits = [];
     if (_cbOut) metaBits.push('<b>' + esc(_outLabel) + '</b>');
-    if (isStalePriceRow(cb)) metaBits.push('<b>과거 참고가</b> · ' + esc(fmtConfirmDate(cb.date)));
+    if (isStalePriceRow(cb)) metaBits.push('<b>과거 참고가</b> · ' + fmtConfirmDateHtml(cb.date));
     var headMetaHtml = metaBits.length ? '<p class="p-head-meta">' + metaBits.join(' · ') + '</p>' : '';
     /* v14 추가 8: 일반 판매가는 블랙(#111827)으로 두고, 할인가·혜택가가 있을 때만 연한 회색(#F8F9FA) 라운드 박스 안에 혜택가와 조건을 묶어 정리 */
     var bnCond = hasBn ? (cleanInspectText(cb.benefitCond || '') || conditionText(cb.note) || '') : '';
@@ -3560,7 +3580,7 @@ function rowsFor(w) {
       reportHtml = '<div class="tier-report" aria-label="제보·체감가">' +
         '<div class="price-top"><span class="p-label-row"><span class="p-label tier-rlabel">제보·체감가</span></span></div>' +
         '<div class="p-main">' + (rbase > rfin ? '<del class="tier-del">' + won(rbase) + '</del>' : '') + '<span class="p-num tier-rnum">' + num(rfin) + '</span><span class="p-won tier-rwon">원</span></div>' +
-        '<p class="p-sub tier-rsub"><b>' + esc(rseller) + '</b> · ' + esc(fmtConfirmDate(rb.date)) + (rcond ? ' · ' + esc(rcond) : '') + '</p>' +
+        '<p class="p-sub tier-rsub"><b>' + esc(rseller) + '</b> · ' + fmtConfirmDateHtml(rb.date) + (rcond ? ' · ' + esc(rcond) : '') + '</p>' +
         rlink + '</div>';
     }
     /* WW-DETAIL-NOTICE-2LINE-20261225: 회색 안내(스냅샷 문구) 삭제 후 남는 안내만 조합 */
@@ -3953,9 +3973,9 @@ function rowsFor(w) {
       tone = 'best';
       main = c.short + ' ' + won(fromPrice) + ' · 이 매장이 전체 최저가보다 ' + won(bestPrice - fromPrice) + ' 더 낮음';
     }
-    var dateTxt = fr.date ? fmtConfirmDate(fr.date) : '';
+    var dateTxt = fr.date ? fmtConfirmDateHtml(fr.date) : '';
     return '<div class="fsctx fsctx--' + tone + '" role="note">' +
-      '<div class="fsctx-top"><span class="fsctx-badge">매장에서 보던 가격</span>' + (dateTxt ? '<span class="fsctx-date">' + esc(dateTxt) + '</span>' : '') + '</div>' +
+      '<div class="fsctx-top"><span class="fsctx-badge">매장에서 보던 가격</span>' + (dateTxt ? '<span class="fsctx-date">' + dateTxt + '</span>' : '') + '</div>' +
       '<p class="fsctx-main">' + esc(main) + '</p>' +
       '</div>';
   }
@@ -4438,7 +4458,7 @@ function rowsFor(w) {
     var html = '<article class="srow' + (isBest ? ' best' : '') + (isFS ? ' from-store' : '') + '"' + (isFS ? ' data-from-store="1"' : '') + '>';
     if (rank) html += '<span class="rank' + (rank === 1 ? ' r1' : '') + '">' + rank + '</span>';
     /* 과거 참고가(확인일 30일 초과·과거 시세) 행은 하단 메타 줄에 상태·확인일 표시 */
-    var _staleSub = isStalePriceRow(r) ? '<div class="srow-sub" style="font-size:11px;color:#9CA3AF;font-weight:600">과거 참고가 · ' + esc(fmtConfirmDate(r.date)) + '</div>' : '';
+    var _staleSub = isStalePriceRow(r) ? '<div class="srow-sub" style="font-size:11px;color:#9CA3AF;font-weight:600">과거 참고가 · ' + fmtConfirmDateHtml(r.date) + '</div>' : '';
     html += '<div class="srow-main">' +
       '<div class="srow-l1">' + (isFS ? '<span class="from-flag">이 매장</span>' : '') + (isBest ? '<span class="best-flag">최저가</span>' : '') + sellerLinkHtml(r) + martBadgeHtml(r) + '</div>' +
       _staleSub +
@@ -4461,7 +4481,7 @@ function rowsFor(w) {
     var distHtml = (state.topSort === 'nearby' && g.dist != null) ? '<span class="srow-dist">' + g.dist.toFixed(1) + 'km</span>' : '';
     /* 판매처 행 정리 — 확인일·출처 배지 없이 순위 + 판매처명 + 가격(과거 참고가 메타 줄만 유지). */
     /* P1-2: 과거 참고가 행은 라벨+확인일 표시(헤더 최저가와 혼동 방지) */
-    var subLine = isStalePriceRow(rep) ? '<div class="srow-sub" style="font-size:11px;color:#9CA3AF;font-weight:600">과거 참고가 · ' + esc(fmtConfirmDate(rep.date)) + '</div>' : '';
+    var subLine = isStalePriceRow(rep) ? '<div class="srow-sub" style="font-size:11px;color:#9CA3AF;font-weight:600">과거 참고가 · ' + fmtConfirmDateHtml(rep.date) + '</div>' : '';
     /* WW-FIX-SINGLE-PRICE-CONSISTENCY-20261226: 체감가(현장 혜택 반영) 행은 표시가 옆에 체감가를 한 줄로 병기 */
     var _effRep = (rep.price != null && typeof wwEffPrice === 'function') ? wwEffPrice(rep) : null;
     if (_effRep != null && _effRep < rep.price) subLine += '<div class="srow-sub" style="font-size:11px;color:#C2410C;font-weight:700">체감 ' + won(_effRep) + '</div>';
@@ -4734,7 +4754,7 @@ function rowsFor(w) {
       '<p>본 페이지는 위스키 가격 정보를 제공하기 위한 정보 제공 목적의 페이지이며, 주류의 판매·결제·배송을 중개하거나 대행하지 않습니다. 실제 구매는 각 판매처에서 이루어집니다.</p>' +
       '<p class="warn">만 19세 이상만 이용할 수 있습니다.</p>' +
       '<p class="warn">지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. 임신 중 음주는 기형아 출생 위험을 높입니다. 만 19세 미만 청소년에게는 주류를 판매하지 않습니다.</p>' +
-      '<p>표시된 가격은 ' + esc(AS_OF) + ' 기준 판매처 공지·앱·매장 표시가·커뮤니티 제보 등 공개된 자료에서 확인된 시점 스냅샷 값으로, 매장 사정·행사 기간·결제 조건·재고에 따라 달라질 수 있습니다. 구매 전 판매처에서 반드시 다시 확인하세요.</p>' +
+      '<p>표시된 가격은 ' + timeTagHtml(AS_OF) + ' 기준 판매처 공지·앱·매장 표시가·커뮤니티 제보 등 공개된 자료에서 확인된 시점 스냅샷 값으로, 매장 사정·행사 기간·결제 조건·재고에 따라 달라질 수 있습니다. 구매 전 판매처에서 반드시 다시 확인하세요.</p>' +
       '<p>해외 가격과 매장이 특정되지 않은 일반 시세 기록은 제외했습니다.</p>' +
         '</div>' +
       '</details>' +
