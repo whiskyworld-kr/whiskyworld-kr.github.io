@@ -2051,6 +2051,8 @@ body.subview-open #shareSiteBtn{display:none !important}
 @media (min-width:1024px){
   .hscroll,.pgrid.hscroll,.rail,.card-rail{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto !important;gap:16px !important;scroll-snap-type:x proximity !important;padding-bottom:12px !important}
   .hscroll > .pcard,.hscroll > .p-card,.hscroll > .sj-more-card,.rail > .pcard,.rail > .sj-more-card,.card-rail > .pcard,.card-rail > .sj-more-card{flex:0 0 calc((100% - 64px) / 5) !important;min-width:0 !important;max-width:calc((100% - 64px) / 5) !important;scroll-snap-align:start !important}
+  .hscroll > .sj-card{scroll-snap-align:start !important}
+  #sjHomeDeals{padding-left:0 !important}
 }
 
 /* ══ UNIFIED 560px SINGLE APP-SHELL (PC·TABLET·MOBILE IDENTICAL) ══ */
@@ -4192,8 +4194,8 @@ body.view-store #storeRecs .sec{display:block !important}
     <div class="hscroll" id="bestRow"></div>
   </section>
 
-  <section class="sec sj-home" id="seongjiHomeSection" aria-label="오늘의 지역별 위스키 성지">
-    <div class="sec-head"><div class="sh-l"><h2>오늘의 지역별 위스키 성지</h2></div></div>
+  <section class="sec sj-home" id="seongjiHomeSection" aria-label="위스키 성지">
+    <div class="sec-head"><div class="sh-l"><h2>위스키 성지</h2></div></div>
     <div class="hscroll sj-deals" id="sjHomeDeals"></div>
   </section>
 
