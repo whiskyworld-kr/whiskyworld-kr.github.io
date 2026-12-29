@@ -3831,6 +3831,28 @@ body.view-store #storeRecs .sec{display:block !important}
 .bp-t10-nm .p-nm,.mrt-name .p-nm,.mh-pname .p-nm,.lk-iname .p-nm,.sl-title .p-nm{flex:1 1 auto;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bp-t10-nm .p-vol.inl,.mrt-name .p-vol.inl,.mh-pname .p-vol.inl,.lk-iname .p-vol.inl,.sl-title .p-vol.inl{flex:0 0 54px !important;width:54px !important;min-width:54px !important;max-width:54px !important;padding:0 !important;margin:0 !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;box-sizing:border-box !important}
 </style>
+<style id="ww-ux-pre-adsense-20261229">
+/* WW-UX-PRE-ADSENSE-20261229: 애드센스 신청 전 UX 3종 최소 수정 */
+/* UX-3 한 줄 정의 — 홈 첫 화면, 상단 헤더 바로 아래 1곳(작은 보조 텍스트, 모바일 최대 2줄) · 홈에서만 노출(스플래시·상세·다른 뷰 미노출) */
+.ww-oneline-def{margin:10px 0 0;text-align:center;font-size:11.5px;line-height:1.5;font-weight:500;letter-spacing:-.01em;color:#6B7280;word-break:keep-all}
+body.view-cat .ww-oneline-def, body.subview-open .ww-oneline-def{display:none !important}
+@media (min-width:768px){ .ww-oneline-def{font-size:12.5px;margin-top:12px} }
+/* UX-1 스크롤 착지 앵커 오프셋 — 상단 고정 헤더 높이만큼 확보 */
+#archive{scroll-margin-top:calc(var(--wiwi-top-h, 0px) + 10px)}
+/* UX-2 PWA 슬림 바 — 하단 내비게이션 바로 위 1줄(상품 카드 오버레이 아님) · 기본 미노출(.show 일 때만) */
+.pwa-banner{left:50% !important;right:auto !important;transform:translateX(-50%) !important;width:100% !important;max-width:960px !important;bottom:calc(61px + env(safe-area-inset-bottom, 0px)) !important;height:42px;display:none;align-items:center;gap:8px;padding:0 8px 0 14px !important;border-radius:0 !important;background:#14213D !important;color:#fff;box-shadow:0 -2px 10px rgba(17,17,17,.14) !important;box-sizing:border-box;z-index:75}
+.pwa-banner.show{display:flex}
+.pwa-banner .pwa-oneliner{flex:1;min-width:0;font-size:12px;font-weight:600;letter-spacing:-.01em;line-height:1.2;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pwa-banner .pwa-add{flex:none;height:28px;padding:0 11px;border-radius:999px;background:#fff !important;color:#14213D !important;font-size:11.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.pwa-banner .pwa-x{flex:none;height:28px;padding:0 8px;border-radius:8px;background:transparent !important;color:rgba(255,255,255,.82) !important;font-size:11.5px;font-weight:600;white-space:nowrap}
+body.pwa-open .wrap{padding-bottom:calc(122px + env(safe-area-inset-bottom, 0px)) !important}
+body.pwa-open{padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)) !important}
+@media (max-width:1023px){
+  body.pwa-open #fabTop{bottom:calc(112px + env(safe-area-inset-bottom, 0px)) !important}
+  body.pwa-open #shareSiteBtn{bottom:calc(160px + env(safe-area-inset-bottom, 0px)) !important}
+}
+@media (max-width:340px){ .pwa-banner{padding:0 6px 0 10px !important;gap:6px} .pwa-banner .pwa-oneliner{font-size:11px} }
+</style>
 </head>
 <body>
 <!-- WW-FIX-SPLASH-BLANK-SCREEN-20261228: 모바일 전용 인라인 스플래시(외부 이미지 0) — 배경은 홈과 동일한 #FFFFFF, 로고·문구는 인라인 SVG/텍스트로 즉시 표시. PC(>=768px)는 CSS로 완전히 숨긴다. -->
@@ -3968,6 +3990,9 @@ body.view-store #storeRecs .sec{display:block !important}
   <h1 class="ww-sr-only">위스키월드 - 위스키, 이제 비싸게 사지 마세요</h1>
   <!-- 오늘의 픽 배너 슬롯: 나중에 배너 콘텐츠가 들어갈 자리입니다. 지금은 비노출(hidden · 높이 0)로 자리만 확보합니다. -->
   <div id="pick-banner-slot" aria-hidden="true" hidden></div>
+
+  <!-- WW-UX-PRE-ADSENSE-20261229 UX-3: 홈 첫 화면 한 줄 정의 — 상단 헤더 바로 아래 1곳 · 홈에서만 노출(스플래시·상세 미노출) -->
+  <p class="ww-oneline-def" id="wwOneLineDef">마트·편의점·리쿼샵 위스키 가격을 확인일 기준으로 비교하는 정보 서비스입니다. 직접 판매하지 않습니다.</p>
 
   <!-- #best 주간 인기 BEST 랭킹 페이지 -->
   <section class="best-page" id="bestPage" aria-label="주간 인기 BEST">
@@ -4500,16 +4525,11 @@ body.view-store #storeRecs .sec{display:block !important}
 </div>
 
 <!-- 하단 고정 탭 바 -->
-<!-- 홈 화면에 추가하고 앱처럼 사용하기 (하단 탭바 위 플로팅 카드 · standalone이면 숨김 · 닫기/7일간 보지 않기는 localStorage 7일) -->
-<div class="pwa-banner" id="pwaBanner" role="complementary" aria-label="홈 화면에 추가하고 앱처럼 사용하기">
-  <span class="pwa-logo" aria-hidden="true">WW</span>
-  <div class="pwa-text">
-    <strong>홈 화면에 추가하고 앱처럼 사용하기</strong>
-    <span class="pwa-sub">할인 정보·최저가 1초 만에 열기</span>
-    <button type="button" class="pwa-mute" id="pwaMuteBtn">7일간 보지 않기</button>
-  </div>
-  <button type="button" class="pwa-add" id="pwaAddBtn">추가</button>
-  <button type="button" class="pwa-x" id="pwaCloseBtn" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<!-- WW-UX-PRE-ADSENSE-20261229 UX-2: 하단 내비게이션 위 슬림 바 1줄 · 첫 방문/첫 화면 미노출(같은 세션 상세→홈 복귀 또는 홈 '인기 위스키' 지나 스크롤 후에만) · standalone 미노출 · 닫기 7일 localStorage -->
+<div class="pwa-banner" id="pwaBanner" role="complementary" aria-label="홈 화면에 추가 안내">
+  <span class="pwa-oneliner" id="pwaOneLiner">홈 화면에 추가하면 앱처럼 바로 열 수 있어요</span>
+  <button type="button" class="pwa-add" id="pwaAddBtn">추가하기</button>
+  <button type="button" class="pwa-x" id="pwaCloseBtn" aria-label="닫기">닫기</button>
 </div>
 <div class="pwa-guide" id="pwaGuide" role="dialog" aria-modal="true" aria-labelledby="pwaGuideTitle" aria-hidden="true">
   <div class="pwa-guide-bg" data-pwa-close></div>
@@ -5410,6 +5430,19 @@ function scrollToSec(id, instant) {
 function scrollToArchive() { scrollToSec("archive"); }
 function setTopTab(name) { document.querySelectorAll(".top-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === name)); }
 function setBottomTab(name) { document.querySelectorAll(".tabbar .tab").forEach((b) => b.classList.toggle("active", b.dataset.btab === name)); }
+function wwGotoArchiveTab() {
+  /* WW-UX-PRE-ADSENSE-20261229 UX-1: 하단 '카테고리' 탭 → 홈 '위스키 가격 조회'(#archive) 전체 목록·필터 섹션으로 착지.
+     · 홈이 아닌 화면(조회·인기·마트·리쿼샵·성지·가이드·상세 서브뷰 복귀 등)이면 홈으로 전환한 뒤 해당 섹션 위치로 이동(홈 최상단 착지 금지)
+     · 이미 그 섹션에 있으면 같은 위치로만 이동해 최상단으로 튀지 않음 · 탭 활성 표시(카테고리) 유지 */
+  if (viewMode !== "home") {
+    showHome(); /* 홈 전환 + 해시·검색 오버레이 정리(내부 jumpTop 직후 아래에서 섹션으로 즉시 착지) */
+  } else {
+    try { wwForceCloseSearchLanding(); } catch (e) {}
+    clearV4HashIfAny();
+  }
+  setBottomTab("category");
+  scrollToSec("archive", true);
+}
 
 /* ── views: home / category / all ───────────── */
 const CAT_DESC = {
@@ -5488,6 +5521,7 @@ function applyView(next) {
   document.body.classList.toggle("view-about", viewMode === "about");
   document.body.classList.toggle("v4-view", ["calendar", "recommend", "pairing", "style-guide"].indexOf(viewMode) >= 0);
   renderCatHead();
+  try { if (window._wwPwaSync) window._wwPwaSync(); } catch (e) {}
 }
 function jumpTop() {
   /* 2026-12-20: 뷰·탭 전환 시 이전 스크롤 위치를 즉시(instant) 초기화 */
@@ -5914,13 +5948,10 @@ function bindStatic() {
       const t = b.dataset.btab;
       /* WW-FIX-DETAIL-BOTTOM-NAV-DEFAULT-20261226: 상세 서브뷰에서 하단 4탭(홈·카테고리·검색·찜) 클릭 시 상세를 깔끔하게 닫고(해시 정리) 해당 탭으로 이동 */
       if (viewStack.length && viewStack[viewStack.length - 1].type === "detail") exitSubviews();
+      /* WW-UX-PRE-ADSENSE-20261229 UX-1: 하단 카테고리 탭은 '위스키 가격 조회' 섹션으로 이동(데드 탭 0) */
+      if (t === "category") { wwGotoArchiveTab(); return; }
       if (["calendar", "recommend", "pairing", "style-guide"].indexOf(viewMode) >= 0) { activeCat = "전체"; applyView("home"); renderArchive(); }
       if (t === "home") { showHome(); }
-      else if (t === "category") {
-        setBottomTab("category");
-        if (viewMode === "home") { applyView("all"); setTopTab("all"); renderArchive(); }
-        jumpTop();
-      }
       else if (t === "search") {
         setBottomTab("search");
         jumpTop();
@@ -6274,6 +6305,8 @@ function renderView(stack) {
   document.body.classList.toggle("detail-open", detailOn);
   if (detailOn) {
     _wwDetailSeen = true;
+    /* WW-UX-PRE-ADSENSE-20261229 UX-2: 같은 세션에서 상세를 본 기록(홈 복귀 시 PWA 슬림 바 노출 조건) */
+    try { sessionStorage.setItem("wiwi_pwa_detail_seen", "1"); } catch (e) {}
     dv.classList.add("open"); dv.setAttribute("aria-hidden", "false");
     if (detailFrameId !== top.id) loadDetailFrame(top.id);
   } else {
@@ -6281,6 +6314,7 @@ function renderView(stack) {
     if (typeof wwDetailSplashForceOff === "function") wwDetailSplashForceOff();
     if (_wwDetailSeen) { _wwDetailSeen = false; clearSearchOnDetailReturn(); }
   }
+  try { if (window._wwPwaSync) window._wwPwaSync(); } catch (e) {}
 }
 function openDetailView(id, opts) {
   if (!id) return;
@@ -6626,17 +6660,47 @@ function initPwaBanner() {
   if (standalone) return;
   let until = 0; try { until = Number(localStorage.getItem(KEY) || 0); } catch (e) {}
   if (Date.now() < until) return;
-  bar.classList.add("show"); document.body.classList.add("pwa-open");
-  let deferred = null;
+  /* WW-UX-PRE-ADSENSE-20261229 UX-2: 첫 방문·홈 첫 화면에서는 띄우지 않는다.
+     같은 세션에서 상세 페이지를 본 뒤 홈으로 돌아왔거나, 홈에서 '인기 위스키'(#bestSection) 섹션을 지나 스크롤한 뒤에만
+     하단 내비게이션 위 슬림 바 1줄로 노출. (PC ≥1024px 은 하단 내비 없음·CSS 숨김) */
+  const DETAIL_KEY = "wiwi_pwa_detail_seen";
+  let deferred = null, hidden = false, shown = false, ticking = false;
   const hideFor = (days) => {
+    hidden = true;
     try { localStorage.setItem(KEY, String(Date.now() + days * 86400000)); } catch (e) {}
-    bar.classList.remove("show"); document.body.classList.remove("pwa-open");
+    bar.classList.remove("show"); document.body.classList.remove("pwa-open"); shown = false;
     const g = $("pwaGuide"); if (g) { g.classList.remove("open"); g.setAttribute("aria-hidden", "true"); }
     const h = $("pwaHint"); if (h) h.classList.remove("show");
   };
+  const detailSeen = () => { try { return sessionStorage.getItem(DETAIL_KEY) === "1"; } catch (e) { return false; } };
+  const passedBest = () => {
+    if (viewMode !== "home" || document.body.classList.contains("subview-open")) return false;
+    const sec = $("bestSection"); if (!sec) return false;
+    const tb = document.querySelector(".topbar"); const off = tb ? tb.offsetHeight : 0;
+    return sec.getBoundingClientRect().bottom <= off;
+  };
+  const shouldShow = () => {
+    if (hidden) return false;
+    if (window.matchMedia && window.matchMedia("(min-width: 1024px)").matches) return false;
+    if (viewMode !== "home" || document.body.classList.contains("subview-open")) return false;
+    return detailSeen() || passedBest();
+  };
+  const sync = () => {
+    const want = shouldShow();
+    if (want === shown) return;
+    shown = want;
+    bar.classList.toggle("show", want);
+    document.body.classList.toggle("pwa-open", want);
+  };
+  window._wwPwaSync = sync;
+  window.addEventListener("scroll", () => {
+    if (ticking) return; ticking = true;
+    (window.requestAnimationFrame || window.setTimeout)(() => { ticking = false; sync(); }, 80);
+  }, { passive: true });
+  window.addEventListener("resize", sync);
+  sync();
   window.addEventListener("appinstalled", () => { deferred = null; hideFor(3650); });
   $("pwaCloseBtn").addEventListener("click", () => hideFor(7));
-  $("pwaMuteBtn").addEventListener("click", () => hideFor(7));
   function pwaPlatform() {
     const ua = navigator.userAgent || "";
     const iOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
