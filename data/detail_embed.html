@@ -2351,7 +2351,7 @@ footer, .legal, .ww-footer{
   function groupOf(channel) {
     var c = channel || '';
     if (/^(CU|GS25|세븐일레븐)/.test(c)) return 'cvs';
-    if (/^온라인 최저가/.test(c)) return 'shop'; /* WW-FIX-WT8-PRICE-20261226: 온라인 실시간 텍스트 시세 행(브랜드 비표기) */
+    if (/^온라인 최저가/.test(c)) return 'shop'; /* WW-FIX-WT8-PRICE-20261226: 온라인 확인일 기준 텍스트 시세 행(브랜드 비표기) */
     if (/^데일리샷/.test(c) && /(CU|GS25|와인25|세븐일레븐|포켓CU)/.test(c)) return 'cvs';
     if (/^데일리샷/.test(c)) return 'dailyshot';
     if (/^(코스트코|트레이더스|이마트|롯데마트|롯데온|롯데슈퍼|홈플러스|현대아울렛|현대백화점|갤러리아|대형마트)/.test(c)) return 'mart';
@@ -2437,6 +2437,8 @@ footer, .legal, .ww-footer{
     if (/정상|방문/.test(k)) return 'k-norm';
     return 'k-ref';
   }
+  /* WW-COPY-ADSENSE-SAFE-V3-20261230: 데이터 원본·키는 보존하고 화면 표시 시점에만 '행사가' 표기로 치환 (제품명 원문 예외) */
+  function wwDispCopy(x) { return String(x == null ? '' : x).replace(/특가/g, '행사가'); }
   /* 화면 표기용 기록 유형 (데이터 kind의 뜻은 유지하되 '정상가' 같은 정가 표현은 순화) */
   function displayKind(k) {
     if (!k) return '';
@@ -2444,12 +2446,12 @@ footer, .legal, .ww-footer{
     if (k === '정상 메뉴가') return '메뉴 가격';
     if (k === '행사가') return '행사 가격';
     if (k === '매대가' || k === '매장가') return '가';
-    return k;
+    return wwDispCopy(k);
   }
   /* 기록 메모에서 정가·할인율 문구가 들어간 문장은 화면에서 뺀다 (효원님 지시: 정상가·할인율 표기 금지) */
   function cleanNote(note) {
     var parts = String(note || '').split(/(?<=[.)])\s+/);
-    return parts.filter(function (s) { return !/정가|정상가|\d+%\s*할인|할인율/.test(s); }).join(' ').trim();
+    return wwDispCopy(parts.filter(function (s) { return !/정가|정상가|\d+%\s*할인|할인율/.test(s); }).join(' ').trim());
   }
 
   function pointColor(kind) {
@@ -2669,7 +2671,7 @@ function rowsFor(w) {
   function conditionText(note) {
     var parts = String(note || '').split(/(?<=[.)])\s+/);
     var hit = parts.filter(function (s) { return /KB|QR|결제\s?조건|할인 조건|한도|쿠폰/.test(s); });
-    return hit.slice(0, 2).map(cleanCond).join(' ').trim();
+    return wwDispCopy(hit.slice(0, 2).map(cleanCond).join(' ').trim());
   }
   /* 판매처 행용 짧은 조건 (결제 조건 → 그 외 기간·2병 등 짧은 조건 문장) */
   function condShort(r) {
@@ -2677,11 +2679,11 @@ function rowsFor(w) {
     if (note) {
       var sents = note.split(/(?<=[.)])\s+/);
       var kb = sents.filter(function (s) { return /KB|QR|쿠폰|한도|결제\s?조건|할인 조건/.test(s); });
-      if (kb.length) return { type: 'pay', text: kb.slice(0, 2).map(cleanCond).join(' ') };
+      if (kb.length) return { type: 'pay', text: wwDispCopy(kb.slice(0, 2).map(cleanCond).join(' ')) };
       var other = sents.filter(function (s) { return /2병|지점별|일부 매장/.test(s) && s.length <= 80; });
-      if (other.length) return { type: 'cond', text: other[0] };
+      if (other.length) return { type: 'cond', text: wwDispCopy(other[0]) };
     }
-    if (r.period) return { type: 'cond', text: '행사 기간 ' + r.period };
+    if (r.period) return { type: 'cond', text: wwDispCopy('행사 기간 ' + r.period) };
     return null;
   }
   function specialProduct(r) {
@@ -2767,7 +2769,7 @@ function rowsFor(w) {
         seen[m.name] = 1;
         var period = '';
         var title = sent.replace(/\(([^()]*(?:\d|\/|~)[^()]*)\)/g, function (all, p) { if (!period) period = p.trim(); return ''; }).replace(/\s+/g, ' ').replace(/[.\s]+$/, '').trim();
-        rows.push({ badge: m.badge, bg: m.bg, fg: m.fg, title: title, meta: [cb.channel || '', period].filter(Boolean).join(' · ') });
+        rows.push({ badge: m.badge, bg: m.bg, fg: m.fg, title: wwDispCopy(title), meta: [cb.channel || '', period].filter(Boolean).join(' · ') });
         return;
       }
     });
@@ -2776,13 +2778,13 @@ function rowsFor(w) {
     return rows;
   }
   function cleanInspectText(s) {
-    return String(s || '')
+    return wwDispCopy(String(s || '')
       .replace(/\s*[·|]\s*\d{1,2}\/\d{1,2}\s*확인가?\s*보정/g, '')
       .replace(/\s*[·|]\s*\d{4}-\d{2}-\d{2}\s*확인가?\s*보정/g, '')
       .replace(/\s*확인가?\s*보정\s*/g, ' ')
       .replace(/\s*\(\d{1,2}\/\d{1,2}[^()]{0,12}후기\)/g, '')
       .replace(/\s*·\s*$/g, '')
-      .replace(/\s+/g, ' ').trim();
+      .replace(/\s+/g, ' ').trim());
   }
   /* WW-FIX-SINGLE-PRICE-CONSISTENCY-20261226: 행사 안내 고객용 한 줄 요약 — 내부 원천 로그(카페 글번호·닉네임·사진 장수·촬영일·앱 캡처) 제거 */
   function wwCleanHint(s) {
@@ -2794,7 +2796,7 @@ function rowsFor(w) {
     s = s.replace(/\(\s*\d{1,2}\/\d{1,2}(?:\s+\d{1,2}:\d{2})?\s*\)/g, ' ');
     s = s.replace(/\(\s*\d{6,}\s*\)/g, ' ');
     s = s.replace(/[\s·|,\-—]+$/, '').replace(/^[\s·|,\-—]+/, '').replace(/\s{2,}/g, ' ').trim();
-    return s;
+    return wwDispCopy(s);
   }
   function isPeriodText(p) {
     var s = String(p || '');
@@ -3562,6 +3564,7 @@ function rowsFor(w) {
       rcond = wwStripMartBranch(rcond);
       if (rseller && rcond.indexOf(rseller) === 0) rcond = rcond.slice(rseller.length).replace(/^[\s·,\-]+/, '');
       if (rcond.length > 96) rcond = rcond.slice(0, 94) + '…';
+      rcond = wwDispCopy(rcond);
       var rdest = rowDest(rb);
       var rlink = '';
       if (rdest && rdest.href) {
@@ -4007,7 +4010,6 @@ function rowsFor(w) {
     if (/위스키파크/.test(ch)) return '위스키파크';
     if (/스타보틀/.test(ch)) return '스타보틀';
     if (/가자주류/.test(ch)) return '가자주류';
-    if (/와인앤모어/.test(ch)) return '와인앤모어';
     if (/주류상회Be/.test(ch)) return '주류상회Be';
     return '';
   }
@@ -4353,7 +4355,7 @@ function rowsFor(w) {
     return bs.map(function (b) { return '<span class="mt-badge mt-' + b.k + '" title="' + esc(b.label + ' 혜택') + '">' + esc(b.label) + '</span>'; }).join('');
   }
   /* ══ LINK-003 (2026-12-23): 출처 유형 5종 전수 분류 (배지 UI 는 2026-12-28 삭제, 분류·외부 링크 정책만 유지) ══
-     1) 공식 페이지·계정 2) 앱 출처 3) 매장 실측 4) 카페 제보 5) 출처 확인 중(보수적 기본값)
+     1) 공식 페이지·계정 2) 앱 출처 3) 매장 확인 4) 카페 제보 5) 출처 확인 중(보수적 기본값)
      규칙: 공식 페이지·앱 출처만 외부 상품 페이지 링크 허용. ·카페 제보·출처 확인 중은 외부 상품 링크 금지(내부 지점 상세만). */
   var WW_OFFICIAL_HOSTS = ['dailyshot.co', 'emile.emarteveryday.co.kr', 'm.gsshop.com', 'www.gsshop.com', 'gsshop.com', 'wine25plus.com', 'www.wine25plus.com', 'emart.ssg.com', 'ssg.com', 'www.ssg.com', 'costco.co.kr', 'www.costco.co.kr', 'hanacard.co.kr', 'm.hanacard.co.kr', 'dayforyou.com', 'lotteon.com', 'www.lotteon.com', 'lottemart.com', 'whiskeypark.co.kr', 'www.whiskeypark.co.kr', 'pocketcu.co.kr', 'www.pocketcu.co.kr', 'cu.bgfretail.com', 'gs25.gsretail.com', 'woodongs.com', 'www.woodongs.com', '7-eleven.co.kr', 'www.7-eleven.co.kr', 'emart.com', 'www.emart.com', 'eapp.emart.com'];
   var WW_COMMUNITY_HOST_RE = /(cafe\.naver\.com|blog\.naver\.com|tistory\.com|daangn\.com|dcinside\.com|instagram\.com|youtube\.com|youtu\.be|spemer\.com|alcoholicview\.co\.kr|soolhanjan\.com|dramlab\.kr|whiskywatch\.co\.kr|kaja2002\.kr|whiskyhot\.com|matjibroad|singlemaltmaker|hapapablog|wadossi|hotdeal|ppomppu|caskbycask|eomisae)/;

@@ -4419,7 +4419,7 @@ body.pwa-open{padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)) !imp
   <div style="display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;font-size:12px;color:#6B7280;line-height:1.4;">
     <a class="foot-link" href="/guide/" style="text-decoration:none;color:#111827;font-weight:700;">위스키 가이드</a>
     <span style="color:#D1D5DB;">·</span>
-    <a class="foot-link" href="/w/" style="text-decoration:none;color:#111827;font-weight:700;">인기 위스키 80종</a>
+    <a class="foot-link" href="/w/" style="text-decoration:none;color:#111827;font-weight:700;">인기 위스키 75종</a>
     <span style="color:#D1D5DB;">·</span>
     <a class="foot-link" href="/about.html" style="text-decoration:none;color:inherit;">서비스 소개</a>
     <span style="color:#D1D5DB;">·</span>
@@ -4677,7 +4677,7 @@ const TOP_TAB_LABELS = { home: "홈", lowest: "인기", all: "조회", marts: "�
 let DETAIL_EMBED = null;
 let _wwDetailEmbedPromise = null;
 function wwDetailEmbedUrl() {
-  try { return new URL("./data/detail_embed.html?v=20261228_v21", location.href).href; } catch (e) { return "./data/detail_embed.html?v=20261228_v21"; }
+  try { return new URL("./data/detail_embed.html?v=20261228_v22", location.href).href; } catch (e) { return "./data/detail_embed.html?v=20261228_v22"; }
 }
 function wwLoadDetailEmbed() {
   if (DETAIL_EMBED) return Promise.resolve(DETAIL_EMBED);
@@ -4771,6 +4771,8 @@ function regionMatch(i, key) { return key === "전체" || (REGION_BY_PID[i.pid] 
 const $ = (id) => document.getElementById(id);
 const won = (n) => String(Math.round(Number(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/* WW-COPY-ADSENSE-SAFE-V3-20261230: 데이터 원본은 보존하고 화면 표시 시점에만 '행사가'·'확인' 표기로 치환 (제품명 원문 예외) */
+function wwDispCopy(x) { return String(x == null ? "" : x).replace(/특가/g, "행사가").replace(/실측/g, "확인"); }
 /* WW-PRICE-DATE-BOT-READABLE-20261229: 실제 가격 확인일을 시맨틱 <time datetime="YYYY-MM-DD"> 태그로 감싼다(표시 텍스트·레이아웃은 그대로). */
 function wwTimeTag(d, txt) {
   var s = String(d == null ? "" : d).trim();
@@ -7031,8 +7033,8 @@ function heroFinalSlide(ev) {
     hcfBgHtml(ev) +
     '<span class="hcf-shade" aria-hidden="true"></span>' +
     '<span class="hcf-copy">' +
-      '<span class="hcf-kicker">' + esc(c.kicker) + '</span>' +
-      '<span class="hcf-title">' + c.title1 + '<br />' + c.title2 + '</span>' +
+      '<span class="hcf-kicker">' + esc(wwDispCopy(c.kicker)) + '</span>' +
+      '<span class="hcf-title">' + wwDispCopy(c.title1) + '<br />' + wwDispCopy(c.title2) + '</span>' +
       (pills ? '<span class="hcf-badges">' + pills + '</span>' : '') +
     '</span>' +
     '<span class="hcf-bottles" aria-hidden="true">' + hcfBottlesHtml(ev) + '</span>' +
@@ -7249,8 +7251,8 @@ function renderEventPage(id) {
       (c ? hcfBgHtml(ev) : '<span class="hcf-bg" aria-hidden="true"></span>') +
       '<span class="hcf-shade" aria-hidden="true"></span>' +
       '<span class="hcf-copy">' +
-        '<span class="hcf-kicker">' + esc(c ? c.kicker : ev.kicker) + '</span>' +
-        '<span class="hcf-title">' + (c ? (c.title1 + '<br />' + c.title2) : esc(ev.title)) + '</span>' +
+        '<span class="hcf-kicker">' + esc(wwDispCopy(c ? c.kicker : ev.kicker)) + '</span>' +
+        '<span class="hcf-title">' + (c ? (wwDispCopy(c.title1) + '<br />' + wwDispCopy(c.title2)) : esc(wwDispCopy(ev.title))) + '</span>' +
       '</span>' +
       (c ? '<span class="hcf-bottles" aria-hidden="true">' + hcfBottlesHtml(ev) + '</span>' + hcfMetaHtml(c) : '') +
     '</div>';
@@ -7547,18 +7549,18 @@ function renderCalendar() {
   listEl.innerHTML = shown.map(function (x) {
     var ev = x.ev, st = x.status;
     return '<article class="cal-card ' + st + '" data-cid="' + v4Esc(ev.id) + '" data-status="' + st + '">' +
-      '<div class="cal-top"><span class="cal-badge ' + st + '">' + CAL_LABELS[st] + '</span><span class="cal-type">' + v4Esc(ev.type || "일정") + '</span><span class="cal-dday">' + v4Esc(calDdayText(ev, st, today)) + '</span></div>' +
-      '<h3 class="cal-title">' + v4Esc(ev.title) + '</h3>' +
-      '<div class="cal-channel">' + v4Esc(ev.channel) + '</div>' +
+      '<div class="cal-top"><span class="cal-badge ' + st + '">' + CAL_LABELS[st] + '</span><span class="cal-type">' + v4Esc(wwDispCopy(ev.type || "일정")) + '</span><span class="cal-dday">' + v4Esc(calDdayText(ev, st, today)) + '</span></div>' +
+      '<h3 class="cal-title">' + v4Esc(wwDispCopy(ev.title)) + '</h3>' +
+      '<div class="cal-channel">' + v4Esc(wwDispCopy(ev.channel)) + '</div>' +
       '<div class="cal-grid">' +
-        '<div class="cal-item"><span class="ck">일정</span><span class="cv"><b>' + v4Esc(ev.periodNote) + '</b></span></div>' +
-        '<div class="cal-item"><span class="ck">가격</span><span class="cv">' + v4Esc(ev.price || "가격 미확인") + '</span></div>' +
-        '<div class="cal-item"><span class="ck">수량·한도</span><span class="cv">' + v4Esc(ev.qty || "미확인") + '</span></div>' +
-        '<div class="cal-item"><span class="ck">조건</span><span class="cv">' + v4Esc(ev.conditions || "") + '</span></div>' +
+        '<div class="cal-item"><span class="ck">일정</span><span class="cv"><b>' + v4Esc(wwDispCopy(ev.periodNote)) + '</b></span></div>' +
+        '<div class="cal-item"><span class="ck">가격</span><span class="cv">' + v4Esc(wwDispCopy(ev.price || "가격 미확인")) + '</span></div>' +
+        '<div class="cal-item"><span class="ck">수량·한도</span><span class="cv">' + v4Esc(wwDispCopy(ev.qty || "미확인")) + '</span></div>' +
+        '<div class="cal-item"><span class="ck">조건</span><span class="cv">' + v4Esc(wwDispCopy(ev.conditions || "")) + '</span></div>' +
       '</div>' +
       '<div class="cal-actions">' + (window.WW_ADSENSE_SAFE_MODE
-        ? '<span class="cal-src" aria-disabled="true" style="cursor:default;text-decoration:none;opacity:.72">출처 · ' + v4Esc(ev.sourceLabel) + '</span>'
-        : '<a class="cal-src" href="' + v4Esc(ev.sourceUrl) + '" target="_blank" rel="noopener noreferrer">출처 · ' + v4Esc(ev.sourceLabel) + ' ↗</a>') + '<button type="button" class="cal-ics" data-ics="' + v4Esc(ev.id) + '">＋ .ics 저장</button></div>' +
+        ? '<span class="cal-src" aria-disabled="true" style="cursor:default;text-decoration:none;opacity:.72">출처 · ' + v4Esc(wwDispCopy(ev.sourceLabel)) + '</span>'
+        : '<a class="cal-src" href="' + v4Esc(ev.sourceUrl) + '" target="_blank" rel="noopener noreferrer">출처 · ' + v4Esc(wwDispCopy(ev.sourceLabel)) + ' ↗</a>') + '<button type="button" class="cal-ics" data-ics="' + v4Esc(ev.id) + '">＋ .ics 저장</button></div>' +
     '</article>';
   }).join("");
 }
@@ -7579,12 +7581,12 @@ function icsFold(line) {
 }
 function buildICS(ev) {
   var desc = [
-    "일정: " + ev.periodNote,
-    "판매처: " + ev.channel,
-    "가격: " + (ev.price || "미확인"),
-    "수량·한도: " + (ev.qty || "미확인"),
-    "조건: " + (ev.conditions || ""),
-    "출처: " + (ev.sourceLabel || "") + " " + (window.WW_ADSENSE_SAFE_MODE ? "" : (ev.sourceUrl || "")),
+    "일정: " + wwDispCopy(ev.periodNote),
+    "판매처: " + wwDispCopy(ev.channel),
+    "가격: " + wwDispCopy(ev.price || "미확인"),
+    "수량·한도: " + wwDispCopy(ev.qty || "미확인"),
+    "조건: " + wwDispCopy(ev.conditions || ""),
+    "출처: " + wwDispCopy(ev.sourceLabel || "") + " " + (window.WW_ADSENSE_SAFE_MODE ? "" : (ev.sourceUrl || "")),
     "위스키월드 주간 위스키 캘린더 (" + localDateStr() + " 기준)"
   ].join("\n");
   var lines = [
@@ -7594,9 +7596,9 @@ function buildICS(ev) {
     "DTSTAMP:" + icsDateUTC(localDateStr(), false),
     "DTSTART:" + icsDateUTC(ev.start, false),
     "DTEND:" + icsDateUTC(ev.end, true),
-    "SUMMARY:" + icsEsc("[위스키월드] " + ev.title),
+    "SUMMARY:" + icsEsc("[위스키월드] " + wwDispCopy(ev.title)),
     "DESCRIPTION:" + icsEsc(desc),
-    "LOCATION:" + icsEsc(ev.location || ev.channel || ""),
+    "LOCATION:" + icsEsc(wwDispCopy(ev.location || ev.channel || "")),
     "URL:" + (window.WW_ADSENSE_SAFE_MODE ? "" : (ev.sourceUrl || "")),
     "END:VEVENT", "END:VCALENDAR"
   ];
@@ -8522,7 +8524,7 @@ function sjTblCond(it, ev, noN) {
   if (!parts.length && ev && ev.g && !noN) add(ev.g);
   let txt = parts.join(" · ");
   if (txt.length > 64) txt = txt.slice(0, 63).replace(/\s+\S*$/, "") + "…"; /* SEONGJI-ADD-20261225: 행사가·결제조건·구성 병기(최대 58자) 대응 42→64 */
-  return txt;
+  return wwDispCopy(txt);
 }
 function sjStoreTableStats(st) {
   const items = sjStoreItems(st);
@@ -9646,7 +9648,7 @@ function cvsCardHtml(row, rank) {
   return '<article class="mrt-card cvb-card"' + attr + ' aria-label="' + esc(it.p) + (main != null ? ' ' + won(main) + '원' : '') + (did ? ' · 상세 보기' : '') + '">'
     + '<div class="mrt-thumb">' + thumb + '<span class="' + rankCls + '">' + rank + '</span></div>'
     + '<div class="mrt-body">'
-    + '<div class="mrt-tags">' + (evg ? '<span class="cvb-bdg ' + bcls + '">' + esc(evg) + '</span>' : '') + (it.k ? '<span class="mrt-cat">' + esc(it.k) + '</span>' : '') + '</div>'
+    + '<div class="mrt-tags">' + (evg ? '<span class="cvb-bdg ' + bcls + '">' + esc(wwDispCopy(evg)) + '</span>' : '') + (it.k ? '<span class="mrt-cat">' + esc(it.k) + '</span>' : '') + '</div>'
     + '<div class="mrt-name">' + esc(it.p) + '</div>'
     + '<div class="mrt-spec">' + esc(spec) + '</div>'
     + '<div class="mrt-price"><div class="mrt-pmain">' + priceHtml + '</div>' + '</div>'
