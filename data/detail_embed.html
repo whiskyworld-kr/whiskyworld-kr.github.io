@@ -2243,7 +2243,7 @@ footer, .legal, .ww-footer{
   }
   function priceEvidenceHtml(w, cb) {
     var st = pevStats(w);
-    if (!st.ok) return '<div class="price-evidence pev-short" aria-label="가격 판정 근거">비교 이력 부족 (현재 ' + st.n + '건 확인)</div>';
+    if (!st.ok) return '<div class="price-evidence pev-short" aria-label="가격 판정 근거">확인 기록 누적 중 (이력이 충분히 쌓이면 가격 추이가 표시됩니다) (현재 ' + st.n + '건 확인)</div>';
     var cur = (cb && cb.price != null) ? Number(cb.price) : null;
     var span = st.max - st.min;
     function pct(v) { return span > 0 ? Math.max(0, Math.min(100, (v - st.min) / span * 100)) : 50; }
