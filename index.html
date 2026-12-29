@@ -1756,7 +1756,8 @@ body.view-store .store-top{position:sticky;top:var(--wiwi-top-h,0px);z-index:45;
 
 .sj-home-sub{margin:-2px 0 10px;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em}
 /* WW-DAILY-SUBCOPY-CENTER-20261229: 홈 '5만원 미만 데일리' 섹션 설명 문구 가운데 정렬 — 다른 홈 섹션 서브(가이드 .gsec-sub·연말 선물 추천 sh-l::after)와 동일 */
-#dailySection > .sj-home-sub{text-align:center}
+/* WW-HOME-SECTION-ENTRY-VALUE-20261229: 홈 '입문·가성비 위스키' 섹션 설명 문구도 동일 클래스(.sj-home-sub)·동일 가운데 정렬 */
+#dailySection > .sj-home-sub,#chanceSection > .sj-home-sub{text-align:center}
 .hscroll .sj-card.sj-more-card{flex:0 0 142px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:14px 10px;border:1.5px dashed #CBD2DB;border-radius:18px;background:#FAFBFD;color:var(--text);cursor:pointer;min-height:236px;text-align:center}
 .sj-more-card .sj-more-ic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#111;color:#fff;font-size:20px;font-weight:800;line-height:1}
 .sj-more-card b{font-size:15.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
@@ -4226,11 +4227,6 @@ body.view-store #storeRecs .sec{display:block !important}
     <div class="hscroll sj-deals" id="sjHomeDeals"></div>
   </section>
 
-  <section class="sec" id="chanceSection">
-    <div class="sec-head"><div class="sh-l"><h2>주요 할인 정보 확인</h2></div></div>
-    <div class="hscroll" id="chanceRow"></div>
-  </section>
-
   <section class="sec" id="setSection">
     <div class="sec-head"><div class="sh-l"><h2>전용잔 기획세트</h2></div></div>
     <div class="hscroll" id="setRow"></div>
@@ -4245,6 +4241,12 @@ body.view-store #storeRecs .sec{display:block !important}
     <div class="sec-head"><div class="sh-l"><h2>5만원 미만 데일리</h2></div></div>
     <p class="sj-home-sub">1만~5만 원 미만 데일리 위스키 TOP 10</p>
     <div class="hscroll" id="dailyRow"></div>
+  </section>
+
+  <section class="sec" id="chanceSection">
+    <div class="sec-head"><div class="sh-l"><h2>입문·가성비 위스키</h2></div></div>
+    <p class="sj-home-sub">소용량~입문용 가성비 위스키 TOP 10</p>
+    <div class="hscroll" id="chanceRow"></div>
   </section>
 
   <!-- 2026-12-23: 홈 「위스키 가이드 & 아카이브」 — 에디토리얼 가이드 노출 강화 -->
@@ -5158,7 +5160,8 @@ function renderSections() {
   $("bestRow").innerHTML = railPick(best, 10).map((it, i) => pCard(it, i + 1, undefined, { home: true, eager: i < 5 })).join("") + '<button type="button" class="pcard sj-more-card" data-more="best" aria-label="인기 위스키 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b></button>';
 
   const chance = ITEMS.filter((i) => i.chance).sort(wwChanceOrder); /* WW-HOME-DEALS-IMAGE-POLISH-20261228: 실사 우선 → placeholder 후순위 */
-  $("chanceRow").innerHTML = railPick(chance, 10).map((it) => pCard(it, 0, undefined, { home: true })).join("") + '<button type="button" class="pcard sj-more-card" data-more="chance" aria-label="주요 할인 정보 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b></button>';
+  /* WW-HOME-SECTION-ENTRY-VALUE-20261229: '입문·가성비 위스키' — '5만원 미만 데일리'와 동일한 1~10 순위 배지 TOP 10 형식, 최우측 '더 보기' 카드 없음 */
+  $("chanceRow").innerHTML = railPick(chance, 10).map((it, i) => pCard(it, i + 1, undefined, { home: true })).join("");
 
   /* WW-HOME-PLACEHOLDER-RESOLVE-20261228: 홈 '전용잔 기획세트' 레일 — 실사 사진(placeholder·svg 아님) 보유 제품만 노출. 기존 정렬(가격 오름차순→date 내림차순)·조건(isSet) 유지, '더 보기'(secListData)는 무변경. */
   const sets = ITEMS.filter((i) => i.isSet && wwHasRealImg(i)).sort((a, b) => {
@@ -5173,7 +5176,7 @@ function renderSections() {
   $("giftRow").innerHTML = railPick(gift, 10).map((it) => pCard(it, 0, undefined, { home: true })).join("") + '<button type="button" class="pcard sj-more-card" data-more="gift" aria-label="연말 선물 추천 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b></button>';
 
   const daily = wwDailyTop10(); /* WW-DAILY-UNDER50K-TOP10-20261228: 5만원 미만 데일리 TOP 10 — 1~10위 고정 순서·순위 배지 */
-  $("dailyRow").innerHTML = daily.map((it, i) => pCard(it, i + 1, undefined, { home: true })).join("") + '<button type="button" class="pcard sj-more-card" data-more="daily" aria-label="5만원 미만 데일리 더 보기"><span class="sj-more-ic" aria-hidden="true">→</span><b>더 보기</b></button>';
+  $("dailyRow").innerHTML = daily.map((it, i) => pCard(it, i + 1, undefined, { home: true })).join(""); /* WW-HOME-SECTION-ENTRY-VALUE-20261229: 최우측 '더 보기' 카드 삭제 */
 }
 
 /* ── archive ────────────────────────────────── */
@@ -6856,7 +6859,7 @@ const EVENTS_ORIG = EVENTS.slice();
 EVENTS = EVENTS.filter(function (ev) { return !ev.ended; });
 
 const SEC_LIST_META = {
-  chance: { title: "주요 할인 정보 확인", sub: "확인된 할인 정보 전체 · 낮은 가격순" },
+  chance: { title: "입문·가성비 위스키", sub: "확인된 할인 정보 전체 · 낮은 가격순" },
   set: { title: "전용잔 기획세트", sub: "잔세트·전용잔 패키지 전체" },
   gift: { title: "연말 선물 추천", sub: "대형마트·리쿼샵 잔세트·기프트 패키지 중심 (5만~30만 원대)" },
   daily: { title: "5만원 미만 데일리", sub: "1만~5만 원 미만 데일리 위스키 TOP 10" }
