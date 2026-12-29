@@ -2061,7 +2061,7 @@ footer, .legal, .ww-footer{
 
   /* ── 통합본(whisky-all-in-one.html) iframe 내부 실행 브리지 ── */
   var APP_NAME = '위스키월드'; /* 서비스 표시 이름 — 이름을 바꿀 때 이 한 줄만 교체 */
-  var SHARE_MENT = '위스키 월드 - 위스키, 이제 비싸게 사지마세요'; /* 공유 멘트 — 대표님 확정(2026-12-24) */
+  var SHARE_MENT = '위스키 월드 - 위스키, 이제 비싸게 사지 마세요'; /* 공유 멘트 — 대표님 확정(2026-12-24) */
   window.__WIWI_EMBED__ = true;
   window.__FORCE_ID__ = "%%WIWI_FORCE_ID%%";
   window.__WIWI_WISHED__ = %%WIWI_WISHED%%;
@@ -3240,7 +3240,7 @@ function rowsFor(w) {
     var meta = '<span class="bb-m">' + esc(x.s || '') + '</span>' + (x.dt ? '<span class="bb-d">' + esc(fmtConfirmDate(x.dt)) + '</span>' : '');
     return '<button type="button" class="r5-card" data-bb-did="' + esc(x.d) + '" aria-label="' + esc(x.n) + ' 상세 보기">' +
       bbThumb(x.img, x.n, x.v) +
-      '<span class="r5-badge' + (/온누리/.test(String(x.b || '')) ? ' onnuri' : '') + '">' + esc(x.b || '성지 특가') + '</span>' +
+      '<span class="r5-badge' + (/온누리/.test(String(x.b || '')) ? ' onnuri' : '') + '">' + esc(x.b || '성지 할인') + '</span>' +
       '<span class="r5-name">' + esc(x.n) + '</span>' +
       '<span class="r5-price">' + bbPrice(x.w, x.f) + '</span>' +
       '<span class="r5-meta">' + meta + '</span>' +
@@ -3259,14 +3259,14 @@ function rowsFor(w) {
       out += '<div class="r5-block" id="martPickBlock">' +
         '<div class="r5-head"><h2>대형마트</h2></div>' +
         '<p class="r5-sub">코스트코 · 이마트 · 트레이더스 · 롯데마트 행사가 할인율 순</p>' +
-        '<div class="r5-row" id="martPickRow" role="list" aria-label="대형마트 특가 추천">' + marts.slice(0, 10).map(bbMartCardHtml).join('') + bbMoreCardHtml('marts', '대형마트') + '</div>' +
+        '<div class="r5-row" id="martPickRow" role="list" aria-label="대형마트 할인 추천">' + marts.slice(0, 10).map(bbMartCardHtml).join('') + bbMoreCardHtml('marts', '대형마트') + '</div>' +
       '</div>';
     }
     if (sj.length) {
       out += '<div class="r5-block" id="seongjiPickBlock">' +
         '<div class="r5-head"><h2>위스키 성지</h2></div>' +
-        '<p class="r5-sub">온누리 · 지역화폐 적용 성지 특가 인기순</p>' +
-        '<div class="r5-row" id="seongjiPickRow" role="list" aria-label="위스키 성지 특가 추천">' + sj.slice(0, 10).map(bbSjCardHtml).join('') + bbMoreCardHtml('seongji', '위스키 성지') + '</div>' +
+        '<p class="r5-sub">온누리 · 지역화폐 적용 성지 할인 인기순</p>' +
+        '<div class="r5-row" id="seongjiPickRow" role="list" aria-label="위스키 성지 할인 추천">' + sj.slice(0, 10).map(bbSjCardHtml).join('') + bbMoreCardHtml('seongji', '위스키 성지') + '</div>' +
       '</div>';
     }
     return out;
@@ -3449,7 +3449,7 @@ function rowsFor(w) {
       $('#priceSec').innerHTML = '<div class="price-top"><span class="p-label">가격 확인 중</span></div>' +
         '<div class="p-main"><span class="p-num" style="font-size:26px">가격 확인 중</span></div>' +
         '<p class="ww-age-slim">본 페이지는 만 19세 이상 대상 주류 가격 정보 아카이브이며<br>직접 판매·중개하지 않습니다.</p>' +
-        '<p class="price-foot">아직 공개 웹에서 확인된 판매 가격이 없습니다. 가격이 확인되는 대로 이 페이지에 반영됩니다.</p>';
+        '<p class="price-foot">아직 공개된 자료에서 확인된 판매 가격이 없습니다. 가격이 확인되는 대로 이 페이지에 반영됩니다.</p>';
       return;
     }
     var vol = VOLUME_ML[w.id] || w.vol || 0;
@@ -3640,7 +3640,7 @@ function rowsFor(w) {
     var srcTxt = '';
     if (fromE) { srcTxt = fromE.src ? ('테이스팅 노트 출처: ' + esc(fromE.src)) : ''; }
     else if (_sp && _sp.source) { srcTxt = '공식 테이스팅 노트 · 출처: ' + esc(_sp.source); }
-    else if (fromV3) { srcTxt = '테이스팅 노트 출처: 위스키월드 제품 스펙 P0 (뮤즈, 2026-12-28)'; }
+    else if (fromV3) { srcTxt = '테이스팅 노트 출처: 위스키월드 제품 스펙 정리 (2026-12-28)'; }
     return '<div class="v8-taste"><div class="v8-sec-title"><h2>테이스팅 노트</h2></div>' +
       '<div class="v8-taste-box">' + t.map(function (v, i) {
         return '<div class="v8-taste-row"><span class="tk"><i>' + names[i][0] + '</i><b>' + names[i][1] + '</b></span><p>' + esc(v) + '</p></div>';
@@ -4432,7 +4432,7 @@ function rowsFor(w) {
       (w.deals[g] || []).forEach(function (r) { if (r.status !== '확인' && un.indexOf(g) < 0) un.push(g); });
     });
     $('#unconfLine').textContent = un.length
-      ? '공개 웹에서 특가가 확인되지 않은 채널: ' + un.join(' · ') + ' — 미확인은 취급이 없다는 뜻이 아닙니다.'
+      ? '공개된 자료에서 확인 가격이 없는 채널: ' + un.join(' · ') + ' — 미확인은 취급이 없다는 뜻이 아닙니다.'
       : '';
   }
 
@@ -4632,15 +4632,14 @@ function rowsFor(w) {
         '<summary class="legal-sum"><span>' + APP_NAME + ' 안내</span><span class="legal-chev" aria-hidden="true"></span></summary>' +
         '<div class="legal-body">' +
       '<p>본 페이지는 위스키 가격 정보를 제공하기 위한 정보 제공 목적의 페이지이며, 주류의 판매·결제·배송을 중개하거나 대행하지 않습니다. 실제 구매는 각 판매처에서 이루어집니다.</p>' +
-      '<p class="warn">만 19세 이상만 열람·이용할 수 있습니다. 19세 미만 청소년에게는 주류를 판매하지 않습니다.</p>' +
-      '<p class="warn">지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. <br>임신 중 음주는 기형아 출생 위험을 높입니다.</p>' +
-      '<p>표시된 가격은 ' + esc(AS_OF) + ' 기준 공개 웹에서 확인된 시점 스냅샷 값으로, 매장 사정·행사 기간·결제 조건·재고에 따라 달라질 수 있습니다. 구매 전 판매처에서 반드시 다시 확인하세요.</p>' +
+      '<p class="warn">만 19세 이상만 이용할 수 있습니다.</p>' +
+      '<p class="warn">지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. 임신 중 음주는 기형아 출생 위험을 높입니다. 만 19세 미만 청소년에게는 주류를 판매하지 않습니다.</p>' +
+      '<p>표시된 가격은 ' + esc(AS_OF) + ' 기준 판매처 공지·앱·매장 표시가·커뮤니티 제보 등 공개된 자료에서 확인된 시점 스냅샷 값으로, 매장 사정·행사 기간·결제 조건·재고에 따라 달라질 수 있습니다. 구매 전 판매처에서 반드시 다시 확인하세요.</p>' +
       '<p>해외 가격과 매장이 특정되지 않은 일반 시세 기록은 제외했습니다.</p>' +
         '</div>' +
       '</details>' +
       '<div class="v7-legal-warn" aria-label="법정 음주 경고">' +
-        '<p>지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. <br>임신 중 음주는 기형아 출생 위험을 높입니다.</p>' +
-        '<p>만 19세 미만 청소년에게는 주류를 판매하지 않습니다.</p>' +
+        '<p>지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. 임신 중 음주는 기형아 출생 위험을 높입니다. 만 19세 미만 청소년에게는 주류를 판매하지 않습니다.</p>' +
       '</div>';
   }
 
