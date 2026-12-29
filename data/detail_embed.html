@@ -810,12 +810,32 @@ body.v7img-blend .r5-thumb img{mix-blend-mode:multiply}
 
 /* ══ v11.1: TOP5 같은 가격 묶어보기·정렬 · 판매처명 #111827 통일 · 외 N곳 펼침 ══ */
 .srow .seller,.srow .seller-sub,.srow .seller a{color:#111827}
-.top-ctl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 8px;padding:8px 10px;border:1px solid var(--line2);border-radius:12px;background:#fff}
+.top-ctl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 8px;padding:2px 10px;border:1px solid var(--line2);border-radius:12px;background:#fff}
 .top-chk{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#111827;letter-spacing:-.02em;cursor:pointer;user-select:none;line-height:1.2;white-space:nowrap}
 .top-chk input{width:16px;height:16px;margin:0;accent-color:#111827;cursor:pointer;flex:none}
-.top-sort-wrap{position:relative;display:inline-flex;align-items:center;flex:none}
-.top-sort-wrap select{appearance:none;-webkit-appearance:none;-moz-appearance:none;height:30px;padding:0 24px 0 11px;border:1px solid var(--line2);border-radius:999px;background:#fff;font-size:12px;font-weight:700;color:#111827;letter-spacing:-.02em;font-family:inherit;cursor:pointer;line-height:1}
-.top-sort-arw{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:9px;color:#6B7280;pointer-events:none;line-height:1}
+/* WW-FIX-PRICE-COMPARE-UI-20261228: 정렬 컨트롤을 작은 타원 버튼(pill)으로 축소 — 탭하면 정렬 바텀시트(#topSortSheet)가 열린다 */
+.top-sort-btn{position:relative;display:inline-flex;align-items:center;gap:5px;flex:none;height:30px;padding:0 10px 0 12px;border:1px solid var(--line2);border-radius:999px;background:#fff;font-size:12px;font-weight:700;color:#111827;letter-spacing:-.02em;font-family:inherit;line-height:1;white-space:nowrap;cursor:pointer}
+.top-sort-btn:active{background:#F3F4F5}
+.top-sort-btn .top-sort-arw{font-size:9px;color:#6B7280;pointer-events:none;line-height:1}
+/* 모바일 터치 영역 44px 확보(시각 높이는 30px 유지) */
+@media (max-width:560px){.top-sort-btn::after{content:"";position:absolute;left:-6px;right:-6px;top:-7px;bottom:-7px}}
+/* 판매처별 금액 비교 정렬 바텀시트 (공유 시트와 같은 톤 · iframe 뷰포트 기준 fixed · 우하단 FAB z-index 9999 위로) */
+.ww-sheet{position:fixed;inset:0;z-index:10000;display:none}
+.ww-sheet.open{display:block}
+.ww-sheet-bg{position:absolute;inset:0;background:rgba(17,17,17,.45);opacity:0;transition:opacity .18s}
+.ww-sheet.open .ww-sheet-bg{opacity:1}
+.ww-sheet-panel{position:absolute;left:50%;bottom:0;width:100%;max-width:430px;max-height:78vh;overflow-y:auto;transform:translate(-50%,104%);background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -12px 32px rgba(17,17,17,.18);transition:transform .24s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom,0px)}
+.ww-sheet.open .ww-sheet-panel{transform:translate(-50%,0)}
+.ww-sheet-grip{display:block;width:40px;height:4px;border-radius:99px;background:#D9DCE1;margin:10px auto 2px}
+.ww-sheet-title{margin:0;padding:10px 22px 6px;font-size:15px;font-weight:800;letter-spacing:-.02em;color:#111;text-align:left}
+.ww-sheet-opts{display:flex;flex-direction:column;padding:2px 0 4px}
+.ww-sheet-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:0 22px;border:0;background:transparent;font-family:inherit;font-size:15px;font-weight:600;color:#111;letter-spacing:-.02em;text-align:left;cursor:pointer}
+.ww-sheet-opt:active{background:#F5F6F7}
+.ww-sheet-opt[aria-checked="true"]{font-weight:800}
+.ww-sheet-opt::after{content:"";flex:none;width:18px;text-align:center;font-size:15px;font-weight:800;color:#111}
+.ww-sheet-opt[aria-checked="true"]::after{content:"✓"}
+.ww-sheet-cancel{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-top:1px solid var(--line,#EEF0F3);background:#fff;font-family:inherit;font-size:15px;font-weight:700;color:#374151;letter-spacing:-.02em;cursor:pointer}
+.ww-sheet-cancel:active{background:#F5F6F7}
 .grp-btn{display:inline-flex;align-items:center;gap:3px;height:22px;margin-left:2px;padding:0 8px;border:1px solid var(--line2);border-radius:999px;background:#F7F8FA;font-size:11px;font-weight:700;color:#111827;letter-spacing:-.01em;font-family:inherit;cursor:pointer;white-space:nowrap;line-height:1;align-self:center}
 .grp-btn:active{background:#EEF0F3}
 .grp-btn .grp-chev{display:inline-block;font-size:9px;color:#6B7280;transition:transform .15s;line-height:1}
@@ -1976,8 +1996,9 @@ footer, .legal, .ww-footer{
         <h2>판매처별 금액 비교 (TOP 5)</h2>
       </div>
       <div class="top-ctl" id="topCtl">
-        <label class="top-chk" for="topGroupChk"><input type="checkbox" id="topGroupChk" checked><span>같은 가격 묶어보기</span></label>
-        <span class="top-sort-wrap"><select id="topSortSel" aria-label="판매처별 금액 비교 정렬"><option value="price" selected>낮은 가격순</option><option value="general">일반가순(조건 제외)</option><option value="latest">최신순</option><option value="nearby">가까운 순</option></select><span class="top-sort-arw" aria-hidden="true">▾</span></span>
+        <!-- WW-FIX-PRICE-COMPARE-UI-20261228: 같은 가격 묶어보기 기본 해제(unchecked) · 정렬 컨트롤은 작은 타원 버튼(pill) → 바텀시트 -->
+        <label class="top-chk" for="topGroupChk"><input type="checkbox" id="topGroupChk"><span>같은 가격 묶어보기</span></label>
+        <button type="button" class="top-sort-btn" id="topSortBtn" aria-haspopup="dialog" aria-controls="topSortSheet" aria-expanded="false" aria-label="판매처별 금액 비교 정렬: 낮은 가격순"><span id="topSortLbl">낮은 가격순</span><span class="top-sort-arw" aria-hidden="true">▾</span></button>
       </div>
       <p class="top-near-msg" id="topNearMsg" role="status" hidden></p>
       <div class="top-list" id="topList"></div>
@@ -2041,6 +2062,22 @@ footer, .legal, .ww-footer{
   </button>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<!-- WW-FIX-PRICE-COMPARE-UI-20261228: 판매처별 금액 비교 정렬 바텀시트 — #topSec 템플릿 재주입과 무관하게 iframe 뷰포트 하단에 fixed 로 고정 -->
+<div class="ww-sheet" id="topSortSheet" role="dialog" aria-modal="true" aria-labelledby="topSortSheetTitle" aria-hidden="true" hidden>
+  <div class="ww-sheet-bg" data-sort-close></div>
+  <div class="ww-sheet-panel" role="document">
+    <span class="ww-sheet-grip" aria-hidden="true"></span>
+    <p class="ww-sheet-title" id="topSortSheetTitle" role="heading" aria-level="2">정렬 기준</p>
+    <div class="ww-sheet-opts" role="radiogroup" aria-labelledby="topSortSheetTitle">
+      <button type="button" class="ww-sheet-opt" role="radio" aria-checked="true" data-sort-opt="price"><span>낮은 가격순</span></button>
+      <button type="button" class="ww-sheet-opt" role="radio" aria-checked="false" data-sort-opt="general"><span>일반가순(조건 제외)</span></button>
+      <button type="button" class="ww-sheet-opt" role="radio" aria-checked="false" data-sort-opt="latest"><span>최신순</span></button>
+      <button type="button" class="ww-sheet-opt" role="radio" aria-checked="false" data-sort-opt="nearby"><span>가까운 순</span></button>
+    </div>
+    <button type="button" class="ww-sheet-cancel" data-sort-close>취소</button>
+  </div>
 </div>
 
 <noscript><div style="max-width:430px;margin:0 auto;padding:20px;font:14px sans-serif">이 페이지는 JavaScript가 필요합니다.</div></noscript>
@@ -2127,7 +2164,8 @@ footer, .legal, .ww-footer{
   var DATA = null, AS_OF = '2026-12-21', AS_OF_T = 0, LIST = [], BY_ID = {};
   var PID_ALIAS = {"x-ee699e94":"glenlivet-18","x-27082529":"x-6a82835c","x-77ea2bb6":"x-a9800e1e","glen-grant-15":"x-4f4bf448","johnnie-walker-black-ruby-bottle":"johnnie-walker-black-ruby","x-ac07d72a":"macallan-15-double-cask","x-1c1aab44":"x-55a76fde","x-dcbad152":"glenfiddich-23-grand-cru"}; /* DISPATCH-2SELLERS-FIX-20261225: alias 병합 구 pid → 통합 pid */
   var V7_STORY_KEPT = false; /* v7 ⑧: false=제품 정보만(기본) / true=스토리만 유지 */
-  var state = { id: null, group: 'all', sort: 'price', expanded: false, topGroup: true, topSort: 'price', near: null, nearMsg: '', topOpen: {}, onnuri: {}, sel: null, ptRange: '3m', ptSel: null, ptHover: null, ptOpen: false };
+  /* WW-FIX-PRICE-COMPARE-UI-20261228: 같은 가격 묶어보기 기본값 false(해제) — 사용자가 직접 체크하면 기존 묶어보기 동작 */
+  var state = { id: null, group: 'all', sort: 'price', expanded: false, topGroup: false, topSort: 'price', near: null, nearMsg: '', topOpen: {}, onnuri: {}, sel: null, ptRange: '3m', ptSel: null, ptHover: null, ptOpen: false };
   var toastTimer = null;
 
   function $(s, el) { return (el || document).querySelector(s); }
@@ -4103,6 +4141,38 @@ function rowsFor(w) {
     if (!c) return null;
     return distKm(state.near.lat, state.near.lng, c.lat, c.lng);
   }
+  /* WW-FIX-PRICE-COMPARE-UI-20261228: 정렬 옵션 라벨 — pill 버튼·바텀시트 공용 */
+  var TOP_SORT_LABELS = { price: '낮은 가격순', general: '일반가순(조건 제외)', latest: '최신순', nearby: '가까운 순' };
+  function syncTopSortSheet() {
+    var sh = document.getElementById('topSortSheet'); if (!sh) return;
+    var isOpen = sh.classList.contains('open');
+    sh.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    var opts = sh.querySelectorAll('.ww-sheet-opt');
+    for (var i = 0; i < opts.length; i++) opts[i].setAttribute('aria-checked', String(opts[i].getAttribute('data-sort-opt') === state.topSort));
+    var btn = document.getElementById('topSortBtn'); if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+  function openTopSortSheet() {
+    var sh = document.getElementById('topSortSheet'); if (!sh) return;
+    sh.hidden = false;
+    syncTopSortSheet();
+    /* 다음 프레임에 .open 을 붙여 아래에서 올라오는 전환을 실행 */
+    try { requestAnimationFrame(function () { sh.classList.add('open'); syncTopSortSheet(); }); } catch (e) { sh.classList.add('open'); syncTopSortSheet(); }
+    var curOpt = sh.querySelector('.ww-sheet-opt[aria-checked="true"]') || sh.querySelector('.ww-sheet-opt');
+    try { if (curOpt) curOpt.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function closeTopSortSheet() {
+    var sh = document.getElementById('topSortSheet'); if (!sh) return;
+    if (sh.hidden && !sh.classList.contains('open')) return;
+    sh.classList.remove('open');
+    sh.hidden = true;
+    syncTopSortSheet();
+  }
+  function applyTopSort(v) {
+    if (v === 'nearby') { startNearbySort(); return; }
+    state.topSort = (v === 'latest') ? 'latest' : (v === 'general' ? 'general' : 'price');
+    state.near = null; state.nearMsg = '';
+    renderTop(cur());
+  }
   function startNearbySort() {
     var w = cur();
     if (!navigator.geolocation) {
@@ -4120,7 +4190,6 @@ function rowsFor(w) {
       state.topSort = 'price'; state.near = null;
       state.nearMsg = '위치 권한이 거부되어 낮은 가격순으로 표시합니다.';
       renderTop(cur());
-      var sel = document.getElementById('topSortSel'); if (sel) sel.value = 'price';
       try { toast(state.nearMsg); } catch (e) {}
     }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 });
   }
@@ -4481,7 +4550,14 @@ function rowsFor(w) {
     var top5 = allGroups.slice(0, 5);
     var rest = allGroups.slice(5);
     var chk = document.getElementById('topGroupChk'); if (chk) chk.checked = !!state.topGroup;
-    var ssel = document.getElementById('topSortSel'); if (ssel) ssel.value = state.topSort;
+    /* WW-FIX-PRICE-COMPARE-UI-20261228: <select> → pill 버튼 라벨(현재 정렬 기준) 갱신 */
+    var sbtn = document.getElementById('topSortBtn');
+    if (sbtn) {
+      var _slbl = document.getElementById('topSortLbl');
+      var _stxt = TOP_SORT_LABELS[state.topSort] || TOP_SORT_LABELS.price;
+      if (_slbl) _slbl.textContent = _stxt;
+      sbtn.setAttribute('aria-label', '판매처별 금액 비교 정렬: ' + _stxt);
+    }
     var nmEl = document.getElementById('topNearMsg');
     if (nmEl) { if (state.nearMsg) { nmEl.hidden = false; nmEl.textContent = state.nearMsg; } else { nmEl.hidden = true; nmEl.textContent = ''; } }
     /* TOP 5 항상 고정 노출 — 전체 채널 더보기를 눌러도 1~5위는 절대 바뀌거나 숨겨지지 않고 6위부터 바로 아래에 펼쳐짐 */
@@ -4756,6 +4832,7 @@ function rowsFor(w) {
   function selectWhisky_orig(id) {
     if (!BY_ID[id]) return;
     state.id = id; state.sel = null; state.onnuri = {}; state.expanded = false; state.topOpen = {}; state.ptOpen = false; state.ptSel = null; state.ptHover = null;
+    try { closeTopSortSheet(); } catch (e) {}
     try { history.replaceState(null, '', '?id=' + encodeURIComponent(id)); } catch (e) { /* file:// 등 */ }
     renderAll();
     window.scrollTo(0, 0);
@@ -4870,6 +4947,8 @@ function rowsFor(w) {
     $('#topSec').addEventListener('click', function (e) {
       var t = e.target;
       if (!t.closest) return;
+      /* WW-FIX-PRICE-COMPARE-UI-20261228: 정렬 pill 버튼 → 정렬 바텀시트 열기 */
+      if (t.closest('#topSortBtn')) { openTopSortSheet(); return; }
       if (t.closest('#moreBtn')) {
         state.expanded = !state.expanded;
         renderTop(cur());
@@ -4911,12 +4990,19 @@ function rowsFor(w) {
       var t = e.target;
       if (!t || !t.id) return;
       if (t.id === 'topGroupChk') { state.topGroup = !!t.checked; state.topOpen = {}; state.sort = (state.topSort === 'latest' ? 'latest' : 'price'); if (state.expanded) renderAllRows(cur()); renderTop(cur()); return; }
-      if (t.id === 'topSortSel') {
-        if (t.value === 'nearby') { startNearbySort(); return; }
-        state.topSort = (t.value === 'latest') ? 'latest' : (t.value === 'general' ? 'general' : 'price');
-        state.near = null; state.nearMsg = '';
-        renderTop(cur()); return;
-      }
+    });
+
+    /* WW-FIX-PRICE-COMPARE-UI-20261228: 정렬 바텀시트 옵션 선택 · 배경/취소 닫기 */
+    var _topSortSheetEl = document.getElementById('topSortSheet');
+    if (_topSortSheetEl) _topSortSheetEl.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('[data-sort-close]')) { closeTopSortSheet(); return; }
+      var opt = t.closest('[data-sort-opt]');
+      if (!opt) return;
+      var v = opt.getAttribute('data-sort-opt') || 'price';
+      closeTopSortSheet();
+      applyTopSort(v);
     });
 
     $('#onnuriSec').addEventListener('change', function (e) {
@@ -4959,7 +5045,7 @@ function rowsFor(w) {
     var sk = document.getElementById('shareKakao'); if (sk) sk.addEventListener('click', doShareKakao);
     var scp = document.getElementById('shareCopy'); if (scp) scp.addEventListener('click', doShareCopy);
     var sn = document.getElementById('shareNative'); if (sn) sn.addEventListener('click', doShareNative);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeShareSheet(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeShareSheet(); closeTopSortSheet(); } });
     /* WW-FIX-DETAIL-BOTTOM-NAV-DEFAULT-20261226: 찜 버튼은 제품명 옆 동적 렌더(#wiwiWishBtn) → 클릭 위임 처리 */
     document.addEventListener('click', function (ev) {
       var wb = ev.target && ev.target.closest ? ev.target.closest('#wiwiWishBtn') : null;
@@ -5265,7 +5351,7 @@ html.ww-fab-idle #fabTop,html.ww-fab-idle #deShareBtn,body.ww-fab-idle #fabTop,b
 .w-share-btn{width:var(--ww-tap) !important;height:var(--ww-tap) !important}
 .crumbs{padding-top:0 !important;padding-bottom:0 !important}
 .crumbs button{min-height:var(--ww-tap);min-width:var(--ww-tap);display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
-#topSortSel{min-height:var(--ww-tap);padding-top:0;padding-bottom:0}
+/* topSortSel(<select>) → pill 버튼(.top-sort-btn)으로 교체: 30px 시각 높이 + ::after 44px 터치 영역(WW-FIX-PRICE-COMPARE-UI-20261228) */
 .p-seller-jump{min-height:var(--ww-tap);padding-top:11px;padding-bottom:11px}
 .tier-link{display:inline-flex;align-items:center;min-height:var(--ww-tap);padding:0 6px;margin:-11px 0}
 .seller-link{min-height:var(--ww-tap);align-items:center;padding-top:11px;padding-bottom:11px;margin-top:-11px;margin-bottom:-11px}
