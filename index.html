@@ -3599,6 +3599,21 @@ body.kakao-inapp .pwa-banner, body.kakao-inapp .pwa-hint{display:none !important
 .mart-page .lk-now-lock{margin-top:10px;display:flex;align-items:center;gap:5px;padding:7px 9px;border-radius:9px;background:#F4F5F7;color:#6B7280;font-size:10.5px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
 .mart-page .lk-now-missing{margin-top:12px;padding:12px 14px;border:1px dashed #E5E7EB;border-radius:14px;background:#FAFBFC;font-size:12.5px;font-weight:600;color:#4B5563;line-height:1.5}
 .mart-page .lk-now-missing b{color:#111;font-weight:800}
+/* ══ WW-FOCUS-STEP1-STARBOTTLE-20261229: 리쿼샵 스타보틀 상세(#liquor=스타보틀&focus=<상세 id>) — 사진 없는 '방금 본 상품' 텍스트 박스(성지 텍스트 박스와 동일 토큰) ══ */
+.liquor-page .lk-now-card{margin-top:12px;border:2px solid #EA580C;border-radius:20px;background:#FFFDFA;padding:12px 14px 13px;box-shadow:0 10px 24px -14px rgba(234,88,12,.45)}
+.liquor-page .lk-now-card.lk-now-link{cursor:pointer}
+.liquor-page .lk-now-card.lk-now-link:focus-visible{outline:2px solid #EA580C;outline-offset:2px}
+.liquor-page .lk-now-head{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.liquor-page .lk-now-badge{display:inline-flex;align-items:center;gap:3px;height:22px;padding:0 8px;border-radius:7px;background:#EA580C;color:#fff;font-size:11px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.liquor-page .lk-now-body{display:flex;gap:12px;margin-top:10px}
+.liquor-page .lk-now-main{flex:1;min-width:0}
+.liquor-page .lk-iname{font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:#111}
+.liquor-page .lk-ispec{margin-top:2px;font-size:11.5px;font-weight:500;letter-spacing:-.01em;line-height:1.4;color:#6B7280}
+.liquor-page .lk-iprice{margin-top:5px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.liquor-page .lk-iprice s{font-size:12px;font-weight:600;color:#9CA3AF;text-decoration-thickness:1.2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.liquor-page .lk-iprice b{font-size:21px;font-weight:800;letter-spacing:-.03em;color:#EA580C;font-variant-numeric:tabular-nums;white-space:nowrap}
+.liquor-page .lk-icond{margin-top:5px;font-size:11px;font-weight:600;color:#4B5563;line-height:1.42;letter-spacing:-.01em}
+.liquor-page .lk-ifoot{margin-top:6px;display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#6B7280;letter-spacing:-.01em;flex-wrap:wrap}
 .mart-page .mrt-bdg{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
 </style>
 <style id="ww-gemini-batch-20261224">
@@ -6039,7 +6054,7 @@ function wwRestoreOriginFromDetail() {
   if (o.from === "search") { showHome({ fromHistory: true }); wwReopenSearchOrigin(); return; }
   if (o.from === "home") { showHome({ fromHistory: true }); wwRestoreHomeCards(o.snap); return; }
   if (o.from === "liquors") { showLiquors({ fromHistory: true }); return; }
-  if (o.from === "liquor" && o.name) { showLiquor(o.name, { fromHistory: true }); return; }
+  if (o.from === "liquor" && o.name) { showLiquor(o.name, { fromHistory: true, focus: o.focus || "" }); return; }
   if (o.from === "marts") { showMarts({ fromHistory: true }); return; }
   if (o.from === "mart" && o.name) { showMart(o.name, { fromHistory: true, focus: o.focus || "" }); return; }
   if (o.from === "cvs" && o.name) { showCvs(o.name, { fromHistory: true }); return; }
@@ -6290,7 +6305,7 @@ function openDetailView(id, opts) {
       } else if (viewMode === "seongji") {
         window._wwDetailOrigin = { from: "seongji" };
       } else if (viewMode === "liquor") {
-        window._wwDetailOrigin = { from: "liquor", name: (typeof liquorCur !== "undefined" ? liquorCur : "") };
+        window._wwDetailOrigin = { from: "liquor", name: (typeof liquorCur !== "undefined" ? liquorCur : ""), focus: (typeof liquorFocusAllowed === "function" && liquorFocusAllowed(liquorCur) ? (liquorFocus || "") : "") };
       } else if (viewMode === "liquors") {
         window._wwDetailOrigin = { from: "liquors" };
       } else if (viewMode === "mart") {
@@ -6409,8 +6424,8 @@ function _wwSyncViewFromLocationDo() {
   else if (hh === "#marts") showMarts({ fromHistory: true });
   else if (hh === "#liquors") showLiquors({ fromHistory: true });
   else if (hh.indexOf("#liquor=") === 0) {
-    var lq = parseLiquorHash(rawH);
-    if (lq) showLiquor(lq, { fromHistory: true }); else showLiquors({ fromHistory: true });
+    var lqi = parseLiquorHashInfo(rawH);
+    if (lqi) showLiquor(lqi.liquor, { fromHistory: true, focus: lqi.focus }); else showLiquors({ fromHistory: true });
   }
   else if (hh.indexOf("#seongji-store=") === 0) {
     const sg = parseSeongjiStoreHash(rawH);
@@ -6588,7 +6603,15 @@ window.addEventListener("message", (ev) => {
       break;
     }
     case "wiwi-open-mart": { const mm = String(d.mart || ""); if (MART_LIST.indexOf(mm) >= 0) showMart(mm, { from: "detail", focus: String(d.pid || "") }); break; }
-    case "wiwi-open-liquor": { const lq = String(d.liquor || ""); if (LIQUOR_LIST.indexOf(lq) >= 0) showLiquor(lq, { from: "detail" }); break; }
+    case "wiwi-open-liquor": {
+      const lq = String(d.liquor || "");
+      if (LIQUOR_LIST.indexOf(lq) >= 0) {
+        /* WW-FOCUS-STEP1-STARBOTTLE-20261229: 상세에서 클릭한 판매처가 스타보틀일 때만 현재 상세 id를 focus로 전달(방금 본 상품 박스) */
+        const _lf = liquorFocusAllowed(lq) ? String(d.focus || detailFrameId || "").trim() : "";
+        showLiquor(lq, { from: "detail", focus: _lf });
+      }
+      break;
+    }
   }
 });
 function initPwaBanner() {
@@ -10188,7 +10211,10 @@ var LIQUOR_META = {
 var LIQUOR_BADGE_CLS = { "행사가": "sale", "할인가": "sale", "특가": "sale", "재고정리": "sale", "최저가": "best", "픽업가": "etc", "한정판": "etc", "매장가": "store", "데일리샷": "etc", "참고가": "ref", "기획세트": "set", "잔세트": "set" };
 var LIQUOR_DEAL_RANK = { "최저가": 5, "행사가": 4, "할인가": 4, "특가": 4, "재고정리": 3, "픽업가": 2 };
 var LIQUOR_PH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5h4v3.2c0 .7.3 1.4.9 1.9l1 1c.7.6 1.1 1.5 1.1 2.5V19a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 19v-6.9c0-1 .4-1.9 1.1-2.5l1-1c.6-.5.9-1.2.9-1.9V3.5z"/></svg>';
-var liquorCur = "", liquorSort = "priceAsc", liquorCat = "전체", liquorCanBack = false;
+var liquorCur = "", liquorSort = "priceAsc", liquorCat = "전체", liquorCanBack = false, liquorFocus = "";
+/* WW-FOCUS-STEP1-STARBOTTLE-20261229: '방금 본 상품' 박스는 이번 단계에서 스타보틀 1곳만 — 다른 리쿼샵은 노출·focus 해시 모두 금지 */
+var LIQUOR_FOCUS_ENABLED = { "스타보틀": true };
+function liquorFocusAllowed(name) { return LIQUOR_FOCUS_ENABLED[name] === true; }
 
 function liqNormStore(store) {
   var s = String(store || "").replace("데일리샷 스토어 · ", "").replace("(데일리샷 픽업)", "").trim();
@@ -10354,15 +10380,27 @@ function showLiquors(opts) {
     catch (e) { try { location.hash = "#liquors"; } catch (e2) {} }
   }
 }
-function parseLiquorHash(h) {
-  var m = String(h || "").match(/^#liquor=(.+)$/);
+function parseLiquorHashInfo(h) {
+  var m = String(h || "").match(/^#liquor=([^&]+)(?:&(.*))?$/);
   if (!m) return null;
   var k = m[1];
   try { k = decodeURIComponent(k); } catch (e) {}
   k = String(k).trim();
-  return LIQUOR_LIST.indexOf(k) >= 0 ? k : null;
+  if (LIQUOR_LIST.indexOf(k) < 0) return null;
+  var focus = "";
+  String(m[2] || "").split("&").forEach(function (kv) {
+    var eq = kv.indexOf("=");
+    if (eq < 0) return;
+    if (kv.slice(0, eq) === "focus") {
+      var v = kv.slice(eq + 1);
+      try { v = decodeURIComponent(v); } catch (e) {}
+      focus = String(v || "").trim();
+    }
+  });
+  return { liquor: k, focus: focus };
 }
-function liquorHashFor(name) { return "#liquor=" + encodeURIComponent(name); }
+function parseLiquorHash(h) { var o = parseLiquorHashInfo(h); return o ? o.liquor : null; }
+function liquorHashFor(name, focus) { return "#liquor=" + encodeURIComponent(name) + (focus ? "&focus=" + encodeURIComponent(focus) : ""); }
 function liqSorted(list) {
   var arr = list.slice();
   if (liquorSort === "priceDesc") arr.sort(function (a, b) { return (b.price - a.price) || String(b.date || "").localeCompare(String(a.date || "")); });
@@ -10387,6 +10425,38 @@ function liqCardHtml(it, rank) {
     + '<div class="mrt-foot2"><span class="st">' + esc(liqNormStore(it.store) || "") + '</span></div>'
     + '</div></article>';
 }
+/* WW-FOCUS-STEP1-STARBOTTLE-20261229: 상세에서 클릭한 제품(상세 id/pid)을 스타보틀 품목 중에서 찾는다 — 스타보틀 외 리쿼샵은 항상 null */
+function liqFocusHit(reps, focus) {
+  if (!liquorFocusAllowed(liquorCur)) return null;
+  var f = String(focus || "").toLowerCase();
+  if (!f) return null;
+  var hits = reps.filter(function (it) {
+    var pid = String(it.pid || "").toLowerCase();
+    if (pid === f) return true;
+    if (typeof DETAIL_IDS !== "undefined" && it.pid && DETAIL_IDS[it.pid] && String(DETAIL_IDS[it.pid]).toLowerCase() === f) return true;
+    return false;
+  });
+  if (!hits.length) return null;
+  hits.sort(function (a, b) { return (a.price - b.price) || String(b.date || "").localeCompare(String(a.date || "")) || (a.id - b.id); });
+  return hits[0];
+}
+/* WW-FOCUS-STEP1-STARBOTTLE-20261229: 사진 없는 '방금 본 상품' 텍스트 박스 — 성지 텍스트 박스(.lk-now-card) 토큰 재사용 · 클릭/키보드 시 #detail= 복귀 */
+function liqFocusCardHtml(it) {
+  var pid = it.pid || "";
+  var did = (typeof DETAIL_IDS !== "undefined" && DETAIL_IDS[pid]) ? DETAIL_IDS[pid] : pid;
+  var origHtml = (it.orig && it.orig > it.price) ? '<s>' + won(it.orig) + '원</s>' : "";
+  var spec = wwSpecNoVol(it.spec || "");
+  var cond = liqShortCond(it);
+  return '<section class="lk-now-card' + (did ? ' lk-now-link' : '') + '" aria-label="' + (did ? esc(it.name) + ' 상세 보기' : '방금 본 상품') + '"' + (did ? ' role="button" tabindex="0" data-did="' + esc(did) + '"' : '') + '>'
+    + '<div class="lk-now-head"><span class="lk-now-badge">방금 본 상품</span></div>'
+    + '<div class="lk-now-body">'
+    + '<div class="lk-now-main"><div class="lk-iname"><span class="p-nm">' + esc(it.name) + '</span>' + wwVolBadgeTxt(it.volLabel || it.vol) + '</div>'
+    + (spec ? '<div class="lk-ispec">' + esc(spec) + '</div>' : '')
+    + '<div class="lk-iprice">' + origHtml + '<b>' + won(it.price) + '원</b></div>'
+    + (cond ? '<div class="lk-icond">' + esc(cond) + '</div>' : '')
+    + '<div class="lk-ifoot">' + esc(it.date || "") + ' 확인 · ' + esc(liqNormStore(it.store) || liquorCur) + '</div>'
+    + '</div></div></section>';
+}
 function liqModel() {
   var m = liquorCur, meta = LIQUOR_META[m]; if (!meta) return null;
   var all = liqRecords(m), reps = liqReps(m);
@@ -10399,7 +10469,9 @@ function liqModel() {
   var list = reps.filter(function (x) { return liquorCat === "전체" || (x.cat || "") === liquorCat; });
   list = liqSorted(list);
   var sortLabel = liquorSort === "priceDesc" ? "가격이 높은 순으로" : (liquorSort === "discount" ? "할인율이 높은 순으로" : "가격이 낮은 순으로");
-  return { m: m, meta: meta, all: all, reps: reps, st: st, cats: cats, list: list, sortLabel: sortLabel };
+  var focusDid = String(liquorFocus || "").trim();
+  var focusHit = focusDid ? liqFocusHit(reps, focusDid) : null;
+  return { m: m, meta: meta, all: all, reps: reps, st: st, cats: cats, list: list, sortLabel: sortLabel, focusHit: focusHit };
 }
 function liqHeadHtml(d) {
   return '<div class="mrt-head"><h3>이 매장에서 파는 위스키</h3><p>' + d.sortLabel + ' <b>' + d.list.length + '종</b> · 전체 <b>' + d.reps.length + '종</b></p></div>';
@@ -10457,7 +10529,8 @@ function renderLiquorPage() {
   var tools = '<div class="mrt-tools"><div class="mrt-sort" role="tablist" aria-label="정렬">'
     + sBtn("priceAsc", "낮은 가격 순") + sBtn("priceDesc", "높은 가격 순") + sBtn("discount", "할인율 순")
     + '</div><div class="mrt-cats" id="liquorCatChips" role="tablist" aria-label="카테고리">' + chips + '</div></div>';
-  el.innerHTML = top + hero + sum + tools + '<div id="liquorResults">' + liqHeadHtml(d) + liqCardsHtml(d) + '</div>' + foot;
+  var focusHtml = d.focusHit ? liqFocusCardHtml(d.focusHit) : "";
+  el.innerHTML = top + hero + focusHtml + sum + tools + '<div id="liquorResults">' + liqHeadHtml(d) + liqCardsHtml(d) + '</div>' + foot;
 }
 function liqRerender() {
   var y = window.pageYOffset || document.documentElement.scrollTop || 0;
@@ -10474,17 +10547,19 @@ function showLiquor(name, opts) {
     /* NAV-003: 상세에서 넘어온 경우 pushedViews 유지 — 뒤로가기 한 번에 상세 복원 */
     if (viewStack.length) { viewStack = []; renderView([]); }
     liquorCur = name; liquorSort = "priceAsc"; liquorCat = "전체";
+    liquorFocus = liquorFocusAllowed(name) ? String(opts.focus || "").trim() : "";
     applyView("liquor");
     setTopTab("liquors"); setBottomTab("");
     renderLiquorPage();
     jumpTop();
     liquorCanBack = true;
-    var h = liquorHashFor(name);
-    try { history.pushState({ wiwi: "liquor", liquor: name }, "", location.pathname + location.search + h); }
+    var h = liquorHashFor(name, liquorFocus);
+    try { history.pushState({ wiwi: "liquor", liquor: name, focus: liquorFocus }, "", location.pathname + location.search + h); }
     catch (e) { try { location.hash = h; } catch (e2) {} }
   } else {
     var st = history.state;
     liquorCur = name;
+    liquorFocus = liquorFocusAllowed(name) ? String(opts.focus || (st && st.wiwi === "liquor" ? st.focus : "") || "").trim() : "";
     applyView("liquor");
     setTopTab("liquors"); setBottomTab("");
     renderLiquorPage();
@@ -10535,12 +10610,22 @@ function bindLiquor() {
       wwChipCenterSelected(cbox, ".chip.active");
       return;
     }
+    /* WW-FOCUS-STEP1-STARBOTTLE-20261229: 스타보틀 '방금 본 상품' 박스 클릭 → 해당 제품 상세(#detail=<did>) 복귀 (상세는 맨 위부터 다시 열기) */
+    var nowCard = t.closest("#liquorPage .lk-now-card[data-did]");
+    if (nowCard) { var ndid = nowCard.getAttribute("data-did"); if (ndid) { if (detailFrameId === ndid) detailFrameId = null; openDetailView(ndid); } return; }
     var card = t.closest("#liquorPage .mrt-card");
     if (card) { var did = card.getAttribute("data-liq-did"); if (did) openDetailView(did); return; }
   });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Enter" && e.key !== " ") return;
     var t = e.target;
+    if (t && t.classList && t.classList.contains("lk-now-link") && t.closest && t.closest("#liquorPage") && t.getAttribute("data-did")) {
+      e.preventDefault();
+      var _kd = t.getAttribute("data-did");
+      if (detailFrameId === _kd) detailFrameId = null;
+      openDetailView(_kd);
+      return;
+    }
     if (t && t.classList && t.classList.contains("mrt-card") && t.closest && t.closest("#liquorPage")) {
       e.preventDefault();
       var did = t.getAttribute("data-liq-did");
@@ -10819,7 +10904,7 @@ renderSections();
 renderSeongjiHome();
 renderArchive();
 initSubviews();
-(function () { try { const raw = location.hash || ""; const h = raw.toLowerCase(); if (h === "#browse") showAll({ fromHistory: true }); else if (h === "#guide") showGuide(); else if (h === "#best") showBest(); else if (h === "#about") showAbout(); else if (h === "#news") location.replace("/news/"); else if (h.indexOf("#news=") === 0) location.replace("/news/" + encodeURIComponent(decodeURIComponent(raw.slice(6))) + ".html"); else if (h === "#marts") showMarts({ fromHistory: true }); else if (h === "#liquors") showLiquors({ fromHistory: true }); else if (h.indexOf("#liquor=") === 0) { const lq = parseLiquorHash(raw); if (lq) showLiquor(lq, { fromHistory: true }); else showLiquors({ fromHistory: true }); } else if (h === "#seongji") showSeongji({ fromHistory: true }); else if (h.indexOf("#cvs=") === 0) { const cvn = parseCvsHash(raw); if (cvn) showCvs(cvn, { fromHistory: true }); else showSeongji({ fromHistory: true }); } else if (h.indexOf("#seongji-store=") === 0) { const sg = parseSeongjiStoreHash(raw); if (sg && sg.idx >= 0) showStoreLanding(sg.idx, "seongji", { fromHistory: true, focus: sg.focus || "" }); else showSeongji({ fromHistory: true }); } else if (h.indexOf("#mart=") === 0) { const mm = parseMartHashInfo(raw); if (mm) showMart(mm.mart, { fromHistory: true, focus: mm.focus }); else showHome(); } else { const k = v4KeyFromHash(h); if (k) showV4(k); } } catch (e) {} })();
+(function () { try { const raw = location.hash || ""; const h = raw.toLowerCase(); if (h === "#browse") showAll({ fromHistory: true }); else if (h === "#guide") showGuide(); else if (h === "#best") showBest(); else if (h === "#about") showAbout(); else if (h === "#news") location.replace("/news/"); else if (h.indexOf("#news=") === 0) location.replace("/news/" + encodeURIComponent(decodeURIComponent(raw.slice(6))) + ".html"); else if (h === "#marts") showMarts({ fromHistory: true }); else if (h === "#liquors") showLiquors({ fromHistory: true }); else if (h.indexOf("#liquor=") === 0) { const lqi = parseLiquorHashInfo(raw); if (lqi) showLiquor(lqi.liquor, { fromHistory: true, focus: lqi.focus }); else showLiquors({ fromHistory: true }); } else if (h === "#seongji") showSeongji({ fromHistory: true }); else if (h.indexOf("#cvs=") === 0) { const cvn = parseCvsHash(raw); if (cvn) showCvs(cvn, { fromHistory: true }); else showSeongji({ fromHistory: true }); } else if (h.indexOf("#seongji-store=") === 0) { const sg = parseSeongjiStoreHash(raw); if (sg && sg.idx >= 0) showStoreLanding(sg.idx, "seongji", { fromHistory: true, focus: sg.focus || "" }); else showSeongji({ fromHistory: true }); } else if (h.indexOf("#mart=") === 0) { const mm = parseMartHashInfo(raw); if (mm) showMart(mm.mart, { fromHistory: true, focus: mm.focus }); else showHome(); } else { const k = v4KeyFromHash(h); if (k) showV4(k); } } catch (e) {} })();
 
 /* ══ 위스키 검색 자동완성 (전 품목 + 별칭/오타 + 초성 지원) ══ */
 (function initWhiskyAutocomplete() {
