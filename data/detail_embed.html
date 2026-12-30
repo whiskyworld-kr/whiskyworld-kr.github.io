@@ -716,6 +716,29 @@ body.v7img-blend .r5-thumb img{mix-blend-mode:multiply}
 .v8-taste-row .tk i{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.1em;color:#C2410C}
 .v8-taste-row .tk b{font-size:12.5px;font-weight:800;color:#111;margin-top:2px}
 .v8-taste-row p{margin:0;flex:1;min-width:0;font-size:12.5px;line-height:1.55;font-weight:600;color:#374151;word-break:keep-all}
+/* WW-TASTING-MEMO-FULL-24-20261230: 운영자 시음 메모(직접 시음) 카드 */
+.tm-sec{margin-top:24px}
+.tm-head{display:flex;align-items:center;justify-content:center;gap:8px;margin:40px 0 12px}
+.tm-head h2{margin:0;font-size:clamp(19px,2.6vw,22px);line-height:1.4;letter-spacing:-.02em;font-weight:800;color:#111}
+.tm-badge{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:#FFF3E9;border:1px solid #FFD3BC;color:#C2410C;font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.tm-card{border:1px solid #FFE0CF;border-radius:16px;background:linear-gradient(180deg,#FFFBF7 0%,#FFFFFF 46%);overflow:hidden}
+.tm-block{padding:12px 14px;border-top:1px solid #F4E7DE}
+.tm-block:first-child{border-top:0}
+.tm-k{display:block;margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:-.01em;color:#C2410C}
+.tm-p{margin:0;font-size:13px;line-height:1.62;font-weight:600;letter-spacing:-.01em;color:#2A2F36;word-break:keep-all}
+.tm-check .tm-p{font-size:12.5px;color:#4B5563}
+.tm-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:2px}
+.tm-bar{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px 7px;border-radius:11px;background:#fff;border:1px solid #EEF0F3;min-width:0}
+.tm-bk{font-size:10.5px;font-weight:800;color:#6B7280;letter-spacing:-.01em}
+.tm-bv{font-size:11.5px;font-weight:800;color:#111;letter-spacing:-.02em;text-align:center;line-height:1.25;word-break:keep-all}
+.tm-dots{display:flex;gap:2px}
+.tm-dots i{display:block;width:6px;height:4px;border-radius:2px;background:#E7EAEE}
+.tm-dots i.on{background:#FF7A33}
+.tm-rec{display:inline-flex;align-items:center;gap:3px;font-size:13.5px;font-weight:800;color:#C2410C;text-decoration:underline;text-decoration-color:#FFC7A6;text-underline-offset:3px}
+.tm-rec:after{content:'›';font-weight:800;text-decoration:none}
+.tm-rec-plain{font-size:13.5px;font-weight:800;color:#111}
+.tm-foot{margin:0;padding:9px 14px 11px;border-top:1px dashed #F1E3D9;background:#FFF9F4;font-size:10.5px;line-height:1.5;font-weight:600;color:#7A6A5F;letter-spacing:-.01em;word-break:keep-all}
+@media (min-width:1024px){.tm-p{font-size:14px}}
 .mag{margin-top:28px}
 .mag-head{display:flex;align-items:center;gap:8px;margin:0 2px 12px}
 .mag-head .dk{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:5px;background:#111;color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.1em}
@@ -3700,6 +3723,57 @@ function rowsFor(w) {
     return '<div class="v8-info-head"><h2>제품 정보</h2></div>' +
       '<div class="v8-info-table">' + rows.map(function (r) { return '<div class="v8-info-row"><span class="sk">' + r[0] + '</span><span class="sv">' + esc(r[1]) + '</span></div>'; }).join('') + '</div>';
   }
+  /* ══ WW-TASTING-MEMO-FULL-24-20261230: 운영자 시음 메모(직접 시음) — 24종 중 제품명·도수 100% 일치 pid 19종만 연결 ══ */
+  var TASTING_MEMO = {"balvenie-12-doublewood":{"name":"발베니 12년 더블우드","abv":"40%","memo":"꿀과 바닐라, 은은한 셰리가 어우러진 호불호 적은 부드러움. 입문자나 가볍게 기분 내고 싶을 때 딱 좋은 40%이며, 아이스크림에 살짝 곁들여도 잘 어울립니다.","checkpoint":"700ml 단품과 잔세트 구성이 함께 유통됩니다. 가격만 보지 말고 구성품과 용량을 먼저 확인하세요.","taste":{"sweetness":"중상","peat":"거의 없음","throat":"부드러움"},"recommend":{"label":"아벨라워 12년","pid":"ww-27ceb597-700ml"}},"ww-0f033e96-700ml":{"name":"글렌드로낙 12년","abv":"43%","memo":"꾸덕한 셰리에 생각보다 스파이시한 편. 달콤함보다는 쌉싸름해 육회·양념갈비·갈비찜처럼 양념이 센 음식과 잘 맞습니다.","checkpoint":"구형과 리뉴얼 패키지 모두 유통됩니다. 셰리 비율과 병입 연도에 따라 풍미 차이가 있을 수 있어 라벨을 확인해 보세요.","taste":{"sweetness":"중상","peat":"없음","throat":"보통(스파이시)"},"recommend":{"label":"글렌알라키 12년","pid":"ww-a4fd78dc-700ml"}},"ww-57122b61":{"name":"글렌모렌지 14년 퀸타루반","abv":"46%","memo":"디저트 와인처럼 고급스러운 달콤함. 치즈·과자·과일과 페어링하기 좋습니다.","checkpoint":"루비 포트 캐스크 피니시 제품입니다. 구형 12년과 14년 버전이 혼재할 수 있으니 숙성 연수(14년)를 꼭 확인하세요.","taste":{"sweetness":"상","peat":"없음","throat":"부드러움"},"recommend":{"label":"글렌모렌지 12년 라산타","pid":"ww-ac296e2c"}},"ww-9bd44bd9-700ml":{"name":"발렌타인 글렌버기 18년","abv":"40%","memo":"부드러운 목넘김과 기분 좋은 바닐라·버번캐스크 향. 식전주로 온더락으로 즐기기 좋습니다.","checkpoint":"일반 발렌타인 17·21년(블렌디드)과 달리 싱글몰트 라인업입니다. 구매 전 라벨의 'GLENBURGIE' 표기를 확인하세요.","taste":{"sweetness":"중","peat":"없음","throat":"매우 부드러움"},"recommend":{"label":"발렌타인 17년","pid":"ww-aaf116c3-700ml"}},"ww-c4053a38":{"name":"아드벡 5년 위 비스티","abv":"47.4%","memo":"피트 위스키 중 손꼽히게 강한 장작 탄내 같은 훈제향 뒤에 버번캐스크의 달콤한 반전이 있습니다. 달콤한 양념 갈비와 페어링이 좋습니다.","checkpoint":"5년 숙성이라 젊은 피트의 거친 타격감이 특징입니다. 부드러운 위스키를 찾는다면 아드벡 10년과 성격을 비교해 보세요.","taste":{"sweetness":"중","peat":"최상","throat":"강함"},"recommend":{"label":"아드벡 10년","pid":"ww-8bd0e23a"}},"ww-f85c9b7d":{"name":"부나하벤 스튜라더","abv":"46.3%","memo":"다른 부나하벤보다 해풍의 짠맛은 약한 편이지만, 은은한 짠 내음과 달콤함의 조화가 좋습니다. 특히 멜론과 잘 어울립니다.","checkpoint":"논피트(비피트) 아일라 싱글몰트입니다. 피트 향을 기대하고 구매하는 실수가 잦으니 라벨의 'UNPEATED' 성격에 유의하세요.","taste":{"sweetness":"중","peat":"없음","throat":"보통"},"recommend":{"label":"부나하벤 12년","pid":"ww-e1cb9e1c-700ml"}},"ww-e1cb9e1c-700ml":{"name":"부나하벤 12년","abv":"46.3%","memo":"짭짤한 해풍과 은은한 셰리, 견과류의 밸런스가 좋습니다. 논피트라 부담 없이 데일리로 즐기기 좋은 46.3%의 정석.","checkpoint":"논피트 아일라 제품이며, 일반 12년(46.3%)과 한정판 12년 CS(55% 이상)는 도수와 가격대가 완전히 다르니 구분하세요.","taste":{"sweetness":"중","peat":"없음","throat":"보통"},"recommend":{"label":"부나하벤 스튜라더","pid":"ww-f85c9b7d"}},"ww-2ebfe496":{"name":"벤로막 10년","abv":"43%","memo":"가볍게 즐기는 셰리 피트의 정석. 43%라 데일리로 무난하지만, CS를 맛본 뒤에는 타격감이 살짝 아쉽게 느껴집니다.","checkpoint":"스페이사이드 지역이지만 은은한 피트가 들어간 스타일입니다. 강한 타격감을 원하면 12년 CS와 도수를 비교해 보세요.","taste":{"sweetness":"중","peat":"중","throat":"부드러움"},"recommend":{"label":"벤로막 12년 CS","pid":null}},"ww-0ac70b83-700ml":{"name":"탈리스커 10년","abv":"45.8%","memo":"짭짤한 바다 내음과 후추 스파이스가 매력적인 해풍 피트. 기름진 안주나 해산물과 잘 맞고, 니트보다 온더락을 추천합니다.","checkpoint":"구형·신형 라벨이 함께 유통됩니다. 짠맛과 후추 스파이스가 뚜렷해 온더락이나 하이볼용으로도 자주 선택되는 바틀입니다.","taste":{"sweetness":"중하","peat":"중상","throat":"강함"},"recommend":{"label":"아드벡 10년","pid":"ww-8bd0e23a"}},"ww-3797a7fc":{"name":"아드벡 코리브레칸","abv":"57.1%","memo":"우거다일보다 셰리 단맛은 빼고 스파이시함과 강렬한 피트 타격감에 집중한 맛. 다크 초콜릿·육포·향 강한 살라미와도 전혀 밀리지 않으며 머리를 울리는 타격감이 일품입니다.","checkpoint":"우거다일과 같은 고도수 라인이지만 셰리 단맛보다 프렌치 오크의 매운맛과 피트가 훨씬 강합니다.","taste":{"sweetness":"중하","peat":"최상","throat":"최강(CS)"},"recommend":{"label":"아드벡 우거다일","pid":"ww-3ee51057"}},"ww-3ee51057":{"name":"아드벡 우거다일","abv":"54.2%","memo":"실패 없는 셰리 피트의 기준점. 진득한 셰리 단맛 뒤에 밀려오는 강렬한 피트와 짠맛의 조화가 뛰어납니다.","checkpoint":"셰리와 피트의 균형이 잡힌 CS급 바틀입니다. 아드벡 10년(46%)과 도수·가격 차이가 있으니 라벨을 확인하세요.","taste":{"sweetness":"중상","peat":"상","throat":"강함(CS)"},"recommend":{"label":"아드벡 코리브레칸","pid":"ww-3797a7fc"}},"ww-06ea31cf-750ml":{"name":"듀어스 18년","abv":"40%","memo":"40% 블렌디드 특유의 부드럽고 둥근 목넘김. 자극 없이 달콤하고 고소한 여운이라 식후나 모임용으로 무난합니다.","checkpoint":"더블 에이지드 공법의 블렌디드 위스키입니다. 700ml·750ml·1L 등 유통 채널별 용량이 다를 수 있어 용량을 체크하세요.","taste":{"sweetness":"중","peat":"없음","throat":"매우 부드러움"},"recommend":{"label":"조니워커 그린라벨 15년","pid":"johnnie-walker-green"}},"ww-a6488e78":{"name":"BB&R 스페이사이드 리저브","abv":"44.2%","memo":"화사하고 가벼운 과실 향이 돋보이는 데일리 몰트. 발베니 싱글배럴과 비슷한 결이 있으며, 해산물과 잘 맞고 온더락으로 마시면 단맛이 한층 살아납니다.","checkpoint":"독립 병입자 BB&R의 블렌디드 몰트입니다. 같은 시리즈 내 '셰리 캐스크', '피티드' 등 유사 라벨이 많으니 명칭을 확인하세요.","taste":{"sweetness":"중","peat":"없음","throat":"부드러움"},"recommend":{"label":"발베니 12년 더블우드","pid":"balvenie-12-doublewood"}},"johnnie-walker-green":{"name":"조니워커 그린라벨 15년","abv":"43%","memo":"은은한 스모크와 과실·풀 향이 조화로운 블렌디드 몰트. 니트와 하이볼 모두 만족도가 높고, 온더락으로 먹으면 달콤함이 올라오며 에어레이션할수록 피트 향이 더 피어오릅니다.","checkpoint":"그레인 원액이 섞이지 않은 블렌디드 몰트입니다. 40%인 다른 조니워커 라인과 달리 43%로 니트·하이볼 모두 무난합니다.","taste":{"sweetness":"중","peat":"중하","throat":"부드러움"},"recommend":{"label":"탈리스커 10년","pid":"ww-0ac70b83-700ml"}},"ww-21d5f47f-750ml":{"name":"발베니 싱글배럴","abv":"47.8%","memo":"더블우드보다 훨씬 묵직한 버번 캐스크의 꿀·바닐라·오크 풍미. 47.8% 도수 덕분에 타격감과 여운, 향 모두 한 단계 진합니다.","checkpoint":"싱글배럴 특성상 배럴 번호와 병입 수량에 따라 미세한 맛 차이가 있을 수 있습니다. 12년 더블우드와 숙성 캐스크가 다릅니다.","taste":{"sweetness":"중상","peat":"없음","throat":"보통(진함)"},"recommend":{"label":"발베니 12년 더블우드","pid":"balvenie-12-doublewood"}},"ww-3eb7d6d4-750ml":{"name":"포로지스 싱글배럴","abv":"50%","memo":"데일리 버번 추천. 50% 도수의 화사한 꽃·과일 향과 하이 라이 특유의 알싸한 스파이스가 좋고, 충분히 에어레이션하면 짭조름한 맛이 더해져 복합미가 살아납니다.","checkpoint":"일반 포로지스(40%)·스몰배치(45%)와 병 모양이 비슷하니 도수(50%)와 'SINGLE BARREL' 문구를 꼭 확인하세요.","taste":{"sweetness":"중","peat":"없음","throat":"보통(스파이시)"},"recommend":{"label":"와일드터키 켄터키 스피릿","pid":"ww-42b401cd-750ml"}},"ww-a77ada20-1000ml":{"name":"포로지스 버번 1L","abv":"40%","memo":"40% 가성비 대용량 버번. 니트보다는 버번콕이나 가볍게 즐기는 하이볼 베이스용으로 적합하며 옥수수 과자와 잘 어울립니다.","checkpoint":"700ml와 1L 대용량이 함께 유통되는 데일리 버번입니다. 하이볼이나 믹스용 구매 시 용량별(700ml vs 1L) 가격 차이를 비교해 보세요.","taste":{"sweetness":"중","peat":"없음","throat":"부드러움"},"recommend":{"label":"에반 윌리엄스 블랙","pid":"ww-aacb170a"}},"ww-42b401cd-750ml":{"name":"와일드터키 켄터키 스피릿 싱글배럴","abv":"50.5%","memo":"묵직한 바디감에 진한 바닐라·캐러멜·오크 스파이스가 꽉 찬 완성형 버번. 가장 좋아하는 버번으로, 온더락보다 니트로 마실 때 균형이 더 좋습니다.","checkpoint":"와일드터키 101(50.5%)과 도수가 같지만 싱글배럴 제품입니다. 도수만 보지 말고 병 디자인과 라벨 명칭을 확인하세요.","taste":{"sweetness":"중상","peat":"없음","throat":"강함"},"recommend":{"label":"포로지스 싱글배럴","pid":"ww-3eb7d6d4-750ml"}},"macnairs-lum-reek-10-cs-batch3":{"name":"맥네어스 럼릭 10cs","abv":"58.7%","memo":"58.7% 가성비 셰리 피트 CS 기준점. 묵직한 셰리 단맛과 쫀쫀한 피트의 밀도감이 뛰어나며, 첫 맛은 짭짤하고 예상보다 부드러운 피니시에서 셰리 달콤함이 길게 밀려옵니다.","checkpoint":"배치(Batch) 번호마다 도수와 셰리·피트 비율이 조금씩 다릅니다. 일반 10년·12년(46%)과 CS(58.7% 등)를 구분하세요.","taste":{"sweetness":"중상","peat":"상","throat":"강렬함(CS)"},"recommend":{"label":"벤로막 12년 CS","pid":null}}};
+  function tmLevel(kind, v) {
+    var s = String(v == null ? '' : v).trim();
+    var m;
+    if (kind === '단맛') {
+      m = { '없음': 0, '하': 1, '중하': 2, '중': 3, '중상': 4, '상': 5 };
+      return (m[s] != null) ? m[s] : 3;
+    }
+    if (kind === '피트감') {
+      m = { '없음': 0, '거의 없음': 1, '중하': 2, '중': 3, '중상': 4, '상': 5, '최상': 5 };
+      return (m[s] != null) ? m[s] : 2;
+    }
+    if (/매우\s*부드러움/.test(s)) return 1;
+    if (/부드러움/.test(s)) return 2;
+    if (/보통/.test(s)) return 3;
+    if (/최강|강렬/.test(s)) return 5;
+    if (/강함/.test(s)) return 4;
+    return 3;
+  }
+  function tmDotsHtml(kind, v) {
+    var lv = tmLevel(kind, v);
+    var s = '';
+    for (var i = 0; i < 5; i++) s += '<i' + (i < lv ? ' class="on"' : '') + '></i>';
+    return '<span class="tm-dots" role="img" aria-label="' + esc(kind + ' ' + lv + '/5') + '">' + s + '</span>';
+  }
+  function v10TastingMemo(w) {
+    var m = (typeof TASTING_MEMO !== 'undefined' && TASTING_MEMO && w) ? TASTING_MEMO[w.id] : null;
+    if (!m) return '';
+    var tb = m.taste || {};
+    var rec = m.recommend || {};
+    var recHtml = '';
+    if (rec.label) {
+      if (rec.pid && BY_ID[rec.pid]) {
+        recHtml = '<a class="tm-rec" href="?id=' + encodeURIComponent(rec.pid) + '" data-tm-rec="' + esc(rec.pid) + '">' + esc(rec.label) + '</a>';
+      } else {
+        recHtml = '<span class="tm-rec-plain">' + esc(rec.label) + '</span>';
+      }
+    }
+    var bars = [['단맛', tb.sweetness], ['피트감', tb.peat], ['목넘김', tb.throat]].map(function (x) {
+      return '<div class="tm-bar"><span class="tm-bk">' + x[0] + '</span><span class="tm-bv">' + esc(x[1] || '') + '</span>' + tmDotsHtml(x[0], x[1]) + '</div>';
+    }).join('');
+    return '<div class="tm-sec"><div class="v8-sec-title"><h2>운영자 시음 메모</h2><span class="tm-badge">직접 시음</span></div>' +
+      '<div class="tm-card">' +
+        '<div class="tm-block"><span class="tm-k">시음 메모</span><p class="tm-p">' + esc(m.memo) + '</p></div>' +
+        '<div class="tm-block tm-check"><span class="tm-k">실수 방지 체크</span><p class="tm-p">' + esc(m.checkpoint) + '</p></div>' +
+        '<div class="tm-block"><span class="tm-k">단맛 / 피트감 / 목넘김</span><div class="tm-bars">' + bars + '</div></div>' +
+        '<div class="tm-block"><span class="tm-k">위스키 추천</span>' + recHtml + '</div>' +
+        '<p class="tm-foot">' + "※ 운영자 개인 시음 경험 기준 메모이며 취향에 따라 다를 수 있습니다." + '</p>' +
+      '</div></div>';
+  }
   /* ══ v18(3번): 203종 상세 보강분(ENRICH) — 기존 V8/V9 테이스팅 없을 때만 표시 ══ */
   function v8TasteBlock(w) {
     var t = (typeof V8_TASTE !== 'undefined') ? V8_TASTE[w.id] : null;
@@ -3806,13 +3880,13 @@ function rowsFor(w) {
   function v6DescBlock(w) {
     var p = (typeof PRODUCT_INFO !== 'undefined' && PRODUCT_INFO) ? PRODUCT_INFO[w.id] : null;
     if (!p) return '';
-    return v8InfoTable(w) + v8TasteBlock(w) + v9BatchBlock(w) + v8Magazine(w);
+    return v8InfoTable(w) + v8TasteBlock(w) + v9BatchBlock(w) + v10TastingMemo(w) + v8Magazine(w);
   }
   function renderInfo(w) {
     var hasDesc = (typeof PRODUCT_INFO !== 'undefined' && PRODUCT_INFO && PRODUCT_INFO[w.id]);
     var base = ''; /* v13 피드백 10: 상단 중복 분류·국가 칩(싱글몰트 위스키/영국) 삭제 — 그 외 중복 문구는 삭제하지 않고 별도 보고 */
     if (hasDesc) { $('#infoSec').innerHTML = base + v6DescBlock(w); }
-    else { $('#infoSec').innerHTML = base + v8InfoTable(w) + v8TasteBlock(w) + v9BatchBlock(w) + v8Magazine(w); }
+    else { $('#infoSec').innerHTML = base + v8InfoTable(w) + v8TasteBlock(w) + v9BatchBlock(w) + v10TastingMemo(w) + v8Magazine(w); }
   }
 
   /* ============ 렌더: 4. 최저가 판매처 TOP 5 ============ */
@@ -5076,6 +5150,8 @@ function rowsFor(w) {
         try { window.location.href = (CONFIG.mainUrl || 'index.html') + '#' + encodeURIComponent(mv); } catch (e) {}
         return;
       }
+      var tmrec = t.closest('a[data-tm-rec]');
+      if (tmrec) { e.preventDefault(); var tmid = tmrec.getAttribute('data-tm-rec'); if (tmid && BY_ID[tmid]) selectWhisky(tmid); return; }
       var r5c = t.closest('.r5-card');
       if (r5c) {
         var bbdid = r5c.getAttribute('data-bb-did');

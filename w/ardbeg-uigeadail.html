@@ -179,6 +179,31 @@ a.back,.back,.cta-btn,.btn{min-height:var(--ww-tap);display:inline-flex;align-it
 @media (max-width:1023px){.site-head .top-nav a{flex:1 1 0;padding:0 4px}}
 </style>
 <style id="wwTimeSemantic">time{font:inherit;color:inherit;letter-spacing:inherit}</style>
+<style id="wwTastingMemo">
+/* WW-TASTING-MEMO-FULL-24-20261230: 운영자 시음 메모(직접 시음) 카드 */
+.tm-sec{margin-top:24px}
+.tm-head{display:flex;align-items:center;justify-content:center;gap:8px;margin:40px 0 12px}
+.tm-head h2{margin:0;font-size:clamp(19px,2.6vw,22px);line-height:1.4;letter-spacing:-.02em;font-weight:800;color:#111}
+.tm-badge{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:#FFF3E9;border:1px solid #FFD3BC;color:#C2410C;font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.tm-card{border:1px solid #FFE0CF;border-radius:16px;background:linear-gradient(180deg,#FFFBF7 0%,#FFFFFF 46%);overflow:hidden}
+.tm-block{padding:12px 14px;border-top:1px solid #F4E7DE}
+.tm-block:first-child{border-top:0}
+.tm-k{display:block;margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:-.01em;color:#C2410C}
+.tm-p{margin:0;font-size:13px;line-height:1.62;font-weight:600;letter-spacing:-.01em;color:#2A2F36;word-break:keep-all}
+.tm-check .tm-p{font-size:12.5px;color:#4B5563}
+.tm-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:2px}
+.tm-bar{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px 7px;border-radius:11px;background:#fff;border:1px solid #EEF0F3;min-width:0}
+.tm-bk{font-size:10.5px;font-weight:800;color:#6B7280;letter-spacing:-.01em}
+.tm-bv{font-size:11.5px;font-weight:800;color:#111;letter-spacing:-.02em;text-align:center;line-height:1.25;word-break:keep-all}
+.tm-dots{display:flex;gap:2px}
+.tm-dots i{display:block;width:6px;height:4px;border-radius:2px;background:#E7EAEE}
+.tm-dots i.on{background:#FF7A33}
+.tm-rec{display:inline-flex;align-items:center;gap:3px;font-size:13.5px;font-weight:800;color:#C2410C;text-decoration:underline;text-decoration-color:#FFC7A6;text-underline-offset:3px}
+.tm-rec:after{content:'›';font-weight:800;text-decoration:none}
+.tm-rec-plain{font-size:13.5px;font-weight:800;color:#111}
+.tm-foot{margin:0;padding:9px 14px 11px;border-top:1px dashed #F1E3D9;background:#FFF9F4;font-size:10.5px;line-height:1.5;font-weight:600;color:#7A6A5F;letter-spacing:-.01em;word-break:keep-all}
+@media (min-width:1024px){.tm-p{font-size:14px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -260,6 +285,18 @@ a.back,.back,.cta-btn,.btn{min-height:var(--ww-tap);display:inline-flex;align-it
 
       <h2>테이스팅 노트 &amp; 특징</h2>
       <div class="taste-views"><div class="tv"><span class="tv-k">입문자에게는</span><p>모닥불 연기 뒤에 건포도·꿀이 따라와 피트가 처음이어도 한 모금에 빠지는 인기작</p></div><div class="tv"><span class="tv-k">애호가에게는</span><p>버번+올로로소 셰리 배팅, 54.2%의 짭짤한 스모크와 당밀·모카·건포도가 겹치는 두툼한 바디와 긴 여운</p></div></div>
+
+
+      <section class="tm-sec" aria-label="운영자 시음 메모">
+        <div class="tm-head"><h2>운영자 시음 메모</h2><span class="tm-badge">직접 시음</span></div>
+        <div class="tm-card">
+          <div class="tm-block"><span class="tm-k">시음 메모</span><p class="tm-p">실패 없는 셰리 피트의 기준점. 진득한 셰리 단맛 뒤에 밀려오는 강렬한 피트와 짠맛의 조화가 뛰어납니다.</p></div>
+          <div class="tm-block tm-check"><span class="tm-k">실수 방지 체크</span><p class="tm-p">셰리와 피트의 균형이 잡힌 CS급 바틀입니다. 아드벡 10년(46%)과 도수·가격 차이가 있으니 라벨을 확인하세요.</p></div>
+          <div class="tm-block"><span class="tm-k">단맛 / 피트감 / 목넘김</span><div class="tm-bars"><div class="tm-bar"><span class="tm-bk">단맛</span><span class="tm-bv">중상</span><span class="tm-dots" role="img" aria-label="단맛 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><div class="tm-bar"><span class="tm-bk">피트감</span><span class="tm-bv">상</span><span class="tm-dots" role="img" aria-label="피트감 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div><div class="tm-bar"><span class="tm-bk">목넘김</span><span class="tm-bv">강함(CS)</span><span class="tm-dots" role="img" aria-label="목넘김 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div></div></div>
+          <div class="tm-block"><span class="tm-k">위스키 추천</span><a class="tm-rec" href="/#detail=ww-3797a7fc">아드벡 코리브레칸</a></div>
+          <p class="tm-foot">※ 운영자 개인 시음 경험 기준 메모이며 취향에 따라 다를 수 있습니다.</p>
+        </div>
+      </section>
 
       <h2>가격 시세 요약</h2>
       <p><strong>가격 판정: 보류</strong> — 확인 기록은 9건이고 최저 135,900원~최고 188,700원 사이에서 거래됐으며, 평소 시세(중앙값)는 141,800원입니다. 확인 최저가 135,900원은 평소 시세보다 4.2% 낮습니다.</p>

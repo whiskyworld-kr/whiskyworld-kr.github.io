@@ -178,6 +178,31 @@ a.back,.back,.cta-btn,.btn{min-height:var(--ww-tap);display:inline-flex;align-it
 @media (max-width:1023px){.site-head .top-nav a{flex:1 1 0;padding:0 4px}}
 </style>
 <style id="wwTimeSemantic">time{font:inherit;color:inherit;letter-spacing:inherit}</style>
+<style id="wwTastingMemo">
+/* WW-TASTING-MEMO-FULL-24-20261230: 운영자 시음 메모(직접 시음) 카드 */
+.tm-sec{margin-top:24px}
+.tm-head{display:flex;align-items:center;justify-content:center;gap:8px;margin:40px 0 12px}
+.tm-head h2{margin:0;font-size:clamp(19px,2.6vw,22px);line-height:1.4;letter-spacing:-.02em;font-weight:800;color:#111}
+.tm-badge{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:#FFF3E9;border:1px solid #FFD3BC;color:#C2410C;font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.tm-card{border:1px solid #FFE0CF;border-radius:16px;background:linear-gradient(180deg,#FFFBF7 0%,#FFFFFF 46%);overflow:hidden}
+.tm-block{padding:12px 14px;border-top:1px solid #F4E7DE}
+.tm-block:first-child{border-top:0}
+.tm-k{display:block;margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:-.01em;color:#C2410C}
+.tm-p{margin:0;font-size:13px;line-height:1.62;font-weight:600;letter-spacing:-.01em;color:#2A2F36;word-break:keep-all}
+.tm-check .tm-p{font-size:12.5px;color:#4B5563}
+.tm-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:2px}
+.tm-bar{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px 7px;border-radius:11px;background:#fff;border:1px solid #EEF0F3;min-width:0}
+.tm-bk{font-size:10.5px;font-weight:800;color:#6B7280;letter-spacing:-.01em}
+.tm-bv{font-size:11.5px;font-weight:800;color:#111;letter-spacing:-.02em;text-align:center;line-height:1.25;word-break:keep-all}
+.tm-dots{display:flex;gap:2px}
+.tm-dots i{display:block;width:6px;height:4px;border-radius:2px;background:#E7EAEE}
+.tm-dots i.on{background:#FF7A33}
+.tm-rec{display:inline-flex;align-items:center;gap:3px;font-size:13.5px;font-weight:800;color:#C2410C;text-decoration:underline;text-decoration-color:#FFC7A6;text-underline-offset:3px}
+.tm-rec:after{content:'›';font-weight:800;text-decoration:none}
+.tm-rec-plain{font-size:13.5px;font-weight:800;color:#111}
+.tm-foot{margin:0;padding:9px 14px 11px;border-top:1px dashed #F1E3D9;background:#FFF9F4;font-size:10.5px;line-height:1.5;font-weight:600;color:#7A6A5F;letter-spacing:-.01em;word-break:keep-all}
+@media (min-width:1024px){.tm-p{font-size:14px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -268,6 +293,18 @@ a.back,.back,.cta-btn,.btn{min-height:var(--ww-tap);display:inline-flex;align-it
 
       <h2>테이스팅 노트 &amp; 특징</h2>
       <div class="taste-views"><div class="tv"><span class="tv-k">입문자에게는</span><p>꿀·바닐라·시나몬처럼 달콤하고 목 넘김이 부드러워 싱글몰트 입문 1순위</p></div><div class="tv"><span class="tv-k">애호가에게는</span><p>&#x27;우드 피니시&#x27;의 원조, 버번 오크 12년+셰리 오크 약 9개월, 40%의 균형 잡힌 꿀·말린 과일·오크</p></div></div>
+
+
+      <section class="tm-sec" aria-label="운영자 시음 메모">
+        <div class="tm-head"><h2>운영자 시음 메모</h2><span class="tm-badge">직접 시음</span></div>
+        <div class="tm-card">
+          <div class="tm-block"><span class="tm-k">시음 메모</span><p class="tm-p">꿀과 바닐라, 은은한 셰리가 어우러진 호불호 적은 부드러움. 입문자나 가볍게 기분 내고 싶을 때 딱 좋은 40%이며, 아이스크림에 살짝 곁들여도 잘 어울립니다.</p></div>
+          <div class="tm-block tm-check"><span class="tm-k">실수 방지 체크</span><p class="tm-p">700ml 단품과 잔세트 구성이 함께 유통됩니다. 가격만 보지 말고 구성품과 용량을 먼저 확인하세요.</p></div>
+          <div class="tm-block"><span class="tm-k">단맛 / 피트감 / 목넘김</span><div class="tm-bars"><div class="tm-bar"><span class="tm-bk">단맛</span><span class="tm-bv">중상</span><span class="tm-dots" role="img" aria-label="단맛 4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><div class="tm-bar"><span class="tm-bk">피트감</span><span class="tm-bv">거의 없음</span><span class="tm-dots" role="img" aria-label="피트감 1/5"><i class="on"></i><i></i><i></i><i></i><i></i></span></div><div class="tm-bar"><span class="tm-bk">목넘김</span><span class="tm-bv">부드러움</span><span class="tm-dots" role="img" aria-label="목넘김 2/5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div></div></div>
+          <div class="tm-block"><span class="tm-k">위스키 추천</span><a class="tm-rec" href="/#detail=ww-27ceb597-700ml">아벨라워 12년</a></div>
+          <p class="tm-foot">※ 운영자 개인 시음 경험 기준 메모이며 취향에 따라 다를 수 있습니다.</p>
+        </div>
+      </section>
 
       <h2>가격 시세 요약</h2>
       <p><strong>가격 판정: 보류</strong> — 확인 기록이 4건뿐이라 평소 시세 대신 확인된 가격 범위(94,900원~107,800원)만 제시합니다. 확인 최저가 94,900원입니다.</p>
