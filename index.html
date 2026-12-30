@@ -118,10 +118,11 @@
 window.WW_ADSENSE_SAFE_MODE = true;
 </script>
 <script>
-/* WW-FIX-SPLASH-BLANK-SCREEN-20261228: 스플래시는 해시 없는 모바일(<768px) 진입에서만 켠다.
+/* WW-FIX-SPLASH-BLANK-SCREEN-20261228 → WW-SPLASH-FINAL-20261230: 스플래시는 해시 없는 모바일(<768px) PWA standalone 진입에서만 켠다.
    PC(>=768px)는 ①head CSS 미디어쿼리 ②이 스크립트의 2중 가드(matchMedia+innerWidth) ③런타임 resize 가드로 절대 표시하지 않는다.
+   일반 모바일 웹 브라우저는 isStandalone=false 로 즉시 제외.
    스플래시 내용은 외부 이미지 없이 인라인 SVG/텍스트만 사용하고(빈 배경색 화면 금지),
-   노출 시간은 첫 실제 페인트(rAF×2) 기준 최소 400ms·최대 1500ms, 페이드아웃 300ms 로 제한한다. */
+   노출 시간은 첫 실제 페인트(rAF×2) 기준 1,600ms, 페이드아웃 300ms 로 제한한다. */
 (function () {
   var on = false;
   try {
@@ -129,7 +130,11 @@ window.WW_ADSENSE_SAFE_MODE = true;
     var w = window.innerWidth || (document.documentElement && document.documentElement.clientWidth) || 0;
     var mm = !!(window.matchMedia && window.matchMedia("(min-width: 768px)").matches);
     var isPC = mm || w >= 768;
-    on = !isPC && !h;
+    var isStandalone = !!(
+      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+      (window.navigator && window.navigator.standalone === true)
+    );
+    on = !isPC && !h && isStandalone;
     if (on) { try { sessionStorage.setItem("ww_splash_seen", "1"); } catch (e) {} }
     if (on) document.documentElement.className = (document.documentElement.className ? document.documentElement.className + " " : "") + "ww-splash-on";
   } catch (e) { on = false; }
@@ -3873,17 +3878,17 @@ body.pwa-open{padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)) !imp
       <text x="34" y="42.5" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'Pretendard Variable',sans-serif" font-weight="900" font-size="23" letter-spacing="-1.4" fill="#FFFFFF">WW</text>
     </svg>
     <div class="ww-sp-name">위스키월드</div>
-    <div class="ww-sp-sub">위스키 이제 비싸게 사지 마세요</div>
+    <div class="ww-sp-sub">위스키 더 이상 비싸게 사지 마세요</div>
   </div>
 </div>
 <script>
-/* WW-FIX-SPLASH-BLANK-SCREEN-20261228: 첫 실제 페인트(rAF×2) 기준 최소 400ms·최대 1500ms, 페이드아웃 300ms. 외부 이미지 로딩을 기다리지 않는다. */
+/* WW-FIX-SPLASH-BLANK-SCREEN-20261228 → WW-SPLASH-FINAL-20261230: 첫 실제 페인트(rAF×2) 기준 1,600ms, 페이드아웃 300ms. 외부 이미지 로딩을 기다리지 않는다. */
 (function(){
   var el = document.getElementById('wwSplash');
   var tc = document.querySelector('meta[name="theme-color"]');
   var bgSt = document.getElementById('wwSplashBgStyle');
-  var MIN_MS = 400;      /* 첫 실제 페인트 기준 최소 노출 */
-  var MAX_MS = 1500;     /* 첫 실제 페인트 기준 하드 상한 */
+  var MIN_MS = 1600;     /* 첫 실제 페인트 기준 최소 노출 (WW-SPLASH-FINAL-20261230: 1.6초) */
+  var MAX_MS = 1600;     /* 첫 실제 페인트 기준 하드 상한 (WW-SPLASH-FINAL-20261230: 1.6초) */
   var FADE = 300;        /* 페이드아웃 250~350ms */
   var done = false, armed = false, minT = null, maxT = null, hardT = null, fadeT = null;
   function isDesktop() {
@@ -3921,8 +3926,8 @@ body.pwa-open{padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)) !imp
     if (window.requestAnimationFrame) requestAnimationFrame(function(){ requestAnimationFrame(arm); });
     else setTimeout(arm, 16);
   } catch (e) { setTimeout(arm, 0); }
-  /* rAF 가 오지 않는 환경(백그라운드 탭 등) 전용 dead-man — 정상 동작에서는 maxT(1,500ms)가 먼저 종료 */
-  hardT = setTimeout(function(){ if (!done) finish(); }, 3000);
+  /* rAF 가 오지 않는 환경(백그라운드 탭 등) 전용 dead-man — 정상 동작에서는 maxT(1,600ms)가 먼저 종료 */
+  hardT = setTimeout(function(){ if (!done) finish(); }, 2600);
   window.addEventListener('resize', function(){ if (isDesktop() && !done) { finish(); cleanup(); } });
   window.addEventListener('orientationchange', function(){ if (isDesktop() && !done) { finish(); cleanup(); } });
   window.addEventListener('hashchange', function(){ if (!done) finish(); });
@@ -4581,7 +4586,7 @@ body.pwa-open{padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)) !imp
       <text x="34" y="42.5" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'Pretendard Variable',sans-serif" font-weight="900" font-size="23" letter-spacing="-1.4" fill="#FFFFFF">WW</text>
     </svg>
     <div class="ww-sp-name">위스키월드</div>
-    <div class="ww-sp-sub">위스키 이제 비싸게 사지 마세요</div>
+    <div class="ww-sp-sub">위스키 더 이상 비싸게 사지 마세요</div>
   </div>
 </div>
 
