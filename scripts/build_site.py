@@ -252,7 +252,7 @@ def active_offer_rules(offers, today, sby=None):
     (product_id, store_id) 중복 정리 키:
       - store가 SEONGJI·상세 매장처럼 지점 단위 exact id(source=seongji/detail)면 (product, store) 그대로
       - 브랜드 단위로만 해석되는 store(brand__*)는 지점을 구분하지 못해 channel 문자열을 함께 키에 넣는다
-        (그렇게 안 하면 '데일리샷'·'GS25' 같은 체인 행이 하나로 붕치며 최저가가 올라가는 부작용 — 78종 변동).
+        (그렇게 안 하면 '온라인몰'·'GS25' 같은 체인 행이 하나로 붕치며 최저가가 올라가는 부작용 — 78종 변동).
     """
     sby = sby or {}
 
