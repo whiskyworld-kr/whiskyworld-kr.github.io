@@ -178,6 +178,23 @@ a.back,.back,.cta-btn,.btn{min-height:var(--ww-tap);display:inline-flex;align-it
 @media (max-width:1023px){.site-head .top-nav a{flex:1 1 0;padding:0 4px}}
 </style>
 <style id="wwTimeSemantic">time{font:inherit;color:inherit;letter-spacing:inherit}</style>
+<style id="wwDistillChips">
+/* WW-SAME-DISTILLERY-FLAVOR-CHIPS-20261230: 맛 태그 칩 + 같은 증류소 다른 위스키 가로 캐러셀 */
+.ft-chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.ft-chip{display:inline-flex;align-items:center;min-height:29px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--sub);font-size:12.5px;font-weight:700;line-height:1.25;letter-spacing:-.01em;white-space:nowrap}
+.ft-chip-main{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
+.sd-sec{margin-top:24px}
+.sd-title{margin:40px 0 12px;font-size:clamp(19px,2.6vw,22px);line-height:1.4;letter-spacing:-.02em;font-weight:800;color:var(--ink)}
+.sd-rail{display:flex;flex-wrap:nowrap;align-items:stretch;gap:10px;margin:0 -20px;padding:2px 20px 10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+.sd-rail::-webkit-scrollbar{display:none;width:0;height:0}
+.sd-card{flex:0 0 132px;width:132px;min-width:132px;max-width:132px;display:flex;flex-direction:column;gap:4px;padding:10px;border:1px solid var(--line);border-radius:14px;background:#FFFFFF;color:var(--ink);text-decoration:none}
+.sd-card:hover{text-decoration:none;border-color:var(--accent-line);box-shadow:0 8px 22px -16px rgba(234,88,12,.45)}
+.sd-thumb{display:flex;align-items:center;justify-content:center;height:96px;border-radius:10px;background:var(--soft)}
+.sd-thumb img{max-width:100%;max-height:96px;width:auto;height:auto;object-fit:contain}
+.sd-name{font-size:12.5px;font-weight:700;line-height:1.35;letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
+.sd-meta{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd-price{margin-top:auto;font-size:11px;font-weight:800;line-height:1.3;color:#C2410C;font-variant-numeric:tabular-nums;word-break:keep-all}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -228,6 +245,12 @@ a.back,.back,.cta-btn,.btn{min-height:var(--ww-tap);display:inline-flex;align-it
         <dl class="sum-spec"><div><dt>용량</dt><dd>700ml</dd></div><div><dt>도수</dt><dd>40%</dd></div><div><dt>지역</dt><dd>스페이사이드</dd></div><div><dt>종류</dt><dd>싱글몰트</dd></div></dl>
         <a class="sum-cta" href="/#detail=ww-391688e8-700ml">상세 가격·판매처 정보 보기 ›</a>
       </section>
+      <ul class="ft-chips" aria-label="맛 태그">
+        <li class="ft-chip ft-chip-main">#과일·바닐라</li>
+        <li class="ft-chip">#프렌치 오크</li>
+        <li class="ft-chip">#부드러운 스파이스</li>
+        <li class="ft-chip">#입문</li>
+      </ul>
       <section class="related" aria-label="제품 해설" id="audit-interp">
         <h2>한눈에 읽는 글렌리벳 15년</h2>
         <div class="prose">
@@ -272,6 +295,36 @@ a.back,.back,.cta-btn,.btn{min-height:var(--ww-tap);display:inline-flex;align-it
       <div class="taste-grid"><div class="taste-card"><span class="taste-k">노즈</span><p>진한 토피, 다크초콜릿, 생강 스파이스 비스킷</p></div><div class="taste-card"><span class="taste-k">팔레트</span><p>잘 익은 망고, 따뜻한 계피 스파이스, 아몬드와 견과류</p></div><div class="taste-card"><span class="taste-k">피니시</span><p>따뜻하고 부드러운 스파이스 여운</p></div></div>
       <div class="prose"><p>일부 원액을 리무쟁 프렌치 오크 캐스크에서 피니시해 과일 풍미에 견과류와 계피 스파이스를 더한 15년 싱글몰트이다.</p></div>
       <p class="src-note">테이스팅 노트 출처: 증류소·브랜드 공개 자료</p>
+
+      <section class="sd-sec" aria-label="글렌리벳 증류소 다른 위스키">
+        <h2 class="sd-title">글렌리벳 증류소 다른 위스키</h2>
+        <div class="sd-rail" role="list">
+          <a class="sd-card" role="listitem" href="/w/glenlivet-12.html">
+            <span class="sd-thumb"><img src="/img/bottles/glenlivet-12.webp" alt="글렌리벳 12년 병 이미지" loading="lazy" decoding="async" width="132" height="96" /></span>
+            <span class="sd-name">글렌리벳 12년</span>
+            <span class="sd-meta">700ml · 40%</span>
+            <span class="sd-price">확인 최저가 69,800원</span>
+          </a>
+          <a class="sd-card" role="listitem" href="/w/glenlivet-12-provence.html">
+            <span class="sd-thumb"><img src="/img/bottles/glenlivet-12-provence.webp" alt="글렌리벳 12년 프로방스 에디션 병 이미지" loading="lazy" decoding="async" width="132" height="96" /></span>
+            <span class="sd-name">글렌리벳 12년 프로방스 에디션</span>
+            <span class="sd-meta">700ml · 40%</span>
+            <span class="sd-price">확인 최저가 84,800원</span>
+          </a>
+          <a class="sd-card" role="listitem" href="/w/glenlivet-18.html">
+            <span class="sd-thumb"><img src="/img/bottles/glenlivet-18.webp" alt="글렌리벳 18년 병 이미지" loading="lazy" decoding="async" width="132" height="96" /></span>
+            <span class="sd-name">글렌리벳 18년</span>
+            <span class="sd-meta">700ml · 43%</span>
+            <span class="sd-price">확인 최저가 139,800원</span>
+          </a>
+          <a class="sd-card" role="listitem" href="/#detail=ww-98255f6f-1000ml">
+            <span class="sd-thumb"><img src="/images/ww-98255f6f-1000ml.webp?v=20261228_photofill" alt="더 글렌리벳 나두라 퍼스트필 셀렉션 병 이미지" loading="lazy" decoding="async" width="132" height="96" /></span>
+            <span class="sd-name">더 글렌리벳 나두라 퍼스트필 셀렉션</span>
+            <span class="sd-meta">1000ml · 48%</span>
+            <span class="sd-price">확인 최저가 148,000원</span>
+          </a>
+        </div>
+      </section>
 
       <h2>가격 시세 요약</h2>
       <p><strong>가격 판정: 보류</strong> — 확인 기록은 9건이고 최저 93,800원~최고 116,000원 사이에서 거래됐으며, 평소 시세(중앙값)는 99,800원입니다. 확인 최저가 93,800원은 평소 시세보다 6.0% 낮습니다.</p>
