@@ -3715,6 +3715,16 @@ function rowsFor(w) {
         { pid: 'ww-6cf8aa6c-700ml', name: '더 글렌드로낙 21년', abv: '48%', cask: '올로로소 + PX 셰리', taste: '검붉은 과일 · 오렌지 · 초콜릿', note: '잘 익은 가을 과일 같은 깊이의 고연산 코어', src: 'https://www.glendronachdistillery.com/product/the-glendronach-aged-21-years/' },
         { pid: 'ww-ff9c4359-700ml', name: '더 글렌드로낙 30년', abv: '46.8%', cask: '올로로소 + PX + 아몬티야도 셰리', taste: '체리 · 건포도 · 너트 토피', note: '세 가지 셰리 캐스크의 복합미를 낸 최상위 코어(공급량 적음)', src: 'https://www.glendronachdistillery.com/product/aged-30-years/' }
       ]
+    },
+    bunnahabhain: {
+      brand: '부나하벤',
+      importer: '캄파리코리아',
+      note: '국내 정식 수입 코어 라인업 3종 · 수입사 캄파리코리아',
+      items: [
+        { pid: 'ww-f85c9b7d', name: '부나하벤 스튜라더', abv: '46.3%', cask: '버번·셰리·리필 캐스크', taste: '말린 과일 · 캐러멜 · 짭조름함', note: '피트 없는 아일라 셰리 스타일의 입문 코어', src: 'https://bunnahabhain.com/collections/award-winning-whisky' },
+        { pid: 'ww-e1cb9e1c-700ml', name: '부나하벤 12년', abv: '46.3%', cask: '엑스버번·엑스셰리 캐스크', taste: '건과일 · 견과류 · 바다 소금', note: '셰리 단맛과 해안의 짭조름함이 균형 잡힌 대표 코어', src: 'https://bunnahabhain.com/collections/award-winning-whisky' },
+        { pid: 'ww-fe3c9c87-700ml', name: '부나하벤 18년', abv: '46.3%', cask: '올로로소 셰리 캐스크', taste: '건포도 · 토피 · 스파이스', note: '올로로소 셰리의 짙은 단맛이 깊어진 고숙성 코어', src: 'https://bunnahabhain.com/collections/award-winning-whisky' }
+      ]
     }
   };
   var CORE_LINEUP_PID_SET = {
@@ -3722,7 +3732,10 @@ function rowsFor(w) {
     'ww-83c128d3-700ml': 'glendronach',
     'ww-db9d4534-700ml': 'glendronach',
     'ww-6cf8aa6c-700ml': 'glendronach',
-    'ww-ff9c4359-700ml': 'glendronach'
+    'ww-ff9c4359-700ml': 'glendronach',
+    'ww-f85c9b7d': 'bunnahabhain',
+    'ww-e1cb9e1c-700ml': 'bunnahabhain',
+    'ww-fe3c9c87-700ml': 'bunnahabhain'
   };
   function v8Country(w) {
     /* v15 수정 2: 국가는 교정된 명시 필드(w.country)를 우선 사용 */
