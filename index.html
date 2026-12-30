@@ -4572,15 +4572,20 @@ body.pwa-open{padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)) !imp
 <div class="subview" id="detailView" aria-hidden="true">
   <iframe id="detailFrame" title="위스키 상세" allow="clipboard-write; web-share"></iframe>
 </div>
-<!-- WW-FIX-DETAIL-TRANSITION-SPLASH-20261226 → WW-DETAIL-SPLASH-LITE-20261230: 제품 상세 전환 오버레이(모바일 전용) — 흰 배경 + 문구만(로고·이름 제거), 최소 250ms 유지 후 150ms 페이드아웃 -->
+<!-- WW-FIX-DETAIL-TRANSITION-SPLASH-20261226 → WW-DETAIL-SPLASH-LITE-20261230 → WW-DETAIL-SPLASH-LOGO-RESTORE-20261230: 제품 상세 전환 오버레이(모바일 전용) — 흰 배경 + WW 로고(정지) + 위스키월드 + 문구, 최소 250ms 유지 후 150ms 페이드아웃 -->
 <style id="wwDetailSplashStyle">
-/* WW-DETAIL-SPLASH-LITE-20261230: 상세 전환 스플래시 경량화 — 흰 배경, 로고 없이 문구만, fade-out 150ms, 최소 유지 250ms */
+/* WW-DETAIL-SPLASH-LOGO-RESTORE-20261230: 상세 전환 스플래시 WW 로고 복원 — 흰 배경, WW 로고+위스키월드+문구, fade-out 150ms(.15s), 최소 유지 250ms */
 #wwDetailSplash{position:fixed;left:0;right:0;top:0;bottom:0;z-index:9990;background:#FFFFFF;color:#111;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;overflow:hidden;transition:opacity .15s ease,visibility 0s linear .15s}
 #wwDetailSplash.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .01s linear,visibility 0s linear 0s}
 @media (min-width:768px){#wwDetailSplash{display:none!important}}
 </style>
 <div id="wwDetailSplash" aria-hidden="true">
   <div class="ww-sp-in">
+    <svg class="ww-sp-mark" viewBox="0 0 68 68" role="img" aria-label="위스키월드 로고" xmlns="http://www.w3.org/2000/svg">
+      <rect width="68" height="68" rx="19" fill="#000000"/>
+      <text x="34" y="42.5" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'Pretendard Variable',sans-serif" font-weight="900" font-size="23" letter-spacing="-1.4" fill="#FFFFFF">WW</text>
+    </svg>
+    <div class="ww-sp-name">위스키월드</div>
     <div class="ww-sp-sub">위스키 더 이상 비싸게 사지 마세요</div>
   </div>
 </div>
@@ -6238,7 +6243,7 @@ function wwCaptureDetailScroll() {
     }
   } catch (e) {}
 }
-/* WW-FIX-DETAIL-TRANSITION-SPLASH-20261226 → WW-DETAIL-SPLASH-LITE-20261230: 상세 전환 스플래시 제어 — 모바일 전용 · 최소 250ms 유지 후 150ms 페이드아웃 · 최초 fetch 는 6000ms 타임아웃 */
+/* WW-FIX-DETAIL-TRANSITION-SPLASH-20261226 → WW-DETAIL-SPLASH-LOGO-RESTORE-20261230: 상세 전환 스플래시 제어 — 모바일 전용 · WW 로고 복원 · 최소 250ms 유지 후 150ms 페이드아웃 · 최초 fetch 는 6000ms 타임아웃 */
 let _wwDSp = { id: null, start: 0, timer: null, fadeT: null };
 function wwDetailSplashClearTimers() { clearTimeout(_wwDSp.timer); clearTimeout(_wwDSp.fadeT); _wwDSp.timer = null; _wwDSp.fadeT = null; }
 function wwDetailSplashShow(id) {
