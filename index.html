@@ -4695,7 +4695,7 @@ const TOP_TAB_LABELS = { home: "홈", lowest: "인기", all: "조회", marts: "�
 let DETAIL_EMBED = null;
 let _wwDetailEmbedPromise = null;
 function wwDetailEmbedUrl() {
-  try { return new URL("./data/detail_embed.html?v=20261228_v56", location.href).href; } catch (e) { return "./data/detail_embed.html?v=20261228_v56"; }
+  try { return new URL("./data/detail_embed.html?v=20261228_v57", location.href).href; } catch (e) { return "./data/detail_embed.html?v=20261228_v57"; }
 }
 function wwLoadDetailEmbed() {
   if (DETAIL_EMBED) return Promise.resolve(DETAIL_EMBED);
@@ -6630,10 +6630,27 @@ window.addEventListener("message", (ev) => {
       renderArchive(); jumpTop();
       break;
     }
+    case "wiwi-core-lineup-open": {
+      /* WW-CORE-LINEUP-GLENDRONACH-20261231: 코어 라인업 카드 클릭 — 바로 뒤따라오는 wiwi-detail-changed 를 스택 누적이 아닌 단일 교체로 처리하도록 표시 */
+      window._wwCoreLineupNext = String(d.id || "");
+      break;
+    }
     case "wiwi-detail-changed": {
       recordRecentDetail(d.id);
       if (viewStack.length && viewStack[viewStack.length - 1].type === "detail") {
         var _prevDid = viewStack[viewStack.length - 1].id;
+        if (_prevDid !== d.id && window._wwCoreLineupNext && window._wwCoreLineupNext === d.id) {
+          /* WW-CORE-LINEUP-GLENDRONACH-20261231: 부모 창 URL을 #detail=<pid> 단일 형태로 교체(예전 상세/신규 상세 누적 0) — 상세 스택도 새 제품 1개로 리셋 */
+          window._wwCoreLineupNext = null;
+          viewStack = [{ type: "detail", id: d.id }];
+          pushedViews = 0;
+          detailFrameId = d.id;
+          var _clh = viewHashFor(viewStack);
+          try { history.replaceState(null, "", location.pathname + location.search + _clh); } catch (e) { try { location.hash = _clh; } catch (e2) {} }
+          postToFrame(df, { type: "wiwi-recent-list", ids: loadRecentDetails() }); postToFrame(df, { type: "wiwi-wish-list", ids: wishedDetailIds() });
+          break;
+        }
+        window._wwCoreLineupNext = null;
         if (_prevDid !== d.id) {
           /* 몽이 14-2: 상세 A → 추천 카드 → 상세 B 뒤로가기 — 직전 상세 A를 스택에 유지하고 히스토리 엔트리를 새로 쌓는다 */
           var _nextStack = viewStack.concat([{ type: "detail", id: d.id }]);
