@@ -1974,12 +1974,16 @@ footer, .legal, .ww-footer{
 </style>
 
 <style id="ww-ptr-fix">html,body{height:auto;min-height:100dvh;overflow-x:clip;overflow-y:auto;position:static;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y pinch-zoom}</style>
-<style id="ww-vol-badge-inline">/* WW-VOLUME-SEPARATION-RULE-20261228: 제품명 옆 용량 배지(기존 .p-vol 알약 스타일 재사용) */
-.p-vol.inl{position:static;display:inline-flex;align-items:center;justify-content:center;height:20px;padding:0 7px;margin-left:6px;border-radius:999px;background:#FFFFFF;border:1px solid #D6DAE0;font-size:11px;font-weight:700;color:#374151;line-height:1;letter-spacing:-.01em;white-space:nowrap;vertical-align:middle;box-shadow:none;font-variant-numeric:tabular-nums}
-.p-name .p-vol.inl{display:inline-block;height:auto;margin-left:0;margin-right:4px;padding:1px 5px;border-radius:6px;background:#EEF2F7;border:0;color:#475569;font-size:10px;font-weight:700;vertical-align:middle}
-.mrt-name .p-vol.inl,.mh-pname .p-vol.inl,.lk-iname .p-vol.inl,.sl-title .p-vol.inl{margin-left:5px;height:19px;padding:0 6px;font-size:10.5px;font-weight:700}
-.w-name .p-vol.inl{margin-left:8px;height:24px;padding:0 9px;font-size:12px;font-weight:700;vertical-align:middle}
-.r5-name .p-vol.inl{display:inline-block;height:auto;margin-left:4px;padding:1px 5px;border-radius:6px;background:#F1F5F9;border:0;color:#475569;font-size:10px;font-weight:700;vertical-align:middle}
+<style id="ww-vol-badge-inline">/* WW-VOLUME-PILL-CENTER-FIX-20261230 (← WW-VOLUME-SEPARATION-RULE-20261228): 제품명 옆 용량 배지(.p-vol.inl) — 알약 내부 텍스트 수직·수평 정중앙 + 제목 컨테이너 우측 중앙 정렬(줄바꿈 떨어짐 0) */
+.p-vol.inl{position:static;display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 8px;margin-left:6px;border-radius:999px;background:#FFFFFF;border:1px solid #D6DAE0;font-size:11px;font-weight:600;color:#374151;line-height:1;letter-spacing:-.01em;white-space:nowrap;vertical-align:middle;box-shadow:none;font-variant-numeric:tabular-nums;box-sizing:border-box;flex-shrink:0}
+/* ① 상세 제목 h1.w-name — 제목(.w-nm) + 용량 알약(.p-vol.inl) 가로 배치(display:flex; align-items:center; gap:6px) · 1줄 제목은 이름 뒤, 2줄 제목은 우측 수직 중앙 · 알약 줄바꿈 떨어짐 0 */
+.w-name{display:flex;align-items:center;gap:6px}
+.w-name .w-nm{flex:0 1 auto;min-width:0}
+.w-name .p-vol.inl{flex:0 0 auto;margin-left:0}
+/* ② 상세 하단 추천 카드 .r5-name — 제목(.p-nm) 2줄 말줄임 + 용량 알약(.p-vol.inl) 우측 수직 중앙 고정 */
+.r5-name{display:flex;align-items:center;gap:6px;-webkit-line-clamp:unset;-webkit-box-orient:initial}
+.r5-name .p-nm{flex:1 1 auto;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.r5-name .p-vol.inl{flex:0 0 auto;margin-left:0}
 </style>
 <style id="wwTimeSemantic">time{font:inherit;color:inherit;letter-spacing:inherit}</style>
 <style id="ww-bottle-centerfit-20261230">
@@ -3290,7 +3294,7 @@ function rowsFor(w) {
     return '<button type="button" class="r5-card" data-r5="' + esc(id) + '" aria-label="' + esc(w.name_ko) + ' 상세 보기">' +
       '<span class="r5-thumb">' + img + '</span>' +
       '<span class="r5-badge">' + esc(badge || '') + '</span>' +
-      '<span class="r5-name">' + esc(w.name_ko) + (rvLabel ? '<span class="p-vol inl" aria-label="용량 ' + esc(rvLabel) + '">' + esc(rvLabel) + '</span>' : '') + '</span>' +
+      '<span class="r5-name"><span class="p-nm">' + esc(w.name_ko) + '</span>' + (rvLabel ? '<span class="p-vol inl" aria-label="용량 ' + esc(rvLabel) + '">' + esc(rvLabel) + '</span>' : '') + '</span>' +
       '<span class="r5-price">' + priceTxt + '</span>' +
       '<span class="r5-meta">' + meta + '</span>' +
     '</button>';
@@ -3343,7 +3347,7 @@ function rowsFor(w) {
     return '<button type="button" class="r5-card" data-bb-did="' + esc(x.d) + '" aria-label="' + esc(x.n) + ' 상세 보기">' +
       bbThumb(x.img, x.n, x.v) +
       '<span class="r5-badge">' + esc(badge) + '</span>' +
-      '<span class="r5-name">' + esc(x.n) + '</span>' +
+      '<span class="r5-name"><span class="p-nm">' + esc(x.n) + '</span></span>' +
       '<span class="r5-price">' + bbPrice(x.o, x.p) + '</span>' +
       '<span class="r5-meta">' + meta + '</span>' +
     '</button>';
@@ -3353,7 +3357,7 @@ function rowsFor(w) {
     return '<button type="button" class="r5-card" data-bb-did="' + esc(x.d) + '" aria-label="' + esc(x.n) + ' 상세 보기">' +
       bbThumb(x.img, x.n, x.v) +
       '<span class="r5-badge' + (/온누리/.test(String(x.b || '')) ? ' onnuri' : '') + '">' + esc(x.b || '성지 할인') + '</span>' +
-      '<span class="r5-name">' + esc(x.n) + '</span>' +
+      '<span class="r5-name"><span class="p-nm">' + esc(x.n) + '</span></span>' +
       '<span class="r5-price">' + bbPrice(x.w, x.f) + '</span>' +
       '<span class="r5-meta">' + meta + '</span>' +
     '</button>';
@@ -3474,7 +3478,7 @@ function rowsFor(w) {
     var frame = $('#photoFrame');
     var nameEl = $('#topName');
     if (nameEl) nameEl.innerHTML = '<p class="w-en">' + esc(w.name_en) + '</p>' +
-      '<div class="w-name-row"><h1 class="w-name">' + esc(wwDisplayTitle(w)) + (function () { var _vl = (typeof v6VolLabel === 'function') ? v6VolLabel(w) : ''; return _vl ? '<span class="p-vol inl" aria-label="용량 ' + esc(_vl) + '">' + esc(_vl) + '</span>' : ''; })() + '</h1>' +
+      '<div class="w-name-row"><h1 class="w-name"><span class="w-nm">' + esc(wwDisplayTitle(w)) + '</span>' + (function () { var _vl = (typeof v6VolLabel === 'function') ? v6VolLabel(w) : ''; return _vl ? '<span class="p-vol inl" aria-label="용량 ' + esc(_vl) + '">' + esc(_vl) + '</span>' : ''; })() + '</h1>' +
       /* WW-FIX-DETAIL-BOTTOM-NAV-DEFAULT-20261226: 하단 비활성 구매 바(#cta) 제거로 찜(♡) 버튼을 제품명 옆(공유 버튼 왼쪽)으로 이동 — 동일 id(#wiwiWishBtn) 유지, 클릭 위임 */
       '<button type="button" class="w-share-btn w-wish-btn" id="wiwiWishBtn" aria-label="찜하기" aria-pressed="false" title="찜하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3l-1.2-1.1C6.4 15.2 3.5 12.5 3.5 9.2 3.5 6.5 5.6 4.5 8.2 4.5c1.5 0 2.9.7 3.8 1.8.9-1.1 2.3-1.8 3.8-1.8 2.6 0 4.7 2 4.7 4.7 0 3.3-2.9 6-7.3 10l-1.2 1.1z"/></svg></button>' +
       '<button type="button" class="w-share-btn" id="wiwiShareOpen" aria-label="공유하기" title="공유하기">' + SHARE_SVG + '</button></div>' +
