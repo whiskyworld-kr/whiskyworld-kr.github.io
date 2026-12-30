@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- WW-ADSENSE-AUDIT-EXEC-20261226 ADS-001: 정적 /w/ 57종 임시 noindex,follow(자체 해석 보강 전) → sitemap 제외. 보강 완료 시 해당 <url> 재등록. 제외 목록: aberlour-abunadh,ardbeg-uigeadail,arran-quarter-cask,ballantines-masters,bladnoch-vinaya,blantons-gold,bowmore-12,bunnahabhain-18,chivas-18-gold,clynelish-14,glen-grant-12,glen-scotia-victoriana,glenallachie-10-cs,glenallachie-10-grattamacco,glenallachie-16-cs-hongryongpo,glenallachie-2015-sinteis-4,glenburgie-16,glenfiddich-12,glengoyne-12,glenlivet-12,glenmorangie-12-sherry,glenturret-luna-newyear,golden-blue-sapphire,heaven-hill-bib-7,hennessy-vsop,hibiki-harmony,jack-daniels-apple-giftset,jack-daniels-blackberry,jack-daniels-old-no7-giftset,jack-daniels-sbbs,jameson-irish,johnnie-walker-black,johnnie-walker-black-ruby,johnnie-walker-black-squid,johnnie-walker-gold,johnnie-walker-green,johnnie-walker-red-1750,johnnie-walker-xr21,kavalan-lan,kavalan-solist-port,lagavulin-16,lagavulin-distillers-edition,macallan-12-double-cask,macallan-12-sherry-oak,macallan-15-double-cask,macallan-18-sherry-oak,macnairs-lum-reek-10-cs,makers-mark,mortlach-13-2021-sr,nikka-yoichi,nikka-yoichi-10,nomad-outland-reserve-10,old-pulteney-15,russells-10,russells-reserve-single-barrel,the-lakes-resfeber,woodford-reserve-1l -->
+  <!-- WW-PRE-ADSENSE-CUT-FIX-20261230: 10개 페이지 noindex,follow 처리 → sitemap 제외(45→35 URL, 승인 후 복구). 제외 목록: guide/convenience-store-smartorder.html, w/russells-reserve-13-barrel-proof-45th.html, w/wild-turkey-101.html, w/glenfiddich-23-grand-cru.html, w/chivas-13.html, w/shackleton-blended-malt.html, w/nikka-miyagikyo.html, w/glen-grant-exploration-no1.html, w/angels-envy.html, w/glenfiddich-14-bourbon.html -->
   <url>
     <loc>https://whiskyworld.kr/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://whiskyworld.kr/guide/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -27,12 +28,6 @@
   </url>
   <url>
     <loc>https://whiskyworld.kr/guide/cask-types-explained.html</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whiskyworld.kr/guide/convenience-store-smartorder.html</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -146,25 +141,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://whiskyworld.kr/w/russells-reserve-13-barrel-proof-45th.html</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://whiskyworld.kr/w/balvenie-14-caribbean.html</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://whiskyworld.kr/w/wild-turkey-101.html</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://whiskyworld.kr/w/glenfiddich-23-grand-cru.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -188,12 +165,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://whiskyworld.kr/w/nikka-miyagikyo.html</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://whiskyworld.kr/w/laphroaig-10-sherry-oak.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -206,19 +177,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://whiskyworld.kr/w/glen-grant-exploration-no1.html</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://whiskyworld.kr/w/johnnie-walker-blue.html</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://whiskyworld.kr/w/angels-envy.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -230,26 +189,8 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://whiskyworld.kr/w/chivas-13.html</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://whiskyworld.kr/w/glenfiddich-14-bourbon.html</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://whiskyworld.kr/w/shackleton-blended-malt.html</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://whiskyworld.kr/about.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
