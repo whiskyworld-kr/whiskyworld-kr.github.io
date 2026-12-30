@@ -2018,6 +2018,10 @@ footer, .legal, .ww-footer{
   .photo-sec .photo-frame #bottleImg{max-height:270px !important;}
 }
 </style>
+<!-- WW-HIDE-FLOATING-BTNS-TEMP-20261230: 우측 하단 플로팅 공유·맨 위로 버튼 임시 비노출 플래그(마크업·CSS·핸들러 삭제 없음).
+     WW_SHOW_FLOATING_BTNS 를 true 로 바꾸면 기존 동작·스타일 그대로 복구된다. -->
+<style id="ww-hide-floating-css">html.ww-hide-floating #fabTop,html.ww-hide-floating #shareSiteBtn,html.ww-hide-floating #deShareBtn,html.ww-hide-floating .fab-top{display:none !important}</style>
+<script id="ww-hide-floating-flag">const WW_SHOW_FLOATING_BTNS = false; if (!WW_SHOW_FLOATING_BTNS) document.documentElement.classList.add("ww-hide-floating");</script>
 </head>
 <body>
 <div class="app" id="app">
@@ -5049,6 +5053,8 @@ function rowsFor(w) {
   }
 
   function initFabTop() {
+    /* WW-HIDE-FLOATING-BTNS-TEMP-20261230: 플래그 false 동안 플로팅 공유·맨 위로 버튼 비노출(기존 핸들러·마크업 유지) */
+    if (!WW_SHOW_FLOATING_BTNS) return;
     var fab = document.getElementById('fabTop');
     var deShare = document.getElementById('deShareBtn');
     if (!fab) return;

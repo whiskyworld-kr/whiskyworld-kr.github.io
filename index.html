@@ -3867,6 +3867,10 @@ body.pwa-open{padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)) !imp
 @media (max-width:340px){ .pwa-banner{padding:0 6px 0 10px !important;gap:6px} .pwa-banner .pwa-oneliner{font-size:11px} }
 </style>
 <style id="wwTimeSemantic">time{font:inherit;color:inherit;letter-spacing:inherit}</style>
+<!-- WW-HIDE-FLOATING-BTNS-TEMP-20261230: 우측 하단 플로팅 공유·맨 위로 버튼 임시 비노출 플래그(마크업·CSS·핸들러 삭제 없음).
+     WW_SHOW_FLOATING_BTNS 를 true 로 바꾸면 기존 동작·스타일 그대로 복구된다. -->
+<style id="ww-hide-floating-css">html.ww-hide-floating #fabTop,html.ww-hide-floating #shareSiteBtn,html.ww-hide-floating #deShareBtn,html.ww-hide-floating .fab-top{display:none !important}</style>
+<script id="ww-hide-floating-flag">const WW_SHOW_FLOATING_BTNS = false; if (!WW_SHOW_FLOATING_BTNS) document.documentElement.classList.add("ww-hide-floating");</script>
 </head>
 <body>
 <!-- WW-FIX-SPLASH-BLANK-SCREEN-20261228: 모바일 전용 인라인 스플래시(외부 이미지 0) — 배경은 홈과 동일한 #FFFFFF, 로고·문구는 인라인 SVG/텍스트로 즉시 표시. PC(>=768px)는 CSS로 완전히 숨긴다. -->
@@ -4691,7 +4695,7 @@ const TOP_TAB_LABELS = { home: "홈", lowest: "인기", all: "조회", marts: "�
 let DETAIL_EMBED = null;
 let _wwDetailEmbedPromise = null;
 function wwDetailEmbedUrl() {
-  try { return new URL("./data/detail_embed.html?v=20261228_v44", location.href).href; } catch (e) { return "./data/detail_embed.html?v=20261228_v44"; }
+  try { return new URL("./data/detail_embed.html?v=20261228_v45", location.href).href; } catch (e) { return "./data/detail_embed.html?v=20261228_v45"; }
 }
 function wwLoadDetailEmbed() {
   if (DETAIL_EMBED) return Promise.resolve(DETAIL_EMBED);
@@ -5866,6 +5870,8 @@ function goBrandHome() {
   jumpTop();
 }
 function initFabTop() {
+  /* WW-HIDE-FLOATING-BTNS-TEMP-20261230: 플래그 false 동안 플로팅 공유·맨 위로 버튼 비노출(기존 핸들러·마크업 유지) */
+  if (!WW_SHOW_FLOATING_BTNS) return;
   const fab = document.getElementById("fabTop");
   const shareFab = document.getElementById("shareSiteBtn");
   if (!fab) return;
@@ -11284,6 +11290,7 @@ initSubviews();
 (function(){
   var btn = document.getElementById('shareSiteBtn');
   if (!btn) return;
+  if (!WW_SHOW_FLOATING_BTNS) return; /* WW-HIDE-FLOATING-BTNS-TEMP-20261230: 플래그 false 동안 공유 FAB 비노출(핸들러 코드 유지) */
   function showShareToast(msg) {
     var t = document.getElementById('wwShareToast');
     if (!t) {
@@ -11392,6 +11399,7 @@ initSubviews();
 <script>
 (function(){
   function syncFabs(){
+    if (!WW_SHOW_FLOATING_BTNS) return; /* WW-HIDE-FLOATING-BTNS-TEMP-20261230 */
     var sub = document.querySelector('.subview.open, .subview[aria-hidden="false"]');
     var subY = sub ? (sub.scrollTop || 0) : 0;
     var show = (window.scrollY || document.documentElement.scrollTop || 0) > 80 || subY > 80; /* P1-1 */
