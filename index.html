@@ -158,6 +158,8 @@ window.WW_ADSENSE_SAFE_MODE = true;
 #wwSplash .ww-sp-sub,#wwDetailSplash .ww-sp-sub{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:#6B7280;line-height:1.4}
 </style>
 <link rel="manifest" href="/manifest.json?v=20261230_seo" />
+<!-- WW-GLOBAL-BACK-AND-SCROLL-STACK-20261231: 전역 뒤로가기·스크롤 복원 스택(모든 페이지 공용 단일 모듈) -->
+<script src="/js/ww-nav-stack.js"></script>
 
 <link rel="icon" type="image/png" href="./img/site/favicon.png" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -5951,11 +5953,11 @@ function bindStatic() {
 
   $("sortSelect").addEventListener("change", (e) => { sortBy = e.target.value; renderCards(); });
 
-  $("catBack").addEventListener("click", () => showHome());
+  $("catBack").addEventListener("click", () => wwBackToHome());
   /* HIST-03 (2026-12-24): 이용 가이드 배너 클릭 → 해시(#guide)를 push 해 뒤로가기 스택에 남긴다 */
   $("guideOpen").addEventListener("click", () => goGuide());
-  $("guideBack").addEventListener("click", () => showHome());
-  $("bestBack").addEventListener("click", () => showHome());
+  $("guideBack").addEventListener("click", () => wwBackToHome());
+  $("bestBack").addEventListener("click", () => wwBackToHome());
   $("bestTabs").addEventListener("click", (e) => {
     const b = e.target.closest ? e.target.closest(".bp-tab") : null;
     if (!b) return;
@@ -6387,7 +6389,9 @@ function openDetailView(id, opts) {
   closeSheets();
   const cur = viewStack[viewStack.length - 1];
   if (cur && cur.type === "detail" && cur.id === id) return;
-  window._wwDetailScroll = null; /* 새 진입은 맨 위부터, 뒤로가기 복원은 openDetailView를 거치지 않음 */
+  /* WW-GLOBAL-BACK-AND-SCROLL-STACK-20261231: 상세 A → 상세 B 로 갈 때 직전 상세 스크롤을 기억(뒤로 복귀 시 복원), 목록에서 새로 진입할 때는 맨 위부터 */
+  if (viewStack.length && viewStack[viewStack.length - 1].type === "detail") { try { wwCaptureDetailScroll(); } catch (e) {} }
+  else { window._wwDetailScroll = null; } /* 새 진입은 맨 위부터, 뒤로가기 복원은 openDetailView를 거치지 않음 */
   /* NAV-001·004·005: 루트에서 상세로 들어갈 때 출발 화면(검색 결과·조회 필터·홈)을 기억하고 검색 랜딩은 닫는다 */
   if (!viewStack.length) {
     try {
@@ -6428,9 +6432,19 @@ function openDetailView(id, opts) {
   pushedViews++;
   /* 몽이 14-2: 상세 A → 상세 B 뒤로가기 — 상세 스택을 유지해 상단 ‹ 클릭 시 직전 상세 A로 복귀 */
   var _nextStack = viewStack.concat([{ type: "detail", id: id }]);
-  location.hash = viewHashFor(_nextStack);
+  /* WW-GLOBAL-BACK-AND-SCROLL-STACK-20261231: 해시 누적 금지 — 주소는 단일 #detail=<pid> 로만 유지하고 히스토리 엔트리만 +1(뒤로가기로 직전 상세/목록 복귀) */
+  var _wwDh = "#detail=" + encodeURIComponent(id);
+  try { if (window.WWNav) WWNav.push(location.pathname + location.search + _wwDh); } catch (e) {}
+  try { history.pushState({ wiwi: "detail", id: id }, "", location.pathname + location.search + _wwDh); } catch (e) { try { location.hash = _wwDh; } catch (e2) {} }
+  renderView(_nextStack);
 }
 function closeTopView() {
+  /* WW-GLOBAL-BACK-AND-SCROLL-STACK-20261231: 전역 스택이 있으면 pop(직전 상세/출발 화면 복원), 비어 있으면 홈(/) 폴백 */
+  if (window.WWNav) {
+    if (WWNav.depth() > 0) { try { WWNav.save(); } catch (e0) {} try { history.back(); return; } catch (e) {} }
+    WWNav.back("/");
+    return;
+  }
   if (pushedViews > 0) { history.back(); return; }
   const next = viewStack.slice(0, -1);
   if (viewHashFor(next)) location.hash = viewHashFor(next);
@@ -6440,6 +6454,16 @@ function closeTopView() {
     /* NAV-202: 상세를 닫았을 때 출발지가 검색 결과 오버레이였으면 입력값 포함 그대로 복원 */
     if (window._wwDetailOrigin && window._wwDetailOrigin.from === "search") { wwRestoreOriginFromDetail(); return; }
   }
+}
+/* WW-GLOBAL-BACK-AND-SCROLL-STACK-20261231: 상단 뒤로 버튼 공용 — 전역 스택이 있으면 pop(history.back), 스택이 비어 있을 때만 홈 폴백 */
+function wwBackToHome() {
+  try {
+    if (window.WWNav) {
+      if (WWNav.depth() > 0) { WWNav.back(); return; }
+      WWNav.save();
+    }
+  } catch (e) {}
+  showHome();
 }
 function exitSubviews() {
   if (!viewStack.length && !location.hash) return;
@@ -6564,6 +6588,8 @@ function wwSyncTopTabFromRoute() {
 function syncViewFromLocation() {
   try { _wwSyncViewFromLocationDo(); } catch (e) {}
   try { wwSyncTopTabFromRoute(); } catch (e2) {}
+  /* WW-GLOBAL-BACK-AND-SCROLL-STACK-20261231: 뒤로가기로 돌아온 경로를 스택에서 pop 하고 필터·스크롤 복원 */
+  try { if (window.WWNav) WWNav.afterRouteSync(); } catch (e3) {}
 }
 window.addEventListener("hashchange", syncViewFromLocation);
 window.addEventListener("popstate", syncViewFromLocation);
@@ -6672,27 +6698,34 @@ window.addEventListener("message", (ev) => {
           viewStack = [{ type: "detail", id: d.id }];
           pushedViews = 0;
           detailFrameId = d.id;
-          var _clh = viewHashFor(viewStack);
-          try { history.replaceState(null, "", location.pathname + location.search + _clh); } catch (e) { try { location.hash = _clh; } catch (e2) {} }
+          var _clh = "#detail=" + encodeURIComponent(d.id); /* WW-GLOBAL-BACK-AND-SCROLL-STACK-20261231: 단일 해시 교체 */
+          try { if (window.WWNav) WWNav.replace(location.pathname + location.search + _clh); } catch (e0) {}
+          try { history.replaceState({ wiwi: "detail", id: d.id }, "", location.pathname + location.search + _clh); } catch (e) { try { location.hash = _clh; } catch (e2) {} }
           postToFrame(df, { type: "wiwi-recent-list", ids: loadRecentDetails() }); postToFrame(df, { type: "wiwi-wish-list", ids: wishedDetailIds() });
           break;
         }
         window._wwCoreLineupNext = null;
         if (_prevDid !== d.id) {
           /* 몽이 14-2: 상세 A → 추천 카드 → 상세 B 뒤로가기 — 직전 상세 A를 스택에 유지하고 히스토리 엔트리를 새로 쌓는다 */
+          /* WW-GLOBAL-BACK-AND-SCROLL-STACK-20261231: 해시 누적 금지(#detail=a/detail=b ✗) — 단일 #detail=<b> 로 pushState, 스택은 sessionStorage 가 관리 */
+          try { wwCaptureDetailScroll(); } catch (e0) {}
           var _nextStack = viewStack.concat([{ type: "detail", id: d.id }]);
+          viewStack = _nextStack;
           detailFrameId = d.id;
           pushedViews++;
-          var _nh2 = viewHashFor(_nextStack);
-          try { location.hash = _nh2; } catch (e) { try { history.pushState(null, "", location.pathname + location.search + _nh2); } catch (e2) {} }
+          var _nh2 = "#detail=" + encodeURIComponent(d.id);
+          try { if (window.WWNav) WWNav.push(location.pathname + location.search + _nh2); } catch (e0) {}
+          try { history.pushState({ wiwi: "detail", id: d.id }, "", location.pathname + location.search + _nh2); } catch (e) { try { location.hash = _nh2; } catch (e2) {} }
           break;
         }
         detailFrameId = d.id;
-        var _nh = viewHashFor(viewStack);
-        try { history.replaceState(null, "", location.pathname + location.search + _nh); } catch (e) { try { location.hash = _nh; } catch (e2) {} }
+        var _nh = "#detail=" + encodeURIComponent(d.id); /* WW-GLOBAL-BACK-AND-SCROLL-STACK-20261231: 단일 해시 유지 */
+        try { if (window.WWNav) WWNav.replace(location.pathname + location.search + _nh); } catch (e0) {}
+        try { history.replaceState({ wiwi: "detail", id: d.id }, "", location.pathname + location.search + _nh); } catch (e) { try { location.hash = _nh; } catch (e2) {} }
       } else { detailFrameId = d.id; }
       postToFrame(df, { type: "wiwi-recent-list", ids: loadRecentDetails() }); postToFrame(df, { type: "wiwi-wish-list", ids: wishedDetailIds() }); break;
     }
+
     case "wiwi-open-search": if (typeof window.openSearchOverlay === "function") window.openSearchOverlay(); break;
     case "wiwi-open-data-policy": openSheet("dataModal"); break;
     case "wiwi-open-contact": if (window.wwOpenContactModal) window.wwOpenContactModal(); break;
@@ -7419,8 +7452,8 @@ function bindV3Views() {
       return;
     }
     if (t.closest("#wwCardMoreBtn")) { wwAppendCards(WW_CARD_STEP); return; }
-    if (t.closest("#eventsBack")) { showHome(); return; }
-    if (t.closest("#secListBack")) { showHome(); return; }
+    if (t.closest("#eventsBack")) { wwBackToHome(); return; }
+    if (t.closest("#secListBack")) { wwBackToHome(); return; }
   });
   /* PWA 안내 닫기 */
   document.addEventListener("click", (e) => {
@@ -7937,7 +7970,7 @@ function bindV4Views() {
     if (tool) { var k = tool.getAttribute("data-v4"); if (k) goV4(k); return; }
     var fchip = t.closest(".v4-food-chip");
     if (fchip) { goV4("pairing", { food: fchip.getAttribute("data-food") || "" }); return; }
-    if (t.closest("#calendarBack") || t.closest("#recommendBack") || t.closest("#pairingBack") || t.closest("#styleGuideBack")) { showHome(); return; }
+    if (t.closest("#calendarBack") || t.closest("#recommendBack") || t.closest("#pairingBack") || t.closest("#styleGuideBack")) { wwBackToHome(); return; }
     if (t.closest("#guideStyleLink")) { goV4("style-guide"); return; }
     if (t.closest("#styleGuideRecAll")) { goV4("recommend"); return; }
     var cf = t.closest(".cal-filter");
@@ -11033,7 +11066,7 @@ function bindNews() {
     if (nj) { const did = nj.getAttribute("data-news-detail"); if (did && typeof DETAIL_IDS !== "undefined" && DETAIL_IDS[did]) { exitSubviews(); openDetailView(DETAIL_IDS[did]); } return; }
     const ns = t.closest("[data-news-search]");
     if (ns) { jumpNewsSearch(ns.getAttribute("data-news-search") || ""); return; }
-    if (t.closest("#aboutBack")) { exitSubviews(); showHome(); return; }
+    if (t.closest("#aboutBack")) { wwBackToHome(); return; }
     if (t.closest("[data-go-home]")) { exitSubviews(); showHome(); return; }
     if (t.closest("[data-go-all]")) { exitSubviews(); showAll(); return; }
     if (t.closest("[data-go-seongji]")) { showSeongji(); return; }
@@ -11072,6 +11105,47 @@ renderSeongjiHome();
 renderArchive();
 initSubviews();
 (function () { try { const raw = location.hash || ""; const h = raw.toLowerCase(); if (h === "#browse") showAll({ fromHistory: true }); else if (h === "#guide") showGuide(); else if (h === "#best") showBest(); else if (h === "#about") showAbout(); else if (h === "#news") location.replace("/news/"); else if (h.indexOf("#news=") === 0) location.replace("/news/" + encodeURIComponent(decodeURIComponent(raw.slice(6))) + ".html"); else if (h === "#marts") showMarts({ fromHistory: true }); else if (h === "#liquors") showLiquors({ fromHistory: true }); else if (h.indexOf("#liquor=") === 0) { const lqi = parseLiquorHashInfo(raw); if (lqi) showLiquor(lqi.liquor, { fromHistory: true, focus: lqi.focus }); else showLiquors({ fromHistory: true }); } else if (h === "#seongji") showSeongji({ fromHistory: true }); else if (h.indexOf("#cvs=") === 0) { const cvn = parseCvsHash(raw); if (cvn) showCvs(cvn, { fromHistory: true }); else showSeongji({ fromHistory: true }); } else if (h.indexOf("#seongji-store=") === 0) { const sg = parseSeongjiStoreHash(raw); if (sg && sg.idx >= 0) showStoreLanding(sg.idx, "seongji", { fromHistory: true, focus: sg.focus || "" }); else showSeongji({ fromHistory: true }); } else if (h.indexOf("#mart=") === 0) { const mm = parseMartHashInfo(raw); if (mm) showMart(mm.mart, { fromHistory: true, focus: mm.focus }); else showHome(); } else { const k = v4KeyFromHash(h); if (k) showV4(k); } } catch (e) {} })();
+
+/* ══ WW-GLOBAL-BACK-AND-SCROLL-STACK-20261231: 전역 뒤로가기·스크롤 복원 스택 어댑터 ══
+   현재 목록 필터 상태(주종·판매처·세부·가격대·취향·지역·검색어·정렬·펼친 카드 수)를 스택에 저장하고
+   뒤로가기로 돌아왔을 때 그대로 복원한다. */
+(function () {
+  if (!window.WWNav || typeof WWNav.registerAdapter !== "function") return;
+  function wwNavCapture() {
+    try {
+      return {
+        view: viewMode,
+        activeCat: activeCat, activeChannel: activeChannel, activeSub: activeSub, activeTag: activeTag,
+        activePrice: activePrice, activeRegion: activeRegion, searchTerm: searchTerm, sortBy: sortBy,
+        cardCount: (typeof wwCardShown === "number" ? wwCardShown : 0)
+      };
+    } catch (e) { return null; }
+  }
+  function wwNavRestore(entry) {
+    try {
+      var f = entry && entry.filterState; if (!f) return false;
+      if (!(viewMode === "home" || viewMode === "all" || viewMode === "category")) return false;
+      var tCat = f.activeCat || "전체", tCh = f.activeChannel || "전체", tSub = f.activeSub || "전체";
+      var tTag = f.activeTag || "전체", tPr = f.activePrice || "전체", tRg = f.activeRegion || "전체";
+      var tQ = (typeof f.searchTerm === "string") ? f.searchTerm : "", tSort = f.sortBy || "priceAsc";
+      searchTerm = tQ; sortBy = tSort;
+      var ss = document.getElementById("sortSelect"); if (ss) ss.value = sortBy;
+      var si = document.getElementById("searchInput"); if (si) si.value = searchTerm;
+      /* 이미 같은 필터 상태면(복원 불필요) 다시 그리지 않는다 — 불필요한 재렌더로 뒤로가기 이벤트가 밀리지 않게 */
+      if (!(activeCat === tCat && activeChannel === tCh && activeSub === tSub && activeTag === tTag && activePrice === tPr && activeRegion === tRg)) {
+        activeCat = tCat; activeChannel = tCh; activeSub = tSub; activeTag = tTag; activePrice = tPr; activeRegion = tRg;
+        renderArchive();
+        try { if (viewMode === "category") renderCatHead(); } catch (e2) {}
+      }
+      var want = f.cardCount || 0;
+      while (typeof wwCardShown === "number" && wwCardShown < want && wwCardShown < wwCardFull.length) {
+        wwAppendCards(Math.min(WW_CARD_STEP, want - wwCardShown));
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+  WWNav.registerAdapter({ capture: wwNavCapture, restore: wwNavRestore });
+})();
 
 /* ══ 위스키 검색 자동완성 (전 품목 + 별칭/오타 + 초성 지원) ══ */
 (function initWhiskyAutocomplete() {
