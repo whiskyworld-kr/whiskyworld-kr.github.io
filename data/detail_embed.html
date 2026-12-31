@@ -827,6 +827,11 @@ body.v7img-blend .r5-thumb img{mix-blend-mode:multiply}
 .v9-core-src:hover{text-decoration:underline}
 .v9-core-more{flex:none;font-size:10.5px;font-weight:800;color:#E53935;letter-spacing:-.01em;white-space:nowrap}
 .v9-core-item:focus-visible{outline:2px solid #E53935;outline-offset:-2px}
+/* WW-CORE-LINEUP-JOHNNIE-20261231: 프레스티지 배지 · 6종 초과 전체 보기 토글 */
+.v9-c-pres{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:7px;background:#1F2937;color:#FDE68A;font-size:11px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.v9-core-toggle{display:block;width:100%;margin:10px 0 0;padding:11px 12px;box-sizing:border-box;border:1px solid #EEF0F3;border-radius:12px;background:#fff;color:#374151;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.01em;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v9-core-toggle:active{background:#FAFAFB}
+.v9-core-toggle:focus-visible{outline:2px solid #E53935;outline-offset:-2px}
 @media (min-width:1024px){.v9-b-notes dd{font-size:12.5px}}
 /* ══ v11: 결제 혜택 데샷 스타일 · TOP5 카드 정리 · 배지 정렬 ══ */
 .p-main .dday-badge{align-self:center;margin-left:4px}
@@ -3738,6 +3743,23 @@ function rowsFor(w) {
         { pid: 'ww-e9422bc5-700ml', name: '더 글렌그란트 18년', abv: '43%', cask: '엑스버번 배럴 + 리메이드 호그스헤드', taste: '꽃 · 몰티 캐러멜 · 건포도', note: '셰리 없이 버번 계열만으로 낸 섬세한 고숙성', src: 'https://www.theglengrant.com/products/scotch-whisky-18-year/' },
         { pid: 'ww-47ed3ef4-700ml', name: '더 글렌그란트 21년', abv: '46%', cask: '셰리 캐스크 + 버번 배럴 원액, 논칠필터', taste: '복숭아 · 토피 · 열대과일', note: '복숭아·열대과일·크림 버터의 정규 플래그십', src: 'https://www.theglengrant.com/products/21-year-old/' }
       ]
+    },
+    johnnie: {
+      brand: '조니워커',
+      importer: '디아지오코리아',
+      note: '국내 정식 수입 라인업 10종 · 수입사 디아지오코리아',
+      items: [
+        { pid: 'ww-e7836464-700ml', name: '조니워커 레드 라벨', abv: '40%', cask: '연수 미표기 블렌디드', taste: '시나몬 · 후추 · 사과', note: '스파이시함이 또렷한 하이볼·믹싱용 엔트리', src: 'https://www.johnniewalker.com/en/our-whisky/core-range/johnnie-walker-red-label', tier: 'core' },
+        { pid: 'johnnie-walker-blonde-700', name: '조니워커 블론드', abv: '40%', cask: '아메리칸 오크 숙성 블렌디드', taste: '바닐라 · 토피 · 베리', note: '스모크보다 달콤하고 밝은 과일을 앞세운 블렌드', src: 'https://www.johnniewalker.com/en/our-whisky/core-range/johnnie-walker-blonde', tier: 'core' },
+        { pid: 'ww-c76edc4a-700ml', name: '조니워커 블랙 라벨 12년', abv: '40%', cask: '최소 12년 싱글몰트·그레인 블렌드', taste: '달콤한 과일 · 바닐라 · 부드러운 스모크', note: '과일·바닐라 단맛을 은은한 스모크가 감싸는 기준점', src: 'https://www.johnniewalker.com/en-us/our-whisky/core-range/johnnie-walker-black-label', tier: 'core' },
+        { pid: 'johnnie-walker-double-black', name: '조니워커 더블 블랙', abv: '40%', cask: '스모키 몰트 비중을 높인 블렌디드', taste: '진한 스모크 · 정향 · 건포도', note: '블랙 라벨에 피트와 탄 오크 인상을 강하게 더한 버전', src: 'https://www.lcbo.com/en/johnnie-walker-double-black-31828', tier: 'core' },
+        { pid: 'johnnie-walker-black-ruby', name: '조니워커 블랙 루비', abv: '40%', cask: '레드와인·올로로소·PX 셰리·버번 캐스크 원액 블렌딩', taste: '라즈베리 잼 · 블랙베리 · 무화과', note: '붉은 과일과 셰리·와인 캐스크 단맛으로 재해석한 상시 제품', src: 'https://www.thespiritsbusiness.com/2025/03/johnnie-walker-black-ruby-launches-worldwide/', tier: 'core' },
+        { pid: 'ww-81b09485-700ml', name: '조니워커 그린 라벨 15년', abv: '43%', cask: '최소 15년 블렌디드 몰트(그레인 없음)', taste: '청사과 · 꿀 · 바다 소금', note: '몰트만으로 과일·해안·스모크 층을 만든 블렌디드 몰트', src: 'https://www.johnniewalker.com/en/our-whisky/core-range/johnnie-walker-green-label', tier: 'core' },
+        { pid: 'ww-da4b0fc0-750ml', name: '조니워커 골드 라벨 리저브', abv: '40%', cask: '연수 미표기 블렌디드', taste: '헤더 꿀 · 크리미한 바닐라 · 열대과일', note: '스모크를 낮추고 꿀·크림·과일 단맛을 강조한 블렌드', src: 'https://www.thewhiskyexchange.com/p/17271/johnnie-walker-gold-label-reserve', tier: 'core' },
+        { pid: 'x-56f28ab0', name: '조니워커 18년', abv: '40%', cask: '최소 18년 원액 블렌딩', taste: '졸인 과일 · 토피 · 아몬드', note: '고숙성 원액의 과일·견과·초콜릿을 부드럽게 묶은 프리미엄', src: 'https://www.blackwellswines.com/products/johnnie-walker-18-year-old-scotch-whisky', tier: 'core' },
+        { pid: 'johnnie-walker-xr-21', name: '조니워커 XR21', abv: '40%', cask: '최소 21년 원액, 3단계 블렌딩', taste: '꿀 · 캐러멜 · 열대과일', note: '21년 숙성 프레스티지 블렌드', src: 'https://www.thedrinksbusiness.com/2020/11/johnnie-walker-launches-new-21yo-whisky-in-hong-kong/', tier: 'prestige' },
+        { pid: 'ww-348df4e9-700ml', name: '조니워커 블루 라벨', abv: '40%', cask: '연수 미표기, 희귀 원액 선별 블렌디드', taste: '바닐라 · 꿀 · 헤이즐넛', note: '희귀 원액 선별을 내세운 최상위 플래그십(국내 규격 750/500ml 확인, pid 용량 재확인 필요)', src: 'https://www.ocado.com/products/johnnie-walker-blue-label-blended-scotch-whisky/309741011', tier: 'prestige' }
+      ]
     }
   };
   var CORE_LINEUP_PID_SET = {
@@ -3754,7 +3776,17 @@ function rowsFor(w) {
     'ww-92873775-700ml': 'glengrant',
     'ww-6c2b8dc3-700ml': 'glengrant',
     'ww-e9422bc5-700ml': 'glengrant',
-    'ww-47ed3ef4-700ml': 'glengrant'
+    'ww-47ed3ef4-700ml': 'glengrant',
+    'ww-e7836464-700ml': 'johnnie',
+    'johnnie-walker-blonde-700': 'johnnie',
+    'ww-c76edc4a-700ml': 'johnnie',
+    'johnnie-walker-double-black': 'johnnie',
+    'johnnie-walker-black-ruby': 'johnnie',
+    'ww-81b09485-700ml': 'johnnie',
+    'ww-da4b0fc0-750ml': 'johnnie',
+    'x-56f28ab0': 'johnnie',
+    'johnnie-walker-xr-21': 'johnnie',
+    'ww-348df4e9-700ml': 'johnnie'
   };
   function v8Country(w) {
     /* v15 수정 2: 국가는 교정된 명시 필드(w.country)를 우선 사용 */
@@ -3915,19 +3947,26 @@ function rowsFor(w) {
       '<div class="v9-b-list">' + rows + '</div></div>';
   }
   /* WW-CORE-LINEUP-GLENDRONACH-20261231: 코어 라인업 — 세로형 '배치별 스펙'(.v9-batch) 카드 톤 그대로, 가격 미표시 */
-  function v9CoreLineupBlock(w) {
-    var key = (typeof CORE_LINEUP_PID_SET !== 'undefined' && CORE_LINEUP_PID_SET) ? CORE_LINEUP_PID_SET[w.id] : null;
-    var set = (key && typeof CORE_LINEUP_SETS !== 'undefined' && CORE_LINEUP_SETS) ? CORE_LINEUP_SETS[key] : null;
-    if (!set || !set.items || !set.items.length) return '';
-    var curId = w.id;
-    var cards = set.items.map(function (it) {
+  /* WW-CORE-LINEUP-JOHNNIE-20261231: 6종 초과 세트는 현재 제품 중심 최대 6종만 기본 노출, '전체 보기'로 전수 펼침 */
+  function coreLineupCards(set, curId, expanded) {
+    var items = set.items || [];
+    var total = items.length;
+    var hasMore = total > 6;
+    var curIdx = 0;
+    for (var i = 0; i < total; i++) { if (items[i].pid === curId) { curIdx = i; break; } }
+    var winStart = hasMore ? Math.min(Math.max(curIdx - 2, 0), total - 6) : 0;
+    var winEnd = hasMore ? winStart + 6 : total;
+    return items.map(function (it, idx) {
+      if (hasMore && !expanded && (idx < winStart || idx >= winEnd)) return '';
       var isCur = (it.pid === curId);
+      var isPrestige = (it.tier === 'prestige');
       var dom = '';
       try { dom = String(it.src || '').replace(/^https?:\/\//, '').split('/')[0]; } catch (e) {}
       var srcTxt = '출처' + (dom ? ' ' + dom : '') + ' ↗';
       return '<div class="v9-b-item v9-core-item' + (isCur ? ' is-current' : '') + '" data-core-pid="' + esc(it.pid) + '"' + (isCur ? ' aria-current="true"' : ' role="link" tabindex="0"') + '>' +
         '<div class="v9-b-head"><span class="v9-b-name">' + esc(it.name) + '</span><span class="v9-c-badges">' +
           '<span class="v9-b-abv">' + esc(String(it.abv)) + '</span>' +
+          (isPrestige ? '<span class="v9-c-pres">프레스티지</span>' : '') +
           (isCur ? '<span class="v9-c-cur">현재 제품</span>' : '') +
         '</span></div>' +
         '<p class="v9-b-meta">캐스크 ' + esc(it.cask) + '</p>' +
@@ -3936,9 +3975,19 @@ function rowsFor(w) {
           (isCur ? '' : '<span class="v9-core-more" aria-hidden="true">상세 보기 ›</span>') + '</div>' +
       '</div>';
     }).join('');
-    return '<div class="v9-batch v9-core" id="coreLineupSec"><div class="v8-sec-title"><h2>코어 라인업</h2></div>' +
+  }
+  function v9CoreLineupBlock(w) {
+    var key = (typeof CORE_LINEUP_PID_SET !== 'undefined' && CORE_LINEUP_PID_SET) ? CORE_LINEUP_PID_SET[w.id] : null;
+    var set = (key && typeof CORE_LINEUP_SETS !== 'undefined' && CORE_LINEUP_SETS) ? CORE_LINEUP_SETS[key] : null;
+    if (!set || !set.items || !set.items.length) return '';
+    var curId = w.id;
+    var total = set.items.length;
+    var hasMore = total > 6;
+    return '<div class="v9-batch v9-core" id="coreLineupSec"' + (hasMore ? ' data-core-key="' + esc(key) + '" data-core-cur="' + esc(curId) + '"' : '') + '><div class="v8-sec-title"><h2>코어 라인업</h2></div>' +
       (set.note ? '<p class="v9-b-note">' + esc(set.note) + '</p>' : '') +
-      '<div class="v9-b-list">' + cards + '</div></div>';
+      '<div class="v9-b-list">' + coreLineupCards(set, curId, false) + '</div>' +
+      (hasMore ? '<button type="button" class="v9-core-toggle" data-core-toggle="1" aria-expanded="false">전체 보기 (' + total + '종)</button>' : '') +
+      '</div>';
   }
   /* 코어 라인업 카드 클릭: 부모 창 URL이 #detail=old/detail=new 로 누적되지 않게 '교체' 메시지를 먼저 보낸다(wiwi-core-lineup-open) */
   function coreLineupOpen(pid) {
@@ -5291,6 +5340,22 @@ function rowsFor(w) {
         if (!mv) return;
         if (window.__WIWI_EMBED__) { wiwiHostPost({ type: 'wiwi-open-view', view: mv }); return; }
         try { window.location.href = (CONFIG.mainUrl || 'index.html') + '#' + encodeURIComponent(mv); } catch (e) {}
+        return;
+      }
+      var ctoggle = t.closest('.v9-core-toggle');
+      if (ctoggle) {
+        e.preventDefault();
+        var csec = ctoggle.closest('.v9-core');
+        var clist = csec ? csec.querySelector('.v9-b-list') : null;
+        var ckey = csec ? csec.getAttribute('data-core-key') : '';
+        var ccur = csec ? csec.getAttribute('data-core-cur') : '';
+        var cset = (ckey && typeof CORE_LINEUP_SETS !== 'undefined' && CORE_LINEUP_SETS[ckey]) ? CORE_LINEUP_SETS[ckey] : null;
+        if (cset && clist && ccur) {
+          var cexp = ctoggle.getAttribute('aria-expanded') !== 'true';
+          clist.innerHTML = coreLineupCards(cset, ccur, cexp);
+          ctoggle.setAttribute('aria-expanded', cexp ? 'true' : 'false');
+          ctoggle.textContent = cexp ? '접기' : ('전체 보기 (' + cset.items.length + '종)');
+        }
         return;
       }
       var coresrc = t.closest('.v9-core-item a'); if (coresrc) return; /* 출처 링크는 새 창 열기 — 카드 이동 무시 */
