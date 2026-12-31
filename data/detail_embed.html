@@ -832,6 +832,12 @@ body.v7img-blend .r5-thumb img{mix-blend-mode:multiply}
 .v9-core-toggle{display:block;width:100%;margin:10px 0 0;padding:11px 12px;box-sizing:border-box;border:1px solid #EEF0F3;border-radius:12px;background:#fff;color:#374151;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.01em;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .v9-core-toggle:active{background:#FAFAFB}
 .v9-core-toggle:focus-visible{outline:2px solid #E53935;outline-offset:-2px}
+/* WW-CORE-LINEUP-BALLANTINE-20261231: 그룹 소제목(블렌디드 / 글렌버기 싱글몰트 분리) */
+.v9-core-grp{display:flex;align-items:center;gap:6px;margin:14px 2px 0;font-size:12.5px;font-weight:800;color:#374151;letter-spacing:-.01em;line-height:1.3}
+.v9-core-grp:first-child{margin-top:0}
+.v9-core-grp::before{content:'';flex:none;display:inline-block;width:3px;height:12px;border-radius:2px;background:#D1D5DB}
+.v9-core-grp.is-current{color:#E53935}
+.v9-core-grp.is-current::before{background:#E53935}
 @media (min-width:1024px){.v9-b-notes dd{font-size:12.5px}}
 /* ══ v11: 결제 혜택 데샷 스타일 · TOP5 카드 정리 · 배지 정렬 ══ */
 .p-main .dday-badge{align-self:center;margin-left:4px}
@@ -3758,7 +3764,25 @@ function rowsFor(w) {
         { pid: 'ww-da4b0fc0-750ml', name: '조니워커 골드 라벨 리저브', abv: '40%', cask: '연수 미표기 블렌디드', taste: '헤더 꿀 · 크리미한 바닐라 · 열대과일', note: '스모크를 낮추고 꿀·크림·과일 단맛을 강조한 블렌드', src: 'https://www.thewhiskyexchange.com/p/17271/johnnie-walker-gold-label-reserve', tier: 'core' },
         { pid: 'x-56f28ab0', name: '조니워커 18년', abv: '40%', cask: '최소 18년 원액 블렌딩', taste: '졸인 과일 · 토피 · 아몬드', note: '고숙성 원액의 과일·견과·초콜릿을 부드럽게 묶은 프리미엄', src: 'https://www.blackwellswines.com/products/johnnie-walker-18-year-old-scotch-whisky', tier: 'core' },
         { pid: 'johnnie-walker-xr-21', name: '조니워커 XR21', abv: '40%', cask: '최소 21년 원액, 3단계 블렌딩', taste: '꿀 · 캐러멜 · 열대과일', note: '21년 숙성 프레스티지 블렌드', src: 'https://www.thedrinksbusiness.com/2020/11/johnnie-walker-launches-new-21yo-whisky-in-hong-kong/', tier: 'prestige' },
-        { pid: 'ww-348df4e9-700ml', name: '조니워커 블루 라벨', abv: '40%', cask: '연수 미표기, 희귀 원액 선별 블렌디드', taste: '바닐라 · 꿀 · 헤이즐넛', note: '희귀 원액 선별을 내세운 최상위 플래그십(국내 규격 750/500ml 확인, pid 용량 재확인 필요)', src: 'https://www.ocado.com/products/johnnie-walker-blue-label-blended-scotch-whisky/309741011', tier: 'prestige' }
+        { pid: 'ww-348df4e9-700ml', name: '조니워커 블루 라벨', abv: '40%', cask: '연수 미표기, 희귀 원액 선별 블렌디드', taste: '바닐라 · 꿀 · 헤이즐넛', note: '희귀 원액 선별을 내세운 최상위 플래그십', src: 'https://www.ocado.com/products/johnnie-walker-blue-label-blended-scotch-whisky/309741011', tier: 'prestige' }
+      ]
+    },
+    ballantine: {
+      brand: '발렌타인',
+      importer: '페르노리카코리아',
+      note: '국내 정식 수입 라인업 11종 · 블렌디드 8 + 글렌버기 싱글몰트 3 · 수입사 페르노리카코리아',
+      items: [
+        { pid: 'ww-237576cc-700ml', name: '발렌타인 파이니스트', abv: '40%', cask: '연수 미표기 블렌디드', taste: '초콜릿 · 바닐라 · 사과', note: '가볍고 부드러운 하이볼·칵테일용 입문 블렌디드', src: 'http://prk.e-inspot.com:3281/brands/ballantines', tier: 'core', group: '블렌디드' },
+        { pid: 'ww-b4d2f898-700ml', name: '발렌타인 7년 버번 피니시', abv: '40%', cask: '버번 캐스크 피니시', taste: '토피 애플 · 꿀 · 바닐라', note: '버번 캐스크 달콤함을 더한 캐주얼 저연산', src: 'https://www.etnews.com/20210721000093', tier: 'core', group: '블렌디드' },
+        { pid: 'ww-84fc09a7-700ml', name: '발렌타인 10년', abv: '40%', cask: '아메리칸 화이트 오크 배럴 블렌디드', taste: '오크 · 바닐라 · 벌꿀', note: '12년을 대체한 하이볼 친화형 엔트리 연산', src: 'https://mobile.newsis.com/view_amp.html?ar_id=NISX20240807_0002841148', tier: 'core', group: '블렌디드' },
+        { pid: 'ww-bb52cc15-700ml', name: '발렌타인 마스터즈', abv: '40%', cask: '연수 미표기, 45가지 원액 혼합', taste: '오렌지 · 배 · 바닐라 오크', note: '한국 입맛을 겨냥한 국내 전용 블렌디드', src: 'https://www.pernod-ricard-korea.com/brochure/', tier: 'core', group: '블렌디드' },
+        { pid: 'ww-aaf116c3-700ml', name: '발렌타인 17년', abv: '40%', cask: '최소 17년 몰트+그레인 블렌디드', taste: '오크 · 바닐라 · 허니', note: '발렌타인 대표작으로 꼽히는 균형 잡힌 프리미엄', src: 'https://www.ballantines.com/ko-kr/range/발렌타인-17년/', tier: 'core', group: '블렌디드' },
+        { pid: 'ww-620cb1fc-700ml', name: '발렌타인 21년', abv: '40%', cask: '최소 21년 몰트+그레인 블렌디드', taste: '허니 · 애플 · 플로럴', note: '꽃향과 꿀의 우아함이 긴 여운으로 이어지는 고연산', src: 'http://prk.e-inspot.com:3281/brands/ballantines', tier: 'core', group: '블렌디드' },
+        { pid: 'ww-e79d3f18-700ml', name: '발렌타인 23년', abv: '40%', cask: '아메리칸 오크통 블렌디드', taste: '바닐라 오크 · 허니 · 플로럴', note: '21년의 균형에 바닐라 풍미를 더한 프리미엄', src: 'https://www.edaily.co.kr/News/Read?newsId=01689206629046296&mediaCodeNo=257', tier: 'core', group: '블렌디드' },
+        { pid: 'ww-54f67ca1', name: '발렌타인 30년', abv: '40%', cask: '최소 30년 몰트+그레인 블렌디드', taste: '셰리 · 허니 · 바닐라', note: '발렌타인 최상위 상시 프리미엄', src: 'http://prk.e-inspot.com:3281/brands/ballantines', tier: 'ultra_premium_core', group: '블렌디드' },
+        { pid: 'ww-8288c612-700ml', name: '발렌타인 싱글몰트 글렌버기 12년', abv: '40%', cask: '아메리칸 오크통 싱글몰트', taste: '토피 애플 · 바닐라 · 헤이즐넛', note: '블렌딩 핵심 키몰트를 담은 입문 싱글몰트', src: 'https://www.sportschosun.com/life/2023-01-12/202301120100082130009928', tier: 'single_malt_subline', group: '글렌버기 싱글몰트' },
+        { pid: 'ww-4376af7d-700ml', name: '발렌타인 싱글몰트 글렌버기 15년', abv: '40%', cask: '글렌버기 싱글몰트', taste: '붉은 사과 · 배 · 꿀', note: '과일향 중심의 글렌버기 싱글몰트', src: 'http://prk.e-inspot.com:3281/brands/ballantines', tier: 'single_malt_subline', group: '글렌버기 싱글몰트' },
+        { pid: 'ww-9bd44bd9-700ml', name: '발렌타인 싱글몰트 글렌버기 18년', abv: '40%', cask: '글렌버기 싱글몰트', taste: '오렌지 · 블랙커런트 · 꿀사과', note: '붉은 과일 풍미가 농축된 글렌버기 최상위 연산', src: 'http://prk.e-inspot.com:3281/brands/ballantines', tier: 'single_malt_subline', group: '글렌버기 싱글몰트' }
       ]
     }
   };
@@ -3786,7 +3810,18 @@ function rowsFor(w) {
     'ww-da4b0fc0-750ml': 'johnnie',
     'x-56f28ab0': 'johnnie',
     'johnnie-walker-xr-21': 'johnnie',
-    'ww-348df4e9-700ml': 'johnnie'
+    'ww-348df4e9-700ml': 'johnnie',
+    'ww-237576cc-700ml': 'ballantine',
+    'ww-b4d2f898-700ml': 'ballantine',
+    'ww-84fc09a7-700ml': 'ballantine',
+    'ww-bb52cc15-700ml': 'ballantine',
+    'ww-aaf116c3-700ml': 'ballantine',
+    'ww-620cb1fc-700ml': 'ballantine',
+    'ww-e79d3f18-700ml': 'ballantine',
+    'ww-54f67ca1': 'ballantine',
+    'ww-8288c612-700ml': 'ballantine',
+    'ww-4376af7d-700ml': 'ballantine',
+    'ww-9bd44bd9-700ml': 'ballantine'
   };
   function v8Country(w) {
     /* v15 수정 2: 국가는 교정된 명시 필드(w.country)를 우선 사용 */
@@ -3956,14 +3991,29 @@ function rowsFor(w) {
     for (var i = 0; i < total; i++) { if (items[i].pid === curId) { curIdx = i; break; } }
     var winStart = hasMore ? Math.min(Math.max(curIdx - 2, 0), total - 6) : 0;
     var winEnd = hasMore ? winStart + 6 : total;
-    return items.map(function (it, idx) {
-      if (hasMore && !expanded && (idx < winStart || idx >= winEnd)) return '';
+    /* WW-CORE-LINEUP-BALLANTINE-20261231: group 필드가 있는 세트만 그룹 소제목('블렌디드 (8종)' / '글렌버기 싱글몰트 (3종)') 분리 */
+    var curGroup = '';
+    var groupCounts = {};
+    for (var g = 0; g < total; g++) {
+      if (items[g].group) groupCounts[items[g].group] = (groupCounts[items[g].group] || 0) + 1;
+      if (items[g].pid === curId) curGroup = items[g].group || '';
+    }
+    var out = [];
+    var lastGroup = null;
+    for (var idx = 0; idx < total; idx++) {
+      if (hasMore && !expanded && (idx < winStart || idx >= winEnd)) continue;
+      var it = items[idx];
+      var grp = it.group || '';
+      if (grp && grp !== lastGroup) {
+        out.push('<div class="v9-core-grp' + (grp === curGroup ? ' is-current' : '') + '" role="heading" aria-level="3" data-core-group="' + esc(grp) + '">' + esc(grp) + ' (' + (groupCounts[grp] || 0) + '종)</div>');
+        lastGroup = grp;
+      }
       var isCur = (it.pid === curId);
-      var isPrestige = (it.tier === 'prestige');
+      var isPrestige = (it.tier === 'prestige' || it.tier === 'ultra_premium_core');
       var dom = '';
       try { dom = String(it.src || '').replace(/^https?:\/\//, '').split('/')[0]; } catch (e) {}
       var srcTxt = '출처' + (dom ? ' ' + dom : '') + ' ↗';
-      return '<div class="v9-b-item v9-core-item' + (isCur ? ' is-current' : '') + '" data-core-pid="' + esc(it.pid) + '"' + (isCur ? ' aria-current="true"' : ' role="link" tabindex="0"') + '>' +
+      out.push('<div class="v9-b-item v9-core-item' + (isCur ? ' is-current' : '') + '" data-core-pid="' + esc(it.pid) + '"' + (isCur ? ' aria-current="true"' : ' role="link" tabindex="0"') + '>' +
         '<div class="v9-b-head"><span class="v9-b-name">' + esc(it.name) + '</span><span class="v9-c-badges">' +
           '<span class="v9-b-abv">' + esc(String(it.abv)) + '</span>' +
           (isPrestige ? '<span class="v9-c-pres">프레스티지</span>' : '') +
@@ -3973,8 +4023,9 @@ function rowsFor(w) {
         '<dl class="v9-b-notes"><div><dt>TASTE</dt><dd>' + esc(it.taste) + '</dd></div><div><dt>NOTE</dt><dd>' + esc(it.note) + '</dd></div></dl>' +
         '<div class="v9-core-foot"><a class="v9-core-src" href="' + esc(it.src) + '" target="_blank" rel="noopener noreferrer">' + esc(srcTxt) + '</a>' +
           (isCur ? '' : '<span class="v9-core-more" aria-hidden="true">상세 보기 ›</span>') + '</div>' +
-      '</div>';
-    }).join('');
+      '</div>');
+    }
+    return out.join('');
   }
   function v9CoreLineupBlock(w) {
     var key = (typeof CORE_LINEUP_PID_SET !== 'undefined' && CORE_LINEUP_PID_SET) ? CORE_LINEUP_PID_SET[w.id] : null;
