@@ -3875,6 +3875,13 @@ body.pwa-open{padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)) !imp
      WW_SHOW_FLOATING_BTNS 를 true 로 바꾸면 기존 동작·스타일 그대로 복구된다. -->
 <style id="ww-hide-floating-css">html.ww-hide-floating #fabTop,html.ww-hide-floating #shareSiteBtn,html.ww-hide-floating #deShareBtn,html.ww-hide-floating .fab-top{display:none !important}</style>
 <script id="ww-hide-floating-flag">const WW_SHOW_FLOATING_BTNS = false; if (!WW_SHOW_FLOATING_BTNS) document.documentElement.classList.add("ww-hide-floating");</script>
+<style id="ww-sitemap35-home-20261231">
+/* WW-SITEMAP35-THICKEN-20261231 1차 home_policy_5: 홈 하단 서비스 안내·편집 기준(내용 보강 전용) */
+#wwServicePolicy .ww-pn-p{margin:0 0 8px;font-size:12.8px;line-height:1.65;color:#4B5563;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+#wwServicePolicy .ww-pn-p:last-of-type{margin-bottom:0}
+#wwServicePolicy .ww-pn-by{margin:10px 0 0;font-size:12px;font-weight:700;color:#6B7280;letter-spacing:-.01em}
+@media (max-width:560px){#wwServicePolicy .ww-pn-p{font-size:12.2px;line-height:1.7}}
+</style>
 </head>
 <body>
 <!-- WW-FIX-SPLASH-BLANK-SCREEN-20261228: 모바일 전용 인라인 스플래시(외부 이미지 0) — 배경은 홈과 동일한 #FFFFFF, 로고·문구는 인라인 SVG/텍스트로 즉시 표시. PC(>=768px)는 CSS로 완전히 숨긴다. -->
@@ -4434,6 +4441,15 @@ body.pwa-open{padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)) !imp
       </div>
     </div>
     <div id="newsDetailWrap" hidden></div>
+  </section>
+
+  <!-- WW-SITEMAP35-THICKEN-20261231 1차 home_policy_5: 홈 하단 서비스 안내·편집 기준 보강 -->
+  <section class="sec" id="wwServicePolicy" aria-label="서비스 안내 및 편집 기준">
+    <div class="sec-head"><div class="sh-l"><h2>서비스 안내 · 편집 기준</h2></div></div>
+    <p class="ww-pn-p">서비스 정체성 안내: 위스키월드는 만 19세 이상 성인을 위한 주류 가격 정보 아카이브이며, 주류의 직접 판매·통신판매·중개·결제를 수행하지 않습니다.</p>
+    <p class="ww-pn-p">데이터 표기 원칙: 모든 가격 정보는 각 오프라인 매장·공개 안내 기준 확인일(YYYY-MM-DD)을 함께 표기하며, 매장별 재고·행사 여부에 따라 변동될 수 있습니다.</p>
+    <p class="ww-pn-p">편집 기준: 모든 가이드와 제품 스펙은 법령·공공기관·증류소 공식 자료를 우선 참고하고, 위스키월드 편집팀의 확인 절차를 거쳐 게시합니다.</p>
+    <p class="ww-pn-by">위스키월드 편집팀 · 최종 확인일 2026-12-31</p>
   </section>
 
   <footer class="ww-footer" style="text-align:center;padding:24px 16px 100px;border-top:1px solid #E5E7EB;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;gap:8px;">
