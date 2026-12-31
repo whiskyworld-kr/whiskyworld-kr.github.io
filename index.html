@@ -117,6 +117,10 @@
    심사 통과 후 이 값을 false 로 바꾸면 즉시 복원됩니다. */
 window.WW_ADSENSE_SAFE_MODE = true;
 </script>
+<!-- WW-FIX-DOUBLE-SPLASH-20261231: 커스텀 스플래시(#wwSplash·#wwDetailSplash) 전 모드 비활성화 — OS 네이티브 스플래시(manifest)만 남긴다.
+     WW_SHOW_CUSTOM_SPLASH 를 true 로 바꾸면 기존 동작·마크업·스타일 그대로 복구된다(코드 삭제 없음). -->
+<style id="ww-splash-off-css">html.ww-splash-off #wwSplash,html.ww-splash-off #wwDetailSplash{display:none!important}</style>
+<script id="ww-splash-off-flag">window.WW_SHOW_CUSTOM_SPLASH = false; if (!window.WW_SHOW_CUSTOM_SPLASH) document.documentElement.classList.add("ww-splash-off");</script>
 <script>
 /* WW-FIX-SPLASH-BLANK-SCREEN-20261228 → WW-SPLASH-FINAL-20261230: 스플래시는 해시 없는 모바일(<768px) PWA standalone 진입에서만 켠다.
    PC(>=768px)는 ①head CSS 미디어쿼리 ②이 스크립트의 2중 가드(matchMedia+innerWidth) ③런타임 resize 가드로 절대 표시하지 않는다.
@@ -134,7 +138,7 @@ window.WW_ADSENSE_SAFE_MODE = true;
       (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
       (window.navigator && window.navigator.standalone === true)
     );
-    on = !isPC && !h && isStandalone;
+    on = !!window.WW_SHOW_CUSTOM_SPLASH && !isPC && !h && isStandalone; /* WW-FIX-DOUBLE-SPLASH-20261231: 플래그 true 일 때만 */
     if (on) { try { sessionStorage.setItem("ww_splash_seen", "1"); } catch (e) {} }
     if (on) document.documentElement.className = (document.documentElement.className ? document.documentElement.className + " " : "") + "ww-splash-on";
   } catch (e) { on = false; }
@@ -6253,6 +6257,8 @@ function wwCaptureDetailScroll() {
 let _wwDSp = { id: null, start: 0, timer: null, fadeT: null };
 function wwDetailSplashClearTimers() { clearTimeout(_wwDSp.timer); clearTimeout(_wwDSp.fadeT); _wwDSp.timer = null; _wwDSp.fadeT = null; }
 function wwDetailSplashShow(id) {
+  /* WW-FIX-DOUBLE-SPLASH-20261231: 커스텀 상세 전환 스플래시 전 모드 비활성화(플래그 false 동안 no-op) */
+  if (!window.WW_SHOW_CUSTOM_SPLASH) return;
   const el = document.getElementById('wwDetailSplash'); if (!el) return;
   if ((window.innerWidth || 0) >= 768 || (window.matchMedia && window.matchMedia('(min-width: 768px)').matches)) return; /* PC 제외 (WW-FIX-SPLASH-BLANK-SCREEN-20261228) */
   wwDetailSplashClearTimers();
@@ -6279,10 +6285,15 @@ function loadDetailFrame(id) {
   detailFrameId = id;
   recordRecentDetail(id);
   const _fr = $("detailFrame");
-  _fr.style.visibility = "hidden";
   clearTimeout(window._wwLdfTimer);
-  window._wwLdfTimer = setTimeout(function(){ _fr.style.visibility = "visible"; }, 900);
-  wwDetailSplashShow(id); /* 모바일 전환 스플래시 ON */
+  if (window.WW_SHOW_CUSTOM_SPLASH) {
+    _fr.style.visibility = "hidden";
+    window._wwLdfTimer = setTimeout(function(){ _fr.style.visibility = "visible"; }, 900);
+  } else {
+    /* WW-FIX-DOUBLE-SPLASH-20261231: 스플래시 없이 상세 콘텐츠 즉시 표시(iframe visibility:hidden 대기 0) */
+    _fr.style.visibility = "visible";
+  }
+  wwDetailSplashShow(id); /* 모바일 전환 스플래시 ON (플래그 false 동안 no-op) */
   _fr.onload = function(){
     if (detailFrameId !== id) return; /* 로딩 중 뒤로가기·다른 상품 클릭 시 늦게 온 onload 가 화면을 덮지 않도록 가드 */
     var _ld = null; try { _ld = _fr.contentDocument; } catch (e) {}
